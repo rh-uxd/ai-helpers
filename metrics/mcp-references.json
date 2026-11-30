@@ -133,6 +133,7 @@
     "url": "https://github.com/RedHatInsights/nxtcm-ui-agent",
     "description": "",
     "files": [
+      "instance/ui-config/agent/instance.yaml",
       "instance/renovate-config/agent/instance.yaml"
     ]
   },
@@ -343,9 +344,9 @@
     "url": "https://github.com/project-openubl/xhandler-service",
     "description": "Descarga la base de datos de la SUNAT y lo almacena en tu propio servidor",
     "files": [
-      "ui/.mcp.json",
-      "ui/.cursor/mcp.json",
-      "ui/.rulesync/mcp.json"
+      ".mcp.json",
+      ".cursor/mcp.json",
+      ".rulesync/mcp.json"
     ]
   },
   {
@@ -374,12 +375,19 @@
     ]
   },
   {
+    "name": "stehessel/nix-dotfiles",
+    "url": "https://github.com/stehessel/nix-dotfiles",
+    "description": "Dotfiles managed by home-manager and nix",
+    "files": [
+      "pkgs/dev/ai/mcp/default.nix"
+    ]
+  },
+  {
     "name": "sudosubin/agents.nix",
     "url": "https://github.com/sudosubin/agents.nix",
     "description": "Nixpkgs overlay for AI agent skills from skills.sh and skillsdirectory.com",
     "files": [
       "data/claude-code-plugins/github.com/patternfly/ai-helpers.json",
-      "data/claude-code-plugins/github.com/patternfly/ai-helpers.patch",
       "data/claude-code-marketplaces/github.com/patternfly/ai-helpers.json"
     ]
   },

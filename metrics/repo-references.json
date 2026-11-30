@@ -16,8 +16,8 @@
       "web/capability/plugin-rh-uxd-ai-helpers-pf-react.html",
       "web/capability/plugin-rh-uxd-ai-helpers-patternfly.html",
       "web/capability/plugin-rh-uxd-ai-helpers-pf-workshop.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-migration.html",
       "web/capability/plugin-rh-uxd-ai-helpers-uxd-workshop.html",
+      "web/capability/plugin-rh-uxd-ai-helpers-pf-migration.html",
       "web/capability/plugin-rh-uxd-ai-helpers-pf-code-review.html",
       "web/capability/plugin-rh-uxd-ai-helpers-pf-design-guide.html",
       "web/capability/plugin-rh-uxd-ai-helpers-pf-design-audit.html"
@@ -65,7 +65,14 @@
       "data/discovery/2026-11-20/baseline-identities.json",
       "data/discovery/2026-11-21/baseline-identities.json",
       "data/discovery/2026-11-22/baseline-identities.json",
-      "data/discovery/2026-11-23/baseline-identities.json"
+      "data/discovery/2026-11-23/baseline-identities.json",
+      "data/discovery/2026-11-24/baseline-identities.json",
+      "data/discovery/2026-11-25/baseline-identities.json",
+      "data/discovery/2026-11-26/baseline-identities.json",
+      "data/discovery/2026-11-27/baseline-identities.json",
+      "data/discovery/2026-11-28/baseline-identities.json",
+      "data/discovery/2026-11-29/baseline-identities.json",
+      "data/discovery/2026-11-30/baseline-identities.json"
     ]
   },
   {
@@ -130,22 +137,6 @@
     ]
   },
   {
-    "name": "kosif199022-jpg/kosif-tool",
-    "url": "https://github.com/kosif199022-jpg/kosif-tool",
-    "description": "KOSIF TOOL: Claude motion style library, original production prompts and source video links",
-    "files": [
-      ".claude/skills/kosif-superpowers/vendor/kosif-atlas/skills/3011-uxd-research/SOURCE.md"
-    ]
-  },
-  {
-    "name": "opendatahub-io/agentic-ci",
-    "url": "https://github.com/opendatahub-io/agentic-ci",
-    "description": "Run AI coding agents in sandboxed CI environments",
-    "files": [
-      "tests/test_plugins.py"
-    ]
-  },
-  {
     "name": "opendatahub-io/skills-registry",
     "url": "https://github.com/opendatahub-io/skills-registry",
     "description": "",
@@ -181,11 +172,7 @@
     "files": [
       "docs/architecture.md",
       "src/docs.json",
-      "src/collection.patternFlyApi.json",
-      "tooling/collections/__tests__/update.patternFlyDocsHelpers.test.ts",
-      "tooling/collections/__tests__/update.patternFlyDocs.test.ts",
-      "tooling/collections/__tests__/helpers.test.ts",
-      "src/__tests__/__snapshots__/collection.patternFlyDocs.test.ts.snap"
+      "src/collection.patternFlyApi.json"
     ]
   },
   {
@@ -206,14 +193,6 @@
       "data/codex-marketplaces/github.com/opendatahub-io/skills-registry.json",
       "data/codex-plugins/sources.json",
       "data/claude-code-plugins/sources.json"
-    ]
-  },
-  {
-    "name": "tal-hason/cursor-stuff",
-    "url": "https://github.com/tal-hason/cursor-stuff",
-    "description": "my private Cursor pipeline workflow",
-    "files": [
-      "agents/pf-coding-standards.md"
     ]
   }
 ]
