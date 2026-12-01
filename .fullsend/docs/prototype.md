@@ -1,6 +1,6 @@
 # Prototype Agent
 
-Generates PatternFly-based UX prototypes from feature descriptions in GitHub
+Generates UX prototypes from feature descriptions in GitHub
 issues or Jira tickets. Produces a standalone HTML prototype, user journey
 definitions, page state coverage, and a QE-companion design spec.
 

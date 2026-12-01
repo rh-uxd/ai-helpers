@@ -52,15 +52,15 @@ issue text. Do not copy issue content into shell commands without validation.
 
 ## Fetch prototyping skill
 
-Skill source: `rh-uxd/ai-helpers` (`uxd-prototype`), pinned to commit
-`d53827f253d1aabb23ee8e49402fc77cd044dbfe`. When the UXD team releases
-updates, update the commit hash below.
+Skill source: `rh-uxd/ai-helpers` (`uxd-prototype`), pinned to tag
+`uxd-prototype@1.0.0`. When the UXD team releases a new version, update
+the tag below.
 
 Retrieve the prototyping skill and its key references before starting work:
 
 ```bash
-SKILL_COMMIT="d53827f253d1aabb23ee8e49402fc77cd044dbfe"
-SKILL_BASE="https://raw.githubusercontent.com/rh-uxd/ai-helpers/${SKILL_COMMIT}/plugins/uxd-prototype/skills/uxd-prototype-create"
+SKILL_VERSION="uxd-prototype@1.0.0"
+SKILL_BASE="https://raw.githubusercontent.com/rh-uxd/ai-helpers/${SKILL_VERSION}/plugins/uxd-prototype/skills/uxd-prototype-create"
 
 mkdir -p /tmp/uxd-prototype-skill/references
 curl -sSfL "${SKILL_BASE}/SKILL.md" -o /tmp/uxd-prototype-skill/SKILL.md

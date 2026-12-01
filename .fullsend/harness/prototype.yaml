@@ -29,6 +29,7 @@ providers:
   - providers/anthropic.yaml
 
 pre_script: scripts/pre-prototype.sh
+post_script: https://raw.githubusercontent.com/fullsend-ai/agents/3b40ac718d29c3190b71e68447b9f4e938f19974/scripts/post-code.sh
 
 # Pre-script writes issue JSON to a file; mount it into the sandbox.
 # The sandbox reads the file instead of making authenticated API calls.
@@ -36,10 +37,6 @@ host_files:
   - src: ${RUNNER_TEMP:-/tmp}/issue-context.json
     dest: /tmp/issue-context.json
     optional: true
-
-# No post-script for v1: during testing, use fullsend run --no-post-script
-# and inspect output manually. For CI, the upstream code agent's post-script
-# (push branch, create PR) will be referenced here once the agent is validated.
 
 # The prototype-context skill provides autonomous prototyping instructions.
 # GitHub-only for v1. Jira/GitLab overlays planned.
