@@ -170,11 +170,11 @@ does not authorize edits to the prototype or sharing.
 
 Use a fresh `artifacts/<KEY>/productize/<run-name>/` in the agreed output
 workspace, outside the prototype checkout and installed plugins. Format each
-new `<run-name>` as `YYYY-MM-DD-HH-mm-ssZ-<slug>`: the current UTC date and
+new `<run-name>` as `YYYY-MM-DD_HH-mm-ss-UTC_<slug>`: the current UTC date and
 time, followed by a short lowercase kebab-case description of the change.
-For example, `2026-12-01-17-20-47Z-model-switch`. Use the same exact run name
-as the run ID in `run.md`. When resuming, reuse the existing run name; do not
-create a new one or overwrite prior runs. Use a safe ticket key or agreed
+For example, `2026-12-01_17-20-47-UTC_model-switch`. Use the same exact run
+name as the run ID in `run.md`. When resuming, reuse the existing run name; do
+not create a new one or overwrite prior runs. Use a safe ticket key or agreed
 prototype ID. Keep native evaluator artifacts in place and prior runs intact.
 
 Open evidence files before citing them. Resolve input paths from the output
