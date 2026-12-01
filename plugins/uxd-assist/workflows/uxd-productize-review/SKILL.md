@@ -146,8 +146,10 @@ in the prepared handoff, not the chat-only fallback.
 For example, use `checks/patternfly.md` as the link target for a saved PatternFly finding. Keep findings and
 qualifiers unchanged.
 
-Share the record path and a short summary. Do not write the combined report
-until the user approves Review.
+In chat, link to `run.md` and briefly explain why you checked, what you
+recommended, what the user selected, what actually ran, and what the result
+means for their next decision. Say when a choice was not recorded. Wait for
+Review approval before writing the combined report.
 
 ### 3. Review findings with the user
 
