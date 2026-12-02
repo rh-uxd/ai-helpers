@@ -11,9 +11,7 @@ AI skills for PatternFly and UXD teams — component development, design, access
 
 Official setup docs: [Claude Code plugins](https://code.claude.com/docs/en/plugins), [Cursor plugins](https://cursor.com/docs/plugins), [OpenAI plugins and local marketplaces](https://developers.openai.com/plugins/build/plugins), and [Codex CLI](https://developers.openai.com/codex/cli/).
 
-> **Marketplace catalogs:** Claude Code and Codex both read `.claude-plugin/marketplace.json`. Cursor reads `.cursor-plugin/marketplace.json` separately. Codex does not require Claude Code to be installed.
->
-> **Why two catalogs?** Cursor uses a separate plugin format and ecosystem, so we maintain `.cursor-plugin/marketplace.json` independently. Claude Code and Codex share `.claude-plugin/` because Codex reads the Claude Code format natively — no duplication needed.
+> **Marketplace catalogs:** Codex uses `.agents/plugins/marketplace.json`, Claude Code uses `.claude-plugin/marketplace.json`, and Cursor uses `.cursor-plugin/marketplace.json`. Codex also supports the Claude-compatible catalog and does not require Claude Code to be installed.
 
 <p align="center">
   <img src="assets/install-plugins-terminal.gif" alt="Browsing and installing plugins interactively in Claude Code" width="600">
@@ -80,9 +78,9 @@ After installing, skills work the same way — slash commands in any project:
 
 ### Codex app (UI)
 
-Open this repository in the Codex desktop app. Codex can read the existing `.claude-plugin/marketplace.json`, so Claude Code and the Codex CLI are not required. Open the **Plugins Directory**, choose `uxd-ai-helpers`, and install the plugins you need.
+Open this repository in the Codex desktop app, or add `rh-uxd/ai-helpers` from **Plugins** → **Add** → **Add plugin marketplace**. Leave **Sparse paths** blank so the plugin directories are included. Open the **Plugins Directory**, choose `uxd-ai-helpers`, and install the plugins you need.
 
-Install PatternFly plugins individually; the `patternfly` dependency bundle is Claude Code-only. If you change the marketplace files, restart the app before checking the Plugins Directory again. See the [OpenAI plugin documentation](https://developers.openai.com/plugins/build/plugins) for local marketplace details.
+Install PatternFly plugins individually; the `patternfly` dependency bundle is Claude Code-only. If a plugin fails to load because its path does not exist, check that the configured marketplace includes `plugins/`; a sparse checkout containing only the catalog cannot load the plugin folders. See the [OpenAI plugin documentation](https://developers.openai.com/plugins/build/plugins) for local marketplace details.
 
 ### Codex CLI
 
@@ -114,14 +112,14 @@ codex
 Then add the marketplace and install a plugin:
 
 ```bash
-# Add the marketplace (one time)
+# Add the marketplace (one time; omit --sparse for a full checkout)
 codex plugin marketplace add rh-uxd/ai-helpers
 
 codex plugin list --marketplace uxd-ai-helpers --available
 codex plugin add uxd-research@uxd-ai-helpers
 ```
 
-Codex reads the existing `.claude-plugin/marketplace.json` directly. Claude Code does not need to be installed or configured first. Install individual plugins; the `patternfly` dependency bundle is not applied by Codex. See the [Codex CLI docs](https://developers.openai.com/codex/cli/) for other platforms. OpenCode is not covered here yet.
+Codex does not need Claude Code installed or configured. Install individual plugins; the `patternfly` dependency bundle is not applied by Codex. To refresh a configured Git marketplace, run `codex plugin marketplace upgrade uxd-ai-helpers`; check the result and open a new session to verify the skills you need. If you use sparse paths, include `.agents/plugins` and `plugins` (and `.claude-plugin` for Claude compatibility). A refresh of a catalog that excludes plugin folders does not fix the missing paths. See the [Codex CLI docs](https://developers.openai.com/codex/cli/) for other platforms. OpenCode is not covered here yet.
 
 ## Plugins
 

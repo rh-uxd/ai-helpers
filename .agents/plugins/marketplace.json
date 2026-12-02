@@ -1,0 +1,98 @@
+{
+  "name": "uxd-ai-helpers",
+  "interface": {
+    "displayName": "UXD AI Helpers"
+  },
+  "plugins": [
+    {
+      "name": "pf-assist",
+      "source": { "source": "local", "path": "./plugins/patternfly/pf-assist" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "uxd-assist",
+      "source": { "source": "local", "path": "./plugins/uxd-assist" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "uxd-a11y",
+      "source": { "source": "local", "path": "./plugins/uxd-a11y" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "uxd-design",
+      "source": { "source": "local", "path": "./plugins/uxd-design" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "uxd-research",
+      "source": { "source": "local", "path": "./plugins/uxd-research" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "uxd-workshop",
+      "source": { "source": "local", "path": "./plugins/uxd-workshop" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "uxd-prototype",
+      "source": { "source": "local", "path": "./plugins/uxd-prototype" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "pf-react",
+      "source": { "source": "local", "path": "./plugins/patternfly/pf-react" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "pf-design-guide",
+      "source": { "source": "local", "path": "./plugins/patternfly/pf-design-guide" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "pf-design-audit",
+      "source": { "source": "local", "path": "./plugins/patternfly/pf-design-audit" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "pf-a11y",
+      "source": { "source": "local", "path": "./plugins/patternfly/pf-a11y" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "pf-migration",
+      "source": { "source": "local", "path": "./plugins/patternfly/pf-migration" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "pf-code-review",
+      "source": { "source": "local", "path": "./plugins/patternfly/pf-code-review" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "pf-mcp",
+      "source": { "source": "local", "path": "./plugins/patternfly/pf-mcp" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "pf-workshop",
+      "source": { "source": "local", "path": "./plugins/patternfly/pf-workshop" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

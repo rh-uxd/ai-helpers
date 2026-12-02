@@ -3,8 +3,9 @@
 We welcome contributions of new skills, agents, plugins, and documentation.
 
 Plugins have marketplace manifests:
-- **Claude Code and Codex**: both read `.claude-plugin/marketplace.json`
-- **Cursor**: reads `.cursor-plugin/marketplace.json`
+- **Claude Code**: `.claude-plugin/marketplace.json`
+- **Codex**: `.agents/plugins/marketplace.json` (also supports the Claude-compatible catalog)
+- **Cursor**: `.cursor-plugin/marketplace.json`
 
 Codex does not require Claude Code to be installed — it reads the marketplace independently.
 
@@ -108,7 +109,7 @@ plugins/<plugin-name>/
 └── agents/
 ```
 
-2. Create `plugin.json` manifests in both `.claude-plugin/` and `.cursor-plugin/`. They can differ based on Cursor-specific metadata, but typically keep them identical for consistency. (See README for why we maintain two catalogs separately.)
+2. Create matching `plugin.json` manifests in both `.claude-plugin/` and `.cursor-plugin/`. Marketplace catalogs are maintained separately for each platform.
 
 ```json
 {
@@ -121,9 +122,10 @@ plugins/<plugin-name>/
 }
 ```
 
-3. Add the plugin to both marketplace configs:
-   - `.claude-plugin/marketplace.json`
-   - `.cursor-plugin/marketplace.json`
+3. Add the plugin to the marketplace configs:
+    - `.claude-plugin/marketplace.json`
+    - `.agents/plugins/marketplace.json`
+    - `.cursor-plugin/marketplace.json`
 
    Meta-plugins using `dependencies` (like `patternfly`) are only listed in the Claude marketplace because Cursor and Codex do not apply that dependency behavior.
 4. Move the relevant skills from the workshop into the new plugin
@@ -192,7 +194,7 @@ graph LR
 
 1. Create the consumer plugin directory and manifests (if it's the first skill in that plugin)
 2. Move the skill directory from `plugins/<workshop>/skills/<skill>/` to `plugins/<consumer-plugin>/skills/<skill>/`
-3. Add the new plugin to both marketplace configs
+3. Add the new plugin to the marketplace configs
 4. Update hand-written skill-to-plugin examples if they name the moved skill (for example the naming table in `CONTRIBUTING-SKILLS.md`). Leave generated docs alone — see below.
 5. Describe the plugin by its actual contents. Do not list skills that are still in the workshop.
 6. Keep the prefix examples in this file generic (one PatternFly line, one UXD workshop line). Do not add a new prefix bullet for the consumer plugin.
