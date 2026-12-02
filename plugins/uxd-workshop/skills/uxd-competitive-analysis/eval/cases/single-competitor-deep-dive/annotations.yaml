@@ -1,0 +1,9 @@
+case_type: single-competitor
+expected_scope: single-problem-area
+minimum_findings: 2
+audience: "designers"
+expected_sections:
+  - scope_summary
+  - source_quality_ledger
+  - findings_by_area
+  - triage_guidance
