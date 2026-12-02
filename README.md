@@ -127,6 +127,8 @@ Start a new Codex chat after installing the plugin. Type `$` and part of a skill
 
 ![Codex skill picker showing PatternFly accessibility skills after typing $pf-a11y-](assets/codex-patternfly-skill-picker.png)
 
+*Example after setting up the marketplace in Codex desktop. The picker and available skills may vary with your Codex version, installed plugins, and personal configuration.*
+
 The screenshot shows an example permission setting; **Full access is not required** to select a skill. Choose permissions appropriate for your task.
 
 If a skill is missing, check that its plugin is installed and enabled, and that you are using the intended marketplace source. Start a new chat; if the skill still does not appear after an update, restart Codex. A marketplace listing alone does not confirm that an installed plugin has received an update.
