@@ -78,7 +78,7 @@ After installing, skills work the same way — slash commands in any project:
 
 ### Codex app (UI)
 
-Open this repository in the Codex desktop app, or add `rh-uxd/ai-helpers` from **Plugins** → **Add** → **Add plugin marketplace**. Leave **Sparse paths** blank so the plugin directories are included. Open the **Plugins Directory**, choose `uxd-ai-helpers`, and install the plugins you need.
+Open this repository in the Codex desktop app, or add `rh-uxd/ai-helpers` from **Plugins** → **Add** → **Add plugin marketplace**. Use `main` as the Git ref and leave **Sparse paths** blank so the plugin directories are included. Open the **Plugins Directory**, choose `uxd-ai-helpers`, and install the plugins you need.
 
 Install `patternfly` for the grouped PatternFly skills. Codex does not install Claude's plugin dependencies; the PatternFly MCP server is a separate user install. If a plugin fails to load because its path does not exist, check that the configured marketplace includes `plugins/`; a sparse checkout containing only the catalog cannot load the plugin folders. See the [OpenAI plugin documentation](https://developers.openai.com/plugins/build/plugins) for local marketplace details.
 
@@ -120,6 +120,16 @@ codex plugin add uxd-research@uxd-ai-helpers
 ```
 
 Codex does not need Claude Code installed or configured. Install `patternfly` for the grouped PatternFly skills; the PatternFly MCP server is a separate user install. To refresh a configured Git marketplace, run `codex plugin marketplace upgrade uxd-ai-helpers`; check the result and open a new session to verify the skills you need. If you use sparse paths, include `.agents/plugins` and `plugins` (and `.claude-plugin` for Claude compatibility). A refresh of a catalog that excludes plugin folders does not fix the missing paths. See the [Codex CLI docs](https://developers.openai.com/codex/cli/) for other platforms. OpenCode is not covered here yet.
+
+### Use a skill in Codex
+
+Start a new Codex chat after installing the plugin. Type `$` and part of a skill name, such as `$pf-a11y-`, then select a result from the picker. Add your task after the selection, for example, “Review this page for accessibility.” In the CLI, `/skills` also opens the skill picker.
+
+![Codex skill picker showing PatternFly accessibility skills after typing $pf-a11y-](assets/codex-patternfly-skill-picker.png)
+
+The screenshot shows an example permission setting; **Full access is not required** to select a skill. Choose permissions appropriate for your task.
+
+If a skill is missing, check that its plugin is installed and enabled, and that you are using the intended marketplace source. Start a new chat; if the skill still does not appear after an update, restart Codex. A marketplace listing alone does not confirm that an installed plugin has received an update.
 
 ## Plugins
 
