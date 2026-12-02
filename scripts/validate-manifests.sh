@@ -22,7 +22,7 @@ for mp in .claude-plugin/marketplace.json .cursor-plugin/marketplace.json .agent
     CHECKED=$((CHECKED + 1))
   fi
 done
-# Codex and Cursor expose individual plugins rather than Claude's meta-plugin.
+# Codex groups PatternFly skills; Cursor exposes individual plugins.
 echo ""
 echo "=== Codex marketplace consistency ==="
 if ! python3 scripts/tests/test_codex_marketplace.py; then

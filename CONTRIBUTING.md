@@ -122,12 +122,12 @@ plugins/<plugin-name>/
 }
 ```
 
-3. Add the plugin to the marketplace configs:
+3. Add the plugin to the applicable marketplace configs:
     - `.claude-plugin/marketplace.json`
     - `.agents/plugins/marketplace.json`
     - `.cursor-plugin/marketplace.json`
 
-   Meta-plugins using `dependencies` (like `patternfly`) are only listed in the Claude marketplace because Cursor and Codex do not apply that dependency behavior.
+   Codex does not apply Claude's `dependencies`. The Codex `patternfly` entry groups the existing consumer skill directories through its Codex-specific manifest instead of listing each skill subplugin; update its skill roots when the PatternFly bundle changes. `pf-assist` remains a separate agent entry. Cursor lists the subplugins individually.
 4. Move the relevant skills from the workshop into the new plugin
 5. Open a pull request
 

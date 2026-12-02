@@ -5,6 +5,12 @@
   },
   "plugins": [
     {
+      "name": "patternfly",
+      "source": { "source": "local", "path": "./plugins/patternfly" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
       "name": "pf-assist",
       "source": { "source": "local", "path": "./plugins/patternfly/pf-assist" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
@@ -43,54 +49,6 @@
     {
       "name": "uxd-prototype",
       "source": { "source": "local", "path": "./plugins/uxd-prototype" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-      "category": "Productivity"
-    },
-    {
-      "name": "pf-react",
-      "source": { "source": "local", "path": "./plugins/patternfly/pf-react" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-      "category": "Productivity"
-    },
-    {
-      "name": "pf-design-guide",
-      "source": { "source": "local", "path": "./plugins/patternfly/pf-design-guide" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-      "category": "Productivity"
-    },
-    {
-      "name": "pf-design-audit",
-      "source": { "source": "local", "path": "./plugins/patternfly/pf-design-audit" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-      "category": "Productivity"
-    },
-    {
-      "name": "pf-a11y",
-      "source": { "source": "local", "path": "./plugins/patternfly/pf-a11y" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-      "category": "Productivity"
-    },
-    {
-      "name": "pf-migration",
-      "source": { "source": "local", "path": "./plugins/patternfly/pf-migration" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-      "category": "Productivity"
-    },
-    {
-      "name": "pf-code-review",
-      "source": { "source": "local", "path": "./plugins/patternfly/pf-code-review" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-      "category": "Productivity"
-    },
-    {
-      "name": "pf-mcp",
-      "source": { "source": "local", "path": "./plugins/patternfly/pf-mcp" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-      "category": "Productivity"
-    },
-    {
-      "name": "pf-workshop",
-      "source": { "source": "local", "path": "./plugins/patternfly/pf-workshop" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }

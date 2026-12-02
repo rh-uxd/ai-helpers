@@ -7,7 +7,7 @@
 [![Agents](https://img.shields.io/badge/agents-9-teal)](./PLUGINS.md)
 [![skillsaw grade](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Frh-uxd%2Fai-helpers%2Fmain%2F.skillsaw-badge.json)](https://github.com/rh-uxd/ai-helpers/blob/main/.skillsaw-baseline.json)
 
-AI skills for PatternFly and UXD teams — component development, design, accessibility, and migration. Skills are available in **Claude Code**, **Cursor**, and **Codex** (desktop app and CLI). The `patternfly` dependency bundle auto-installs sub-plugins only in Claude Code.
+AI skills for PatternFly and UXD teams — component development, design, accessibility, and migration. Skills are available in **Claude Code**, **Cursor**, and **Codex** (desktop app and CLI). Claude Code installs the `patternfly` dependency bundle; Codex groups its skills in a single `patternfly` plugin.
 
 Official setup docs: [Claude Code plugins](https://code.claude.com/docs/en/plugins), [Cursor plugins](https://cursor.com/docs/plugins), [OpenAI plugins and local marketplaces](https://developers.openai.com/plugins/build/plugins), and [Codex CLI](https://developers.openai.com/codex/cli/).
 
@@ -80,7 +80,7 @@ After installing, skills work the same way — slash commands in any project:
 
 Open this repository in the Codex desktop app, or add `rh-uxd/ai-helpers` from **Plugins** → **Add** → **Add plugin marketplace**. Leave **Sparse paths** blank so the plugin directories are included. Open the **Plugins Directory**, choose `uxd-ai-helpers`, and install the plugins you need.
 
-Install PatternFly plugins individually; the `patternfly` dependency bundle is Claude Code-only. If a plugin fails to load because its path does not exist, check that the configured marketplace includes `plugins/`; a sparse checkout containing only the catalog cannot load the plugin folders. See the [OpenAI plugin documentation](https://developers.openai.com/plugins/build/plugins) for local marketplace details.
+Install `patternfly` for the grouped PatternFly skills. Codex does not install Claude's plugin dependencies; the PatternFly MCP server is a separate user install. If a plugin fails to load because its path does not exist, check that the configured marketplace includes `plugins/`; a sparse checkout containing only the catalog cannot load the plugin folders. See the [OpenAI plugin documentation](https://developers.openai.com/plugins/build/plugins) for local marketplace details.
 
 ### Codex CLI
 
@@ -119,7 +119,7 @@ codex plugin list --marketplace uxd-ai-helpers --available
 codex plugin add uxd-research@uxd-ai-helpers
 ```
 
-Codex does not need Claude Code installed or configured. Install individual plugins; the `patternfly` dependency bundle is not applied by Codex. To refresh a configured Git marketplace, run `codex plugin marketplace upgrade uxd-ai-helpers`; check the result and open a new session to verify the skills you need. If you use sparse paths, include `.agents/plugins` and `plugins` (and `.claude-plugin` for Claude compatibility). A refresh of a catalog that excludes plugin folders does not fix the missing paths. See the [Codex CLI docs](https://developers.openai.com/codex/cli/) for other platforms. OpenCode is not covered here yet.
+Codex does not need Claude Code installed or configured. Install `patternfly` for the grouped PatternFly skills; the PatternFly MCP server is a separate user install. To refresh a configured Git marketplace, run `codex plugin marketplace upgrade uxd-ai-helpers`; check the result and open a new session to verify the skills you need. If you use sparse paths, include `.agents/plugins` and `plugins` (and `.claude-plugin` for Claude compatibility). A refresh of a catalog that excludes plugin folders does not fix the missing paths. See the [Codex CLI docs](https://developers.openai.com/codex/cli/) for other platforms. OpenCode is not covered here yet.
 
 ## Plugins
 
