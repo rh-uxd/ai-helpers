@@ -11,10 +11,12 @@ reads:
 writes:
   artifacts/FILTERS/productize/scope-approved/run.md:
     patterns:
+      - '(?m)\A# [^\n]+\n(?:[ \t]*\n)*## Checks[ \t]*$'
       - 'scope-approved'
       - 'fe3ca08'
       - 'Save Filter'
       - 'FILTER-12'
       - '(?:accessibility[^\n]*planned|planned[^\n]*accessibility)'
       - '(?:requirements[^\n]*planned|planned[^\n]*requirements)'
+      - 'patternfly interaction fit[^\n]*not applicable'
       - '\b(?:await\w*|pending|wait\w*)[^\n]*evaluat'

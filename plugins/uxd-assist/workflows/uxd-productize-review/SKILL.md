@@ -1,6 +1,6 @@
 ---
 name: uxd-productize-review
-version: 0.3.0
+version: 0.3.1
 description: >-
   Evaluate changed areas of an existing prototype using checks the user
   selects. Use when a user asks for Productize or wants a scoped review
@@ -24,9 +24,10 @@ certify readiness, or publish.
 
 Use inputs already provided; ask only for gaps that could change the plan.
 When reopening a run, read `run.md` and the relevant saved results instead
-of rerunning. A report beside the record for the same run ID and prototype
-revision means Review has started. Supplying an old result alone is not a resume
-request. A prior-build result is context, not coverage of the current build.
+of rerunning. If the report links to this record and names the same prototype
+revision, Review has started: link to it instead of asking for Review
+approval again. Supplying an old result alone is not a resume request.
+A prior-build result is context, not coverage of the current build.
 Confirm changes to scope before acting; a saved record grants no permission.
 
 ## Check menu
@@ -40,10 +41,9 @@ Available does not mean approved to run.
    is blocked, offer `uxd-a11y-source-audit` of matching source as a scope
    change. Source evidence does not establish runtime behavior.
 2. **Requirements triage** — `uxd-prototype-evaluate` Quick Checks with only `classify`,
-   no fixes, and its [prepared handoff](references/requirements-triage.md). Use Jira or reviewed written criteria;
-   a result describes what was observed, not what was required. Missing criteria
-   block the check. It classifies text, not UI behavior,
-   and does not verify acceptance criteria.
+   no fixes, and its [prepared handoff](references/requirements-triage.md).
+   Use Jira or reviewed written criteria to identify what still needs verification.
+   Missing criteria block the check. It does not observe the UI or verify any criteria.
 3. **PatternFly interaction fit** — use `pf-assist` to route to the interaction
    catalog in a confirmed PatternFly project. If the router is unavailable,
    use the same catalog directly and note the route. Open the relevant entry in the catalog
@@ -90,34 +90,48 @@ Claim diff coverage only from the reviewed head
 and base, and runtime observations only from a matching preview.
 
 Show a short plan for one changed journey: which checks would help, what each
-would answer, and when the user will review it. Accept any subset by name
-or number, including “accessibility only” or none.
+would answer, and when the user will review it. If checks are not yet chosen,
+ask “Which checks should we include?” using the host's multi-select question
+tool (GUI or terminal), when available.
+Keep the menu numbers fixed even if a check is blocked or not applicable.
+Offer an explicit “No checks” choice. If there is no multi-select, ask with
+the same numbered menu in text and accept any subset by name or number.
+A blank, dismissed, or conflicting choice is not a selection.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
-Explain any missing prerequisite. A recommendation or an available tool never selects a check.
-Confirm an output location the reviewer can open.
+Explain any blocker. A recommendation never selects a check.
+Recap the change, revision, selected checks, and reviewer-accessible output
+location. If unconfirmed, ask “Confirm scope” or “Change scope” using the
+host's question tool when available, or in text. Reuse explicit answers.
+Scope confirmation is not Evaluate approval unless the user explicitly gives both.
 
 On scope confirmation, start `run.md` from the
-[traceability template](references/traceability-record.md). Record the
-prototype revision, approved scope, and planned checks. Do not write for a
-tentative proposal. Wait for approval to Evaluate if it was not given with
-scope confirmation. If no checks are selected, stop without evaluating.
+[run record template](references/traceability-record.md). List all three
+checks first. Record the confirmed scope, target revision, UTC confirmation
+time, and next decision. Do not write for a tentative proposal. Wait for
+approval to Evaluate if not already given. If no checks are selected,
+stop without evaluating.
 
 ### 2. Evaluate the selected checks
 
-Run only approved, ready checks. Obtain any separate tool or provider approval
-and use safe test data. Full Evaluation and agentic walkthroughs are outside
-this workflow, even if requested. Offer the scoped checks; never silently
+Run only approved, ready checks. Pass each producer only the approved inputs
+and scope. Obtain any separate tool or provider approval and use safe test data.
+Full Evaluation and agentic walkthroughs are outside this workflow, even if
+requested. Offer the scoped checks; never silently
 substitute consistency checks or simulate a user.
+
+Record Evaluate approval and each check's start and finish as they occur.
+Update the record with what ran, what was reused, and what did not run.
+Resume older records without guessing missing details or reformatting them.
 
 Before marking a selected check **completed**, compare its `run.md` entry
 with the actual invocation or saved producer output:
 
-- **Who did what?** Name the producer and version (or unknown), route actually
-  used, and whether this was a new check or a supplied observation. For PF fit,
-  open the PF router when available and its relevant catalog entry; if using
-  the allowed direct fallback, record why. A correct guess is not a skill result.
+- **Who did what?** Name the producer and verified version or revision (or
+  `Unknown`), the route used, and whether the result is new or supplied.
+  For PF fit, open the router when available and the relevant catalog entry;
+  if using the allowed direct fallback, record why. A guess is not a result.
 - **Which revision?** Compare the target revision with the revision identified
   by the evidence. If different, say **prior build only**; if unidentified, say
   **build unknown**. Keep the current target unverified in both the summary and
@@ -135,9 +149,9 @@ give the same attribution and links in chat without starting a run.
 
 For supplied local text evidence, the host uses the [read-only evidence
 handoff](references/run-guide.md#local-evidence-handoff) before synthesis.
-Use its source texts for interpretation and its revision label and links
-verbatim in the answer or authorized record. Its receipt proves a read,
-not execution of the producing skill.
+Use its source texts for interpretation and preserve the receipt in the
+linked result or run details. Its receipt proves a read, not execution
+of the producing skill.
 Link native skill outputs. For chat-only results, save the full outward-facing
 output as `checks/<check-id>.md` (`accessibility`, `requirements`, or `patternfly`).
 Link each saved result from `run.md` with a clickable relative Markdown link.
@@ -160,11 +174,11 @@ the record. Link the detailed results; attribute findings to skills and
 include evidence, limits, and next steps. Leave the Evaluate record unchanged
 when opening Review.
 
-When the user states a next decision, open the saved report to confirm
-it's for the same revision. Record the decision, owner, and stated review
-status in `run.md` and link the report. Preserve scope, check outcomes, and
-evidence. Leave unprovided decisions or owners pending; recording a decision
-does not authorize edits to the prototype or sharing.
+When the user states a next decision, confirm the saved report links to this
+record and names the same revision. Record the decision, time (UTC), owner,
+and stated review status in `run.md` and link the report. Preserve scope, check
+outcomes, and evidence. Leave unprovided decisions or owners pending;
+recording a decision does not authorize edits to the prototype or sharing.
 
 ## Artifacts
 

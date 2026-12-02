@@ -1,48 +1,52 @@
-# Productize traceability record
+# Productize run record
 
-Fill this in manually as `run.md`. Start at scope confirmation, update actual
-coverage during Evaluate, and add the reviewer's decision in Review. Link
-detail rather than repeating the evaluation report. Use `Unknown` for
-unavailable facts and `Pending` for decisions not yet made.
+Use this as `run.md` at scope confirmation. Keep all three checks first, in
+menu order. Leave out optional details that do not apply.
 
 ```markdown
-# Productize traceability — <run ID>
+# Productize — <change>
 
-## Request and scope
-- Date, workflow revision, and operator: <date; version or commit; role or name>
-- Request and intended decision: <user's goal>
-- Prototype: <URL, exact revision, and whether the preview matches>
-- Inputs: <source/diff and base, requirements and guidance with links and revisions, if used>
-- Changed user action/outcome and relevant states: <agreed coverage in plain language>
-- Assumptions or access gaps: <what is unknown and what it prevents>
-- Previous run: <link or none>
+## Checks
 
-## Execution and artifacts
-- Output location and reviewer access: <agreed workspace and run folder>
-- Phase and next approval: <current checkpoint>
-- Environment and versions: <tools and actual skill versions, or unknown>
-- Changes to the plan: <what changed and why, or none>
-- Artifacts: <linked check results, and report when saved; generated, manual, or corrected>
+- **Accessibility — <status>.** <what happened or why not; link to the result and evidence>
+  - <UTC timing> · <skill and version>
+- **Requirements triage — <status>.** <what happened or why not; link to the result and criteria>
+  - <UTC timing> · <skill and version>
+- **PatternFly interaction fit — <status>.** <what happened or why not; link to the result, observation, and guidance>
+  - <UTC timing> · <skill and version>
 
-## Checks, findings, and limits
-- <Planned check and options> — <planned/completed/skipped/blocked/not applicable/not run>; <reason>; <result/evidence link when available>
-- For a coverage claim: <actual producer/version and route>; <new check or supplied observation>; <target revision vs evidence revision: matching build / prior build only / build unknown>; <clickable result and supporting source(s)>; <what remains unverified>
-- If requirements triage was selected: <user's packet confirmation and separate or combined Evaluate decision>; <native run ID, artifact digest and relative link to pe-state.json when validated>
-- <Finding ID> — <conclusion and producing check>; <link the evidence and say briefly how it supports the conclusion>; <uncertainty and recommendation>
-- Limits: <what remains untested and what would unblock it>
+## Next step
 
-## Human review and next decision
-- Review status: Pending review
-- Reviewer, date, and report revision: <when reviewed>
-- Finding decisions or unresolved concerns: <finding ID and reviewer's decision>; <does the reviewer consider the evidence sufficient, insufficient, or still unverified?>; <if disputed, what evidence would resolve it? Leave unstated judgments pending.>
-- Material corrections: <what changed after review, if any>
-- Next action and owner: Pending
+<One next decision, or the reviewer's decision, time, next action, and owner. Link the report when recording the decision.>
 
-## Pilot feedback (optional)
-- Measurement record: <link using the same run ID, if one exists>
-- Feedback and follow-up: <observation, evidence or finding ID, and proposed follow-up>
+## Scope
+
+- **Prototype:** <link, exact revision, and whether the preview matches>
+- **Focus:** <agreed action and states; what remains unverified>
+- **Run:** <run ID> · Productize <version or revision> · <scope confirmed and Evaluate approved times, or pending approval>
+
+## Details (if needed)
+
+- <Linked inputs and revisions, finding IDs, methods, route used, or changes to scope not already explained above>
+- <For requirements triage: confirmed packet, Evaluate approval, native run ID, digest, and link to pe-state.json>
+- <Previous run, reviewer access gaps, unresolved concerns, or corrections, if any>
 ```
 
-`Skipped` means the user left a check out. `Blocked` means a missing
-prerequisite. Record `Blocked — matching preview unavailable`, not `Passed —
-no findings`, for a runtime check that could not run.
+- **Status:** `Planned` is waiting to run; `Skipped` is a user choice;
+  `Blocked` needs something to proceed; `Not applicable` does not fit.
+  Use `Not run` for other unexecuted work. Say why. `Completed` means there's
+  evidence for the check, not that it passed. Say `Supplied result — not rerun`
+  for reused evidence.
+- **Time:** Use the date and time in UTC. For new checks, record start and
+  finish (or when an attempt stopped). For supplied results, distinguish
+  original timing from when the result was recorded here. For checks that
+  did not run, give when the status was recorded, not an execution time.
+  Use `Unknown` for missing times; don't infer them from filenames.
+- **Skill:** Use the version that actually ran. For older results, do not
+  assume today's installed version. Use a verified revision or `Unknown`
+  if needed. For an unrun check say `Intended <skill> — not run`.
+- **Evidence:** Say `Matching build`, `Prior build only`, or `Build unknown`.
+  The latter two do not cover the target. Keep limits like “desktop keyboard
+  only” or “source only” next to the result. For requirements triage, link the
+  criteria and say they were not verified (`NOT_RUN`). Keep local links
+  relative to `run.md`.
