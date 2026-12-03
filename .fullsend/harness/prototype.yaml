@@ -9,7 +9,7 @@ agent: agents/prototype.md
 doc: docs/prototype.md
 description: "UX prototype creator — generates PatternFly prototypes from feature descriptions"
 
-model: opus
+model: google-vertex/gemini-3.8-flash
 effort: high
 role: coder
 slug: fullsend-ai-prototype
