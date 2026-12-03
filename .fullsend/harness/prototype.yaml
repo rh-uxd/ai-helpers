@@ -14,7 +14,7 @@ effort: high
 role: coder
 slug: fullsend-ai-prototype
 
-image: ghcr.io/fullsend-ai/fullsend-code@sha256:6961dc3cf51abbb94291dea02c8d69a7aa33df1f146c6ae5c33304b27eb2203e
+image: ghcr.io/fullsend-ai/fullsend-code@sha256:0548bcd89b448bfa00ccaba9e63700791b22d2e57b9f86da9bb310ee9e8087ef
 policy: policies/base.yaml
 
 # Claude runtime needs api.anthropic.com access from the sandbox.
@@ -29,7 +29,7 @@ providers:
   - providers/anthropic.yaml
 
 pre_script: scripts/pre-prototype.sh
-post_script: https://raw.githubusercontent.com/fullsend-ai/agents/3b40ac718d29c3190b71e68447b9f4e938f19974/scripts/post-code.sh
+post_script: scripts/post-prototype.sh
 
 # Pre-script writes issue JSON to a file; mount it into the sandbox.
 # The sandbox reads the file instead of making authenticated API calls.
