@@ -17,16 +17,9 @@ slug: fullsend-ai-prototype
 image: ghcr.io/fullsend-ai/fullsend-code@sha256:0548bcd89b448bfa00ccaba9e63700791b22d2e57b9f86da9bb310ee9e8087ef
 policy: policies/base.yaml
 
-# Claude runtime needs api.anthropic.com access from the sandbox.
-# Provider "anthropic-api" (type fullsend-anthropic-api) must exist on
-# the openshell gateway — create with:
-#   openshell provider create --name anthropic-api --type fullsend-anthropic-api --credential ANTHROPIC_API_KEY=...
-# The profile defines the endpoint; the provider injects it into OPA policy.
-openshell:
-  profiles:
-    - profiles/anthropic-api.yaml
-providers:
-  - providers/anthropic.yaml
+# Inference: Vertex AI via WIF in CI (handled by runtime).
+# For local testing with direct Anthropic API, add openshell profiles
+# and providers manually (see profiles/anthropic-api.yaml).
 
 pre_script: scripts/pre-prototype.sh
 post_script: scripts/post-prototype.sh
