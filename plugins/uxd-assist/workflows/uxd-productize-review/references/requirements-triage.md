@@ -8,7 +8,9 @@ is a verification plan. It is not an observation of the prototype.
    Show the source ID/revision, exact criterion text and stable section/criterion
    IDs, changed action, and prototype URL/revision. The **user** confirms or
    corrects the mapping before it is frozen. Reuse an already confirmed exact
-   packet; ask only about missing or changed details. The user can confirm
+   packet; ask only about missing or changed details. Use a ticket-style
+   `extract.key` (for example, `RETURNS-DEMO` for a written spec), even when
+   the Productize folder uses a simpler ID. The user can confirm
    the displayed mapping and approve Evaluate in one reply. Neither selecting a
    check nor providing a ticket implies either decision.
 2. **Pass the selection, not a new intake request.** Use the evaluator's reviewed
@@ -19,21 +21,24 @@ is a verification plan. It is not an observation of the prototype.
    Omit `--report`. No source or visual inspection, provider, browser or walkthrough
    is needed. Missing criteria, revision or evaluator access blocks triage; a
    missing live preview does not.
-3. **Check before citing.** Validate the five canonical `pe-*.json` files and
-   linked receipts with the evaluator's canonical validator. Match the returned
-   run ID and artifact digest, reviewed packet/source hashes, prototype revision,
-   and selected checks to this request. Use `checks/context.json` to join the
-   stable source and criterion IDs to `checks/classify.json` and the canonical
-   AC result. Check that each scoped criterion has a row and its verdict remains
-   `NOT_RUN`. A valid hash identifies the saved bytes; it does not establish
-   that the mapping is correct or that the UI works.
+3. **Check before citing.** From the resolved evaluator skill, run
+   `node scripts/artifacts/validate-canonical-artifacts.js <run-directory> --json`.
+   Match the runner's run ID and artifact digest, reviewed packet/source hashes,
+   prototype revision, and selected checks to this request. Use
+   `checks/context.json` to join the stable source and criterion IDs to
+   `checks/classify.json` and the canonical AC result. Check that each scoped
+   criterion has a row and its verdict remains `NOT_RUN`. A valid hash
+   identifies the saved bytes; it does not establish that the mapping is
+   correct or that the UI works.
 4. **Save and reopen.** In `run.md` record the native run ID, digest and a
    reviewer-openable relative link to its `pe-state.json`. Link the source
-   snapshot and classification receipt alongside the finding. Before marking
-   triage complete, open the links from the record and confirm the reviewer has
-   access to the whole native run. On resume, read and validate that same run.
-   If missing, stale, inaccessible or invalid, explain which claim cannot be
-   supported. Do not silently rerun, substitute chat, or rewrite old evidence.
+   snapshot and classification receipt alongside the finding. Use the
+   `classify` phase's `started_at` and `ended_at` in `pe-state.json` for timing.
+   Before marking triage complete, open the links from the record and confirm
+   the reviewer has access to the whole native run. On resume, read and
+   validate that same run. If missing, stale, inaccessible or invalid, explain
+   which claim cannot be supported. Do not substitute chat or rewrite saved
+   evidence. Ask before running again.
    Review approval creates only the Productize report; link to the same evidence.
 
 **Synthetic citation as it would appear in `run.md`** (example siblings:
