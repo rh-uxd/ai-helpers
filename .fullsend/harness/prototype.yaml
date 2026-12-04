@@ -24,7 +24,7 @@ providers:
 pre_script: scripts/pre-prototype.sh
 post_script: scripts/post-prototype.sh
 
-# Vertex AI credentials for the sandbox (same as code agent).
+# Vertex AI credentials for the sandbox (local copies of upstream agent env files).
 host_files:
   - src: env/gcp-vertex.env
     dest: /sandbox/workspace/.env.d/gcp-vertex.env
