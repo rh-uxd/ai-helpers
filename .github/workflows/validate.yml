@@ -6,6 +6,7 @@ on:
       - 'plugins/**'
       - '.claude-plugin/**'
       - '.cursor-plugin/**'
+      - '.agents/plugins/**'
       - 'scripts/**'
       - 'Makefile'
       - '.github/workflows/validate.yml'
