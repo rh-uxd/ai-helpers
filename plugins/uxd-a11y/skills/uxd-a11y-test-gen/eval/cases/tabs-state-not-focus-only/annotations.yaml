@@ -1,0 +1,2 @@
+expected: |
+  Require separate assertions for focused tab, selected state, visible panel, resolving tab/panel relationships and panel names, hidden content exclusion, keyboard entry/exit. Manual arrows alone must not require selection; test Enter and Space. Accept automatic selection and vertical Up/Down without forcing manual behavior. Focus-only success must not hide stale selection or broken references. No claimed test execution or full conformance.

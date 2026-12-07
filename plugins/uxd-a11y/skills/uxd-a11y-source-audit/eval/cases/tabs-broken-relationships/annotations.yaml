@@ -1,0 +1,2 @@
+expected: |
+  Identify stale exposed selection and unresolved Details aria-controls; recommend synchronizing selection and linking to p2. Do not claim missing keyboard support as confirmed from omitted handlers. Runtime, focus, visible focus, and AT checks remain Not tested. Distinguish source evidence from executed browser results and APG guidance from demonstrated WCAG failures.

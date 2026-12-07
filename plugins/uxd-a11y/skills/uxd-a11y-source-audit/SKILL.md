@@ -13,12 +13,13 @@ This workflow reviews source evidence; it does not establish complete WCAG confo
 
 Load references as needed for the steps below:
 
-- [Reporting](../../references/reporting.md) — establish scope, record evidence, and present findings.
-- [Names and semantics](../../references/names-and-semantics.md) — inspect names, native structure, landmarks, and decorative content.
 - [ARIA states and relationships](../../references/aria-states-and-relationships.md) — load for widget states and ID relationships.
 - [Forms and updates](../../references/forms-and-updates.md) — load for inputs, validation, and dynamic messages.
 - [Modal expectations](../../references/modal-dialog.md) — load for dialogs; evaluate modality and focus lifecycle.
+- [Names and semantics](../../references/names-and-semantics.md) — inspect names, native structure, landmarks, and decorative content.
 - [PF responsibilities](../../references/patternfly-source.md) — load only for PatternFly code; verify provider and consumer responsibilities against the installed version.
+- [Reporting](../../references/reporting.md) — establish scope, record evidence, and present findings.
+- [Tabs](../../references/tabs.md) — load for tabbed panels; distinguish focus, selection, relationships, and valid activation models.
 
 ## Method
 

@@ -1,0 +1,2 @@
+prompt: |
+  Review this source snapshot only. A named tablist contains buttons role=tab: Summary id=s aria-selected=true aria-controls=p1, Details id=d aria-selected=false aria-controls=missing. Panel p1 role=tabpanel aria-labelledby=s starts visible. Panel p2 role=tabpanel aria-labelledby=d starts hidden. Clicking Details hides p1 and shows p2, but the handler never updates aria-selected. Keyboard handlers are not supplied. Identify supported findings and runtime follow-up.

@@ -11,15 +11,16 @@ Generate tests for the requested behavior using real component rendering. Do not
 
 ## References
 
-- [Test capabilities](../../references/test-capabilities.md) — select the installed runner/environment and avoid unsupported coverage claims.
-- [Test recipes](../../references/test-recipes.md) — load only the relevant runner section; adapt to actual source, imports, setup, and version.
-- [Names and semantics](../../references/names-and-semantics.md) and [ARIA relationships](../../references/aria-states-and-relationships.md) — choose applicable semantic assertions.
 - [Forms and updates](../../references/forms-and-updates.md) — load for field states, help/errors, and dynamic content.
 - [Keyboard patterns](../../references/keyboard-patterns.md) and [navigation](../../references/keyboard-navigation.md) — load for activation, traversal, and transitions.
 - [Modal expectations](../../references/modal-dialog.md) — load only for dialog lifecycle/boundaries.
-- [Scanning](../../references/runtime-scanning.md) — load when an axe integration is available; preserve states, exclusions, and incomplete results.
+- [Names and semantics](../../references/names-and-semantics.md) and [ARIA relationships](../../references/aria-states-and-relationships.md) — choose applicable semantic assertions.
 - [PF responsibilities](../../references/patternfly-source.md) — load only for PF; verify installed APIs and provider-versus-consumer ownership.
 - [Reporting](../../references/reporting.md) — preserve evidence, classification, and gaps in the result.
+- [Scanning](../../references/runtime-scanning.md) — load when an axe integration is available; preserve states, exclusions, and incomplete results.
+- [Tabs](../../references/tabs.md) — load for tabbed panels; distinguish focus, selection, relationships, and valid activation models.
+- [Test capabilities](../../references/test-capabilities.md) — select the installed runner/environment and avoid unsupported coverage claims.
+- [Test recipes](../../references/test-recipes.md) — load only the relevant runner section; adapt to actual source, imports, setup, and version.
 
 ## Method
 
