@@ -30,9 +30,9 @@ The following environment variables are available in the sandbox:
 | `FULLSEND_FORGE` | Runner | `github` or `gitlab` |
 | `FULLSEND_OUTPUT_DIR` | Harness | Directory for structured output (write `agent-result.json` here) |
 
-Issue content is provided as `/tmp/issue-context.json` (mounted via
-host_files from the pre-script). The sandbox does not make authenticated
-API calls — all auth-gated fetching happens on the runner.
+Issue content is provided as `/tmp/issue-context.json`, mounted from the
+runner by `host_files`. The sandbox does not make authenticated API calls —
+all auth-gated fetching happens on the runner.
 
 ## Sandbox Constraints
 
@@ -79,11 +79,11 @@ autonomous adaptations below.
 
 ### 1. Read the issue
 
-The issue content is provided by the pre-script as a JSON file in the
-project checkout. Read it from `.fullsend/dispatch/issue-context.json`:
+The issue content is provided by the pre-script as a JSON file mounted in the
+sandbox. Read it from `/tmp/issue-context.json`:
 
 ```bash
-cat .fullsend/dispatch/issue-context.json | jq .
+cat /tmp/issue-context.json | jq .
 ```
 
 For GitHub issues, the JSON has `title`, `body`, and `labels`. For Jira

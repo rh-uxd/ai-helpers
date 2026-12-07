@@ -252,11 +252,9 @@ echo "  Enrichments: ${ENRICHMENT_COUNT}/3"
 export PROTOTYPE_TIER="${TIER}"
 echo "PROTOTYPE_TIER=${TIER}" >> "${GITHUB_ENV:-/dev/null}" 2>/dev/null || true
 
-# Write full issue JSON to a file for the sandbox (mounted via host_files).
-# The sandbox reads this file instead of making authenticated API calls.
-# Write issue JSON into the checkout so it's copied into the sandbox
-# with the project code (same pattern as rfe-creator's pre-script bootstrap).
-ISSUE_FILE=".fullsend/dispatch/issue-context.json"
-mkdir -p "$(dirname "${ISSUE_FILE}")"
+# Write issue JSON to the runner path mounted by the harness. The target repo
+# is checked out again after this script, so runner-generated files must not be
+# placed in the checkout.
+ISSUE_FILE="${RUNNER_TEMP:-/tmp}/issue-context.json"
 echo "${ISSUE_JSON}" > "${ISSUE_FILE}"
 echo "  Issue context written to: ${ISSUE_FILE}"
