@@ -1,0 +1,158 @@
+name: Prototype Preview
+
+on:
+  workflow_run:
+    workflows: ["fullsend"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  deploy:
+    name: Deploy preview
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find prototype artifact
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN_ID="${{ github.event.workflow_run.id }}"
+
+          # Check if this run produced a fullsend-prototype artifact
+          ARTIFACT_ID=$(gh api "repos/${{ github.repository }}/actions/runs/${RUN_ID}/artifacts" \
+            --jq '.artifacts[] | select(.name == "fullsend-prototype") | .id' 2>/dev/null || echo "")
+
+          if [[ -z "${ARTIFACT_ID}" ]]; then
+            echo "No prototype artifact found. Skipping."
+            echo "skip=true" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          echo "artifact_id=${ARTIFACT_ID}" >> "${GITHUB_OUTPUT}"
+          echo "skip=false" >> "${GITHUB_OUTPUT}"
+
+          # Extract the issue number from the artifact
+          gh api "repos/${{ github.repository }}/actions/runs/${RUN_ID}/artifacts" \
+            --jq '.artifacts[] | select(.name == "fullsend-prototype") | .name' > /dev/null
+
+          # Download and extract the artifact to find the issue number
+          mkdir -p /tmp/proto-artifact
+          gh api "repos/${{ github.repository }}/actions/artifacts/${ARTIFACT_ID}/zip" > /tmp/proto-artifact.zip
+          cd /tmp/proto-artifact && unzip -q ../proto-artifact.zip
+
+          # Find the prototype directory (artifacts/{ID}/prototype/)
+          PROTO_ID=$(ls -d iteration-*/output/artifacts/*/prototype 2>/dev/null | head -1 | grep -o 'artifacts/[^/]*' | cut -d/ -f2 || echo "")
+          if [[ -z "${PROTO_ID}" ]]; then
+            # Try alternative path structure
+            PROTO_ID=$(find . -name "prototype" -type d -path "*/artifacts/*" | head -1 | grep -o 'artifacts/[^/]*' | cut -d/ -f2 || echo "")
+          fi
+
+          if [[ -z "${PROTO_ID}" ]]; then
+            echo "Could not find prototype ID in artifact. Skipping."
+            echo "skip=true" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          echo "proto_id=${PROTO_ID}" >> "${GITHUB_OUTPUT}"
+          echo "Found prototype ID: ${PROTO_ID}"
+
+      - name: Extract prototype files
+        if: steps.find.outputs.skip != 'true'
+        run: |
+          PROTO_ID="${{ steps.find.outputs.proto_id }}"
+          mkdir -p /tmp/preview
+
+          # Find and copy the prototype HTML files
+          PROTO_DIR=$(find /tmp/proto-artifact -name "prototype" -type d -path "*/artifacts/${PROTO_ID}/*" | head -1)
+          if [[ -n "${PROTO_DIR}" ]]; then
+            cp -r "${PROTO_DIR}"/* /tmp/preview/
+            echo "Prototype files copied from: ${PROTO_DIR}"
+            ls -la /tmp/preview/
+          else
+            echo "No prototype directory found"
+            exit 1
+          fi
+
+      - name: Deploy to GitHub Pages
+        if: steps.find.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PROTO_ID="${{ steps.find.outputs.proto_id }}"
+          PREVIEW_PATH="previews/${PROTO_ID}"
+          PREVIEW_URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/${PREVIEW_PATH}/"
+
+          # Pages serves from main branch. Deploy preview alongside metrics/.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout main
+          git pull origin main
+
+          mkdir -p "${PREVIEW_PATH}"
+          cp -r /tmp/preview/* "${PREVIEW_PATH}/"
+
+          git add "${PREVIEW_PATH}"
+          git commit -m "chore: deploy prototype preview for #${PROTO_ID}"
+          git push origin main
+
+          # Comment on the PR with the preview URL
+          PR_NUMBER=$(gh pr list --repo "${{ github.repository }}" --state open \
+            --json number,headRefName --jq ".[] | select(.headRefName | contains(\"${PROTO_ID}\")) | .number" 2>/dev/null | head -1)
+
+          if [[ -n "${PR_NUMBER}" ]]; then
+            gh pr comment "${PR_NUMBER}" --repo "${{ github.repository }}" \
+              --body "### Prototype Preview
+
+          ${PREVIEW_URL}
+
+          This preview will be removed when this PR is closed."
+          fi
+
+  cleanup:
+    name: Clean up preview
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clean up closed prototype previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Find closed PRs with prototype branches (closed in the last 7 days)
+          CLOSED_PROTOS=$(gh pr list --repo "${{ github.repository }}" --state closed \
+            --json headRefName,closedAt \
+            --jq '[.[] | select(.headRefName | startswith("agent/"))] | .[].headRefName' 2>/dev/null || echo "")
+
+          if [[ -z "${CLOSED_PROTOS}" ]]; then
+            echo "No closed prototype PRs. Nothing to clean up."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout main
+          git pull origin main
+
+          CLEANED=false
+          for branch in ${CLOSED_PROTOS}; do
+            PROTO_ID=$(echo "${branch}" | sed 's/agent\///' | cut -d- -f1)
+            if [[ -d "previews/${PROTO_ID}" ]]; then
+              rm -rf "previews/${PROTO_ID}"
+              echo "Removed preview for #${PROTO_ID}"
+              CLEANED=true
+            fi
+          done
+
+          if [[ "${CLEANED}" == "true" ]]; then
+            git add -A
+            git commit -m "chore: clean up closed prototype previews"
+            git push origin main
+          fi
