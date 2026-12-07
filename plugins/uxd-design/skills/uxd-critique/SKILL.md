@@ -157,6 +157,7 @@ Optimize for **scan and digest** (~30 seconds to get the point).
 - Bold title + 2–4 sentences per finding; max **3** findings, **3** strengths.
 - Suggestions must respect constraints.
 - Skip empty sections. Detailed inventory only if asked.
+- **Never** paste checklist, norms, or orchestration tables into the reply — those are agent guides only.
 
 ```markdown
 # Critique: <artifact>
@@ -205,6 +206,29 @@ Map internal types: Blocker/Major → Fix first · Minor → Also improve · Nit
 ## Async follow-ups (skills to run)
 ## Close-out (owner decides what to accept)
 ```
+
+## FAQ
+
+**Which file should I read?**  
+Start here (`SKILL.md`). Files under `references/` are loaded on demand by the assistant — you do not need to read them to use the skill. Sample prompts: [examples.md](references/examples.md).
+
+**Why so many `.md` files?**  
+Progressive disclosure: stage norms, checklists, and skill maps stay out of the hot path so critiques stay short. The assistant pulls only what the mode and artifact need.
+
+**What does the feedback look like?**  
+Scannable prose — Bottom line, a few Fix first / Also improve findings, Working well, Next. Not severity tables, not checklist dumps, not labeled Observation/Impact/Suggestion fields.
+
+**Does it propose solutions or only flag problems?**  
+Both: each finding should note what you saw, why it matters for the goal, and a concrete in-bounds suggestion. Stated constraints stay non-negotiable; blocked ideas get an alternative when possible.
+
+**How does stage change the critique?**  
+Early exploration focuses on framing and direction (avoid polish nits). Mid-fi focuses on IA, flows, and interaction. High-fi adds consistency, a11y, copy, and edge cases. See [norms.md](references/norms.md).
+
+**When should I use a specialized skill instead?**  
+If you only need one deep check (tokens, a11y-only, voice and tone, scored heuristics), say so — Step 0 offers that skill first instead of a full critique.
+
+**Who is this for?**  
+UXD peers running design critique (prepare / review / facilitate). It is not a generic “design consultant for developers” skill; scored heuristics and PF audits live in their dedicated skills.
 
 ## References
 
