@@ -1,0 +1,50 @@
+{
+  "id": "113",
+  "title": "Add notification preferences to user settings",
+  "jiraBaseUrl": "https://issues.example.com/browse/",
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "113",
+      "label": "GitHub Issue #113",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/113"
+    }
+  ],
+  "views": {
+    "prototype": null,
+    "eval": "/prototype-evaluations/113/"
+  },
+  "scenarios": [
+    {
+      "route": "/",
+      "id": "default",
+      "name": "Populated preferences",
+      "default": true
+    },
+    {
+      "route": "/",
+      "id": "saved-success",
+      "name": "Saved confirmation"
+    },
+    {
+      "route": "/",
+      "id": "quiet-hours-active",
+      "name": "Quiet hours active"
+    },
+    {
+      "route": "/",
+      "id": "empty",
+      "name": "Unconfigured empty state"
+    },
+    {
+      "route": "/",
+      "id": "load-error",
+      "name": "Preferences load error"
+    },
+    {
+      "route": "/",
+      "id": "save-error",
+      "name": "Save sync error"
+    }
+  ]
+}

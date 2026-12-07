@@ -1,0 +1,52 @@
+{
+  "prototype_id": "113",
+  "user_stories": [
+    {
+      "id": "US-1",
+      "title": "Category channel toggles",
+      "role": "platform-user",
+      "statement": "As a platform user, I want to toggle email and in-app notifications independently for each category (security alerts, system updates, usage reports, team activity) so I'm not overwhelmed by alerts I don't care about.",
+      "acceptance_criteria": [
+        "Page with header, description, and notification category cards",
+        "Each category has independent email and in-app toggle switches"
+      ]
+    },
+    {
+      "id": "US-2",
+      "title": "Quiet hours scheduling",
+      "role": "platform-user",
+      "statement": "As a platform user, I want to set quiet hours with start and end times so I'm not pinged outside working hours.",
+      "acceptance_criteria": [
+        "Quiet hours section with start and end time"
+      ]
+    },
+    {
+      "id": "US-3",
+      "title": "Default urgency fallback",
+      "role": "platform-user",
+      "statement": "As a platform user, I want to choose a default urgency level for notifications I haven't explicitly configured so that unspecified notifications receive an appropriate baseline priority.",
+      "acceptance_criteria": [
+        "Default urgency dropdown (Low, Medium, High, Critical)"
+      ]
+    },
+    {
+      "id": "US-4",
+      "title": "Save and confirmation feedback",
+      "role": "platform-user",
+      "statement": "As a platform user, I want to save my preferences and see immediate confirmation so I know my preferences were applied.",
+      "acceptance_criteria": [
+        "Save and Cancel actions",
+        "Success confirmation when preferences are saved"
+      ]
+    },
+    {
+      "id": "US-5",
+      "title": "Empty and error conditions",
+      "role": "platform-user",
+      "statement": "As a platform user, I want clear feedback during service errors or uninitialized state so I understand what happened and can recover.",
+      "acceptance_criteria": [
+        "Appropriate empty and error states"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "prototype_id": "113",
+  "title": "Add notification preferences to user settings",
+  "source": {
+    "type": "jira",
+    "reference": "113",
+    "rfe_count": 1
+  },
+  "source_rfes": ["113"],
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "113",
+      "label": "GitHub Issue #113",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/113"
+    }
+  ],
+  "build_mode": "standalone-html",
+  "decision_mode": "skip",
+  "status": "draft",
+  "iteration": 0,
+  "workspace_path": "artifacts/113/prototype",
+  "screens": ["NotificationPreferences"],
+  "journeys_path": "artifacts/113/journeys.json",
+  "states_path": "artifacts/113/states.json",
+  "design_spec_path": "artifacts/113/113-design-spec.md",
+  "prototype_bar": true,
+  "exports": {
+    "path": "artifacts/113/exports",
+    "count": 0
+  },
+  "assumptions": [
+    "Notification categories are fixed to the 4 specified in the ticket: Security alerts, System updates, Usage reports, Team activity.",
+    "Quiet hours time window defaults to 22:00-08:00 based on the user's local timezone.",
+    "Urgency levels include Low, Medium, High, and Critical."
+  ],
+  "created_at": "2026-12-07T20:50:00Z",
+  "updated_at": null,
+  "refinement_history": []
+}

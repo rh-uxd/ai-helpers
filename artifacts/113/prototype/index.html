@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Preferences — User Settings Prototype</title>
+  <!-- PatternFly 6 CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly-addons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* Robust fallback styling preserving PatternFly 6 design tokens and layout anatomy */
+    :root {
+      --pf-t--global--font--family--body: "Red Hat Text", "RedHatText", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --pf-t--global--spacer--xs: 0.25rem;
+      --pf-t--global--spacer--sm: 0.5rem;
+      --pf-t--global--spacer--md: 1rem;
+      --pf-t--global--spacer--lg: 1.5rem;
+      --pf-t--global--spacer--xl: 2rem;
+      --pf-t--global--spacer--2xl: 3rem;
+      --pf-t--global--border--radius--medium: 0.375rem;
+      --pf-t--global--border--color--default: #d2d2d2;
+      --pf-t--global--color--brand--default: #0066cc;
+      --pf-t--global--background--color--primary--default: #ffffff;
+      --pf-t--global--background--color--secondary--default: #f0f0f0;
+      --pf-t--global--text--color--regular: #151515;
+      --pf-t--global--text--color--subtle: #6a6e73;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--pf-t--global--font--family--body);
+      color: var(--pf-t--global--text--color--regular);
+      background-color: var(--pf-t--global--background--color--secondary--default);
+      line-height: 1.5;
+    }
+
+    .pf-v6-c-page {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      grid-template-columns: 260px 1fr;
+      grid-template-areas:
+        "masthead masthead"
+        "sidebar  main";
+      min-height: 100vh;
+    }
+
+    .pf-v6-c-masthead {
+      grid-area: masthead;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+      background: #151515;
+      color: #ffffff;
+      border-bottom: 1px solid #3c3f42;
+    }
+
+    .pf-v6-c-masthead__main {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pf-v6-c-page__sidebar {
+      grid-area: sidebar;
+      background: #ffffff;
+      border-right: 1px solid var(--pf-t--global--border--color--default);
+      padding: 1.5rem 0;
+    }
+
+    .pf-v6-c-nav__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .pf-v6-c-nav__section-title {
+      padding: 0 1.25rem 0.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pf-t--global--text--color--subtle);
+      margin: 0;
+    }
+
+    .pf-v6-c-nav__link {
+      display: flex;
+      align-items: center;
+      padding: 0.625rem 1.25rem;
+      color: #393f44;
+      text-decoration: none;
+      font-weight: 400;
+      border-left: 3px solid transparent;
+    }
+
+    .pf-v6-c-nav__link:hover {
+      background-color: #f5f5f5;
+      color: #151515;
+    }
+
+    .pf-v6-c-nav__link.pf-m-current,
+    .pf-v6-c-nav__link[aria-current="page"] {
+      background-color: #e7f1fa;
+      color: var(--pf-t--global--color--brand--default);
+      border-left-color: var(--pf-t--global--color--brand--default);
+      font-weight: 600;
+    }
+
+    .pf-v6-c-page__main {
+      grid-area: main;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pf-v6-c-page__main-breadcrumb {
+      padding: 1rem 2rem 0;
+      background: #ffffff;
+    }
+
+    .pf-v6-c-breadcrumb__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--pf-t--global--text--color--subtle);
+    }
+
+    .pf-v6-c-breadcrumb__link {
+      color: var(--pf-t--global--text--color--subtle);
+      text-decoration: none;
+    }
+
+    .pf-v6-c-breadcrumb__link.pf-m-current {
+      color: var(--pf-t--global--text--color--regular);
+      font-weight: 500;
+    }
+
+    .pf-v6-c-page__main-section {
+      padding: 1.5rem 2rem;
+    }
+
+    .pf-v6-c-page__main-section.pf-m-light {
+      background: #ffffff;
+      border-bottom: 1px solid var(--pf-t--global--border--color--default);
+    }
+
+    .pf-v6-c-title {
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 0.5rem;
+    }
+
+    .pf-v6-c-title.pf-m-2xl { font-size: 1.75rem; }
+    .pf-v6-c-title.pf-m-xl { font-size: 1.25rem; }
+    .pf-v6-c-title.pf-m-lg { font-size: 1.125rem; }
+
+    .pf-v6-c-content--p {
+      color: var(--pf-t--global--text--color--subtle);
+      margin: 0 0 1rem;
+      max-width: 75ch;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .pf-v6-c-card {
+      background: #ffffff;
+      border: 1px solid var(--pf-t--global--border--color--default);
+      border-radius: var(--pf-t--global--border--radius--medium);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pf-v6-c-card__header {
+      padding: 1.25rem 1.5rem 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .category-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      background: #f0f4f8;
+      color: var(--pf-t--global--color--brand--default);
+      font-size: 1rem;
+    }
+
+    .pf-v6-c-card__title {
+      flex: 1;
+    }
+
+    .pf-v6-c-card__body {
+      padding: 0 1.5rem 1.5rem;
+      flex: 1;
+    }
+
+    .pf-v6-c-card__body p {
+      margin: 0 0 1.25rem;
+      font-size: 0.875rem;
+      color: var(--pf-t--global--text--color--subtle);
+      min-height: 2.5rem;
+    }
+
+    .toggles-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #eeeeee;
+    }
+
+    .pf-v6-c-switch {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .pf-v6-c-switch__input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .pf-v6-c-switch__toggle {
+      width: 2.75rem;
+      height: 1.5rem;
+      background: #c7c7c7;
+      border-radius: 1rem;
+      position: relative;
+      transition: background-color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .pf-v6-c-switch__toggle::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 1.25rem;
+      height: 1.25rem;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .pf-v6-c-switch__input:checked + .pf-v6-c-switch__toggle {
+      background: var(--pf-t--global--color--brand--default);
+    }
+
+    .pf-v6-c-switch__input:checked + .pf-v6-c-switch__toggle::after {
+      transform: translateX(1.25rem);
+    }
+
+    .pf-v6-c-switch__input:disabled + .pf-v6-c-switch__toggle {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .pf-v6-c-switch__label {
+      color: var(--pf-t--global--text--color--regular);
+      font-weight: 500;
+    }
+
+    .settings-panel {
+      background: #ffffff;
+      border: 1px solid var(--pf-t--global--border--color--default);
+      border-radius: var(--pf-t--global--border--radius--medium);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pf-v6-c-form-control,
+    select.pf-v6-c-form-control,
+    input.pf-v6-c-form-control {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9375rem;
+      border: 1px solid var(--pf-t--global--border--color--default);
+      border-radius: 0.25rem;
+      background-color: #ffffff;
+      color: #151515;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .pf-v6-c-form-control:focus {
+      border-color: var(--pf-t--global--color--brand--default);
+      box-shadow: 0 0 0 1px var(--pf-t--global--color--brand--default);
+    }
+
+    .time-inputs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      padding: 1rem;
+      background: #fafafa;
+      border-radius: 0.25rem;
+      border: 1px solid #e5e5e5;
+    }
+
+    .time-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .time-field label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #393f44;
+    }
+
+    .pf-v6-c-action-list {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--pf-t--global--border--color--default);
+    }
+
+    .pf-v6-c-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: 0.25rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+      border: 1px solid transparent;
+    }
+
+    .pf-v6-c-button.pf-m-primary {
+      background-color: var(--pf-t--global--color--brand--default);
+      color: #ffffff;
+    }
+
+    .pf-v6-c-button.pf-m-primary:hover {
+      background-color: #004080;
+    }
+
+    .pf-v6-c-button.pf-m-secondary {
+      background-color: transparent;
+      border-color: var(--pf-t--global--color--brand--default);
+      color: var(--pf-t--global--color--brand--default);
+    }
+
+    .pf-v6-c-button.pf-m-secondary:hover {
+      background-color: #f0f7fc;
+    }
+
+    .pf-v6-c-button.pf-m-link {
+      background-color: transparent;
+      color: var(--pf-t--global--color--brand--default);
+      padding: 0.5rem 0.75rem;
+    }
+
+    .pf-v6-c-button.pf-m-link:hover {
+      text-decoration: underline;
+    }
+
+    .pf-v6-c-alert {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: 0.25rem;
+      margin-bottom: 1.5rem;
+      align-items: flex-start;
+      border-left: 4px solid transparent;
+    }
+
+    .pf-v6-c-alert.pf-m-success {
+      background: #edf8e9;
+      border-left-color: #3e8635;
+      color: #1e4f18;
+    }
+
+    .pf-v6-c-alert.pf-m-danger {
+      background: #faeae8;
+      border-left-color: #c9190b;
+      color: #7d1007;
+    }
+
+    .pf-v6-c-alert__icon {
+      font-size: 1.25rem;
+      margin-top: 0.125rem;
+    }
+
+    .pf-v6-c-alert__title {
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+      font-size: 0.9375rem;
+    }
+
+    .pf-v6-c-alert__description {
+      font-size: 0.875rem;
+    }
+
+    .pf-v6-c-alert__action {
+      margin-left: auto;
+    }
+
+    .pf-v6-c-empty-state {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: #ffffff;
+      border-radius: var(--pf-t--global--border--radius--medium);
+      border: 1px dashed var(--pf-t--global--border--color--default);
+      margin: 1.5rem 0;
+    }
+
+    .pf-v6-c-empty-state__icon {
+      font-size: 3rem;
+      color: var(--pf-t--global--text--color--subtle);
+      margin-bottom: 1.25rem;
+    }
+
+    .pf-v6-c-empty-state.pf-m-danger .pf-v6-c-empty-state__icon {
+      color: #c9190b;
+    }
+
+    .pf-v6-c-empty-state__title-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+    }
+
+    .pf-v6-c-empty-state__body {
+      color: var(--pf-t--global--text--color--subtle);
+      max-width: 50ch;
+      margin: 0 auto 1.5rem;
+      font-size: 0.9375rem;
+    }
+
+    @media (max-width: 900px) {
+      .pf-v6-c-page {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "masthead"
+          "main";
+      }
+      .pf-v6-c-page__sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pf-v6-c-page" id="page">
+    <!-- Application Masthead -->
+    <header class="pf-v6-c-masthead" id="masthead">
+      <div class="pf-v6-c-masthead__main">
+        <span class="pf-v6-c-masthead__brand">
+          <span style="font-weight:700;font-size:1.125rem;display:flex;align-items:center;gap:0.625rem;">
+            <i class="fas fa-cubes" style="color:#0066cc;" aria-hidden="true"></i>
+            <span>Red Hat Console</span>
+          </span>
+        </span>
+      </div>
+      <div class="pf-v6-c-masthead__content">
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <span style="font-size:0.875rem;color:#d2d2d2;">alex.developer@example.com</span>
+          <i class="fas fa-user-circle" style="font-size:1.5rem;color:#ffffff;" aria-hidden="true"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Sidebar -->
+    <div class="pf-v6-c-page__sidebar pf-m-expanded" id="page-sidebar">
+      <div class="pf-v6-c-page__sidebar-body pf-m-fill">
+        <nav class="pf-v6-c-nav" aria-label="Settings navigation">
+          <h2 class="pf-v6-c-nav__section-title">User Settings</h2>
+          <ul class="pf-v6-c-nav__list">
+            <li class="pf-v6-c-nav__item">
+              <a href="#profile" class="pf-v6-c-nav__link">Profile details</a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a href="#account" class="pf-v6-c-nav__link">Account &amp; authentication</a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a href="#" class="pf-v6-c-nav__link pf-m-current" aria-current="page">Notification preferences</a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a href="#apikeys" class="pf-v6-c-nav__link">API keys &amp; tokens</a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a href="#appearance" class="pf-v6-c-nav__link">Appearance &amp; theme</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="pf-v6-c-page__main" tabindex="-1">
+      <!-- Breadcrumb -->
+      <section class="pf-v6-c-page__main-breadcrumb">
+        <nav class="pf-v6-c-breadcrumb" aria-label="Breadcrumb">
+          <ol class="pf-v6-c-breadcrumb__list">
+            <li class="pf-v6-c-breadcrumb__item">
+              <a href="#settings" class="pf-v6-c-breadcrumb__link">User settings</a>
+            </li>
+            <li class="pf-v6-c-breadcrumb__item">
+              <span class="pf-v6-c-breadcrumb__item-divider" style="margin: 0 0.25rem;">/</span>
+              <a href="#" class="pf-v6-c-breadcrumb__link pf-m-current" aria-current="page">Notification preferences</a>
+            </li>
+          </ol>
+        </nav>
+      </section>
+
+      <!-- Page Header -->
+      <section class="pf-v6-c-page__main-section pf-m-light">
+        <div class="pf-v6-c-content">
+          <h1 class="pf-v6-c-title pf-m-2xl" id="page-title">Notification preferences</h1>
+          <p class="pf-v6-c-content--p">
+            Control how and when you receive notifications across the platform. Customize channel delivery by category, schedule quiet hours, and establish fallback urgency rules.
+          </p>
+        </div>
+      </section>
+
+      <!-- Preferences Section -->
+      <section class="pf-v6-c-page__main-section">
+        <!-- Live Alert Feedback (Success Confirmation) -->
+        <div class="pf-v6-c-alert pf-m-success" id="alert-success" role="status" aria-live="polite" style="display:none;" data-ouia-component-id="save-success-alert">
+          <div class="pf-v6-c-alert__icon"><i class="fas fa-check-circle" aria-hidden="true"></i></div>
+          <div>
+            <h4 class="pf-v6-c-alert__title">Preferences saved successfully</h4>
+            <div class="pf-v6-c-alert__description">Your notification delivery rules, quiet hours, and urgency settings have been updated.</div>
+          </div>
+          <div class="pf-v6-c-alert__action">
+            <button class="pf-v6-c-button pf-m-link" type="button" aria-label="Dismiss alert" onclick="dismissAlert('alert-success')">
+              <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Alert Feedback (Save Error) -->
+        <div class="pf-v6-c-alert pf-m-danger" id="alert-save-error" role="alert" aria-live="assertive" style="display:none;" data-ouia-component-id="save-error-alert">
+          <div class="pf-v6-c-alert__icon"><i class="fas fa-exclamation-circle" aria-hidden="true"></i></div>
+          <div>
+            <h4 class="pf-v6-c-alert__title">Unable to save preferences</h4>
+            <div class="pf-v6-c-alert__description">A network error occurred while communicating with the user preferences service. Please try saving again.</div>
+          </div>
+          <div class="pf-v6-c-alert__action">
+            <button class="pf-v6-c-button pf-m-link" type="button" aria-label="Dismiss alert" onclick="dismissAlert('alert-save-error')">
+              <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Empty State View (Triggered by ?state=empty) -->
+        <div class="pf-v6-c-empty-state" id="view-empty-state" style="display:none;" data-ouia-component-id="empty-state">
+          <div class="pf-v6-c-empty-state__icon">
+            <i class="fas fa-bell-slash" aria-hidden="true"></i>
+          </div>
+          <h2 class="pf-v6-c-empty-state__title-text">No notification preferences configured</h2>
+          <div class="pf-v6-c-empty-state__body">
+            You do not have any notification categories or custom delivery rules set up yet. Load the recommended platform defaults to get started.
+          </div>
+          <div class="pf-v6-c-empty-state__footer">
+            <button class="pf-v6-c-button pf-m-primary" type="button" id="btn-init-defaults" onclick="loadDefaultPreferences()">
+              Load default preferences
+            </button>
+          </div>
+        </div>
+
+        <!-- Load Error View (Triggered by ?state=load-error) -->
+        <div class="pf-v6-c-empty-state pf-m-danger" id="view-load-error" style="display:none;" data-ouia-component-id="load-error-state">
+          <div class="pf-v6-c-empty-state__icon">
+            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+          </div>
+          <h2 class="pf-v6-c-empty-state__title-text">Failed to load notification preferences</h2>
+          <div class="pf-v6-c-empty-state__body">
+            The platform settings service is temporarily unavailable (HTTP 503 Service Unavailable). Your preferences could not be retrieved.
+          </div>
+          <div class="pf-v6-c-empty-state__footer">
+            <button class="pf-v6-c-button pf-m-primary" type="button" id="btn-retry" onclick="retryLoadPreferences()">
+              <i class="fas fa-redo pf-v6-u-mr-xs" aria-hidden="true"></i> Retry connection
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Preferences Form View -->
+        <form id="preferences-form" onsubmit="event.preventDefault(); handleSave();">
+          <!-- Notification Categories Grid (AC-1, AC-2) -->
+          <div class="pf-v6-u-mb-lg">
+            <h2 class="pf-v6-c-title pf-m-xl">Notification categories</h2>
+            <p class="pf-v6-c-content--p">Toggle email and in-app notifications independently for each category.</p>
+
+            <div class="category-grid" role="group" aria-label="Notification categories">
+              <!-- Category 1: Security Alerts -->
+              <div class="pf-v6-c-card" id="card-security" data-ouia-component-id="category-card-security">
+                <div class="pf-v6-c-card__header">
+                  <div class="category-icon" aria-hidden="true">
+                    <i class="fas fa-shield-alt"></i>
+                  </div>
+                  <div class="pf-v6-c-card__title">
+                    <h3 class="pf-v6-c-title pf-m-lg">Security alerts</h3>
+                  </div>
+                </div>
+                <div class="pf-v6-c-card__body">
+                  <p>Critical security events, unusual login locations, credential expirations, and permission audits.</p>
+                  <div class="toggles-group">
+                    <label class="pf-v6-c-switch" for="switch-security-email">
+                      <input class="pf-v6-c-switch__input" type="checkbox" id="switch-security-email" checked data-ouia-component-id="security-email-switch" />
+                      <span class="pf-v6-c-switch__toggle"></span>
+                      <span class="pf-v6-c-switch__label">Email notifications</span>
+                    </label>
+                    <label class="pf-v6-c-switch" for="switch-security-inapp">
+                      <input class="pf-v6-c-switch__input" type="checkbox" id="switch-security-inapp" checked data-ouia-component-id="security-inapp-switch" />
+                      <span class="pf-v6-c-switch__toggle"></span>
+                      <span class="pf-v6-c-switch__label">In-app notifications</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Category 2: System Updates -->
+              <div class="pf-v6-c-card" id="card-system" data-ouia-component-id="category-card-system">
+                <div class="pf-v6-c-card__header">
+                  <div class="category-icon" aria-hidden="true">
+                    <i class="fas fa-server"></i>
+                  </div>
+                  <div class="pf-v6-c-card__title">
+                    <h3 class="pf-v6-c-title pf-m-lg">System updates</h3>
+                  </div>
+                </div>
+                <div class="pf-v6-c-card__body">
+                  <p>Platform maintenance windows, scheduled upgrades, downtime advisories, and feature releases.</p>
+                  <div class="toggles-group">
+                    <label class="pf-v6-c-switch" for="switch-system-email">
+                      <input class="pf-v6-c-switch__input" type="checkbox" id="switch-system-email" checked data-ouia-component-id="system-email-switch" />
+                      <span class="pf-v6-c-switch__toggle"></span>
+                      <span class="pf-v6-c-switch__label">Email notifications</span>
+                    </label>
+                    <label class="pf-v6-c-switch" for="switch-system-inapp">
+                      <input class="pf-v6-c-switch__input" type="checkbox" id="switch-system-inapp" checked data-ouia-component-id="system-inapp-switch" />
+                      <span class="pf-v6-c-switch__toggle"></span>
+                      <span class="pf-v6-c-switch__label">In-app notifications</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Category 3: Usage Reports -->
+              <div class="pf-v6-c-card" id="card-usage" data-ouia-component-id="category-card-usage">
+                <div class="pf-v6-c-card__header">
+                  <div class="category-icon" aria-hidden="true">
+                    <i class="fas fa-chart-line"></i>
+                  </div>
+                  <div class="pf-v6-c-card__title">
+                    <h3 class="pf-v6-c-title pf-m-lg">Usage reports</h3>
+                  </div>
+                </div>
+                <div class="pf-v6-c-card__body">
+                  <p>Weekly resource consumption summaries, quota threshold warnings, and cost forecasts.</p>
+                  <div class="toggles-group">
+                    <label class="pf-v6-c-switch" for="switch-usage-email">
+                      <input class="pf-v6-c-switch__input" type="checkbox" id="switch-usage-email" checked data-ouia-component-id="usage-email-switch" />
+                      <span class="pf-v6-c-switch__toggle"></span>
+                      <span class="pf-v6-c-switch__label">Email notifications</span>
+                    </label>
+                    <label class="pf-v6-c-switch" for="switch-usage-inapp">
+                      <input class="pf-v6-c-switch__input" type="checkbox" id="switch-usage-inapp" data-ouia-component-id="usage-inapp-switch" />
+                      <span class="pf-v6-c-switch__toggle"></span>
+                      <span class="pf-v6-c-switch__label">In-app notifications</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Category 4: Team Activity -->
+              <div class="pf-v6-c-card" id="card-team" data-ouia-component-id="category-card-team">
+                <div class="pf-v6-c-card__header">
+                  <div class="category-icon" aria-hidden="true">
+                    <i class="fas fa-users"></i>
+                  </div>
+                  <div class="pf-v6-c-card__title">
+                    <h3 class="pf-v6-c-title pf-m-lg">Team activity</h3>
+                  </div>
+                </div>
+                <div class="pf-v6-c-card__body">
+                  <p>Project invitations, workspace member changes, shared pipeline executions, and comment mentions.</p>
+                  <div class="toggles-group">
+                    <label class="pf-v6-c-switch" for="switch-team-email">
+                      <input class="pf-v6-c-switch__input" type="checkbox" id="switch-team-email" data-ouia-component-id="team-email-switch" />
+                      <span class="pf-v6-c-switch__toggle"></span>
+                      <span class="pf-v6-c-switch__label">Email notifications</span>
+                    </label>
+                    <label class="pf-v6-c-switch" for="switch-team-inapp">
+                      <input class="pf-v6-c-switch__input" type="checkbox" id="switch-team-inapp" checked data-ouia-component-id="team-inapp-switch" />
+                      <span class="pf-v6-c-switch__toggle"></span>
+                      <span class="pf-v6-c-switch__label">In-app notifications</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiet Hours Scheduling (AC-3) -->
+          <div class="settings-panel" id="section-quiet-hours" data-ouia-component-id="quiet-hours-section">
+            <h2 class="pf-v6-c-title pf-m-xl">Quiet hours</h2>
+            <p class="pf-v6-c-content--p">
+              Set quiet hours so you're not pinged outside working hours. During quiet hours, routine notifications are held and delivered when the period ends.
+            </p>
+
+            <div>
+              <label class="pf-v6-c-switch" for="switch-quiet-hours-enable">
+                <input class="pf-v6-c-switch__input" type="checkbox" id="switch-quiet-hours-enable" onchange="toggleQuietHoursFields(this.checked)" data-ouia-component-id="quiet-hours-enable-switch" />
+                <span class="pf-v6-c-switch__toggle"></span>
+                <span class="pf-v6-c-switch__label">Enable quiet hours schedule</span>
+              </label>
+            </div>
+
+            <div class="time-inputs-row" id="quiet-hours-inputs" style="opacity: 0.6;">
+              <div class="time-field">
+                <label for="quiet-hours-start">Start time</label>
+                <input type="time" class="pf-v6-c-form-control" id="quiet-hours-start" value="22:00" disabled data-ouia-component-id="quiet-hours-start-input" />
+              </div>
+
+              <div class="time-field">
+                <label for="quiet-hours-end">End time</label>
+                <input type="time" class="pf-v6-c-form-control" id="quiet-hours-end" value="08:00" disabled data-ouia-component-id="quiet-hours-end-input" />
+              </div>
+
+              <div style="font-size: 0.8125rem; color: var(--pf-t--global--text--color--subtle); align-self: flex-end; margin-bottom: 0.375rem;">
+                <i class="fas fa-globe-americas pf-v6-u-mr-xs" aria-hidden="true"></i> Timezone: System Local (UTC-05:00)
+              </div>
+            </div>
+          </div>
+
+          <!-- Default Urgency Level (AC-4) -->
+          <div class="settings-panel" id="section-urgency" data-ouia-component-id="urgency-section">
+            <h2 class="pf-v6-c-title pf-m-xl">Default urgency level</h2>
+            <p class="pf-v6-c-content--p">
+              Choose a default urgency level for notifications you haven't explicitly configured. This controls delivery priority and quiet hours bypass.
+            </p>
+
+            <div style="max-width: 420px;">
+              <label for="default-urgency-select" style="display:block;font-size:0.875rem;font-weight:600;margin-bottom:0.375rem;">
+                Default urgency
+              </label>
+              <select class="pf-v6-c-form-control" id="default-urgency-select" style="width: 100%;" data-ouia-component-id="default-urgency-select">
+                <option value="Low">Low — Daily batched summary</option>
+                <option value="Medium">Medium — Standard notification queue</option>
+                <option value="High" selected>High — Immediate delivery</option>
+                <option value="Critical">Critical — Immediate alert, bypasses quiet hours</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Form Actions (AC-5) -->
+          <div class="pf-v6-c-action-list" id="form-actions" data-ouia-component-id="form-action-list">
+            <button class="pf-v6-c-button pf-m-primary" type="submit" id="btn-save-preferences" data-ouia-component-id="save-preferences-button">
+              Save preferences
+            </button>
+            <button class="pf-v6-c-button pf-m-link" type="button" id="btn-cancel-preferences" onclick="handleCancel()" data-ouia-component-id="cancel-preferences-button">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // State initialization and mock scenario wiring
+    (function initScenario() {
+      // Normalize pathname to '/' if opened directly as index.html
+      if (window.location.pathname.endsWith('/index.html')) {
+        try {
+          var cleanPath = window.location.pathname.replace(/\/index\.html$/, '/') || '/';
+          window.history.replaceState(null, '', cleanPath + window.location.search);
+        } catch (e) {}
+      }
+
+      function getActiveState() {
+        if (window.UxdScenario && typeof window.UxdScenario.get === 'function') {
+          return window.UxdScenario.get();
+        }
+        var params = new URLSearchParams(window.location.search);
+        return params.get('state') || 'default';
+      }
+
+      var state = getActiveState();
+      applyState(state);
+
+      if (window.UxdScenario && typeof window.UxdScenario.subscribe === 'function') {
+        window.UxdScenario.subscribe(function (newState) {
+          applyState(newState);
+        });
+      }
+    })();
+
+    function toggleQuietHoursFields(enabled) {
+      var start = document.getElementById('quiet-hours-start');
+      var end = document.getElementById('quiet-hours-end');
+      var wrap = document.getElementById('quiet-hours-inputs');
+      start.disabled = !enabled;
+      end.disabled = !enabled;
+      wrap.style.opacity = enabled ? '1' : '0.6';
+    }
+
+    function dismissAlert(alertId) {
+      var el = document.getElementById(alertId);
+      if (el) el.style.display = 'none';
+    }
+
+    function applyState(stateId) {
+      var form = document.getElementById('preferences-form');
+      var emptyView = document.getElementById('view-empty-state');
+      var errorView = document.getElementById('view-load-error');
+      var successAlert = document.getElementById('alert-success');
+      var errorAlert = document.getElementById('alert-save-error');
+
+      // Hide all dynamic alert containers initially
+      successAlert.style.display = 'none';
+      errorAlert.style.display = 'none';
+
+      if (stateId === 'empty') {
+        form.style.display = 'none';
+        emptyView.style.display = 'block';
+        errorView.style.display = 'none';
+        return;
+      }
+
+      if (stateId === 'load-error') {
+        form.style.display = 'none';
+        emptyView.style.display = 'none';
+        errorView.style.display = 'block';
+        return;
+      }
+
+      // Default populated form presentation
+      form.style.display = 'block';
+      emptyView.style.display = 'none';
+      errorView.style.display = 'none';
+
+      if (stateId === 'saved-success') {
+        successAlert.style.display = 'flex';
+      } else if (stateId === 'save-error') {
+        errorAlert.style.display = 'flex';
+      } else if (stateId === 'quiet-hours-active') {
+        document.getElementById('switch-quiet-hours-enable').checked = true;
+        toggleQuietHoursFields(true);
+        document.getElementById('quiet-hours-start').value = '22:00';
+        document.getElementById('quiet-hours-end').value = '08:00';
+        document.getElementById('default-urgency-select').value = 'Critical';
+      } else {
+        // default state
+        document.getElementById('switch-security-email').checked = true;
+        document.getElementById('switch-security-inapp').checked = true;
+        document.getElementById('switch-system-email').checked = true;
+        document.getElementById('switch-system-inapp').checked = true;
+        document.getElementById('switch-usage-email').checked = true;
+        document.getElementById('switch-usage-inapp').checked = false;
+        document.getElementById('switch-team-email').checked = false;
+        document.getElementById('switch-team-inapp').checked = true;
+
+        document.getElementById('switch-quiet-hours-enable').checked = false;
+        toggleQuietHoursFields(false);
+        document.getElementById('quiet-hours-start').value = '22:00';
+        document.getElementById('quiet-hours-end').value = '08:00';
+        document.getElementById('default-urgency-select').value = 'High';
+      }
+    }
+
+    function handleSave() {
+      // Simulate successful save and display confirmation alert
+      var successAlert = document.getElementById('alert-success');
+      var errorAlert = document.getElementById('alert-save-error');
+      errorAlert.style.display = 'none';
+      successAlert.style.display = 'flex';
+
+      // Scroll to alert smoothly
+      successAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function handleCancel() {
+      // Reset form to default saved values and dismiss banners
+      applyState('default');
+      dismissAlert('alert-success');
+      dismissAlert('alert-save-error');
+    }
+
+    function loadDefaultPreferences() {
+      if (window.UxdScenario && typeof window.UxdScenario.set === 'function') {
+        window.UxdScenario.set('default');
+      } else {
+        var url = new URL(window.location.href);
+        url.searchParams.delete('state');
+        window.location.assign(url.toString());
+      }
+    }
+
+    function retryLoadPreferences() {
+      loadDefaultPreferences();
+    }
+  </script>
+<script data-uxd-prototype-bar="config">window.__UXD_PROTOTYPE__={"id":"113","title":"Add notification preferences to user settings","jiraBaseUrl":"https://issues.example.com/browse/","sources":[{"kind":"rfe","key":"113","label":"GitHub Issue #113","url":"https://github.com/rh-uxd/ai-helpers/issues/113"}],"views":{"prototype":null,"eval":"/prototype-evaluations/113/"},"scenarios":[{"route":"/","id":"default","name":"Populated preferences","default":true},{"route":"/","id":"saved-success","name":"Saved confirmation"},{"route":"/","id":"quiet-hours-active","name":"Quiet hours active"},{"route":"/","id":"empty","name":"Unconfigured empty state"},{"route":"/","id":"load-error","name":"Preferences load error"},{"route":"/","id":"save-error","name":"Save sync error"}]};</script>
+<link rel="stylesheet" href="uxd-prototype-bar/prototype-bar.css" data-uxd-prototype-bar="install" />
+<script src="uxd-prototype-bar/serialize-page.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/export-pf-spec.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/uxd-scenario-runtime.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/prototype-bar-standalone.js" data-uxd-prototype-bar="install"></script>
+</body>
+</html>

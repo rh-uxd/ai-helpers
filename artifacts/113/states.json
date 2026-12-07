@@ -1,0 +1,43 @@
+{
+  "prototype_id": "113",
+  "extracted_at": "2026-12-07T20:50:00Z",
+  "pages": [
+    {
+      "route": "/",
+      "screen": "NotificationPreferences",
+      "states": [
+        {
+          "id": "default",
+          "name": "Populated preferences",
+          "description": "Standard notification preferences loaded with category toggles, quiet hours disabled, and High default urgency",
+          "default": true
+        },
+        {
+          "id": "saved-success",
+          "name": "Saved confirmation",
+          "description": "Success alert visible confirming notification preferences and quiet hours have been applied"
+        },
+        {
+          "id": "quiet-hours-active",
+          "name": "Quiet hours active",
+          "description": "Quiet hours enabled (22:00 to 08:00) with Critical fallback urgency"
+        },
+        {
+          "id": "empty",
+          "name": "Unconfigured empty state",
+          "description": "Empty state illustration and action when no notification channels are configured for the user"
+        },
+        {
+          "id": "load-error",
+          "name": "Preferences load error",
+          "description": "Danger empty state alert indicating preferences failed to load with retry button"
+        },
+        {
+          "id": "save-error",
+          "name": "Save sync error",
+          "description": "Danger banner indicating changes could not be saved to the platform service"
+        }
+      ]
+    }
+  ]
+}

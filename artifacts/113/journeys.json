@@ -1,0 +1,134 @@
+{
+  "prototype_id": "113",
+  "extracted_at": "2026-12-07T20:50:00Z",
+  "journeys": [
+    {
+      "id": "journey-1",
+      "title": "Configure notification channel toggles",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-2", "AC-5", "AC-6"],
+      "steps": [
+        {
+          "id": "view-preferences",
+          "name": "View notification preferences",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "toggle-channels",
+          "name": "Toggle email and in-app channels",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#switch-security-email" },
+            { "type": "click", "selector": "#switch-team-inapp" }
+          ]
+        },
+        {
+          "id": "save-preferences",
+          "name": "Save channel preferences",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#btn-save-preferences" },
+            { "type": "wait_for", "selector": "#save-success-alert" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-2",
+      "title": "Configure quiet hours and default urgency",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-3", "AC-4", "AC-5", "AC-6"],
+      "steps": [
+        {
+          "id": "view-schedule-section",
+          "name": "View quiet hours section",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "enable-quiet-hours",
+          "name": "Enable quiet hours and set window",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#switch-quiet-hours-enable" },
+            { "type": "fill", "selector": "#quiet-hours-start", "value": "22:00" },
+            { "type": "fill", "selector": "#quiet-hours-end", "value": "08:00" }
+          ]
+        },
+        {
+          "id": "select-urgency",
+          "name": "Select default urgency level",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#default-urgency-select" }
+          ]
+        },
+        {
+          "id": "save-schedule",
+          "name": "Save quiet hours preferences",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#btn-save-preferences" },
+            { "type": "wait_for", "selector": "#save-success-alert" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-3",
+      "title": "Cancel unsaved changes",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-5"],
+      "steps": [
+        {
+          "id": "modify-preferences",
+          "name": "Modify preference values",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#switch-usage-inapp" }
+          ]
+        },
+        {
+          "id": "cancel-changes",
+          "name": "Cancel edits and reset form",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#btn-cancel-preferences" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-4",
+      "title": "View error and empty states",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-7"],
+      "steps": [
+        {
+          "id": "inspect-load-error",
+          "name": "Inspect load error state",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "inspect-empty-state",
+          "name": "Inspect unconfigured empty state",
+          "route": "/",
+          "export": true
+        }
+      ]
+    }
+  ]
+}
