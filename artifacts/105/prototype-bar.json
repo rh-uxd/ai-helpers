@@ -1,0 +1,64 @@
+{
+  "id": "105",
+  "title": "Pod Management page for OpenShift",
+  "jiraBaseUrl": "https://issues.example.com/browse/",
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "105",
+      "label": "GitHub Issue #105",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/105"
+    }
+  ],
+  "views": {
+    "prototype": null,
+    "eval": "/prototype-evaluations/105/"
+  },
+  "scenarios": [
+    {
+      "route": "/",
+      "id": "default",
+      "name": "Populated pod list",
+      "default": true
+    },
+    {
+      "route": "/",
+      "id": "empty",
+      "name": "Empty state"
+    },
+    {
+      "route": "/",
+      "id": "loading",
+      "name": "Loading state"
+    },
+    {
+      "route": "/",
+      "id": "error",
+      "name": "Error state"
+    },
+    {
+      "route": "/deployments",
+      "id": "default",
+      "name": "Deployments placeholder",
+      "default": true
+    },
+    {
+      "route": "/services",
+      "id": "default",
+      "name": "Services placeholder",
+      "default": true
+    },
+    {
+      "route": "/routes",
+      "id": "default",
+      "name": "Routes placeholder",
+      "default": true
+    },
+    {
+      "route": "/configmaps",
+      "id": "default",
+      "name": "ConfigMaps placeholder",
+      "default": true
+    }
+  ]
+}

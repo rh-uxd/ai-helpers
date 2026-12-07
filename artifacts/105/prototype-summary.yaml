@@ -1,0 +1,31 @@
+prototype_summary:
+  prototype_id: "105"
+  title: Pod Management page for OpenShift
+
+  source:
+    type: description
+    reference: "105"
+    rfe_count: 1
+
+  build_mode: standalone-html
+  decision_mode: skip
+
+  files_created: 12
+  files_modified: 0
+  screens:
+    - PodManagement
+    - Deployments
+    - Services
+    - Routes
+    - ConfigMaps
+  journeys_path: artifacts/105/journeys.json
+  states_path: artifacts/105/states.json
+  design_spec_path: artifacts/105/105-design-spec.md
+  prototype_bar: true
+  prototype_path: artifacts/105/prototype
+
+  iteration: 0
+  status: draft
+
+  created_at: "2026-12-07T15:45:00Z"
+  updated_at: null

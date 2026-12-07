@@ -1,0 +1,46 @@
+{
+  "prototype_id": "105",
+  "title": "Pod Management page for OpenShift",
+  "source": {
+    "type": "github",
+    "reference": "105",
+    "rfe_count": 1
+  },
+  "source_rfes": ["105"],
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "105",
+      "label": "GitHub Issue #105",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/105"
+    }
+  ],
+  "build_mode": "standalone-html",
+  "decision_mode": "skip",
+  "status": "draft",
+  "iteration": 0,
+  "prototype_path": "artifacts/105/prototype",
+  "screens": [
+    "PodManagement",
+    "Deployments",
+    "Services",
+    "Routes",
+    "ConfigMaps"
+  ],
+  "journeys_path": "artifacts/105/journeys.json",
+  "states_path": "artifacts/105/states.json",
+  "design_spec_path": "artifacts/105/105-design-spec.md",
+  "prototype_bar": true,
+  "exports": {
+    "path": "artifacts/105/exports",
+    "count": 0
+  },
+  "assumptions": [
+    "Used standard OpenShift console layout with Masthead, Sidebar, and PageSection",
+    "Table includes 25 realistic mock pod records across standard OpenShift namespaces",
+    "Non-home resource pages render placeholder empty state sections"
+  ],
+  "created_at": "2026-12-07T15:45:00Z",
+  "updated_at": null,
+  "refinement_history": []
+}

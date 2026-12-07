@@ -1,0 +1,57 @@
+{
+  "prototype_id": "105",
+  "extracted_at": "2026-12-07T15:45:00Z",
+  "user_stories": [
+    {
+      "id": "US-1",
+      "title": "View and monitor cluster pods",
+      "persona": "platform-engineer",
+      "description": "As a cluster administrator, I want to view all pods running across namespaces in a paginated table so that I can monitor cluster workloads and pod health.",
+      "acceptance_criteria": [
+        { "id": "AC-1", "description": "Page uses PatternFly Page + PageSidebar + Nav layout (not custom divs)" },
+        { "id": "AC-3", "description": "Table uses @patternfly/react-table with Thead, Tbody, Tr, Th, Td" },
+        { "id": "AC-4", "description": "Pagination component below the table (not custom)" },
+        { "id": "AC-11", "description": "25 rows of realistic mock pod data" }
+      ]
+    },
+    {
+      "id": "US-2",
+      "title": "Sort pods by metadata",
+      "persona": "platform-engineer",
+      "description": "As a cluster administrator, I want to sort pods by Name and Status columns so that I can easily locate specific pods or review unhealthy workloads.",
+      "acceptance_criteria": [
+        { "id": "AC-10", "description": "Table sortable by at least Name and Status columns" }
+      ]
+    },
+    {
+      "id": "US-3",
+      "title": "Identify pod status with color coding",
+      "persona": "platform-engineer",
+      "description": "As a cluster administrator, I want pod statuses displayed with color-coded labels so that I can quickly assess operational status.",
+      "acceptance_criteria": [
+        { "id": "AC-5", "description": "Pod status displayed with PF Label component and appropriate colors" }
+      ]
+    },
+    {
+      "id": "US-4",
+      "title": "Review condition states and edge cases",
+      "persona": "platform-engineer",
+      "description": "As a cluster administrator, I want to view empty, loading, and error states so that I understand cluster connectivity and filter outcomes.",
+      "acceptance_criteria": [
+        { "id": "AC-6", "description": "Empty state uses PF EmptyState component" },
+        { "id": "AC-7", "description": "Loading state uses PF Skeleton component" },
+        { "id": "AC-8", "description": "Error state uses PF EmptyState with danger icon" },
+        { "id": "AC-9", "description": "States switchable via ?state= URL parameter" }
+      ]
+    },
+    {
+      "id": "US-5",
+      "title": "Navigate across cluster resource pages",
+      "persona": "platform-engineer",
+      "description": "As a cluster administrator, I want a persistent left navigation sidebar linking to other resource pages so that I can move between cluster console areas.",
+      "acceptance_criteria": [
+        { "id": "AC-2", "description": "Left nav has 5 items; non-home pages load with placeholder content" }
+      ]
+    }
+  ]
+}

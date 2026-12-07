@@ -1,0 +1,81 @@
+{
+  "prototype_id": "105",
+  "extracted_at": "2026-12-07T15:45:00Z",
+  "pages": [
+    {
+      "route": "/",
+      "screen": "PodManagement",
+      "states": [
+        {
+          "id": "default",
+          "name": "Populated pod list",
+          "description": "Paginated table displaying 25 cluster pods with metadata, status labels, and sorting controls",
+          "default": true
+        },
+        {
+          "id": "empty",
+          "name": "Empty state",
+          "description": "EmptyState component displaying 'No pods found' with filter reset action"
+        },
+        {
+          "id": "loading",
+          "name": "Loading state",
+          "description": "PatternFly Skeleton component rendering animated placeholder rows across table columns"
+        },
+        {
+          "id": "error",
+          "name": "Error state",
+          "description": "Danger EmptyState displaying 'Unable to load pods' with retry action"
+        }
+      ]
+    },
+    {
+      "route": "/deployments",
+      "screen": "Deployments",
+      "states": [
+        {
+          "id": "default",
+          "name": "Deployments placeholder",
+          "description": "Deployments resource page showing placeholder content and OpenShift console layout",
+          "default": true
+        }
+      ]
+    },
+    {
+      "route": "/services",
+      "screen": "Services",
+      "states": [
+        {
+          "id": "default",
+          "name": "Services placeholder",
+          "description": "Services resource page showing placeholder content and OpenShift console layout",
+          "default": true
+        }
+      ]
+    },
+    {
+      "route": "/routes",
+      "screen": "Routes",
+      "states": [
+        {
+          "id": "default",
+          "name": "Routes placeholder",
+          "description": "Routes resource page showing placeholder content and OpenShift console layout",
+          "default": true
+        }
+      ]
+    },
+    {
+      "route": "/configmaps",
+      "screen": "ConfigMaps",
+      "states": [
+        {
+          "id": "default",
+          "name": "ConfigMaps placeholder",
+          "description": "ConfigMaps resource page showing placeholder content and OpenShift console layout",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

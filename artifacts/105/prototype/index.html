@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" class="pf-v6-theme-dark-auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pods - OpenShift Container Platform</title>
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly-addons.min.css" />
+  <style>
+    /* Clean fallback layout styles ensuring accurate rendering in offline environments */
+    :root {
+      --pf-t--global--font--family--default: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--pf-t--global--font--family--default, sans-serif);
+      background-color: #f0f0f0;
+      color: #151515;
+    }
+    .pf-v6-c-page {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      grid-template-columns: 240px 1fr;
+      grid-template-areas:
+        "masthead masthead"
+        "sidebar main";
+      min-height: 100vh;
+    }
+    .pf-v6-c-masthead {
+      grid-area: masthead;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      padding: 0 1rem;
+      background-color: #151515;
+      color: #fff;
+      border-bottom: 1px solid #3c3f42;
+    }
+    .pf-v6-c-masthead__main {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .pf-v6-c-masthead__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+    .pf-v6-c-page__sidebar {
+      grid-area: sidebar;
+      background-color: #212427;
+      color: #d2d2d2;
+      border-right: 1px solid #3c3f42;
+    }
+    .pf-v6-c-nav__list {
+      list-style: none;
+      margin: 0;
+      padding: 0.5rem 0;
+    }
+    .pf-v6-c-nav__item {
+      margin: 0;
+    }
+    .pf-v6-c-nav__link {
+      display: block;
+      padding: 0.625rem 1.25rem;
+      color: #d2d2d2;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .pf-v6-c-nav__link:hover {
+      background-color: #3c3f42;
+      color: #fff;
+    }
+    .pf-v6-c-nav__link.pf-m-current,
+    .pf-v6-c-nav__link[aria-current="page"] {
+      background-color: #0066cc;
+      color: #fff;
+      font-weight: 600;
+      border-left: 3px solid #73bcf7;
+    }
+    .pf-v6-c-page__main {
+      grid-area: main;
+      overflow-y: auto;
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .pf-v6-c-page__main-section {
+      padding: 1.5rem;
+    }
+    .pf-v6-c-page__main-section.pf-m-light {
+      background-color: #fff;
+      border-bottom: 1px solid #d2d2d2;
+    }
+    .pf-v6-c-title {
+      font-weight: 600;
+      margin: 0;
+    }
+    .pf-v6-c-title.pf-m-2xl {
+      font-size: 1.75rem;
+    }
+    .pf-v6-c-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.875rem;
+    }
+    .pf-v6-c-table__th {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 2px solid #d2d2d2;
+      font-weight: 600;
+      color: #151515;
+    }
+    .pf-v6-c-table__th.pf-m-sortable button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .pf-v6-c-table__th.pf-m-sortable button:hover {
+      color: #0066cc;
+    }
+    .pf-v6-c-table__td {
+      padding: 0.75rem;
+      border-bottom: 1px solid #e0e0e0;
+      vertical-align: middle;
+    }
+    .pf-v6-c-table__tr:hover .pf-v6-c-table__td {
+      background-color: #f5f5f5;
+    }
+    /* PF Labels */
+    .pf-v6-c-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.5rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .pf-v6-c-label__content {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .pf-v6-c-label.pf-m-green { background-color: #f3faf2; color: #3e8635; border: 1px solid #bde5b8; }
+    .pf-v6-c-label.pf-m-blue { background-color: #edf5fc; color: #0066cc; border: 1px solid #bee1f4; }
+    .pf-v6-c-label.pf-m-grey { background-color: #f0f0f0; color: #6a6e73; border: 1px solid #d2d2d2; }
+    .pf-v6-c-label.pf-m-red { background-color: #faeae8; color: #c9190b; border: 1px solid #f4c2be; }
+    .pf-v6-c-label.pf-m-orange { background-color: #fff6ec; color: #ec7a08; border: 1px solid #f9d3a7; }
+
+    /* PF Pagination */
+    .pf-v6-c-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 1rem;
+      font-size: 0.875rem;
+    }
+    .pf-v6-c-pagination__nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pf-v6-c-pagination__nav-control button {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 0.35rem 0.65rem;
+      cursor: pointer;
+    }
+    .pf-v6-c-pagination__nav-control button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    /* Empty State */
+    .pf-v6-c-empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+    .pf-v6-c-empty-state__icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #6a6e73;
+    }
+    .pf-v6-c-empty-state.pf-m-danger .pf-v6-c-empty-state__icon {
+      color: #c9190b;
+    }
+    .pf-v6-c-empty-state__title-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+    }
+    .pf-v6-c-empty-state__body {
+      color: #6a6e73;
+      max-width: 500px;
+      margin: 0 auto 1.5rem auto;
+      font-size: 0.875rem;
+    }
+    /* Skeleton */
+    .pf-v6-c-skeleton {
+      background: linear-gradient(90deg, #ececec 25%, #f5f5f5 50%, #ececec 75%);
+      background-size: 200% 100%;
+      animation: pf-skeleton-loading 1.5s infinite;
+      border-radius: 4px;
+    }
+    @keyframes pf-skeleton-loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    /* Toolbar */
+    .pf-v6-c-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .pf-v6-c-toolbar__item input {
+      padding: 0.4rem 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      width: 260px;
+    }
+    .pf-v6-c-button.pf-m-primary {
+      background-color: #0066cc;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .pf-v6-c-button.pf-m-primary:hover {
+      background-color: #004080;
+    }
+  </style>
+</head>
+<body>
+  <div class="pf-v6-c-page" id="page-root">
+    <!-- Masthead -->
+    <header class="pf-v6-c-masthead" role="banner" data-ouia-component-id="masthead">
+      <div class="pf-v6-c-masthead__main">
+        <a href="./index.html" class="pf-v6-c-masthead__brand">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #ee0000;">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span>Red Hat OpenShift</span>
+        </a>
+      </div>
+      <div class="pf-v6-c-masthead__content">
+        <span style="font-size: 0.875rem; color: #d2d2d2;">Cluster: <strong style="color: #fff;">production-cluster-01</strong></span>
+      </div>
+    </header>
+
+    <!-- Sidebar with Navigation (5 items) -->
+    <div class="pf-v6-c-page__sidebar" id="page-sidebar" aria-label="Global navigation" data-ouia-component-id="page-sidebar">
+      <div class="pf-v6-c-page__sidebar-body">
+        <nav class="pf-v6-c-nav" aria-label="Global" data-ouia-component-id="global-nav">
+          <ul class="pf-v6-c-nav__list" role="list">
+            <li class="pf-v6-c-nav__item">
+              <a href="./index.html" class="pf-v6-c-nav__link pf-m-current" aria-current="page" data-ouia-component-id="nav-pods">Pods</a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a href="./deployments/index.html" class="pf-v6-c-nav__link" data-ouia-component-id="nav-deployments">Deployments</a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a href="./services/index.html" class="pf-v6-c-nav__link" data-ouia-component-id="nav-services">Services</a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a href="./routes/index.html" class="pf-v6-c-nav__link" data-ouia-component-id="nav-routes">Routes</a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a href="./configmaps/index.html" class="pf-v6-c-nav__link" data-ouia-component-id="nav-configmaps">ConfigMaps</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="pf-v6-c-page__main" tabindex="-1" id="main-content">
+      <!-- Page Header Section -->
+      <section class="pf-v6-c-page__main-section pf-m-light" data-ouia-component-id="page-header-section">
+        <div class="pf-v6-c-page__main-body">
+          <div class="pf-v6-c-content">
+            <h1 class="pf-v6-c-title pf-m-2xl" id="page-title">Pods</h1>
+            <p style="color: #6a6e73; margin-top: 0.25rem;">View, filter, and monitor all container pods running across cluster namespaces.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Content Section -->
+      <section class="pf-v6-c-page__main-section" data-ouia-component-id="page-content-section">
+        <div class="pf-v6-c-page__main-body">
+          
+          <!-- Toolbar -->
+          <div class="pf-v6-c-toolbar" id="pods-toolbar" data-ouia-component-id="pods-toolbar">
+            <div class="pf-v6-c-toolbar__content">
+              <div class="pf-v6-c-toolbar__item">
+                <input type="text" id="filter-input" placeholder="Filter by pod name or namespace..." aria-label="Filter pods" />
+              </div>
+            </div>
+            <div class="pf-v6-c-toolbar__item">
+              <span id="pod-total-badge" style="font-size: 0.875rem; color: #6a6e73;">25 pods</span>
+            </div>
+          </div>
+
+          <!-- Container for dynamic state views: default (table), empty, loading, error -->
+          <div id="state-container">
+            <!-- Table View (default state) -->
+            <div id="view-default">
+              <table class="pf-v6-c-table pf-m-grid-md" role="grid" aria-label="Pods table" id="pods-table" data-ouia-component-id="pods-table">
+                <thead class="pf-v6-c-table__thead">
+                  <tr class="pf-v6-c-table__tr" role="row">
+                    <th class="pf-v6-c-table__th pf-m-sortable" scope="col" role="columnheader" aria-sort="none" id="th-name" data-ouia-component-id="th-name">
+                      <button class="pf-v6-c-table__button" type="button" onclick="handleSort('name')">
+                        <span class="pf-v6-c-table__text">Name</span>
+                        <span class="pf-v6-c-table__sort-indicator" id="sort-icon-name">↕</span>
+                      </button>
+                    </th>
+                    <th class="pf-v6-c-table__th" scope="col" role="columnheader" id="th-namespace">
+                      <span class="pf-v6-c-table__text">Namespace</span>
+                    </th>
+                    <th class="pf-v6-c-table__th pf-m-sortable" scope="col" role="columnheader" aria-sort="none" id="th-status" data-ouia-component-id="th-status">
+                      <button class="pf-v6-c-table__button" type="button" onclick="handleSort('status')">
+                        <span class="pf-v6-c-table__text">Status</span>
+                        <span class="pf-v6-c-table__sort-indicator" id="sort-icon-status">↕</span>
+                      </button>
+                    </th>
+                    <th class="pf-v6-c-table__th" scope="col" role="columnheader" id="th-restarts">
+                      <span class="pf-v6-c-table__text">Restarts</span>
+                    </th>
+                    <th class="pf-v6-c-table__th" scope="col" role="columnheader" id="th-cpu">
+                      <span class="pf-v6-c-table__text">CPU</span>
+                    </th>
+                    <th class="pf-v6-c-table__th" scope="col" role="columnheader" id="th-memory">
+                      <span class="pf-v6-c-table__text">Memory</span>
+                    </th>
+                    <th class="pf-v6-c-table__th" scope="col" role="columnheader" id="th-node">
+                      <span class="pf-v6-c-table__text">Node</span>
+                    </th>
+                    <th class="pf-v6-c-table__th" scope="col" role="columnheader" id="th-age">
+                      <span class="pf-v6-c-table__text">Age</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="pf-v6-c-table__tbody" role="rowgroup" id="pods-table-body" data-ouia-component-id="pods-table-body">
+                  <!-- Rows injected via script -->
+                </tbody>
+              </table>
+
+              <!-- PatternFly Pagination Component below table -->
+              <div class="pf-v6-c-pagination pf-m-bottom" id="pagination" data-ouia-component-id="pagination-bottom">
+                <div class="pf-v6-c-pagination__total-items" id="pagination-total-text">
+                  <b>1 - 10</b> of <b>25</b>
+                </div>
+                <nav class="pf-v6-c-pagination__nav" aria-label="Pagination">
+                  <div class="pf-v6-c-pagination__nav-control pf-m-prev">
+                    <button class="pf-v6-c-button pf-m-plain" type="button" aria-label="Go to previous page" id="pagination-prev" data-ouia-component-id="pagination-prev" onclick="changePage(-1)">
+                      &#9664; Previous
+                    </button>
+                  </div>
+                  <div class="pf-v6-c-pagination__nav-page-select">
+                    <span id="pagination-page-indicator">Page 1 of 3</span>
+                  </div>
+                  <div class="pf-v6-c-pagination__nav-control pf-m-next">
+                    <button class="pf-v6-c-button pf-m-plain" type="button" aria-label="Go to next page" id="pagination-next" data-ouia-component-id="pagination-next" onclick="changePage(1)">
+                      Next &#9654;
+                    </button>
+                  </div>
+                </nav>
+              </div>
+            </div>
+
+            <!-- Empty State View -->
+            <div id="view-empty" style="display: none;">
+              <div class="pf-v6-c-empty-state" data-ouia-component-id="empty-state">
+                <div class="pf-v6-c-empty-state__header">
+                  <div class="pf-v6-c-empty-state__icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </div>
+                  <div class="pf-v6-c-empty-state__title">
+                    <h2 class="pf-v6-c-empty-state__title-text">No pods found</h2>
+                  </div>
+                </div>
+                <div class="pf-v6-c-empty-state__body">
+                  No pods match the current filter criteria or exist in this namespace. Clear filters or create a new pod to get started.
+                </div>
+                <div class="pf-v6-c-empty-state__footer">
+                  <div class="pf-v6-c-empty-state__actions">
+                    <button class="pf-v6-c-button pf-m-primary" type="button" onclick="setScenario('default')">Clear all filters</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Loading State View (PatternFly Skeleton) -->
+            <div id="view-loading" style="display: none;">
+              <table class="pf-v6-c-table pf-m-grid-md" role="grid" aria-label="Loading pods">
+                <thead class="pf-v6-c-table__thead">
+                  <tr class="pf-v6-c-table__tr" role="row">
+                    <th class="pf-v6-c-table__th"><span class="pf-v6-c-table__text">Name</span></th>
+                    <th class="pf-v6-c-table__th"><span class="pf-v6-c-table__text">Namespace</span></th>
+                    <th class="pf-v6-c-table__th"><span class="pf-v6-c-table__text">Status</span></th>
+                    <th class="pf-v6-c-table__th"><span class="pf-v6-c-table__text">Restarts</span></th>
+                    <th class="pf-v6-c-table__th"><span class="pf-v6-c-table__text">CPU</span></th>
+                    <th class="pf-v6-c-table__th"><span class="pf-v6-c-table__text">Memory</span></th>
+                    <th class="pf-v6-c-table__th"><span class="pf-v6-c-table__text">Node</span></th>
+                    <th class="pf-v6-c-table__th"><span class="pf-v6-c-table__text">Age</span></th>
+                  </tr>
+                </thead>
+                <tbody class="pf-v6-c-table__tbody">
+                  <tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" colspan="8"><div class="pf-v6-c-skeleton" style="height: 24px; margin: 4px 0;"></div></td></tr>
+                  <tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" colspan="8"><div class="pf-v6-c-skeleton" style="height: 24px; margin: 4px 0;"></div></td></tr>
+                  <tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" colspan="8"><div class="pf-v6-c-skeleton" style="height: 24px; margin: 4px 0;"></div></td></tr>
+                  <tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" colspan="8"><div class="pf-v6-c-skeleton" style="height: 24px; margin: 4px 0;"></div></td></tr>
+                  <tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" colspan="8"><div class="pf-v6-c-skeleton" style="height: 24px; margin: 4px 0;"></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Error State View (PatternFly EmptyState danger) -->
+            <div id="view-error" style="display: none;">
+              <div class="pf-v6-c-empty-state pf-m-danger" data-ouia-component-id="error-state">
+                <div class="pf-v6-c-empty-state__header">
+                  <div class="pf-v6-c-empty-state__icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                  </div>
+                  <div class="pf-v6-c-empty-state__title">
+                    <h2 class="pf-v6-c-empty-state__title-text">Unable to load pods</h2>
+                  </div>
+                </div>
+                <div class="pf-v6-c-empty-state__body">
+                  An error occurred while connecting to the OpenShift API server. Pod data could not be retrieved. Please check cluster connectivity.
+                </div>
+                <div class="pf-v6-c-empty-state__footer">
+                  <div class="pf-v6-c-empty-state__actions">
+                    <button class="pf-v6-c-button pf-m-primary" type="button" onclick="setScenario('default')">Try again</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // 25 rows of realistic mock pod data
+    var POD_DATA = [
+      { name: "router-default-765d75d5f6-c5q2p", namespace: "openshift-ingress", status: "Running", restarts: 0, cpu: "45m", memory: "128Mi", node: "infra-0.cluster.internal", age: "14d" },
+      { name: "router-default-765d75d5f6-m9z8r", namespace: "openshift-ingress", status: "Running", restarts: 0, cpu: "48m", memory: "132Mi", node: "infra-1.cluster.internal", age: "14d" },
+      { name: "oauth-openshift-66cb94578b-t9w2x", namespace: "openshift-authentication", status: "Running", restarts: 1, cpu: "25m", memory: "96Mi", node: "infra-0.cluster.internal", age: "10d" },
+      { name: "oauth-openshift-66cb94578b-v4r7k", namespace: "openshift-authentication", status: "Running", restarts: 0, cpu: "22m", memory: "92Mi", node: "infra-1.cluster.internal", age: "10d" },
+      { name: "console-7f7f9b8c66-4k2ln", namespace: "openshift-console", status: "Running", restarts: 0, cpu: "85m", memory: "340Mi", node: "worker-0.cluster.internal", age: "7d" },
+      { name: "console-7f7f9b8c66-j7m8x", namespace: "openshift-console", status: "Running", restarts: 0, cpu: "80m", memory: "335Mi", node: "worker-1.cluster.internal", age: "7d" },
+      { name: "downloads-59695d85bc-2pqr4", namespace: "openshift-console", status: "Running", restarts: 0, cpu: "5m", memory: "32Mi", node: "worker-0.cluster.internal", age: "21d" },
+      { name: "prometheus-k8s-0", namespace: "openshift-monitoring", status: "Running", restarts: 0, cpu: "450m", memory: "2.4Gi", node: "worker-2.cluster.internal", age: "30d" },
+      { name: "prometheus-k8s-1", namespace: "openshift-monitoring", status: "Running", restarts: 0, cpu: "430m", memory: "2.3Gi", node: "worker-3.cluster.internal", age: "30d" },
+      { name: "alertmanager-main-0", namespace: "openshift-monitoring", status: "Running", restarts: 0, cpu: "35m", memory: "180Mi", node: "worker-1.cluster.internal", age: "30d" },
+      { name: "kube-state-metrics-7bb97df776-88xcl", namespace: "openshift-monitoring", status: "Running", restarts: 2, cpu: "65m", memory: "210Mi", node: "worker-0.cluster.internal", age: "5d" },
+      { name: "node-exporter-4z8kl", namespace: "openshift-monitoring", status: "Running", restarts: 0, cpu: "18m", memory: "42Mi", node: "worker-0.cluster.internal", age: "45d" },
+      { name: "dns-default-5j9ql", namespace: "openshift-dns", status: "Running", restarts: 0, cpu: "30m", memory: "78Mi", node: "worker-1.cluster.internal", age: "45d" },
+      { name: "network-check-target-6f6f9-h5d21", namespace: "openshift-network-diagnostics", status: "Running", restarts: 0, cpu: "10m", memory: "24Mi", node: "worker-2.cluster.internal", age: "3d" },
+      { name: "multus-admission-controller-745b-k82p", namespace: "openshift-multus", status: "Running", restarts: 0, cpu: "12m", memory: "48Mi", node: "control-plane-0.cluster.internal", age: "12d" },
+      { name: "cluster-autoscaler-default-765f-4m9q", namespace: "openshift-machine-api", status: "Pending", restarts: 0, cpu: "0m", memory: "0Mi", node: "worker-3.cluster.internal", age: "12m" },
+      { name: "etcd-guard-master-0", namespace: "openshift-etcd", status: "Pending", restarts: 0, cpu: "0m", memory: "0Mi", node: "control-plane-0.cluster.internal", age: "4m" },
+      { name: "image-registry-86c8c4cbb8-5q7tw", namespace: "openshift-image-registry", status: "Pending", restarts: 0, cpu: "0m", memory: "0Mi", node: "worker-2.cluster.internal", age: "18m" },
+      { name: "cluster-version-operator-76856b-x4pl", namespace: "openshift-cluster-version", status: "Succeeded", restarts: 0, cpu: "0m", memory: "0Mi", node: "control-plane-1.cluster.internal", age: "2h" },
+      { name: "openshift-kube-apiserver-cert-regen-job-1", namespace: "openshift-kube-apiserver", status: "Succeeded", restarts: 0, cpu: "0m", memory: "0Mi", node: "control-plane-0.cluster.internal", age: "1d" },
+      { name: "cluster-monitoring-operator-upgrade-4x", namespace: "openshift-monitoring", status: "Succeeded", restarts: 0, cpu: "0m", memory: "0Mi", node: "worker-0.cluster.internal", age: "4d" },
+      { name: "ingress-canary-67bc7d4bb9-7jkl2", namespace: "openshift-ingress-canary", status: "Failed", restarts: 12, cpu: "0m", memory: "0Mi", node: "infra-0.cluster.internal", age: "35m" },
+      { name: "tekton-pipelines-controller-6d78-b2k8", namespace: "openshift-pipelines", status: "Failed", restarts: 8, cpu: "0m", memory: "0Mi", node: "worker-1.cluster.internal", age: "1h" },
+      { name: "storage-provisioner-csi-driver-9m4x", namespace: "openshift-cluster-storage-operator", status: "Unknown", restarts: 4, cpu: "15m", memory: "64Mi", node: "worker-3.cluster.internal", age: "5h" },
+      { name: "ovs-node-daemon-w7z2x", namespace: "openshift-ovn-kubernetes", status: "Unknown", restarts: 3, cpu: "10m", memory: "52Mi", node: "worker-3.cluster.internal", age: "6h" }
+    ];
+
+    // Status label mapping:
+    // Running -> green, Pending -> blue, Succeeded -> gray, Failed -> red, Unknown -> orange
+    var STATUS_MAP = {
+      Running: { color: "green", icon: "●" },
+      Pending: { color: "blue", icon: "○" },
+      Succeeded: { color: "grey", icon: "✓" },
+      Failed: { color: "red", icon: "✖" },
+      Unknown: { color: "orange", icon: "!" }
+    };
+
+    var currentPage = 1;
+    var pageSize = 10;
+    var sortColumn = "name";
+    var sortDirection = "asc"; // "asc" or "desc"
+    var activeFilter = "";
+
+    function getActiveState() {
+      if (window.UxdScenario && typeof window.UxdScenario.get === "function") {
+        return window.UxdScenario.get();
+      }
+      var params = new URLSearchParams(window.location.search || "");
+      return params.get("state") || "default";
+    }
+
+    function setScenario(id) {
+      if (window.UxdScenario && typeof window.UxdScenario.set === "function") {
+        window.UxdScenario.set(id);
+      } else {
+        var url = new URL(window.location.href);
+        if (id === "default") url.searchParams.delete("state");
+        else url.searchParams.set("state", id);
+        window.location.assign(url.toString());
+      }
+    }
+
+    function renderLabel(status) {
+      var meta = STATUS_MAP[status] || { color: "grey", icon: "●" };
+      return '<span class="pf-v6-c-label pf-m-' + meta.color + '" data-ouia-component-id="status-' + status.toLowerCase() + '">' +
+        '<span class="pf-v6-c-label__content">' +
+          '<span class="pf-v6-c-label__text">' + status + '</span>' +
+        '</span>' +
+      '</span>';
+    }
+
+    function handleSort(col) {
+      if (sortColumn === col) {
+        sortDirection = sortDirection === "asc" ? "desc" : "asc";
+      } else {
+        sortColumn = col;
+        sortDirection = "asc";
+      }
+      currentPage = 1;
+      renderTable();
+    }
+
+    function changePage(delta) {
+      var total = getFilteredData().length;
+      var totalPages = Math.ceil(total / pageSize) || 1;
+      var nextPage = currentPage + delta;
+      if (nextPage >= 1 && nextPage <= totalPages) {
+        currentPage = nextPage;
+        renderTable();
+      }
+    }
+
+    function getFilteredData() {
+      if (!activeFilter) return POD_DATA.slice();
+      var q = activeFilter.toLowerCase();
+      return POD_DATA.filter(function (pod) {
+        return pod.name.toLowerCase().indexOf(q) !== -1 || pod.namespace.toLowerCase().indexOf(q) !== -1;
+      });
+    }
+
+    function renderTable() {
+      var data = getFilteredData();
+      
+      // Sort
+      data.sort(function (a, b) {
+        var valA = a[sortColumn] || "";
+        var valB = b[sortColumn] || "";
+        if (typeof valA === "string") valA = valA.toLowerCase();
+        if (typeof valB === "string") valB = valB.toLowerCase();
+        if (valA < valB) return sortDirection === "asc" ? -1 : 1;
+        if (valA > valB) return sortDirection === "asc" ? 1 : -1;
+        return 0;
+      });
+
+      // Update sort indicators
+      var thName = document.getElementById("th-name");
+      var thStatus = document.getElementById("th-status");
+      var iconName = document.getElementById("sort-icon-name");
+      var iconStatus = document.getElementById("sort-icon-status");
+
+      if (sortColumn === "name") {
+        thName.setAttribute("aria-sort", sortDirection === "asc" ? "ascending" : "descending");
+        thStatus.setAttribute("aria-sort", "none");
+        iconName.textContent = sortDirection === "asc" ? "▲" : "▼";
+        iconStatus.textContent = "↕";
+      } else if (sortColumn === "status") {
+        thStatus.setAttribute("aria-sort", sortDirection === "asc" ? "ascending" : "descending");
+        thName.setAttribute("aria-sort", "none");
+        iconStatus.textContent = sortDirection === "asc" ? "▲" : "▼";
+        iconName.textContent = "↕";
+      }
+
+      // Paginate
+      var total = data.length;
+      var totalPages = Math.ceil(total / pageSize) || 1;
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      var startIdx = (currentPage - 1) * pageSize;
+      var endIdx = Math.min(startIdx + pageSize, total);
+      var pageData = data.slice(startIdx, endIdx);
+
+      // Render rows
+      var tbody = document.getElementById("pods-table-body");
+      if (pageData.length === 0) {
+        tbody.innerHTML = '<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" colspan="8" style="text-align: center; color: #6a6e73; padding: 2rem;">No matching pods</td></tr>';
+      } else {
+        var html = "";
+        for (var i = 0; i < pageData.length; i++) {
+          var pod = pageData[i];
+          html += '<tr class="pf-v6-c-table__tr" role="row">' +
+            '<td class="pf-v6-c-table__td" data-label="Name" style="font-weight: 500; font-family: monospace; color: #0066cc;">' + pod.name + '</td>' +
+            '<td class="pf-v6-c-table__td" data-label="Namespace">' + pod.namespace + '</td>' +
+            '<td class="pf-v6-c-table__td" data-label="Status">' + renderLabel(pod.status) + '</td>' +
+            '<td class="pf-v6-c-table__td" data-label="Restarts">' + pod.restarts + '</td>' +
+            '<td class="pf-v6-c-table__td" data-label="CPU">' + pod.cpu + '</td>' +
+            '<td class="pf-v6-c-table__td" data-label="Memory">' + pod.memory + '</td>' +
+            '<td class="pf-v6-c-table__td" data-label="Node">' + pod.node + '</td>' +
+            '<td class="pf-v6-c-table__td" data-label="Age">' + pod.age + '</td>' +
+          '</tr>';
+        }
+        tbody.innerHTML = html;
+      }
+
+      // Update pagination controls
+      document.getElementById("pagination-total-text").innerHTML = total > 0 ? "<b>" + (startIdx + 1) + " - " + endIdx + "</b> of <b>" + total + "</b>" : "<b>0</b> of <b>0</b>";
+      document.getElementById("pagination-page-indicator").textContent = "Page " + currentPage + " of " + totalPages;
+      document.getElementById("pagination-prev").disabled = currentPage <= 1;
+      document.getElementById("pagination-next").disabled = currentPage >= totalPages;
+      document.getElementById("pod-total-badge").textContent = total + " pods";
+    }
+
+    function initFilter() {
+      var input = document.getElementById("filter-input");
+      if (input) {
+        input.addEventListener("input", function (e) {
+          activeFilter = e.target.value.trim();
+          currentPage = 1;
+          renderTable();
+        });
+      }
+    }
+
+    function applyState() {
+      var state = getActiveState();
+      var viewDefault = document.getElementById("view-default");
+      var viewEmpty = document.getElementById("view-empty");
+      var viewLoading = document.getElementById("view-loading");
+      var viewError = document.getElementById("view-error");
+      var toolbar = document.getElementById("pods-toolbar");
+
+      viewDefault.style.display = "none";
+      viewEmpty.style.display = "none";
+      viewLoading.style.display = "none";
+      viewError.style.display = "none";
+      toolbar.style.display = "flex";
+
+      if (state === "empty") {
+        viewEmpty.style.display = "block";
+        toolbar.style.display = "none";
+      } else if (state === "loading") {
+        viewLoading.style.display = "block";
+      } else if (state === "error") {
+        viewError.style.display = "block";
+        toolbar.style.display = "none";
+      } else {
+        // default state
+        viewDefault.style.display = "block";
+        renderTable();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      initFilter();
+      applyState();
+    });
+  </script>
+<script data-uxd-prototype-bar="config">window.__UXD_PROTOTYPE__={"id":"105","title":"Pod Management page for OpenShift","jiraBaseUrl":"https://issues.example.com/browse/","sources":[{"kind":"rfe","key":"105","label":"GitHub Issue #105","url":"https://github.com/rh-uxd/ai-helpers/issues/105"}],"views":{"prototype":null,"eval":"/prototype-evaluations/105/"},"scenarios":[{"route":"/","id":"default","name":"Populated pod list","default":true},{"route":"/","id":"empty","name":"Empty state"},{"route":"/","id":"loading","name":"Loading state"},{"route":"/","id":"error","name":"Error state"},{"route":"/deployments","id":"default","name":"Deployments placeholder","default":true},{"route":"/services","id":"default","name":"Services placeholder","default":true},{"route":"/routes","id":"default","name":"Routes placeholder","default":true},{"route":"/configmaps","id":"default","name":"ConfigMaps placeholder","default":true}]};</script>
+<link rel="stylesheet" href="uxd-prototype-bar/prototype-bar.css" data-uxd-prototype-bar="install" />
+<script src="uxd-prototype-bar/serialize-page.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/export-pf-spec.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/uxd-scenario-runtime.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/prototype-bar-standalone.js" data-uxd-prototype-bar="install"></script>
+</body>
+</html>

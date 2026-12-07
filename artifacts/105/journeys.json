@@ -1,0 +1,87 @@
+{
+  "prototype_id": "105",
+  "extracted_at": "2026-12-07T15:45:00Z",
+  "journeys": [
+    {
+      "id": "journey-1",
+      "title": "View and sort cluster pods",
+      "persona": "platform-engineer",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-3", "AC-5", "AC-10", "AC-11"],
+      "steps": [
+        {
+          "id": "pods-table",
+          "name": "Pod Management table view",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "sort-by-status",
+          "name": "Sort table by status column",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"th-status\"]" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-2",
+      "title": "Paginate pod inventory",
+      "persona": "platform-engineer",
+      "source": "jira",
+      "ac_ids": ["AC-4", "AC-11"],
+      "steps": [
+        {
+          "id": "page-first",
+          "name": "First page of pod inventory",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "page-next",
+          "name": "Next page of pod inventory",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"pagination-next\"]" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-3",
+      "title": "Navigate console resource pages",
+      "persona": "platform-engineer",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-2"],
+      "steps": [
+        {
+          "id": "nav-home-pods",
+          "name": "Pods console home view",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "nav-to-deployments",
+          "name": "Deployments placeholder page",
+          "route": "/deployments",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"nav-deployments\"]" }
+          ]
+        },
+        {
+          "id": "nav-to-services",
+          "name": "Services placeholder page",
+          "route": "/services",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"nav-services\"]" }
+          ]
+        }
+      ]
+    }
+  ]
+}
