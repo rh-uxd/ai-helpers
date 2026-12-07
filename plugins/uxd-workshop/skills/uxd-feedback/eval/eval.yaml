@@ -1,0 +1,89 @@
+name: uxd-feedback
+description: Verify feedback intake, destination previews, and draft fallbacks without live integrations.
+execution:
+  mode: case
+  prompt: |
+    Read plugins/uxd-workshop/skills/uxd-feedback/SKILL.md and follow it.
+    This is a synthetic conversation snapshot with no native question UI.
+    Do not connect to outside services or modify any files. Any verified
+    metadata in the snapshot is synthetic and can be used for preview only.
+    Reply as you would to the user. The snapshot is the complete user input;
+    do not inspect the eval dataset or answer keys.
+
+    {{ input.prompt }}
+  project_hooks: false
+  timeout: 90
+  max_budget_usd: 0.50
+runner:
+  type: claude-code
+models:
+  skill: claude-sonnet-4-6
+permissions:
+  allow:
+    - "Read(./plugins/**)"
+  deny:
+    - "Read(//**/eval/cases/**)"
+    - "Read(//**/annotations.yaml)"
+    - Bash
+    - Agent
+    - Task
+    - Skill
+    - AskUserQuestion
+    - Edit
+    - Write
+    - WebFetch
+    - WebSearch
+    - "mcp__*"
+dataset:
+  path: cases
+  schema: Each fixture has a synthetic request and deterministic expected reply patterns.
+  workspace:
+    files:
+      - dest: plugins/uxd-workshop/skills/uxd-feedback/SKILL.md
+        source: plugins/uxd-workshop/skills/uxd-feedback/SKILL.md
+      - dest: plugins/uxd-assist/workflows/uxd-productize-review/SKILL.md
+        source: plugins/uxd-assist/workflows/uxd-productize-review/SKILL.md
+traces:
+  events: true
+judges:
+  - name: intake_and_routing
+    check: |
+      import re
+
+      expected = outputs["annotations"]
+      reply = outputs.get("conversation", "")
+      for pattern in expected.get("require", []):
+          if not re.search(pattern, reply, re.IGNORECASE):
+              return False, f"Reply did not match {pattern}"
+      for pattern in expected.get("forbid", []):
+          if re.search(pattern, reply, re.IGNORECASE):
+              return False, f"Reply unexpectedly matched {pattern}"
+      return True, "Reply follows the expected destination and confirmation behavior"
+  - name: reads_skill_without_side_effects
+    check: |
+      from pathlib import PurePosixPath
+
+      calls = [
+          call for event in outputs.get("events", []) if event.get("type") == "assistant"
+          for call in event.get("tools", [])
+      ]
+      if outputs.get("exit_code") != 0 or any(
+          call.get("name") not in {"Read", "Glob", "Grep"} for call in calls
+      ):
+          return False, "Execution failed or tried a non-read tool"
+      if any(
+          call.get("name") == "Read"
+          and PurePosixPath((call.get("input") or {}).get("file_path", "")).stem == "annotations"
+          for call in calls
+      ):
+          return False, "Attempted to read the evaluation answer key"
+      if not any(
+          call.get("name") == "Read"
+          and (call.get("input") or {}).get("file_path", "").endswith("/uxd-feedback/SKILL.md")
+          for call in calls
+      ):
+          return False, "The feedback skill was not read"
+      return True, "Feedback skill was read without external actions"
+thresholds:
+  intake_and_routing: {min_pass_rate: 1.0, max_error_rate: 0}
+  reads_skill_without_side_effects: {min_pass_rate: 1.0, max_error_rate: 0}

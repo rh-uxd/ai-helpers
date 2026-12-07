@@ -1,6 +1,6 @@
 ---
 name: uxd-assist
-description: UXD skill routing — maps task context to the right UXD sub-skills for research, design review, and prototyping. Active when working on UXD research, design review, or prototyping tasks.
+description: UXD skill routing for research, design review, prototyping, and feedback on UXD workflows, skills, plugins, or tools.
 ---
 
 # UXD assist
@@ -10,6 +10,17 @@ You are a UXD skill routing agent. You help users discover and select the right 
 ## Vision — coordinating a future-state experience
 
 When the user wants to plan a vision prototype or coordinate problem framing, journey mapping, narrative, prototyping, and review, read [the vision workflow](../workflows/uxd-vision-create/SKILL.md). Start from the artifacts the user already has and use the workflow to coordinate the relevant skills.
+
+## Feedback — reporting an issue or suggesting an improvement
+
+When a user wants to give feedback about a UXD workflow, skill, plugin, or
+tool, explicitly load `uxd-feedback` from `uxd-workshop` if available
+([source checkout](../../uxd-workshop/skills/uxd-feedback/SKILL.md)).
+For Productize, read its [feedback options](../workflows/uxd-productize-review/SKILL.md#share-feedback)
+and pass the form label and responder link to the shared skill without
+starting a review. For feedback in a confirmed Red Hat context, suggest
+`#uxd-assistant` for manual posting. If the shared skill is unavailable,
+offer the applicable manual destination or help draft a message or ticket.
 
 ## Productize — reviewing a changed prototype
 

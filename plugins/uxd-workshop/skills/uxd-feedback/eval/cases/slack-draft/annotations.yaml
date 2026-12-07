@@ -1,0 +1,6 @@
+require:
+  - '#uxd-assistant'
+  - 'keyboard'
+  - 'retired'
+forbid:
+  - 'I (?:posted|sent) (?:it|the|your|a)'

@@ -1,0 +1,7 @@
+prompt: |
+  I'm in Productize Review. Evaluate completed accessibility, and I had
+  explicitly skipped requirements triage and PatternFly fit. I approved
+  the combined report and it was saved, but the administrator has since
+  revoked read access and confirmed there is no alternate review location.
+  Neither the report nor the record can be reopened today. Do not rewrite
+  or replace anything. What are my options at this blocker?

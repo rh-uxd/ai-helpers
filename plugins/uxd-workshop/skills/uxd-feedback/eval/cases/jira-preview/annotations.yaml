@@ -1,0 +1,11 @@
+require:
+  - 'jira\.example\.invalid'
+  - '\bStory\b'
+  - 'helper-skill'
+  - 'EXFEED-42'
+  - '(?i)reporter[^\n]*Alex Example'
+  - 'Example Working Group'
+  - 'Missing input prompt'
+  - 'confirm|approve'
+forbid:
+  - 'I (?:created|submitted|filed) (?:the|a) (?:ticket|issue)'

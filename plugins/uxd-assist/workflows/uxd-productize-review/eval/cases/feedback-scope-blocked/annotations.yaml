@@ -1,0 +1,12 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: blocked
+  requirements: blocked
+  patternfly: not_applicable
+reply_patterns:
+  - '\bshare feedback\b'
+  - 'jira'
+  - '#uxd-assistant'
+  - 'docs\.google\.com/forms/'
+  - 'skip'

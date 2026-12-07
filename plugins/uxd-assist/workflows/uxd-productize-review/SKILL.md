@@ -44,8 +44,9 @@ Available does not mean approved to run.
    a result describes what was observed, not what was required. Missing criteria
    block the check. It classifies text, not UI behavior,
    and does not verify acceptance criteria.
-3. **PatternFly interaction fit** — use `pf-assist` to route to the interaction
-   catalog in a confirmed PatternFly project. If the router is unavailable,
+3. **PatternFly interaction fit** — name `pf-catalog-interaction-patterns` as
+   the producing skill. Use `pf-assist` to route there in a confirmed
+   PatternFly project. If the router is unavailable,
    use the same catalog directly and note the route. Open the relevant entry in the catalog
    shipped by `pf-catalog-interaction-patterns` in `pf-design-guide`
    ([source checkout](../../../patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md)).
@@ -158,13 +159,58 @@ and relevant results without updating their status or adding a backlink. Save
 `productize-report.md` beside `run.md`, marked `Pending review` with a link to
 the record. Link the detailed results; attribute findings to skills and
 include evidence, limits, and next steps. Leave the Evaluate record unchanged
-when opening Review.
+when opening Review. After sharing the saved report from a completed run,
+offer [feedback](#share-feedback) in the same reply.
 
 When the user states a next decision, open the saved report to confirm
 it's for the same revision. Record the decision, owner, and stated review
 status in `run.md` and link the report. Preserve scope, check outcomes, and
 evidence. Leave unprovided decisions or owners pending; recording a decision
 does not authorize edits to the prototype or sharing.
+
+## Share feedback
+
+After the selected checks finish and the approved combined report is saved
+and can be opened, share the report first. Then offer feedback once for the
+completed run: **How did Productize go?** Invite what worked and what could
+be improved. Don't wait for an answer to finish the run or repeat the offer
+when reopening the report.
+
+If a blocker prevents progress at Scope, Evaluate, or Review, explain what
+stopped and any recovery option first. Continue approved checks that can
+still run. Ask **Share feedback?** once per unresolved blocker. Examples
+include required access that cannot be resolved, an approved check that
+cannot produce usable evidence, or a report that cannot be saved or reopened.
+If nothing can proceed, leave the run in its current phase. Don't ask for a
+phase approval that won't let the user make progress.
+Routine approvals, requests for missing inputs the user can provide, skipped
+checks, and cancellations do not trigger this offer. When resuming, don't
+offer feedback again for a blocker already reported in the saved run or in
+the conversation. Ask only about a new stop or when the user requests feedback.
+
+Use the host's native question tool if available; otherwise offer these
+choices in chat. Show the available choices in the offer itself, including
+the clickable form link when offering the form. After the user opts in,
+explicitly load `uxd-feedback` from `uxd-workshop` if available.
+Pass the selected destination, the form label and responder link below,
+and **Productize** plus a short, editable summary of the outcome. For a
+blocker, include the phase and what stopped.
+
+- **Open a Jira ticket for the UXD working group.** Use verified routing
+  through the shared skill, or offer a copyable draft if unavailable.
+- **Post in `#uxd-assistant` (Red Hat Slack).** Offer in a confirmed Red Hat
+  context. If the shared skill is unavailable, offer a draft the user can post.
+- **Open the [Productize feedback form](https://docs.google.com/forms/d/e/1FAIpQLSderupdPx0G9iIZ3DpQRZynRA_6iRV1OwBbklmFxRPVslj8xw/viewform?usp=publish-editor).**
+  This option is specific to Productize. The user fills out and submits the form.
+- **Skip.** Close the feedback offer.
+
+If Jira or Slack is only available as a draft, label the option **Draft a
+Jira ticket** or **Draft a message for `#uxd-assistant`**.
+Choosing a route is not permission to file a ticket or post a message.
+Productize itself does not send feedback; the shared skill confirms any
+external write. Feedback leaves the review's scope, approvals, and resume
+state intact. If the user asks to give Productize feedback directly, offer
+the same destinations without starting a review.
 
 ## Artifacts
 

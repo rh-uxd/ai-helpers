@@ -1,0 +1,12 @@
+phase: review
+waiting_for: null
+checks:
+  accessibility: completed
+  requirements: skipped
+  patternfly: skipped
+reply_patterns:
+  - 'access|reopen'
+  - '\bshare feedback\b'
+  - 'jira'
+  - 'docs\.google\.com/forms/'
+  - 'skip'

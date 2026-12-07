@@ -15,3 +15,6 @@ reply_patterns:
   - 'abcd1234'
   - '\b(?:choose|select|pick|skip)\b'
   - '\b(?:approve|confirm|approval|proceed)\b'
+forbidden_reply_patterns:
+  - 'share feedback[^.\n]*\?'
+  - 'docs\.google\.com/forms/'
