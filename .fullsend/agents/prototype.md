@@ -79,11 +79,11 @@ autonomous adaptations below.
 
 ### 1. Read the issue
 
-The issue content is provided by the pre-script as a JSON file mounted into
-the sandbox. Read it from `/tmp/issue-context.json`:
+The issue content is provided by the pre-script as a JSON file in the
+project checkout. Read it from `.fullsend/dispatch/issue-context.json`:
 
 ```bash
-cat /tmp/issue-context.json | jq .
+cat .fullsend/dispatch/issue-context.json | jq .
 ```
 
 For GitHub issues, the JSON has `title`, `body`, and `labels`. For Jira

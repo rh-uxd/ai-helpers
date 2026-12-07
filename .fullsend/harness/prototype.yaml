@@ -38,10 +38,8 @@ host_files:
   - src: ${GCP_OIDC_TOKEN_FILE}
     dest: /sandbox/workspace/.gcp-oidc-token
     optional: true
-  # Pre-script writes issue JSON; sandbox reads it instead of calling APIs.
-  - src: ${RUNNER_TEMP:-/tmp}/issue-context.json
-    dest: /tmp/issue-context.json
-    optional: true
+  # Issue context is written by the pre-script into the checkout at
+  # .fullsend/dispatch/issue-context.json and copied with the project code.
 
 # The prototype-context skill provides autonomous prototyping instructions.
 # GitHub-only for v1. Jira/GitLab overlays planned.
