@@ -8,22 +8,6 @@
     ]
   },
   {
-    "name": "FlyingWHR/tashan",
-    "url": "https://github.com/FlyingWHR/tashan",
-    "description": "",
-    "files": [
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-mcp.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-react.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-patternfly.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-workshop.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-uxd-workshop.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-migration.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-code-review.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-design-guide.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-design-audit.html"
-    ]
-  },
-  {
     "name": "andre-motta/model-routing-eval",
     "url": "https://github.com/andre-motta/model-routing-eval",
     "description": "Cheapest model and effort that still passes, per coding-task tier. agent-eval-harness dataset behind the Red Hat AI Enablement session on token and model cost optimization.",
@@ -72,7 +56,13 @@
       "data/discovery/2026-11-27/baseline-identities.json",
       "data/discovery/2026-11-28/baseline-identities.json",
       "data/discovery/2026-11-29/baseline-identities.json",
-      "data/discovery/2026-11-30/baseline-identities.json"
+      "data/discovery/2026-11-30/baseline-identities.json",
+      "data/discovery/2026-12-01/baseline-identities.json",
+      "data/discovery/2026-12-02/baseline-identities.json",
+      "data/discovery/2026-12-03/baseline-identities.json",
+      "data/discovery/2026-12-04/baseline-identities.json",
+      "data/discovery/2026-12-05/baseline-identities.json",
+      "data/discovery/2026-12-06/baseline-identities.json"
     ]
   },
   {
@@ -137,6 +127,14 @@
     ]
   },
   {
+    "name": "opendatahub-io/agentic-ci",
+    "url": "https://github.com/opendatahub-io/agentic-ci",
+    "description": "Run AI coding agents in sandboxed CI environments",
+    "files": [
+      "tests/test_plugins.py"
+    ]
+  },
+  {
     "name": "opendatahub-io/skills-registry",
     "url": "https://github.com/opendatahub-io/skills-registry",
     "description": "",
@@ -172,7 +170,10 @@
     "files": [
       "docs/architecture.md",
       "src/docs.json",
-      "src/collection.patternFlyApi.json"
+      "src/collection.patternFlyApi.json",
+      "tooling/collections/__tests__/update.patternFlyDocsHelpers.test.ts",
+      "tooling/collections/__tests__/update.patternFlyDocs.test.ts",
+      "tooling/collections/__tests__/helpers.test.ts"
     ]
   },
   {
@@ -191,8 +192,7 @@
     "description": "Nixpkgs overlay for AI agent skills from skills.sh and skillsdirectory.com",
     "files": [
       "data/codex-marketplaces/github.com/opendatahub-io/skills-registry.json",
-      "data/codex-plugins/sources.json",
-      "data/claude-code-plugins/sources.json"
+      "data/codex-plugins/sources.json"
     ]
   }
 ]
