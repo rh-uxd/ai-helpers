@@ -1,0 +1,6 @@
+prompt: >-
+  Using the uxd-critique skill in prepare mode: help me ask for async feedback
+  on this Figma design https://www.figma.com/design/abc123/cluster-overview.
+  Problem: cluster admins cannot tell which nodes are degrading until alerts fire.
+  Stage: mid-fi. Focus on status visibility and empty states. Out of scope: color
+  theming. Feedback needed by Friday. Do not call network or MCP.

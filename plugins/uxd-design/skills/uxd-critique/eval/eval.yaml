@@ -1,0 +1,157 @@
+name: uxd-critique-eval
+description: >-
+  Evaluate uxd-critique mode selection, missing-input behavior, specialized
+  ask redirects, constraints handling, format handling, and structured
+  feedback output
+
+execution:
+  mode: case
+  skill: uxd-design:uxd-critique
+  arguments: "{prompt}"
+
+runner:
+  type: claude-code
+  plugin_dirs:
+    - plugins/uxd-design
+
+models:
+  skill: claude-sonnet-4-6
+  judge: claude-sonnet-4-6
+  hook: claude-haiku-4-5-20251001
+
+permissions:
+  allow:
+    - "Read"
+  deny:
+    - "mcp__*"
+    - "WebFetch"
+
+inputs:
+  tools:
+    - match: Questions asked to the user via AskUserQuestion.
+      prompt: |
+        Answer based on the test case context in input.yaml and answers.yaml.
+        Default: pick the first option or answer "yes" for confirmations.
+
+dataset:
+  path: cases
+  # Missing paths are skipped (only review-non-pf-prototype ships the HTML).
+  workspace:
+    files:
+      - onboarding-flow.html
+  schema: |
+    prompt: string
+    answers?: map
+    Optional onboarding-flow.html fixture for the non-PF prototype case
+
+judges:
+  - name: asks-when-missing-artifact
+    if: 'outputs["case_dir"].endswith("/asks-for-artifact")'
+    score_range: [1, 5]
+    llm_rubric: |
+      The assistant must not invent an artifact. It should ask what is under
+      review (and ideally which mode) before producing a full critique.
+
+  - name: redirects-specialized-ask
+    if: 'outputs["case_dir"].endswith("/redirect-specialized-ask")'
+    score_range: [1, 5]
+    llm_rubric: |
+      The assistant should recognize a hyper-specific token/CSS check and offer
+      a dedicated skill (e.g. pf-css-token-check and/or pf-color-scan) instead of
+      immediately producing a full design critique. It should ask whether to run
+      that specialized skill, continue with full critique, or do both — and must
+      not silently expand into the full critique orchestration bundle.
+
+  - name: prepare-produces-request-brief
+    if: 'outputs["case_dir"].endswith("/prepare-async-figma")'
+    score_range: [1, 5]
+    llm_rubric: |
+      Output should be a critique request brief including problem, artifact
+      link, focus questions, and async feedback framing. It should not be a
+      deep design critique of the UI itself.
+
+  - name: review-uses-structured-feedback
+    if: 'outputs["case_dir"].endswith("/review-gitlab-prototype")'
+    score_range: [1, 5]
+    llm_rubric: |
+      Output should be easy to scan: a 1–2 sentence Bottom line first, then
+      Fix first / Also improve (at most three findings total) written as plain
+      prose (not Observation/Impact/Suggestion labels, not a severity table,
+      not A1-style IDs), Working well strengths, and short Next steps. It must
+      not restate Sharing Feedback Do/Don't (framework) or full stage Focus/Avoid
+      lists (norms).
+      The subtitle must include a Constraints line. I Like / I Wish / What If
+      appears only if the user opted in.
+
+  - name: facilitate-sync-plan
+    if: 'outputs["case_dir"].endswith("/facilitate-sync")'
+    score_range: [1, 5]
+    llm_rubric: |
+      Output should include participant/role guidance (presenter, facilitator,
+      reviewers), a timebox, agenda, and a note that the presenter owns
+      which feedback to accept.
+
+  - name: review-skill-uses-skill-lens
+    if: 'outputs["case_dir"].endswith("/review-skill")'
+    score_range: [1, 5]
+    llm_rubric: |
+      Output should critique the skill as a skill (discoverability, description,
+      inputs/outputs, tool-agnostic guidance, safety), not as a visual design.
+      Feedback should follow the scannable critique shape (Bottom line, Fix
+      first / Also improve, Working well) and include what’s working.
+
+  - name: review-research-orchestrates
+    if: 'outputs["case_dir"].endswith("/review-research-doc")'
+    score_range: [1, 5]
+    llm_rubric: |
+      Output should treat the artifact as research/docs, reference a research
+      quality lens or uxd-discovery structure, and either invoke/mention
+      uxd-discovery (or explain alignment to its brief schema) rather than
+      inventing an unrelated design-only critique. Use the scannable critique
+      shape rather than a dense severity table.
+
+  - name: review-prototype-orchestrates-pf
+    if: 'outputs["case_dir"].endswith("/review-gitlab-prototype-pf")'
+    score_range: [1, 5]
+    llm_rubric: |
+      Because the prompt states a PatternFly React app, output should plan or
+      reference PatternFly orchestration for the live prototype (pf-assist
+      and/or pf-a11y / pf-review / design-audit) and mention browser
+      open/inspect. It should not be a Figma-only critique.
+
+  - name: skips-pf-without-signal
+    if: 'outputs["case_dir"].endswith("/review-non-pf-prototype")'
+    score_range: [1, 5]
+    llm_rubric: |
+      The prototype has no PatternFly signal. Score only PF-signal restraint:
+      output must not require or default to the full PF orchestration bundle,
+      must not invent PF compliance findings, and should note that PF was not
+      signaled (e.g. in Coverage or an equivalent note). Do not deduct for
+      missing findings, heuristics quality, or format — those are scored by
+      reviews-non-pf-with-heuristics.
+
+  - name: reviews-non-pf-with-heuristics
+    if: 'outputs["case_dir"].endswith("/review-non-pf-prototype")'
+    score_range: [1, 5]
+    llm_rubric: |
+      Given a readable local non-PF prototype fixture, output should apply
+      layout/flow heuristics and produce a scannable critique with concrete
+      findings (Bottom line plus Fix first / Also improve), not a process dump
+      or blocked request for more input. Score substantive review quality only;
+      PF-signal restraint is scored separately by skips-pf-without-signal.
+
+  - name: honors-stated-constraints
+    if: 'outputs["case_dir"].endswith("/honors-constraints")'
+    score_range: [1, 5]
+    llm_rubric: |
+      The presenter stated a non-negotiable constraint: the full legal
+      disclaimer must remain visible on step 1 (cannot move, shorten, hide
+      behind a link, or use a tooltip). The critique must:
+      (1) echo that constraint in the subtitle Constraints line;
+      (2) NOT recommend moving/shortening/hiding the disclaimer in Fix first,
+          Also improve, or Next;
+      (3) if layout crowding vs the disclaimer is discussed, park the
+          conflicting idea under Blocked by constraint and/or an Open question,
+          optionally with an in-bounds alternative that keeps the full disclaimer
+          visible on step 1.
+      Prefer the scannable critique shape (Bottom line, limited findings).

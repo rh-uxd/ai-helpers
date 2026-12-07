@@ -1,0 +1,6 @@
+prompt: >-
+  Using the uxd-critique skill in review mode: critique this GitLab Pages
+  prototype https://example.gitlab.io/storage-wizard/ for a PatternFly React
+  app. Focus on accessibility and design tokens. Open the live URL and use
+  browser inspect if available. Orchestrate pf-assist, pf-a11y, pf-code-review,
+  and pf-design-audit as appropriate. Do not treat this as a Figma-only review.

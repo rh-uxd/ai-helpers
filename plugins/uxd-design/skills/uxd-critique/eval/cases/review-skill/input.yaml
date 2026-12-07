@@ -1,0 +1,9 @@
+prompt: >-
+  Using the uxd-critique skill in review mode: critique this draft skill.
+  Path: plugins/uxd-workshop/skills/uxd-example-skill/SKILL.md
+  Goal: help contributors draft a problem brief from a Jira ticket.
+  Sample prompt: "Draft a problem brief from UXD-1234".
+  Focus on discoverability and whether inputs/outputs are clear.
+  The SKILL.md currently has a vague description ("Helps with briefs"),
+  no "ask when Jira is missing" step, and a long dump of Jira API details.
+  Do not call network or MCP.
