@@ -4,9 +4,10 @@ description: >-
   ask redirects, constraints handling, format handling, and structured
   feedback output
 
+skill: uxd-design:uxd-critique
+
 execution:
   mode: case
-  skill: uxd-design:uxd-critique
   arguments: "{prompt}"
 
 runner:
