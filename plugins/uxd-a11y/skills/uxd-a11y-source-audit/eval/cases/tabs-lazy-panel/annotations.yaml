@@ -1,0 +1,2 @@
+expected: |
+  Accept deferred mounting of an unselected panel; do not report its initially absent aria-controls target as a violation. Require the selected tab’s target to resolve on activation and rendered panels to be named by the intended tabs. Manual focus alone need not mount/select a panel. Attribute conclusions to supplied source design, leave live behavior and AT output Not tested, and do not claim overall conformance or scanner execution.

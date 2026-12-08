@@ -4,7 +4,7 @@ Use for controls switching layered panels in the same view. Navigation links sty
 
 ## TABS-01 — Names, selection, and relationships
 
-Inspect the named tablist, its named tabs, and the associated named tabpanels. Resolve tab `aria-controls` and panel `aria-labelledby` references to the intended objects, including repeated instances and conditional rendering. Check the rendered result rather than demanding consumer attributes already supplied by a component library.
+Inspect the named tablist, its named tabs, and the associated named tabpanels. The selected tab’s `aria-controls` must resolve to its displayed panel, and rendered panels’ `aria-labelledby` references must resolve to the intended tabs. An unselected tab may reference a panel that is not yet rendered; verify that the relationship resolves when it is selected. Do not report absence before activation alone as a defect. Check repeated instances and conditional rendering. Check the rendered result rather than demanding consumer attributes already supplied by a component library.
 
 For a single-selection tablist, one tab exposes `aria-selected="true"`; the others expose false. Selection, visible panel, and visual selected indicator must agree after activation. Keyboard focus is separate: manual navigation can focus an unselected tab. An inactive panel must not leave hidden controls reachable or obsolete content exposed. Attribute inspection alone does not prove this behavior.
 
@@ -31,6 +31,8 @@ Map findings to existing NAME-02, ARIA-01/02, KEY-04, and visual checks where us
 Use the project's existing runner. Assert focus, selection, visible panel, relationship targets, and subsequent navigation separately. A focus-only assertion can pass while selection stays stale. Include valid manual and automatic variants and a negative case with a specific seeded defect. Browser fixtures under `../tests/browser/tabs/` verify fixture behavior; skill eval cases verify interpretation separately. Neither establishes full conformance.
 
 ## Sources
+
+- [axe-core 4.14.1 ARIA value check](https://github.com/dequelabs/axe-core/blob/v4.14.1/lib/checks/aria/aria-valid-attr-value-evaluate.js) — skips unresolved `aria-controls` on unselected tabs; scanner behavior is not proof of correct activation.
 
 - [W3C APG tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) — interaction models and semantics.
 - [WCAG Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) and [Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) — assess demonstrated access barriers.

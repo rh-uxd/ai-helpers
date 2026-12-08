@@ -87,12 +87,59 @@ test('negative: visible panel changes but exposed selection stays stale', async 
   await evidence(page, testInfo, 'negative-stale-selection');
 });
 
-test('negative: working activation does not prove a valid panel reference', async ({ page }, testInfo) => {
+test('negative: the initially selected tab has a broken panel reference', async ({ page }, testInfo) => {
   await enter(page, '?variant=broken-reference');
-  await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('Space');
-  await selected(page, 'Details', 'details');
-  await expect(page.locator('#details-tab')).toHaveAttribute('aria-controls', 'missing-panel');
+  await selected(page, 'Summary', 'summary');
+  await expect(page.locator('#summary-tab')).toHaveAttribute('aria-controls', 'missing-panel');
   await expect(page.locator('#missing-panel')).toHaveCount(0);
   await evidence(page, testInfo, 'negative-broken-reference');
+});
+
+test('lazy panel references resolve on activation, not on manual focus', async ({ page }, testInfo) => {
+  await enter(page, '?variant=lazy-panel');
+  await expect(page.locator('#details')).toHaveCount(0);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#details-tab')).toBeFocused();
+  await selected(page, 'Summary', 'summary');
+  await expect(page.locator('#details')).toHaveCount(0);
+  await page.keyboard.press('Enter');
+  await selected(page, 'Details', 'details');
+  await expect(page.locator('#details-tab')).toHaveAttribute('aria-controls', 'details');
+  await expect(page.locator('#details')).toHaveAttribute('aria-labelledby', 'details-tab');
+  await expect(page.locator('#summary')).toHaveCount(0);
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#download')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#after')).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('Space');
+  await selected(page, 'Summary', 'summary');
+  await expect(page.locator('#details')).toHaveCount(0);
+  await evidence(page, testInfo, 'lazy-panel');
+});
+
+test('overflow keeps focused tabs and their outlines within the scrollport', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await enter(page, '?variant=overflow');
+  const list = page.getByRole('tablist');
+  expect(await list.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+  for (const [key, id] of [['ArrowRight', 'details-tab'], ['ArrowRight', 'history-tab'], ['ArrowRight', 'summary-tab'], ['ArrowLeft', 'history-tab']]) {
+    await page.keyboard.press(key);
+    await expect(page.locator(`#${id}`)).toBeFocused();
+    // Locator visibility alone does not detect clipping by an overflow ancestor.
+    await expect.poll(() => list.evaluate(el => {
+      const tab = document.activeElement;
+      const rect = tab.getBoundingClientRect();
+      const port = el.getBoundingClientRect();
+      const style = getComputedStyle(tab);
+      const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+      return rect.left - ring >= port.left && rect.right + ring <= port.right &&
+        rect.top - ring >= port.top && rect.bottom + ring <= port.top + el.clientHeight;
+    })).toBe(true);
+  }
+  expect(await list.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
+  await selected(page, 'Summary', 'summary');
+  await evidence(page, testInfo, 'overflow-focused-unselected-tab');
 });

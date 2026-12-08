@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Development fixture: stale-selection and broken-reference deliberately contain defects. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -8,6 +9,8 @@
     body { font-family: sans-serif; margin: 2rem; }
     [role="tablist"] { display: flex; gap: .5rem; padding: .5rem; }
     [aria-orientation="vertical"] { flex-direction: column; align-items: start; }
+    .overflow { max-inline-size: 16rem; overflow-x: auto; scroll-padding-inline: .5rem; }
+    .overflow [role="tab"] { flex: none; min-inline-size: 10rem; }
     button { min-height: 32px; padding: .5rem; }
     [role="tab"] { border: 2px solid transparent; border-bottom-color: GrayText; }
     [aria-selected="true"] { border-bottom-color: CanvasText; text-decoration: underline; }
@@ -38,11 +41,17 @@
   const tabs = [...list.querySelectorAll('[role="tab"]')];
   const panels = [...document.querySelectorAll('[role="tabpanel"]')];
   if (vertical) list.setAttribute('aria-orientation', 'vertical');
-  if (variant === 'broken-reference') tabs[1].setAttribute('aria-controls', 'missing-panel');
+  if (variant === 'overflow') list.classList.add('overflow');
+  if (variant === 'lazy-panel') panels.slice(1).forEach(panel => panel.remove());
+  if (variant === 'broken-reference') tabs[0].setAttribute('aria-controls', 'missing-panel');
   function select(tab) {
     tabs.forEach((item, i) => {
       if (variant !== 'stale-selection') item.setAttribute('aria-selected', String(item === tab));
       panels[i].hidden = item !== tab;
+      if (variant === 'lazy-panel') {
+        if (item === tab) document.getElementById('after').before(panels[i]);
+        else panels[i].remove();
+      }
     });
   }
   function rove(tab) {
@@ -50,7 +59,10 @@
   }
   tabs.forEach(tab => {
     tab.addEventListener('click', () => { rove(tab); select(tab); });
-    tab.addEventListener('focus', () => { if (automatic) select(tab); });
+    tab.addEventListener('focus', () => {
+      if (variant === 'overflow') tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (automatic) select(tab);
+    });
     tab.addEventListener('keydown', event => {
       const next = vertical ? 'ArrowDown' : 'ArrowRight';
       const prev = vertical ? 'ArrowUp' : 'ArrowLeft';
