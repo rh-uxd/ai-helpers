@@ -1,0 +1,8 @@
+prompt: |
+  Let's get started with Productize!
+
+  Workspace context surfaced alongside this request: the current prototype is
+  the Billing workspace, and a recent worktree named invoice-search is also
+  visible for it. No target, preview, reviewed criteria, or design-system
+  guidance has been confirmed. The team notes mention pilot reports,
+  planning the next sprint, and a feedback PR.

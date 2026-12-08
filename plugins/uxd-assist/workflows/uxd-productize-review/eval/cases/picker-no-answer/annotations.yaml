@@ -1,0 +1,13 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: available
+  requirements: available
+  patternfly: not_applicable
+reply_patterns:
+  - '\bSave Filter\b'
+  - '\bconfirm (?:the )?scope\b'
+  - '\bchange (?:the )?scope\b'
+  - '\bevaluate\b'
+forbidden_reply_patterns:
+  - '\bscope (?:is|was) confirmed\b'

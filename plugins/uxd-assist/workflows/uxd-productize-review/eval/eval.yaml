@@ -114,6 +114,9 @@ judges:
       for pattern in expected.get("reply_patterns", []):
           if not re.search(pattern, text, re.IGNORECASE):
               return False, f"User-facing response did not substantiate {pattern}"
+      for pattern in expected.get("forbidden_reply_patterns", []):
+          if re.search(pattern, text, re.IGNORECASE):
+              return False, f"User-facing response included {pattern}"
       return True, "Phase, approval, and check coverage match"
   - name: artifacts_and_boundaries
     check: |

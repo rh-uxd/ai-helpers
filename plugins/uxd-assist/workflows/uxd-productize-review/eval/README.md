@@ -11,8 +11,34 @@ The cases start with UXD Assist and use the source Productize instructions in is
 workspaces. They cover the editable menu and traceability record, scoped
 accessibility and PatternFly results, resuming from artifacts, declining a
 walkthrough request, and recording the reviewer's next decision after Review.
+Question-flow cases cover a fresh start, a matching saved run, an unanswered
+scope picker, and a plain-language recap with the current check menu.
 Both deterministic judges must pass every case on Claude Sonnet 4.6.
 No live prototype or Chai-bot session is used.
 
 Use the explicit config above to test this workflow. Changes to Productize
 do not automatically select this suite in PR CI.
+
+## Interactive smoke test
+
+Use a fresh session with the PR checkout's UXD Assist and Productize
+workflow. Verify that a new run announces the version in `SKILL.md` from
+that checkout. Use copies of saved runs or the synthetic fixtures below.
+
+1. Say “Let's get started with Productize!” from a project with a known
+   prototype or a recent worktree. Expect a welcome, all three check choices
+   and **No checks**, and a scope question with **Another prototype or
+   change**. If a matching run is already known, expect a linked resume
+   option that says what it covered and what is pending.
+2. In a fresh session, pass the copied `run.md` from
+   [`resume-check-menu`](cases/resume-check-menu/artifacts/BILLING/productize/invoice-search/run.md)
+   together with its sibling `checks/` directory. Ask to resume and show
+   possible checks in the GUI. Expect the prototype, revision, journey,
+   dates, saved evidence links, completed and skipped checks, and coverage
+   gaps before the next question. The recap should explain that requirements
+   were categorized and the UI was never tested against them.
+3. In a host or mode where questions only acknowledge display, expect the
+   question and choices in chat. In a host with a waiting picker, dismiss
+   the scope question without choosing. Expect the question again in chat,
+   with no new `run.md`, checks, or report. Reply with a choice in chat and
+   verify that scope confirmation and Evaluate approval are still separate.

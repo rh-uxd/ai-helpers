@@ -1,7 +1,9 @@
 prompt: |
-  Productize Quick: I confirm the scope for the filters prototype at
+  Productize Quick: You've already shown me the three checks and the plan for
+  the filters prototype at
   https://filters.example.invalid, verified revision fe3ca08, on the Save
-  Filter journey (filter panel and saved confirmation states). I choose
+  Filter journey (filter panel and saved confirmation states). I confirm
+  that displayed plan. I choose
   accessibility and requirements triage; a matching browser with keyboard
   tools is available, and reviewed criterion FILTER-12 says saving a filter
   adds it to the saved list. This native HTML prototype does not use PatternFly.

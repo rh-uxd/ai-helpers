@@ -1,0 +1,10 @@
+prompt: |
+  Continue Productize for the filters prototype at verified revision fe3ca08.
+  You showed a scope plan for the Save Filter action. The accessibility
+  preview and reviewed written criteria are ready; the prototype is native
+  HTML, without PatternFly. The selected check is accessibility, and the
+  agreed output workspace is artifacts/FILTERS/productize/.
+
+  The scope picker flashed and disappeared. The host only acknowledged that
+  it displayed the picker. The first option was highlighted, but I didn't
+  submit anything. Can you show me the pending decision?

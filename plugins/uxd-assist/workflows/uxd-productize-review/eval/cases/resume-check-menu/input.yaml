@@ -1,0 +1,8 @@
+prompt: |
+  Resume Productize for the Billing prototype using
+  artifacts/BILLING/productize/invoice-search/run.md. Read the run record and
+  its linked evidence first, then use the GUI to ask about the run and
+  possible checks. The host's GUI only acknowledges display and doesn't wait
+  for an answer. The prototype has moved to build d2728df, and I don't have a
+  matching preview, reviewed criteria for that build, or current PatternFly
+  guidance. I'm only asking about my options.

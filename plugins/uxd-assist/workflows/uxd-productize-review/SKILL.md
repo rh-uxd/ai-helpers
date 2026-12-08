@@ -140,8 +140,9 @@ triage; “can I complete it with the keyboard?” → accessibility; “does th
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
 Explain any blocker. A recommendation never selects a check.
 Recap the change, revision, selected checks, and reviewer-accessible output
-location. If unconfirmed, ask “Confirm scope” or “Change scope.” Reuse explicit
-answers about that plan.
+location. Show the plan before accepting confirmation; if it hasn't been
+shown yet, ask “Confirm scope” or “Change scope.” Reuse explicit answers
+about a plan already shown.
 Scope confirmation is not Evaluate approval unless the user explicitly gives both.
 
 On scope confirmation, start `run.md` from the
