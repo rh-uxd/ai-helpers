@@ -133,6 +133,17 @@ awaits Review, offer to review its existing results or plan a new evaluation
 with a newly confirmed scope and Evaluate approval. Mentioning a newer build
 doesn't move the saved run back to Scope or select the new target.
 
+Example recap layout before asking what to do next:
+
+- **Saved review:** Billing prototype, revision `1ce5b5c` — find an invoice
+  by number (4 Dec 2026).
+- **Accessibility, 15:02 UTC:** Escape returned focus to the invoice-number
+  field on desktop; narrow widths weren't tested. Link the observation.
+- **Requirements triage, 15:08 UTC:** The criterion was categorized; nobody
+  tested it in the UI. Link the saved result.
+- **PatternFly interaction fit:** Skipped because it wasn't selected.
+- **Next decision:** Review the saved results or scope a new evaluation?
+
 When the changed journey is known, show a short plan: which checks would
 help, what each would answer, and when the user will review it. Whenever
 showing the menu, include all three checks plus **No checks**, even before
