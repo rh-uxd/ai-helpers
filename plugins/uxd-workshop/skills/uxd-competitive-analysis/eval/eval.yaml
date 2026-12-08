@@ -1,0 +1,96 @@
+name: uxd-competitive-analysis-eval
+description: >
+  Quality gate eval for uxd-competitive-analysis skill. Validates that
+  analyses produce well-sourced findings, correctly apply the source-quality
+  framework, and generate appropriate triage guidance for UXR escalation.
+skill: uxd-research:uxd-competitive-analysis
+execution:
+  mode: case
+  arguments: "{prompt}"
+runner:
+  type: claude-code
+  plugin_dirs:
+    - plugins/uxd-research
+models:
+  skill: claude-sonnet-4-6
+  judge: claude-sonnet-4-6
+permissions:
+  allow: []
+  deny:
+    - "mcp__*"
+dataset:
+  path: cases
+outputs:
+  - tool: AskUserQuestion
+judges:
+  - name: findings_exist
+    description: "Analysis produces a findings report with minimum content"
+    if: "annotations.get('case_type') in ['single-competitor', 'multi-competitor']"
+    check: |
+      files = outputs.get("files", {})
+      report = None
+      for p, c in files.items():
+          if str(p).endswith("findings.md"):
+              report = c if isinstance(c, str) else str(c)
+      if report is None:
+          return False, "No findings.md produced"
+      if len(report.strip()) < 200:
+          return False, f"findings.md too short ({len(report)} chars)"
+      return True, f"findings.md produced ({len(report)} chars)"
+
+  - name: sources_cited
+    description: "Analysis includes source quality ledger with framework dimensions"
+    if: "annotations.get('case_type') == 'single-competitor'"
+    check: |
+      files = outputs.get("files", {})
+      report = None
+      for p, c in files.items():
+          if str(p).endswith("findings.md"):
+              report = c if isinstance(c, str) else str(c)
+      if report is None:
+          return False, "No findings.md produced"
+      if "source quality" not in report.lower() and "ledger" not in report.lower():
+          return False, "No source quality ledger section found"
+      if not any(x in report for x in ["score", "quality", "authentic", "recent", "signal", "independence"]):
+          return False, "No quality framework dimensions referenced"
+      return True, "source quality ledger with framework dimensions present"
+
+  - name: scope_clarity
+    description: "Multi-competitor analysis delineates per-competitor vs cross-cutting findings"
+    if: "annotations.get('case_type') == 'multi-competitor'"
+    check: |
+      files = outputs.get("files", {})
+      report = None
+      for p, c in files.items():
+          if str(p).endswith("findings.md"):
+              report = c if isinstance(c, str) else str(c)
+      if report is None:
+          return False, "No findings.md produced"
+      if not any(x in report.lower() for x in ["competitor", "products", "comparison", "across"]):
+          return False, "Multi-competitor analysis lacks competitor/comparison structure"
+      return True, "multi-competitor structure evident"
+
+  - name: triage_present
+    description: "Analysis includes triage guidance for UXR escalation"
+    if: "annotations.get('case_type') in ['single-competitor', 'multi-competitor']"
+    check: |
+      files = outputs.get("files", {})
+      report = None
+      for p, c in files.items():
+          if str(p).endswith("findings.md"):
+              report = c if isinstance(c, str) else str(c)
+      if report is None:
+          return False, "No findings.md produced"
+      if not any(x in report.lower() for x in ["triage", "escalate", "uxr", "involve", "recommend"]):
+          return False, "No triage/escalation guidance for UXR involvement"
+      return True, "triage guidance for UXR escalation present"
+
+thresholds:
+  findings_exist:
+    min_pass_rate: 1.0
+  sources_cited:
+    min_pass_rate: 1.0
+  scope_clarity:
+    min_pass_rate: 1.0
+  triage_present:
+    min_pass_rate: 1.0

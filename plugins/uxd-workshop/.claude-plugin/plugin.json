@@ -1,10 +1,9 @@
 {
-  "name": "uxd-workshop",
-  "description": "UXD skill incubator — new skills start here before graduating to consumer plugins",
-  "category": "workshop",
-  "author": {
-    "name": "UXD Team"
-  },
-  "repository": "https://github.com/rh-uxd/ai-helpers",
-  "license": "Apache-2.0"
+  "schema_version": "0.1",
+  "name": "uxd-research",
+  "description": "UXD research methodologies and competitive analysis tools",
+  "version": "0.1.0",
+  "skills": [
+    "skills/uxd-competitive-analysis"
+  ]
 }

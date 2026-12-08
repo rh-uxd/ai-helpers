@@ -1,0 +1,9 @@
+prompt: |
+  Compare how three competitors in the container-registry space approach
+  the problem of "artifact provenance and supply-chain security."
+
+  Run a competitive landscape analysis using publicly available sources
+  (documentation, analyst reports, community discussions, job postings).
+  Evaluate source quality and produce a findings report that highlights
+  cross-cutting patterns, divergent approaches, and gaps in how these
+  competitors address this problem area.
