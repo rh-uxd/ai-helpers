@@ -6,7 +6,10 @@
   record, started when the user agrees to the plan and updated after each
   stage. It records stage status, artifact links and revisions, skill versions
   that ran, reviewer decisions, open research gaps, and the next decision.
-  Template: `references/run-record.md`.
+  Template: `references/run-record.md`. For confirmed Red Hat projects, the
+  workflow also offers the Explore feedback form once after Review and once
+  per unresolved blocker; the user submits it. Requests for a new capability
+  go to the UXD Skills feedback shortcut.
 - `uxd-evaluate-design-heuristics`: add `version: 0.1.0` so run records can
   identify the version that ran. Metadata only; no behavior change.
 

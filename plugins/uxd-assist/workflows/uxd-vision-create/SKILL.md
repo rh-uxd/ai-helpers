@@ -123,6 +123,14 @@ Keep a `run.md` that shows what actually happened in this vision effort, using t
 
 The run record is evidence of what happened, not approval of the vision.
 
+## Share feedback
+
+After Review, once the run record shows the next decision, offer one feedback entry point for a confirmed Red Hat project: the [Explore feedback form](https://docs.google.com/forms/d/e/1FAIpQLSfKEChohT0Zt5ITLQPDRDYxUkLObgplMs6ZG1nSECyIxHBZFA/viewform). Invite what worked, what could be improved, and a few quick numbers about the run. The user submits it themselves. Ask them to include the run ID and `run.md` link. Don't wait for an answer to finish the run.
+
+If a blocker stops a stage, explain what stopped and any recovery option first, then offer the same form once per unresolved blocker. Examples include required access that can't be resolved or a stage skill that can't produce its artifact. Routine approvals, missing inputs the user can provide, skipped stages, and cancellations do not trigger the offer. When resuming, don't offer again for a blocker already recorded.
+
+For a request for a new capability or a skill change, point the user to the **UXD Skills feedback** shortcut in `#uxd-ai-experiments`, which creates a UXDOPS ticket. If the project is external or Red Hat affiliation is unknown, don't show these internal routes; offer to help capture a feedback draft in chat instead. Feedback never changes the run's plan, artifacts, or approvals.
+
 ## Working agreements and handoff
 
 - Bring PM or engineering partners into problem framing when useful; record strategic constraints as constraints, not user evidence.
