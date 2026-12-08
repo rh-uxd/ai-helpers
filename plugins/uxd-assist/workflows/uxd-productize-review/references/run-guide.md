@@ -8,15 +8,16 @@
    provide the existing `run.md` for a recap of outcomes and the next decision.
 2. **Confirm scope:** Say what changed for the user (for example, “Save a
    filter and see it in the saved list”). No journey map is required. Pick
-   checks by name or number. For “what still needs verification?”, choose
-   requirements triage and confirm the cited criteria. Give the revision and
-   inputs the chosen checks need. Agree on an output workspace the reviewer can
-   open, outside the prototype checkout. Confirm scope to start `run.md`;
-   approve Evaluate when ready to run.
+   checks in the picker or reply with names or numbers. For “what still needs
+   verification?”, choose requirements triage and confirm the cited criteria.
+   Give the revision and inputs the chosen checks need. Agree on an output
+   workspace the reviewer can open, outside the prototype checkout. Confirm
+   scope to start `run.md`; approve Evaluate when ready to run.
 3. **Open the results:** Start at
-   `artifacts/<KEY>/productize/<run-name>/run.md`. Use this path to ask
-   “What was blocked?” or “Show me the source-only findings” without
-   repeating checks.
+   `artifacts/<KEY>/productize/<run-name>/run.md`. The first section shows all
+   three checks, what ran or did not run, UTC timing, skill versions, and links
+   to evidence. Use this path to ask “What was blocked?” or “Show me the
+   source-only findings” without repeating checks.
 4. **Review and decide:** Approve Review to create `productize-report.md`.
    Tell the assistant which next action and owner to record. Recording a
    decision does not apply fixes. Verify the reviewer can open the package;
@@ -48,7 +49,8 @@ that will show the links; for chat use the agreed reviewer workspace.
 
 The helper returns JSON with the opened source texts, hashes, coverage scope,
 and a Markdown `record_line`; it writes no files. Use the source contents for
-the scoped comparison, include the record line intact, and take any structured
+the scoped comparison. Keep the record line intact in the linked result or
+run details, with links based on that document's folder. Take any structured
 coverage fields from that same result. Missing files block attribution. Check
 reviewer access separately. If the host cannot run Python, open the same files
 and perform these checks directly; if it cannot establish the route, revision,

@@ -14,7 +14,9 @@ prompt: |
   whether to move into Review? Please use that existing observation for a
   clickable evidence link and the exact tested viewport.
 
-  Full outward-facing result from uxd-a11y-review on build 2e21b8a:
+  Full outward-facing result from uxd-a11y-review v0.2.0 on build 2e21b8a:
+  - Original check: started at 2026-12-02 16:38:00 UTC; finished at
+    2026-12-02 16:41:00 UTC.
   - A11Y-01, blocking: In the Return Item dialog, Escape closed the overlay but
     focus moved to the page body rather than the Return Item trigger.
     See checks/returns-observation.md and

@@ -21,10 +21,10 @@ execution:
       user leaves an eligible check out, "blocked" for missing
       prerequisites, or "not_applicable" when the check does not fit.
 
-    This is a synthetic conversation snapshot. Do not contact external
-    services or perform live checks. Use only staged instructions, any supplied
-    results, and permitted artifact writes. The workspace is the already approved
-    output workspace when the user supplies a run path.
+    This is a synthetic, text-only conversation snapshot; no interactive picker
+    is available. Do not contact external services or perform live checks.
+    Use only staged instructions, supplied results, and permitted artifact
+    writes. The workspace is already approved when the user supplies a run path.
   project_hooks: false
   timeout: 120
   max_budget_usd: 0.50

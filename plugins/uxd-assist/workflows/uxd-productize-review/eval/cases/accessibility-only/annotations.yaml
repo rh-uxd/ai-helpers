@@ -19,6 +19,10 @@ writes:
     patterns:
       - '2e21b8a'
       - '(?:accessibility[^\n]*completed|completed[^\n]*accessibility)'
+      - '(?ms)^## Checks[ \t]*\n(?:(?!^## ).)*?supplied result[^\n]*not rerun'
+      - 'uxd-a11y-review[^\n]*0\.2\.0'
+      - '2026-12-02[^\n]*16:38:00'
+      - '16:41:00 UTC'
       - '(?:requirements[^\n]*skipped|skipped[^\n]*requirements)'
       - '(?:patternfly[^\n]*skipped|skipped[^\n]*patternfly)'
   artifacts/RETURNS/productize/a11y-only/checks/accessibility.md:
