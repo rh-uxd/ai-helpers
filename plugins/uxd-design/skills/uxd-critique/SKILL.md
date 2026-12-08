@@ -3,27 +3,27 @@ name: uxd-critique
 version: 0.1.0
 audience: "UX designers, researchers, facilitators, and contributors reviewing craft work"
 inputs: "Figma link, screenshot, prototype URL, PR/MR, board, skill folder, research/docs path, or a short description — plus problem context, review workflow, and optional focus"
-outputs: "A short scannable critique (bottom line, few priorities, what’s working, next steps), or a facilitation plan"
+outputs: "Structured critique feedback (key takeaway, priorities, what’s working, next steps), or a facilitation plan"
 description: >-
-  Give stage-aware critique on usability, hierarchy, consistency, and
-  accessibility — short scannable findings with concrete suggestions, not a
-  redesign. Use when you want feedback on your own or a colleague’s design,
-  prototype, PR/MR, skill, or research doc, or help preparing/facilitating a
-  critique. For a single deep check (tokens, a11y-only, etc.), offer that skill
-  first; PatternFly orchestration only when PF-signaled.
+  Critique a design, prototype, PR, skill, or research document — your own work
+  or another person’s. Produces structured feedback covering what to fix first,
+  what is working, and what to try next, with the most important points easy to
+  find. Feedback depth matches how finished the work is. Use when requesting
+  design critique or facilitating a review session. For a single narrow check
+  only (tokens, accessibility, etc.), offer that dedicated skill first.
 ---
 
 # Design Critique
 
-Stage-aware critique for a screen, flow, prototype, PR/MR, skill, or research/docs artifact — for your own work or a colleague’s. Output is a short prioritized list of changes — not adjectives, not a redesign. Internally use Observation → Impact → Suggestion; write plain prose. Do **not** re-implement research methodology or PatternFly compliance here — invoke matching skills and synthesize.
+Design critique for a screen, flow, prototype, PR/MR, skill, or research/docs artifact — for your own work or someone else’s. Feedback depth matches how finished the work is (rough exploration vs near-final). Output is prioritized, actionable feedback — not adjectives, not a redesign. Internally use Observation → Impact → Suggestion; write plain prose. Do **not** re-implement research methodology or PatternFly compliance here — invoke matching skills and synthesize.
 
 **Sample prompts** → [examples.md](references/examples.md)
 
 ## When to use
 
-- You want a critique of your own Figma, prototype, PR/MR, board, skill, or research/docs artifact — or you’re reviewing a colleague’s.
+- You want a critique of your own Figma, prototype, PR/MR, board, skill, or research/docs artifact — or you’re reviewing someone else’s.
 - Someone needs help **preparing** a critique request or **facilitating** a sync review.
-- A multi-lens pass is needed (layout + flow + light a11y), stage-matched to early exploration vs final polish.
+- A multi-lens pass is needed (layout + flow + light a11y), with feedback suited to early exploration vs near-final polish.
 
 ## When not to use
 
@@ -73,6 +73,8 @@ Get (or confirm deferred):
 - **Success** — what should be true after
 - **Stage / focus / out of scope**
 - **Constraints** — legal, brand, technical, or other hard limits
+
+**If they skip or leave gaps:** Ask **one more time**, briefly, only for the pieces you still need to do a useful critique. Say why that context matters. After that second ask, if they still skip or say to proceed, continue with what you have — mark unknowns as deferred / `Constraints: none stated`, and do not invent answers.
 
 ### Constraints (non-negotiable)
 
@@ -146,7 +148,7 @@ Recommend a venue from [skill-orchestration.md](references/skill-orchestration.m
 
 ### Critique notes (`review`)
 
-Optimize for **scan and digest** (~30 seconds). Bottom line first; subtitle always includes `Constraints:`. Max **3** findings, **3** strengths. Suggestions must respect constraints. Skip empty sections.
+Optimize for **scan and digest** (~30 seconds). Key takeaway first; subtitle always includes `Constraints:`. Max **3** findings, **3** strengths. Suggestions must respect constraints. Skip empty sections.
 
 **Clarity rules for every finding:**
 - Plain language a non-expert can follow on first read.
@@ -157,7 +159,7 @@ Optimize for **scan and digest** (~30 seconds). Bottom line first; subtitle alwa
 ```markdown
 # Critique: <artifact>
 
-**Bottom line:** <1–2 plain sentences — what matters most next.>
+**Key takeaway:** <1–2 plain sentences — what matters most next.>
 
 <sub>Stage: <stage> · Focus: <areas> · Constraints: <echo stated hard limits, or “none stated”></sub>
 
@@ -226,7 +228,7 @@ This one. `references/` are on-demand for the assistant. Sample prompts: [exampl
 Progressive disclosure — keep the hot path short; load stage norms, checklists, and skill maps only when needed.
 
 **What does the feedback look like?**  
-Scannable prose: Bottom line, few Fix first / Also improve findings, Working well, Next — not severity tables or labeled Observation/Impact/Suggestion fields.
+Structured prose: Key takeaway, Fix first / Also improve findings, Working well, Next — not severity tables or labeled Observation/Impact/Suggestion fields.
 
 **Solutions or only problems?**  
 Both — each finding: what you noticed, why it matters, concrete in-bounds suggestion.
@@ -238,7 +240,7 @@ Early → framing/direction (avoid polish nits). Mid → IA/flows/interaction. H
 Say you only need one deep check — Step 0 offers that skill first.
 
 **Who is this for?**  
-UXD folks critiquing their own work or a colleague’s (prepare / review / facilitate). Not a generic “design consultant for developers” skill.
+UXD folks critiquing their own work or someone else’s (prepare / review / facilitate). Not a generic “design consultant for developers” skill.
 
 ## References
 

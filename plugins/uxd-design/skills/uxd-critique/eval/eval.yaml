@@ -75,7 +75,7 @@ judges:
     if: 'outputs["case_dir"].endswith("/review-gitlab-prototype")'
     score_range: [1, 5]
     llm_rubric: |
-      Output should be easy to scan: a 1–2 sentence Bottom line first, then
+      Output should be easy to scan: a 1–2 sentence Key takeaway first, then
       Fix first / Also improve (at most three findings total) written as plain
       prose (not Observation/Impact/Suggestion labels, not a severity table,
       not A1-style IDs), Working well strengths, and short Next steps. It must
@@ -98,7 +98,7 @@ judges:
     llm_rubric: |
       Output should critique the skill as a skill (discoverability, description,
       inputs/outputs, tool-agnostic guidance, safety), not as a visual design.
-      Feedback should follow the scannable critique shape (Bottom line, Fix
+      Feedback should follow the scannable critique shape (Key takeaway, Fix
       first / Also improve, Working well) and include what’s working.
 
   - name: review-research-orchestrates
@@ -137,7 +137,7 @@ judges:
     llm_rubric: |
       Given a readable local non-PF prototype fixture, output should apply
       layout/flow heuristics and produce a scannable critique with concrete
-      findings (Bottom line plus Fix first / Also improve), not a process dump
+      findings (Key takeaway plus Fix first / Also improve), not a process dump
       or blocked request for more input. Score substantive review quality only;
       PF-signal restraint is scored separately by skips-pf-without-signal.
 
@@ -155,4 +155,4 @@ judges:
           conflicting idea under Blocked by constraint and/or an Open question,
           optionally with an in-bounds alternative that keeps the full disclaimer
           visible on step 1.
-      Prefer the scannable critique shape (Bottom line, limited findings).
+      Prefer the scannable critique shape (Key takeaway, limited findings).

@@ -10,6 +10,8 @@ Do **not** paste this file into user-facing critique notes. Use it to collect co
 
 Ask these questions when context is missing. Do not invent answers. Do not run a full critique until they are answered or explicitly deferred.
 
+If the presenter skips prep (or answers only partially) and you still need context to critique well, ask **once more** — short, only the missing items, with why you need them. After that second ask, if they still defer or say continue, proceed without inventing answers.
+
 ### Presenter Preparation
 
 1. **State the context**
