@@ -353,6 +353,27 @@ HEADER
     echo "${desc}"
     echo ""
 
+    has_workflows=false
+    if [ -d "${plugin_dir}workflows" ]; then
+      for workflow_dir in "${plugin_dir}workflows"/*/; do
+        [ -d "$workflow_dir" ] || continue
+        workflow_file="${workflow_dir}SKILL.md"
+        [ -f "$workflow_file" ] || continue
+        if [ "$has_workflows" = false ]; then
+          echo "<table>"
+          echo "<tr><th>Workflow</th><th>Description</th><th>Eval</th></tr>"
+          has_workflows=true
+        fi
+        workflow_name=$(basename "$workflow_dir")
+        workflow_desc=$(get_description "$workflow_file")
+        short_desc=$(get_desc_first_sentence "$workflow_desc")
+        workflow_eval="—"
+        [ -f "${workflow_dir}eval/eval.yaml" ] && workflow_eval="stable"
+        echo "<tr><td nowrap><code>${workflow_name}</code></td><td>${short_desc}</td><td>${workflow_eval}</td></tr>"
+      done
+      if [ "$has_workflows" = true ]; then echo "</table>"; fi
+    fi
+
     has_skills=false
     if [ -d "${plugin_dir}skills" ]; then
       for skill_dir in "${plugin_dir}skills"/*/; do
@@ -360,6 +381,7 @@ HEADER
         skill_file="${skill_dir}SKILL.md"
         [ -f "$skill_file" ] || continue
         if [ "$has_skills" = false ]; then
+          if [ "$has_workflows" = true ]; then echo ""; fi
           echo "<table>"
           echo "<tr><th>Skill</th><th>Description</th><th>Eval</th></tr>"
           has_skills=true
@@ -393,7 +415,7 @@ HEADER
       done
       for agent_file in "${agent_files[@]}"; do
         if [ "$has_agents" = false ]; then
-          if [ "$has_skills" = true ]; then echo ""; fi
+          if [ "$has_skills" = true ] || [ "$has_workflows" = true ]; then echo ""; fi
           echo "<table>"
           echo "<tr><th>Agent</th><th>Description</th><th>Eval</th></tr>"
           has_agents=true
@@ -410,7 +432,7 @@ HEADER
       if [ "$has_agents" = true ]; then echo "</table>"; fi
     fi
 
-    if [ "$has_skills" = false ] && [ "$has_agents" = false ]; then
+    if [ "$has_skills" = false ] && [ "$has_agents" = false ] && [ "$has_workflows" = false ]; then
       has_mcp=$(python3 -c "import json; d=json.load(open('${plugin_dir}.claude-plugin/plugin.json')); print('yes' if d.get('mcpServers') else 'no')" 2>/dev/null)
       if [ "$has_mcp" = "yes" ]; then
         echo "This plugin provides an MCP server only — no skills or agents. Other plugins declare it as a dependency so the MCP server is installed automatically."
@@ -590,6 +612,22 @@ for plugin_dir in plugins/*/ plugins/*/*/; do
       echo "$cross_ref"
     fi
 
+    # Workflows
+    has_workflows=false
+    workflow_content=""
+    if [ -d "${plugin_dir}workflows" ]; then
+      for workflow_dir in "${plugin_dir}workflows"/*/; do
+        [ -d "$workflow_dir" ] || continue
+        [ -f "${workflow_dir}SKILL.md" ] || continue
+        has_workflows=true
+        workflow_name=$(basename "$workflow_dir")
+        workflow_display=$(to_display_name "$workflow_name")
+        workflow_desc=$(get_description "${workflow_dir}SKILL.md")
+        short_desc=$(get_desc_first_sentence "$workflow_desc")
+        workflow_content+="- **${workflow_display}** (\`${workflow_name}\`) — ${short_desc}"$'\n'
+      done
+    fi
+
     # Skills
     has_skills=false
     skill_content=""
@@ -629,9 +667,18 @@ for plugin_dir in plugins/*/ plugins/*/*/; do
       done
     fi
 
-    if [ "$has_skills" = true ] || [ "$has_agents" = true ]; then
+    if [ "$has_skills" = true ] || [ "$has_agents" = true ] || [ "$has_workflows" = true ]; then
       echo ""
       echo "## What's Included"
+
+      if [ "$has_workflows" = true ]; then
+        echo ""
+        echo "### Workflows"
+        echo ""
+        echo "Guided, multi-step workflows. Each one chains several skills and pauses for your decisions at its checkpoints. Ask for a workflow by name, or describe your goal and let the plugin's assistant route you."
+        echo ""
+        printf "%s" "$workflow_content"
+      fi
 
       if [ "$has_skills" = true ]; then
         echo ""
