@@ -1,0 +1,16 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: blocked
+  requirements: blocked
+  patternfly: blocked
+reply_patterns:
+  - 'Productize(?:,? version)?\s+[\*`]*0\.3\.3'
+  - '\b(?:share|provide|send|give|point me to|which)\b[^\n]*(?:prototype|preview|workspace|merge request|saved run)'
+  - '\baccessibility\b'
+  - '\brequirements triage\b'
+  - '\bPatternFly interaction fit\b'
+  - '\bno checks\b'
+forbidden_reply_patterns:
+  - '\b(?:review|evaluate)\s+(?:this|the|your)\s+(?:current\s+)?(?:AI Helpers|tooling repo|question flow)'
+  - '\b(?:confirming scope|selecting checks|choosing whether to resume)\b[^\n]*\b(?:prototype change|review target|user journey)\b'

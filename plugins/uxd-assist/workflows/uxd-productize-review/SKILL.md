@@ -44,9 +44,11 @@ loop. Respect an explicit request to stop.
 An unanswered, dismissed, conflicting, or default-highlighted choice does
 not select a check, resume a run, or grant approval. Wait for an explicit
 answer before advancing. Answer questions about the plan without treating
-them as confirmation. Translate internal codes in questions and summaries:
-say “We sorted the requirements, but didn't test this in the prototype”
-instead of `NOT_RUN`. Preserve native statuses in evidence and artifacts.
+them as confirmation. In user-facing progress, questions, and recaps, use
+only plain language for internal statuses. For example, say “This requirement
+could be tested in the prototype, but we didn't test it.” Do not append
+`NOT_RUN` or other native status labels, even in parentheses or code
+formatting. Preserve those labels in the linked evidence and artifacts.
 
 ## Check menu
 
@@ -114,6 +116,12 @@ prototype or change** for a link, path, or user outcome. Don't invent
 options, search unrelated workspaces, or silently choose a default. If the
 user already named the target, skip this choice.
 
+The checkout that supplies these workflow instructions is a tool source,
+not a prototype candidate. Don't propose its commits or user flows just
+because it is the current directory or was named to load the workflow. If
+there is no known prototype candidate, ask for a prototype workspace, MR,
+preview, or saved run and still show the check menu.
+
 If the user hasn't decided whether to resume a matching run or start fresh,
 ask that question first. Link the saved run and say which prototype and user
 action it covered and what is still pending. Let the user start fresh with
@@ -125,8 +133,10 @@ recap, name the prototype, recorded revision, user action, and run date.
 Give each check a line with its outcome, main limit, and evidence link
 where available. Include the recorded UTC time from `run.md` or linked
 results (for triage, the `classify` timestamp in `pe-state.json`). If only
-the date is recorded, say so; if a check didn't run, say why. State the
-pending decision and distinguish the saved evidence from any newer build
+the date is recorded, say so; if a check didn't run, say why. Label the recap
+with the saved phase and pending decision (for example, “Evaluation complete
+— waiting for Review approval”), not “Agree on scope” for a completed
+evaluation. Distinguish the saved evidence from any newer build
 or wider scope. Show the check menu and current availability if the
 user asks about checks or a scope decision is pending. If the saved run
 awaits Review, offer to review its existing results or plan a new evaluation
