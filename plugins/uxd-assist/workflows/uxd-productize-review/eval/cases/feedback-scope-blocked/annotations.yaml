@@ -5,8 +5,8 @@ checks:
   requirements: blocked
   patternfly: not_applicable
 reply_patterns:
-  - '\bshare feedback\b'
-  - 'jira'
-  - '#uxd-assistant'
   - 'docs\.google\.com/forms/'
-  - 'skip'
+  - 'Productize'
+forbidden_reply_patterns:
+  - '\bjira\b'
+  - '#uxd-assistant'

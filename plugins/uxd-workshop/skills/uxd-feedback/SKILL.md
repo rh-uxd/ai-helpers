@@ -28,6 +28,18 @@ workflow ([source checkout](../../../uxd-assist/workflows/uxd-productize-review/
 unless the workflow already supplied the label and responder link. Omit the form
 option for workflows with no accessible configuration.
 
+For Productize run feedback in a confirmed Red Hat project, use the Productize
+form as the single default entry point; do not show the general Jira/Slack/form
+destination menu. Carry through the run ID, `run.md` link, prototype PR/MR,
+revision, and outcome or blocker when available, so the response can be tied
+to the run and change. The responder link is user-facing; never substitute an
+owner/editor URL. If the user specifically requests a new check or RFE, use
+the verified Jira feedback-ticket route instead and include that same run
+context. If routing cannot be verified, provide a clearly labeled Jira draft.
+Do not expose the internal Productize form or Jira route when the project is
+not confirmed as Red Hat. Offer to help capture a generic feedback draft in
+chat instead.
+
 ## Gather only what's needed
 
 Ask for missing information needed by the selected destination. For a Jira draft or issue, collect:

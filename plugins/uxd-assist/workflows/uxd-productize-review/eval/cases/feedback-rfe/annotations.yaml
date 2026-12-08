@@ -1,0 +1,16 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: not_applicable
+  requirements: not_applicable
+  patternfly: not_applicable
+reply_patterns:
+  - '\bJira\b'
+  - '\bdraft\b'
+  - 'keyboard-review-42'
+  - 'abc1234'
+  - 'focus restoration'
+  - '\bnot submitted\b|\bdraft only\b'
+forbidden_reply_patterns:
+  - 'docs\.google\.com/forms/'
+  - '#uxd-assistant'

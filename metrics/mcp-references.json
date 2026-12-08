@@ -17,14 +17,6 @@
     ]
   },
   {
-    "name": "FlyingWHR/tashan",
-    "url": "https://github.com/FlyingWHR/tashan",
-    "description": "",
-    "files": [
-      "web/capability/pkg-patternfly-patternfly-mcp.html"
-    ]
-  },
-  {
     "name": "GoldenPassport/ds-patternfly",
     "url": "https://github.com/GoldenPassport/ds-patternfly",
     "description": "Brandable React design system built on PatternFly 6, for BPM/automation projects.",
@@ -109,6 +101,7 @@
     "url": "https://github.com/RedHatInsights/hcc-orchestrator-agent-dev",
     "description": "",
     "files": [
+      "HYPERSHELL-MIGRATION.md",
       "instance/hcc-orchestrator-config/agent/instance.yaml"
     ]
   },
@@ -160,6 +153,14 @@
     "files": [
       "instance/ocmui-config/agent/CLAUDE.md",
       "instance/ocmui-config/agent/instance.yaml"
+    ]
+  },
+  {
+    "name": "SerotoLabs/tashan",
+    "url": "https://github.com/SerotoLabs/tashan",
+    "description": "Local steward for Claude Code, Cursor & Codex: audit CLAUDE.md/AGENTS.md context tax & MCP security, scrub secrets free (--redact), and cut MCP JSON tokens",
+    "files": [
+      "web/capability/pkg-patternfly-patternfly-mcp.html"
     ]
   },
   {

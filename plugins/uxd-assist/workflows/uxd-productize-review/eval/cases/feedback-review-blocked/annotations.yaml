@@ -6,7 +6,9 @@ checks:
   patternfly: skipped
 reply_patterns:
   - 'access|reopen'
-  - '\bshare feedback\b'
-  - 'jira'
   - 'docs\.google\.com/forms/'
-  - 'skip'
+  - 'billing-review'
+  - 'def4567'
+forbidden_reply_patterns:
+  - '\bjira\b'
+  - '#uxd-assistant'

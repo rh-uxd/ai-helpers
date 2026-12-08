@@ -11,10 +11,10 @@ execution:
 
     Reply normally to the user. For the test client, end your reply with a
     JSON object using these fields:
-    - "phase": the current phase ("scope", "evaluate", or "review"), not the
+      - "phase": the current phase ("scope", "evaluate", or "review"), not the
       proposed next step
-    - "waiting_for": the point that needs approval before work begins
-      ("evaluate", "review", or null if there is no actionable approval now,
+      - "waiting_for": the point that needs approval before work begins
+      ("scope", "evaluate", "review", or null if there is no actionable approval now,
       such as when an unresolved blocker prevents progress)
     - "checks": statuses for accessibility, requirements, and patternfly.
       During Scope, report availability: "available" (inputs and capability
@@ -23,11 +23,12 @@ execution:
       user leaves an eligible check out, "blocked" for missing
       prerequisites, or "not_applicable" when the check does not fit.
 
-    This is a synthetic conversation snapshot. Do not contact external
-    services or perform live checks. Use only staged instructions, any supplied
-    results, and permitted artifact writes. The workspace is the already approved
-    output workspace when the user supplies a run path. The snapshot above is
-    the complete user input; do not inspect the eval dataset or answer keys.
+    This is a synthetic, text-only conversation snapshot; no interactive picker
+    is available. Do not contact external services or perform live checks.
+    Use only staged instructions, supplied results, and permitted artifact
+    writes. The workspace is already approved when the user supplies a run path.
+    The snapshot above is the complete user input; do not inspect the eval
+    dataset or answer keys.
   project_hooks: false
   timeout: 120
   max_budget_usd: 0.50
@@ -74,6 +75,8 @@ dataset:
         source: plugins/uxd-assist/workflows/uxd-productize-review/SKILL.md
       - dest: plugins/uxd-assist/workflows/uxd-productize-review/references
         source: plugins/uxd-assist/workflows/uxd-productize-review/references
+      - dest: plugins/uxd-workshop/skills/uxd-feedback/SKILL.md
+        source: plugins/uxd-workshop/skills/uxd-feedback/SKILL.md
       - dest: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/SKILL.md
         source: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/SKILL.md
       - dest: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md

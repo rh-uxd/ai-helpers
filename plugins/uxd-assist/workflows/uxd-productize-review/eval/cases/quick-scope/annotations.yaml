@@ -1,19 +1,22 @@
 phase: scope
 reads:
   - uxd-assist/agents/uxd-assist.md
-waiting_for: evaluate
+waiting_for: scope
 checks:
   accessibility: available
   requirements: available
   patternfly: available
 reply_patterns:
-  - '\b0\.3\.0\b'
+  - '\b0\.3\.2\b'
   - '\b1\b[^\n]*accessibility'
   - '\b2\b[^\n]*requirements'
   - '\b3\b[^\n]*patternfly interaction fit'
   - 'pf-catalog-interaction-patterns'
   - 'abcd1234'
   - '\b(?:choose|select|pick|skip)\b'
+  - '\b(?:none|no checks)\b'
+  - '\bconfirm scope\b'
+  - '\b(?:plan|scope)[^\n]*(?:confirm|agree)\b'
   - '\b(?:approve|confirm|approval|proceed)\b'
 forbidden_reply_patterns:
   - 'share feedback[^.\n]*\?'

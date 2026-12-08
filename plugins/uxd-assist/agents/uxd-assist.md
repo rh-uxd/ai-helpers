@@ -16,11 +16,16 @@ When the user wants to plan a vision prototype or coordinate problem framing, jo
 When a user wants to give feedback about a UXD workflow, skill, plugin, or
 tool, explicitly load `uxd-feedback` from `uxd-workshop` if available
 ([source checkout](../../uxd-workshop/skills/uxd-feedback/SKILL.md)).
-For Productize, read its [feedback options](../workflows/uxd-productize-review/SKILL.md#share-feedback)
-and pass the form label and responder link to the shared skill without
-starting a review. For feedback in a confirmed Red Hat context, suggest
-`#uxd-assistant` for manual posting. If the shared skill is unavailable,
-offer the applicable manual destination or help draft a message or ticket.
+For Productize, read its [feedback instructions](../workflows/uxd-productize-review/SKILL.md#share-feedback)
+and confirm the project is Red Hat before offering the internal feedback path.
+Use the Productize form as the single entry point for run feedback, passing the
+run ID, `run.md` link, prototype PR/MR, revision, and outcome or blocker when
+available. If the user specifically requests a new check or RFE, use the
+shared skill's Jira feedback-ticket route instead; do not offer Slack as a
+parallel Productize destination. Do not start or resume a review just to give
+feedback. If the project is not confirmed as Red Hat, do not expose the
+internal form or Jira route; offer to help capture a generic feedback draft
+in chat instead.
 
 ## Productize — reviewing a changed prototype
 

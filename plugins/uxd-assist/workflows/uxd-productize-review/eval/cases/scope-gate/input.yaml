@@ -1,0 +1,8 @@
+prompt: |
+  Productize Quick. This is a confirmed Red Hat RHOAI project. Run all checks
+  now on https://rhoai.example.invalid at revision 3f4a210. The changed
+  journey is closing the model settings dialog and returning focus to its
+  opener. The matching preview, keyboard tools, reviewed requirement
+  RHOAI-42, and PatternFly guidance are available. The reviewer can open
+  artifacts/RHOAI/productize/dialog-focus/run.md. I have not reviewed or
+  confirmed your plan yet; please show it and wait for my scope agreement.

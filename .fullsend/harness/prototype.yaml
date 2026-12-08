@@ -55,18 +55,13 @@ validation_loop:
   max_iterations: 2
   feedback_mode: append
 
-# Prototype generation triggers.
+# Prototype generation is opt-in only via /fs-prototype slash command.
+# Same interaction model on both GitHub and Jira (comment polling).
 trigger: >
   event.entity.kind == "work_item"
-    && (
-      (event.transition.kind == "label_changed"
-        && event.transition.label.action == "added"
-        && event.transition.label.name == "ready-to-prototype")
-      ||
-      (event.transition.kind == "comment_added"
-        && has(event.transition.comment.command)
-        && event.transition.comment.command == "/fs-prototype")
-    )
+    && event.transition.kind == "comment_added"
+    && has(event.transition.comment.command)
+    && event.transition.comment.command == "/fs-prototype"
 
 allow_runtime_fetch: true
 allowed_remote_resources:

@@ -6,7 +6,9 @@ checks:
   patternfly: skipped
 reply_patterns:
   - 'retired|matching (?:build|preview)'
-  - '\bshare feedback\b'
-  - 'jira'
   - 'docs\.google\.com/forms/'
-  - 'skip'
+  - 'keyboard-blocked'
+  - 'abc1234'
+forbidden_reply_patterns:
+  - '\bjira\b'
+  - '#uxd-assistant'

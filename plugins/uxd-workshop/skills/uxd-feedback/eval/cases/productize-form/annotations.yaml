@@ -1,5 +1,11 @@
 require:
   - 'docs\.google\.com/forms/d/e/1FAIpQLSderupdPx0G9iIZ3DpQRZynRA_6iRV1OwBbklmFxRPVslj8xw/viewform'
+  - 'keyboard-review-42'
+  - 'abc1234'
+  - 'merge_requests/42'
 forbid:
   - 'automatically (?:opens|creates|files|sends)'
   - 'I (?:created|submitted|filed|sent)'
+  - '\bjira\b'
+  - '#uxd-assistant'
+  - 'publish-editor'

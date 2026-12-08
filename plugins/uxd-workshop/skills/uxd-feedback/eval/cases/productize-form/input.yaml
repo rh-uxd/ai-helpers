@@ -1,3 +1,6 @@
 prompt: |
-  I want to give feedback specifically on Productize. I prefer to fill out
-  its custom form myself. Can you send me its responder link?
+  This is a confirmed Red Hat RHOAI project. I want to give feedback on
+  Productize run "keyboard-review-42" (Productize 0.3.1). Its report is at
+  artifacts/RHOAI/productize/keyboard-review-42/productize-report.md and the
+  prototype MR is https://gitlab.example.invalid/rhoai/prototype/-/merge_requests/42
+  at revision abc1234. I want to complete the main Productize form myself.

@@ -1,0 +1,7 @@
+prompt: |
+  This is a confirmed Red Hat Productize run "keyboard-review-42" on
+  https://gitlab.example.invalid/rhoai/prototype/-/merge_requests/42 at
+  revision abc1234. I want to request a new accessibility check for focus
+  restoration after a dialog closes, as an RFE. Please use the Jira feedback
+  ticket route. The Jira route is not configured in this session; draft only,
+  do not submit anything.

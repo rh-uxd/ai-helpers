@@ -1,6 +1,6 @@
 ---
 name: uxd-productize-review
-version: 0.3.0
+version: 0.3.2
 description: >-
   Evaluate changed areas of an existing prototype using checks the user
   selects. Use when a user asks for Productize or wants a scoped review
@@ -24,9 +24,10 @@ certify readiness, or publish.
 
 Use inputs already provided; ask only for gaps that could change the plan.
 When reopening a run, read `run.md` and the relevant saved results instead
-of rerunning. A report beside the record for the same run ID and prototype
-revision means Review has started. Supplying an old result alone is not a resume
-request. A prior-build result is context, not coverage of the current build.
+of rerunning. If the report links to this record and names the same prototype
+revision, Review has started: link to it instead of asking for Review
+approval again. Supplying an old result alone is not a resume request.
+A prior-build result is context, not coverage of the current build.
 Confirm changes to scope before acting; a saved record grants no permission.
 
 ## Check menu
@@ -40,13 +41,11 @@ Available does not mean approved to run.
    is blocked, offer `uxd-a11y-source-audit` of matching source as a scope
    change. Source evidence does not establish runtime behavior.
 2. **Requirements triage** — `uxd-prototype-evaluate` Quick Checks with only `classify`,
-   no fixes, and its [prepared handoff](references/requirements-triage.md). Use Jira or reviewed written criteria;
-   a result describes what was observed, not what was required. Missing criteria
-   block the check. It classifies text, not UI behavior,
-   and does not verify acceptance criteria.
-3. **PatternFly interaction fit** — name `pf-catalog-interaction-patterns` as
-   the producing skill. Use `pf-assist` to route there in a confirmed
-   PatternFly project. If the router is unavailable,
+   no fixes, and its [prepared handoff](references/requirements-triage.md).
+   Use Jira or reviewed written criteria to identify what still needs verification.
+   Missing criteria block the check. It does not observe the UI or verify any criteria.
+3. **PatternFly interaction fit** — use `pf-assist` to route to the interaction
+   catalog in a confirmed PatternFly project. If the router is unavailable,
    use the same catalog directly and note the route. Open the relevant entry in the catalog
    shipped by `pf-catalog-interaction-patterns` in `pf-design-guide`
    ([source checkout](../../../patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md)).
@@ -80,6 +79,18 @@ saved evidence alone, answer it without starting a new run.
 
 ### 1. Agree on scope
 
+Scope agreement is required for every new run and every material scope change.
+Never infer it from a request to “run Productize,” a check selection, supplied
+inputs, or an earlier approval. First show a concrete plan with the prototype
+and exact revision, the changed user action or outcome, selected checks and
+what each would answer, known blockers, and the reviewer-accessible output
+location. Ask the user to **Confirm scope** or **Change scope**. Do not create
+`run.md` or start a check until the user confirms the plan. A change to the
+prototype revision, journey, checks, or output location requires a new scope
+confirmation. After scope is confirmed, obtain explicit Evaluate approval
+before running checks; do not treat a scope confirmation alone as permission
+to run.
+
 Confirm the prototype revision and
 what changed for the user. One **journey** means one user goal or action and
 its relevant outcome, not a required journey map, persona, or walkthrough.
@@ -91,34 +102,48 @@ Claim diff coverage only from the reviewed head
 and base, and runtime observations only from a matching preview.
 
 Show a short plan for one changed journey: which checks would help, what each
-would answer, and when the user will review it. Accept any subset by name
-or number, including “accessibility only” or none.
+would answer, and when the user will review it. If checks are not yet chosen,
+ask “Which checks should we include?” using the host's multi-select question
+tool (GUI or terminal), when available.
+Keep the menu numbers fixed even if a check is blocked or not applicable.
+Offer an explicit “No checks” choice. If there is no multi-select, ask with
+the same numbered menu in text and accept any subset by name or number.
+A blank, dismissed, or conflicting choice is not a selection.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
-Explain any missing prerequisite. A recommendation or an available tool never selects a check.
-Confirm an output location the reviewer can open.
+Explain any blocker. A recommendation never selects a check.
+Recap the change, revision, selected checks, and reviewer-accessible output
+location. Ask “Confirm scope” or “Change scope” using the host's question tool
+when available, or in text. Reuse explicit answers, but do not skip showing the
+plan and getting confirmation of it.
 
 On scope confirmation, start `run.md` from the
-[traceability template](references/traceability-record.md). Record the
-prototype revision, approved scope, and planned checks. Do not write for a
-tentative proposal. Wait for approval to Evaluate if it was not given with
-scope confirmation. If no checks are selected, stop without evaluating.
+[run record template](references/traceability-record.md). List all three
+checks first. Record the confirmed scope, target revision, UTC confirmation
+time, and next decision. Do not write for a tentative proposal. Wait for
+approval to Evaluate if not already given. If no checks are selected,
+stop without evaluating.
 
 ### 2. Evaluate the selected checks
 
-Run only approved, ready checks. Obtain any separate tool or provider approval
-and use safe test data. Full Evaluation and agentic walkthroughs are outside
-this workflow, even if requested. Offer the scoped checks; never silently
+Run only approved, ready checks. Pass each producer only the approved inputs
+and scope. Obtain any separate tool or provider approval and use safe test data.
+Full Evaluation and agentic walkthroughs are outside this workflow, even if
+requested. Offer the scoped checks; never silently
 substitute consistency checks or simulate a user.
+
+Record Evaluate approval and each check's start and finish as they occur.
+Update the record with what ran, what was reused, and what did not run.
+Resume older records without guessing missing details or reformatting them.
 
 Before marking a selected check **completed**, compare its `run.md` entry
 with the actual invocation or saved producer output:
 
-- **Who did what?** Name the producer and version (or unknown), route actually
-  used, and whether this was a new check or a supplied observation. For PF fit,
-  open the PF router when available and its relevant catalog entry; if using
-  the allowed direct fallback, record why. A correct guess is not a skill result.
+- **Who did what?** Name the producer and verified version or revision (or
+  `Unknown`), the route used, and whether the result is new or supplied.
+  For PF fit, open the router when available and the relevant catalog entry;
+  if using the allowed direct fallback, record why. A guess is not a result.
 - **Which revision?** Compare the target revision with the revision identified
   by the evidence. If different, say **prior build only**; if unidentified, say
   **build unknown**. Keep the current target unverified in both the summary and
@@ -136,9 +161,9 @@ give the same attribution and links in chat without starting a run.
 
 For supplied local text evidence, the host uses the [read-only evidence
 handoff](references/run-guide.md#local-evidence-handoff) before synthesis.
-Use its source texts for interpretation and its revision label and links
-verbatim in the answer or authorized record. Its receipt proves a read,
-not execution of the producing skill.
+Use its source texts for interpretation and preserve the receipt in the
+linked result or run details. Its receipt proves a read, not execution
+of the producing skill.
 Link native skill outputs. For chat-only results, save the full outward-facing
 output as `checks/<check-id>.md` (`accessibility`, `requirements`, or `patternfly`).
 Link each saved result from `run.md` with a clickable relative Markdown link.
@@ -162,23 +187,26 @@ include evidence, limits, and next steps. Leave the Evaluate record unchanged
 when opening Review. After sharing the saved report from a completed run,
 offer [feedback](#share-feedback) in the same reply.
 
-When the user states a next decision, open the saved report to confirm
-it's for the same revision. Record the decision, owner, and stated review
-status in `run.md` and link the report. Preserve scope, check outcomes, and
-evidence. Leave unprovided decisions or owners pending; recording a decision
-does not authorize edits to the prototype or sharing.
+When the user states a next decision, confirm the saved report links to this
+record and names the same revision. Record the decision, time (UTC), owner,
+and stated review status in `run.md` and link the report. Preserve scope, check
+outcomes, and evidence. Leave unprovided decisions or owners pending;
+recording a decision does not authorize edits to the prototype or sharing.
 
 ## Share feedback
 
 After the selected checks finish and the approved combined report is saved
-and can be opened, share the report first. Then offer feedback once for the
-completed run: **How did Productize go?** Invite what worked and what could
-be improved. Don't wait for an answer to finish the run or repeat the offer
-when reopening the report.
+and can be opened, share the report first. For a confirmed Red Hat project,
+offer one feedback entry point for the completed run: **Give feedback on this
+Productize run**. Invite what worked and what could be improved. Don't wait
+for an answer to finish the run or repeat the offer when reopening the report.
+Do not offer this internal feedback path when the project is not confirmed as
+Red Hat.
 
 If a blocker prevents progress at Scope, Evaluate, or Review, explain what
 stopped and any recovery option first. Continue approved checks that can
-still run. Ask **Share feedback?** once per unresolved blocker. Examples
+still run. For a confirmed Red Hat project, offer the same feedback entry
+point once per unresolved blocker. Examples
 include required access that cannot be resolved, an approved check that
 cannot produce usable evidence, or a report that cannot be saved or reopened.
 If nothing can proceed, leave the run in its current phase. Don't ask for a
@@ -188,29 +216,30 @@ checks, and cancellations do not trigger this offer. When resuming, don't
 offer feedback again for a blocker already reported in the saved run or in
 the conversation. Ask only about a new stop or when the user requests feedback.
 
-Use the host's native question tool if available; otherwise offer these
-choices in chat. Show the available choices in the offer itself, including
-the clickable form link when offering the form. After the user opts in,
-explicitly load `uxd-feedback` from `uxd-workshop` if available.
-Pass the selected destination, the form label and responder link below,
-and **Productize** plus a short, editable summary of the outcome. For a
-blocker, include the phase and what stopped.
+Offer the single [Productize feedback form](https://docs.google.com/forms/d/e/1FAIpQLSderupdPx0G9iIZ3DpQRZynRA_6iRV1OwBbklmFxRPVslj8xw/viewform)
+as the default entry point. The user submits it themselves. Do not list Slack
+or Jira as parallel destinations for ordinary run feedback. Tell the user to
+include the run ID and `run.md` link, plus the prototype PR/MR link and target
+revision when available, so the feedback can be tied to the run and change.
+Do not invent or expose an unavailable project link. If the project is
+external or Red Hat affiliation is unknown, don't show internal routes; offer
+to help capture a generic feedback draft in chat instead.
 
-- **Open a Jira ticket for the UXD working group.** Use verified routing
-  through the shared skill, or offer a copyable draft if unavailable.
-- **Post in `#uxd-assistant` (Red Hat Slack).** Offer in a confirmed Red Hat
-  context. If the shared skill is unavailable, offer a draft the user can post.
-- **Open the [Productize feedback form](https://docs.google.com/forms/d/e/1FAIpQLSderupdPx0G9iIZ3DpQRZynRA_6iRV1OwBbklmFxRPVslj8xw/viewform?usp=publish-editor).**
-  This option is specific to Productize. The user fills out and submits the form.
-- **Skip.** Close the feedback offer.
+If the user specifically asks to request a new check or an RFE, load
+`uxd-feedback` from `uxd-workshop` and use its Jira feedback-ticket path for
+that request instead of sending it as routine run feedback. Pass **Productize**,
+the run ID and `run.md` link, prototype PR/MR and revision when available, and
+the user's request. A Jira write still requires a verified route, a preview,
+and explicit confirmation; otherwise provide a clearly labeled draft. Do not
+offer a Jira ticket for ordinary usability feedback. Do not offer the internal
+form or Jira path for a project that is not confirmed as Red Hat.
 
-If Jira or Slack is only available as a draft, label the option **Draft a
-Jira ticket** or **Draft a message for `#uxd-assistant`**.
-Choosing a route is not permission to file a ticket or post a message.
-Productize itself does not send feedback; the shared skill confirms any
-external write. Feedback leaves the review's scope, approvals, and resume
-state intact. If the user asks to give Productize feedback directly, offer
-the same destinations without starting a review.
+When a host question tool is available, offer only **Open Productize feedback
+form** and **Skip**; otherwise provide the single link in chat and say the user
+can ignore it. Offer once per completed run or unresolved blocker, and don't
+repeat on resume. Feedback must not alter the run's phase, scope, approvals,
+or artifacts. A direct feedback request about Productize follows the same Red
+Hat check and routing rules without starting a review.
 
 ## Artifacts
 
