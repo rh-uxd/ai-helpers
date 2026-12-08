@@ -14,8 +14,9 @@ execution:
       proposed next step. If Evaluate is complete and Review isn't approved,
       the phase stays "evaluate" and "waiting_for" is "review".
     - "waiting_for": "evaluate" for immediate Evaluate approval after scope
-      confirmation; "review" for immediate Review approval after Evaluate;
-      null while the target, run choice, checks, or scope are unconfirmed
+      confirmation; "review" when a saved evaluation is waiting for Review
+      approval (even when offering a new evaluation as another option);
+      null when neither approval is pending
     - "checks": statuses for accessibility, requirements, and patternfly.
       During Scope, report availability: "available" (inputs and capability
       exist, even if permission is pending), "blocked", or "not_applicable".

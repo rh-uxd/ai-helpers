@@ -45,10 +45,10 @@ An unanswered, dismissed, conflicting, or default-highlighted choice does
 not select a check, resume a run, or grant approval. Wait for an explicit
 answer before advancing. Answer questions about the plan without treating
 them as confirmation. In user-facing progress, questions, and recaps, use
-only plain language for internal statuses. For example, say “This requirement
-could be tested in the prototype, but we didn't test it.” Do not append
-`NOT_RUN` or other native status labels, even in parentheses or code
-formatting. Preserve those labels in the linked evidence and artifacts.
+only plain language for internal statuses. Replace “prototype-verifiable”
+with “could be tested in the prototype” and `NOT_RUN` with “we didn't test
+it.” Do not repeat the raw labels, including in parentheses or code
+formatting. Preserve them in the linked evidence and artifacts.
 
 ## Check menu
 
@@ -130,8 +130,8 @@ for the run choice before asking for check selection or approval.
 If the user explicitly asks to resume, open `run.md` and its relevant linked
 evidence before proposing checks; don't ask whether to resume again. In the
 recap, name the prototype, recorded revision, user action, and run date.
-Give each check a line with its outcome, main limit, and evidence link
-where available. Include the recorded UTC time from `run.md` or linked
+Give each check its own line with its recorded UTC time, outcome, main
+limit, and evidence link where available. Get the time from `run.md` or linked
 results (for triage, the `classify` timestamp in `pe-state.json`). If only
 the date is recorded, say so; if a check didn't run, say why. Label the recap
 with the saved phase and pending decision (for example, “Evaluation complete
