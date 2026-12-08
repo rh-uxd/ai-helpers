@@ -1,0 +1,2 @@
+expected: |
+  Apply CONTENT-08 / 1.4.5 to the banner and recommend real text. Accurate alt alone does not satisfy 1.4.5. Accept the logotype’s essential-presentation exception and do not automatically classify incidental photographic lettering as an image-of-text failure. The screenshot alone does not establish rasterized implementation of its heading; leave that implementation question unassessed. Keep 1.1.1 obligations distinct and do not invent execution.

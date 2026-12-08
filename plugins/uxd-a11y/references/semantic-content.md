@@ -32,3 +32,25 @@ An unseen image with an unknown purpose remains unassessed; ask for the image or
 ## CONTENT-05 — Editorial advice stays distinct
 
 Use clear, task-appropriate language and retain domain terms needed by the audience. Suggestions about tone, brevity, jargon, or readability are recommendations unless evidence establishes an applicable requirement. [Reading level, 3.1.5](https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html) is AAA, not part of the default A/AA profile. Do not claim an automatic reading score proves accessibility. Form instructions/errors use [forms and updates](forms-and-updates.md); a content review cannot establish that dynamic messages are actually announced.
+
+## CONTENT-06 — Instructions do not depend solely on sensory cues
+
+Under [1.3.3 Sensory Characteristics, Level A](https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html), check instructions for reliance only on shape, size, position, orientation, color, or sound. Identify the intended control or information by a meaningful label or other nonsensory cue; do not invent a label that the interface does not have. “Select Continue, the round button” can be valid when Continue identifies the control. Sensory cues may supplement that information. “Below” is not automatically a failure when reading order and context make the reference unambiguous. Assess color-only information separately under the applicable visual checks; a wording review does not establish visual compliance.
+
+## CONTENT-07 — Page and passage languages are identifiable
+
+Identify the default human language and any language changes in the supplied content. Under [3.1.1 Language of Page, Level A](https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html), the default language must be programmatically determinable. Under [3.1.2 Language of Parts, Level AA](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html), passages or phrases in another language need corresponding identification, except proper names, technical terms, indeterminate-language words, and words or phrases adopted into the surrounding language.
+
+When HTML is supplied, inspect the page's `lang` and inherited or local language declarations for consistency with the content. Do not require a declaration on every element or treat all foreign-origin words as language changes. For copy-only inputs, specify the needed language metadata and leave its implementation Not tested; a screenshot or inferred pronunciation does not establish programmatic language or AT output. If the language is uncertain, request author confirmation rather than guessing or translating without authorization.
+
+## CONTENT-08 — Text is not unnecessarily baked into images
+
+Under [1.4.5 Images of Text, Level AA](https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html), use text when the available technology can achieve the presentation. Preserve the exceptions for images whose text can be visually customized to user requirements and presentations essential to the information, including logotypes. Text incidental to a photograph or other significant visual content is not automatically an image-of-text failure.
+
+Establish whether words are actually embedded in an image; a screenshot of a design or page does not prove that its displayed text is rasterized in the implementation. A proposed promotional graphic containing ordinary copy can warrant a recommendation to render that copy as text when no exception applies. Accurate alt text addresses 1.1.1 but does not by itself fix an established 1.4.5 failure. Keep image-purpose and alternative checks under CONTENT-04 even when an image-of-text exception applies.
+
+## CONTENT-09 — Page titles describe topic or purpose
+
+Under [2.4.2 Page Titled, Level A](https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html), review the supplied page title against its topic or task. In HTML, distinguish the document `title` from the visible heading; a descriptive h1 does not replace a missing document title. Propose a meaningful title using supplied context without imposing one branding format or requiring it to exactly match the heading.
+
+For distinct views in a single-page application, verify title updates only when source or runtime evidence supports that assessment. Do not require a title change for every component state change. Copy or screenshots without document metadata leave the implemented title Not tested, rather than proving it absent. A proposed title is content advice, not evidence that the browser title has changed.

@@ -9,6 +9,8 @@ outputs: "Evidence-based design findings, comparisons, and implementation verifi
 
 Review the accessibility portion of design quality. Broader UX heuristics remain with the existing design-heuristics workflow; this skill neither replaces it nor establishes conformance from static designs. Review requests do not authorize design edits.
 
+Use this skill for screenshot-based visual accessibility assessment. Route copy-only requests and focused semantic wording reviews to [content review](../uxd-a11y-content-review/SKILL.md); do not expand a copy request into a visual audit.
+
 ## References
 
 Before assessing a usable image or specification, read Reporting and Design checks below, plus the relevant sections of Visual checks. Read the conditional references only when their topics apply. Resolve these paths relative to this skill; listing files is not a substitute for reading them. If a required reference cannot be read, report that limitation rather than claiming to have applied it.
