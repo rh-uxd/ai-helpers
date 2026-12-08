@@ -71,6 +71,11 @@ Think **Observation → Impact → Suggestion**, then write it as short plain pr
 
 "I notice the CTA is below the fold. This might reduce conversions. Consider testing it above the fold."
 
+**Keep it readable**
+- Everyday words. Name the UI you see (“the blue top bar on the AI Agent card”), not abstract labels.
+- One idea per finding. Short sentences.
+- Mid/early stage: offer options (“What if we…”) rather than sounding like a final verdict.
+
 Also honor presenter **constraints** (see `SKILL.md`) and stage Focus/Avoid in [norms.md](norms.md).
 
 ## Optional Feedback Format

@@ -2,53 +2,47 @@
 name: uxd-critique
 version: 0.1.0
 audience: "UX designers, researchers, facilitators, and contributors reviewing craft work"
-inputs: "Figma link, screenshot, prototype URL, PR/MR, board, skill folder, research/docs path, or a short description — plus problem context, review mode, and optional focus"
+inputs: "Figma link, screenshot, prototype URL, PR/MR, board, skill folder, research/docs path, or a short description — plus problem context, review workflow, and optional focus"
 outputs: "A short scannable critique (bottom line, few priorities, what’s working, next steps), or a facilitation plan"
 description: >-
-  Run a stage-aware design critique with short, scannable, actionable feedback
-  on usability, hierarchy, consistency, and accessibility — from a Figma link,
-  screenshot, prototype, PR/MR, skill, research doc, or short description.
-  Use when giving or requesting peer critique, facilitating a review, or
-  focusing deeper on one area; adapts scrutiny to early exploration vs final
-  polish. For hyper-specific checks (tokens, a11y-only, voice and tone, etc.),
-  offer the dedicated UXD AI Helpers skill first; otherwise orchestrate
-  related skills inside the critique (PatternFly only when PF-signaled).
+  Give stage-aware critique on usability, hierarchy, consistency, and
+  accessibility — short scannable findings with concrete suggestions, not a
+  redesign. Use when you want feedback on your own or a colleague’s design,
+  prototype, PR/MR, skill, or research doc, or help preparing/facilitating a
+  critique. For a single deep check (tokens, a11y-only, etc.), offer that skill
+  first; PatternFly orchestration only when PF-signaled.
 ---
 
-# Design Critique Framework
+# Design Critique
 
-Structured critique process (roles, framing, formats, feedback quality) with an **opinionated, scannable output**. Internally use Observation → Impact → Suggestion; write plain prose for the user. Do **not** re-implement research methodology or PatternFly compliance here — invoke matching skills and synthesize.
+Stage-aware critique for a screen, flow, prototype, PR/MR, skill, or research/docs artifact — for your own work or a colleague’s. Output is a short prioritized list of changes — not adjectives, not a redesign. Internally use Observation → Impact → Suggestion; write plain prose. Do **not** re-implement research methodology or PatternFly compliance here — invoke matching skills and synthesize.
 
-**Sample prompts** (full set: [examples.md](references/examples.md)):
+**Sample prompts** → [examples.md](references/examples.md)
 
-| Kind | Starter |
-|------|---------|
-| Critique | `Critique this Figma/PR/prototype with uxd-critique. Problem: … Constraints: … Stage: … Focus: …` |
-| Skill self-review | `Use uxd-critique to review the skill at <path>. Goal: … Constraints: … Stage: mid.` |
-| Specialized redirect | `I only need a <token check / a11y audit / voice and tone pass> — don't do a full design critique unless I say so.` |
+## When to use
 
-**Load on demand:** [design-critique-framework.md](references/design-critique-framework.md) · [norms.md](references/norms.md) · [specialized-skill-redirects.md](references/specialized-skill-redirects.md) · [skill-orchestration.md](references/skill-orchestration.md) · [pf-orchestration.md](references/pf-orchestration.md) · lens files as needed.
+- You want a critique of your own Figma, prototype, PR/MR, board, skill, or research/docs artifact — or you’re reviewing a colleague’s.
+- Someone needs help **preparing** a critique request or **facilitating** a sync review.
+- A multi-lens pass is needed (layout + flow + light a11y), stage-matched to early exploration vs final polish.
 
-## Input
+## When not to use
 
-| Input | Required | Source |
-|-------|----------|--------|
-| Artifact under review | **Yes** | User-provided |
-| Problem & goals | **Yes** for presenters; recommended for reviewers | Brief, Jira, PR, or presenter |
-| Mode / focus / style / constraints | Recommended | Inferred or asked |
+- The ask is a **redesign** or build — critique recommends; it does not rebuild.
+- There is **no artifact** (and none can be pointed to). Ask what is under review; do not critique air.
+- There is **no problem/user context** and the presenter will not supply or defer it. Ask first; critique without context is taste.
+- The ask is **one deep specialized check** only (tokens, a11y-only, voice/tone, scored heuristics). Offer that skill first — see Step 0.
+- A scored heuristic eval or full PF compliance audit is the goal — use those dedicated skills instead.
 
-If no artifact is provided, **stop and ask** what is under review and which mode to use.
+## Workflows
 
-## Modes
-
-| Mode | When | Output |
-|------|------|--------|
+| Workflow | When | Output |
+|----------|------|--------|
 | `prepare` | Frame a critique request | Critique request brief |
-| `review` | Give feedback | Scannable critique notes |
+| `review` | Give feedback (self or others) | Scannable critique notes |
 | `facilitate` | Live sync critique | Agenda + note template |
 | `format` | Pick a venue | Format recommendation |
 
-Infer mode when possible; if ambiguous, ask once.
+Infer the workflow when possible; if ambiguous, ask once. CLI flag remains `--mode` for compatibility.
 
 ## Arguments
 
@@ -60,60 +54,61 @@ Parse as: `[artifact] [--mode prepare|review|facilitate|format] [--style async|s
 
 ## Step 0: Specialized ask gate
 
-If the ask is essentially **one deep check** (tokens, a11y-only, voice/tone, scored heuristics only, etc.), pause and offer the dedicated skill — see [specialized-skill-redirects.md](references/specialized-skill-redirects.md).
+If the ask is essentially **one deep check**, pause and offer the dedicated skill — [specialized-skill-redirects.md](references/specialized-skill-redirects.md).
 
 Ask once: **A)** specialized skill instead, **B)** full critique, or **C)** specialized first then fold into critique. On **A**, invoke that skill and **stop**. Do not silently expand into a full orchestration bundle.
 
-Stay on this skill for peer critique, facilitation, prepare/format, or multi-lens feedback.
+## Step 1–2: Artifact, workflow, style
 
-## Step 1: Identify artifact and format
+Classify the artifact ([skill-orchestration.md](references/skill-orchestration.md)). Note fidelity and whether interaction / code / research are in scope. Confirm `prepare` / `review` / `facilitate` / `format` and async vs sync. If unclear, ask once.
 
-Classify using [skill-orchestration.md](references/skill-orchestration.md) (Critique formats). Note fidelity and whether interaction / code / research are in scope. If unclear, ask once.
+## Step 3: Before the critique
 
-## Step 2: Confirm mode and style
+When context is missing, load [design-critique-framework.md](references/design-critique-framework.md) and ask **Presenter Preparation** from that file only. Do **not** invent a full critique before answers are given or explicitly deferred.
 
-`prepare` / `review` / `facilitate` / `format`, and `async` vs `sync`.
+Get (or confirm deferred):
 
-## Step 3: Before the Critique
-
-When context is missing, load [design-critique-framework.md](references/design-critique-framework.md) and ask **Presenter Preparation** (and clarifying questions) from that file only. Do **not** invent a full critique before answers are given or explicitly deferred.
+- **Who** — specific role/competence, not “users”
+- **Job** — what they are trying to do on this artifact
+- **Success** — what should be true after
+- **Stage / focus / out of scope**
+- **Constraints** — legal, brand, technical, or other hard limits
 
 ### Constraints (non-negotiable)
 
-Stated constraints are **hard bounds** for the entire critique.
-
-1. **Echo** them on every `review` subtitle (`Constraints: …`, or `none stated` if deferred/confirmed empty).
+1. **Echo** them on every `review` subtitle (`Constraints: …`, or `none stated`).
 2. **Do not suggest** violating changes; prefer in-bounds alternatives.
-3. Park conflicts as **Open question** or **Blocked by constraint** — never as Fix first / Also improve / Next.
+3. Park conflicts as **Open question** or **Blocked by constraint** — never Fix first / Also improve / Next.
 4. Treat out-of-scope the same way for suggestion boundaries.
 5. Never invent constraints the presenter did not state.
 
-## Step 4: Pick lens and orchestrate
+## Step 4: Lens and orchestrate
 
-Load [skill-orchestration.md](references/skill-orchestration.md). Default for code/PR/prototypes: stage + heuristics + inspect when live. **PatternFly bundle only when PF-signaled** — see [pf-orchestration.md](references/pf-orchestration.md). Filter all findings through constraints; synthesize into ≤3 user-facing priorities.
+Load [skill-orchestration.md](references/skill-orchestration.md). Default for code/PR/prototypes: stage + heuristics + inspect when live. **PatternFly only when PF-signaled** — [pf-orchestration.md](references/pf-orchestration.md). Filter findings through constraints; synthesize into ≤3 user-facing priorities.
 
-## Step 5: Execute the mode
+## Step 5: Execute the workflow
 
 ### `prepare`
 
-Collect prep answers (including constraints) → [Critique request](#critique-request-prepare). Remind: tell the user story; don’t defend every decision; be concise.
+Collect prep (including constraints) → [Critique request](#critique-request-prepare). Remind: tell the user story; don’t defend every decision; be concise.
 
 ### `review`
 
-1. Complete Step 3 if needed (prep from [design-critique-framework.md](references/design-critique-framework.md) only).
-2. Determine stage; load [norms.md](references/norms.md) — only that stage’s Focus; follow reviewer guidance there.
-3. Apply **Constraints (non-negotiable)**.
-4. Checklist guide (not a scorecard), depth by stage:
+1. Finish Step 3 if needed.
+2. Determine stage; load [norms.md](references/norms.md) — **only that stage’s Focus**.
+3. Apply **Constraints**.
+4. Checklist as a guide (not a scorecard), depth by stage:
    - **Default / non-PF:** [checklist-universal.md](references/checklist-universal.md)
-   - **PF-signaled** (same gate as [pf-orchestration.md](references/pf-orchestration.md)) or presenter asks for PF/RH brand checks: [checklist.md](references/checklist.md)
+   - **PF-signaled** or explicit PF/RH brand ask: [checklist.md](references/checklist.md)
 5. Shape findings with feedback-quality rules in [design-critique-framework.md](references/design-critique-framework.md) (actionable, specific; Observation → Impact → Suggestion as prose — no labeled fields).
-6. Ask before including **I Like / I Wish / What If** (same framework file).
+6. Ask before including **I Like / I Wish / What If**.
 7. Orchestrate per Step 4 when needed.
-8. Emit [Critique notes](#critique-notes-review) only — no process dumps, no ID codes, no severity tables.
+8. Emit [Critique notes](#critique-notes-review) only — no process dumps, no ID codes, no severity tables, **no pasted checklist/norms tables**.
+9. **Write for a tired teammate:** short sentences, everyday words, one idea per finding. No jargon (avoid “anatomy,” “affordance,” “density,” “component API” unless the presenter uses those terms). Mid/early stage: frame as **options to try**, not final judgments — the work is not definitive yet.
 
 ### `facilitate`
 
-Pre-read (≥1 day ahead when possible) · 4–6 people (presenter, facilitator, 3–4 reviewers) · ≥30 min · agenda: overview → round-robin → notes → close · presenter owns which feedback to accept. Template: [Facilitation plan](#facilitation-plan-facilitate).
+Pre-read (≥1 day ahead when possible) · 4–6 people · ≥30 min · overview → round-robin → notes → close · presenter owns what to accept. Template: [Facilitation plan](#facilitation-plan-facilitate).
 
 ### `format`
 
@@ -151,24 +146,24 @@ Recommend a venue from [skill-orchestration.md](references/skill-orchestration.m
 
 ### Critique notes (`review`)
 
-Optimize for **scan and digest** (~30 seconds to get the point).
+Optimize for **scan and digest** (~30 seconds). Bottom line first; subtitle always includes `Constraints:`. Max **3** findings, **3** strengths. Suggestions must respect constraints. Skip empty sections.
 
-- Bottom line first; subtitle always includes `Constraints:`.
-- Bold title + 2–4 sentences per finding; max **3** findings, **3** strengths.
-- Suggestions must respect constraints.
-- Skip empty sections. Detailed inventory only if asked.
-- **Never** paste checklist, norms, or orchestration tables into the reply — those are agent guides only.
+**Clarity rules for every finding:**
+- Plain language a non-expert can follow on first read.
+- Pattern: *I see… → That makes it hard to… → Try…* (or *What if we…* at mid/early).
+- Prefer concrete nouns (“the AI Agent card,” “the red top bar”) over abstract design terms.
+- Mid/early: provisional tone (“worth trying,” “open to change”) — do not sound like a ship gate.
 
 ```markdown
 # Critique: <artifact>
 
-**Bottom line:** <1–2 sentences — direction + what matters most next.>
+**Bottom line:** <1–2 plain sentences — what matters most next.>
 
 <sub>Stage: <stage> · Focus: <areas> · Constraints: <echo stated hard limits, or “none stated”></sub>
 
 ## Fix first
-1. **<Short title>**  
-   <What you noticed, why it hurts the goal, concrete in-bounds suggestion.>
+1. **<Short title in everyday words>**  
+   I see <specific thing>. That makes it hard to <goal>. Try <simple change> / What if we <option>?
 
 ## Also improve
 2. **<Short title>**  
@@ -193,7 +188,9 @@ Optimize for **scan and digest** (~30 seconds to get the point).
 <!-- OPTIONAL — only if the user opted in -->
 ```
 
-Map internal types: Blocker/Major → Fix first · Minor → Also improve · Nit → omit · Question → Open question · Constraint conflict → Blocked by constraint · Praise → Working well.
+Map: Blocker/Major → Fix first · Minor → Also improve · Nit → omit · Question → Open question · Constraint conflict → Blocked by constraint · Praise → Working well.
+
+Always include **Working well** when you reviewed the artifact — it signals what not to change next round.
 
 ### Facilitation plan (`facilitate`)
 
@@ -207,39 +204,52 @@ Map internal types: Blocker/Major → Fix first · Minor → Also improve · Nit
 ## Close-out (owner decides what to accept)
 ```
 
+## Anti-patterns
+
+- Preference without a fix: “I’d do it differently” with no what/why/suggestion.
+- Burying Fix first under a long inventory or checklist dump.
+- Suggesting net-new features (or a redesign) under the guise of critique.
+- Ignoring stage — polish nits on early exploration, or skipping a11y/copy on high-fi.
+- Sounding definitive on mid/early work (“must ship,” “blocks release”) when the ask is exploratory.
+- Jargon-heavy findings that a tired teammate has to decode.
+- Ignoring stated constraints, or inventing constraints the presenter never stated.
+- Pasting norms/checklist/orchestration tables into the user-facing reply.
+- Treating critique as sign-off. State approval explicitly only if asked.
+- Silently expanding a specialized-only ask into the full orchestration bundle.
+
 ## FAQ
 
 **Which file should I read?**  
-Start here (`SKILL.md`). Files under `references/` are loaded on demand by the assistant — you do not need to read them to use the skill. Sample prompts: [examples.md](references/examples.md).
+This one. `references/` are on-demand for the assistant. Sample prompts: [examples.md](references/examples.md).
 
 **Why so many `.md` files?**  
-Progressive disclosure: stage norms, checklists, and skill maps stay out of the hot path so critiques stay short. The assistant pulls only what the mode and artifact need.
+Progressive disclosure — keep the hot path short; load stage norms, checklists, and skill maps only when needed.
 
 **What does the feedback look like?**  
-Scannable prose — Bottom line, a few Fix first / Also improve findings, Working well, Next. Not severity tables, not checklist dumps, not labeled Observation/Impact/Suggestion fields.
+Scannable prose: Bottom line, few Fix first / Also improve findings, Working well, Next — not severity tables or labeled Observation/Impact/Suggestion fields.
 
-**Does it propose solutions or only flag problems?**  
-Both: each finding should note what you saw, why it matters for the goal, and a concrete in-bounds suggestion. Stated constraints stay non-negotiable; blocked ideas get an alternative when possible.
+**Solutions or only problems?**  
+Both — each finding: what you noticed, why it matters, concrete in-bounds suggestion.
 
 **How does stage change the critique?**  
-Early exploration focuses on framing and direction (avoid polish nits). Mid-fi focuses on IA, flows, and interaction. High-fi adds consistency, a11y, copy, and edge cases. See [norms.md](references/norms.md).
+Early → framing/direction (avoid polish nits). Mid → IA/flows/interaction. High → consistency, a11y, copy, edge cases. See [norms.md](references/norms.md).
 
-**When should I use a specialized skill instead?**  
-If you only need one deep check (tokens, a11y-only, voice and tone, scored heuristics), say so — Step 0 offers that skill first instead of a full critique.
+**Specialized skill instead?**  
+Say you only need one deep check — Step 0 offers that skill first.
 
 **Who is this for?**  
-UXD peers running design critique (prepare / review / facilitate). It is not a generic “design consultant for developers” skill; scored heuristics and PF audits live in their dedicated skills.
+UXD folks critiquing their own work or a colleague’s (prepare / review / facilitate). Not a generic “design consultant for developers” skill.
 
 ## References
 
 | File | Use when |
 |------|----------|
-| [examples.md](references/examples.md) | Sample invocations / happy-path prompts |
-| [design-critique-framework.md](references/design-critique-framework.md) | **Canonical** prep, Sharing Feedback Do/Don’t, feedback types, I Like / I Wish / What If |
-| [norms.md](references/norms.md) | Stage Focus/Avoid, presenter / reviewer / facilitator, sync defaults |
+| [examples.md](references/examples.md) | Sample invocations |
+| [design-critique-framework.md](references/design-critique-framework.md) | Prep, feedback quality, I Like / I Wish / What If |
+| [norms.md](references/norms.md) | Stage Focus/Avoid, roles, sync defaults |
 | [checklist-universal.md](references/checklist-universal.md) | Default design checklist (non-PF) |
 | [checklist.md](references/checklist.md) | PF + Red Hat checklist — **signal-gated** |
-| [skill-orchestration.md](references/skill-orchestration.md) | Formats, lens picker, UXD skill map, research/code extras |
+| [skill-orchestration.md](references/skill-orchestration.md) | Formats, lens picker, UXD skill map |
 | [pf-orchestration.md](references/pf-orchestration.md) | PF skill bundle — **signal-gated** |
 | [specialized-skill-redirects.md](references/specialized-skill-redirects.md) | Step 0 redirects |
 | [quality-heuristics.md](references/quality-heuristics.md) | Design / UX lens |
