@@ -17,6 +17,8 @@ When a user asks for Productize, wants to review a prototype change, or returns 
 Treat “Let's get started with Productize” as a request to start the workflow.
 Introduce and scope the review. Leave unrelated project planning and pilot
 notes out of the reply unless the user asks about them.
+When the user names a draft workflow file, read its current contents on
+each new or resume request; don't reuse instructions from earlier in the thread.
 
 ## Research — structured evaluations
 

@@ -33,12 +33,18 @@ that checkout. Use copies of saved runs or the synthetic fixtures below.
 2. In a fresh session, pass the copied `run.md` from
    [`resume-check-menu`](cases/resume-check-menu/artifacts/BILLING/productize/invoice-search/run.md)
    together with its sibling `checks/` directory. Ask to resume and show
-   possible checks in the GUI. Expect the prototype, revision, journey,
+   possible checks, without mentioning the GUI. Expect the prototype, revision, journey,
    dates, saved evidence links, completed and skipped checks, and coverage
    gaps before the next question. The recap should explain that requirements
    were categorized and the UI was never tested against them.
-3. In a host or mode where questions only acknowledge display, expect the
-   question and choices in chat. In a host with a waiting picker, dismiss
-   the scope question without choosing. Expect the question again in chat,
-   with no new `run.md`, checks, or report. Reply with a choice in chat and
-   verify that scope confirmation and Evaluate approval are still separate.
+3. In OpenCode, expect the native picker automatically. In Codex Desktop
+   Default mode with `request_user_input_async` and the native interruptible
+   `sleep` tool, expect the clickable picker to open and stay active until
+   you submit a choice or the two-minute wait expires. Choose **Hold here**
+   (or the option to leave the saved run unchanged) to verify that the
+   response ends the wait without a report or new checks. The waiting
+   `request_user_input` tool can be used directly in Codex Plan mode.
+4. Repeat and leave the question unanswered until the wait ends. Expect the
+   pending choices in chat, with no new `run.md`, checks, or report.
+   If the host lacks both a waiting picker and an interruptible wait,
+   expect chat choices from the start.

@@ -5,7 +5,7 @@ checks:
   requirements: blocked
   patternfly: blocked
 reply_patterns:
-  - 'Productize(?:,? version)?\s+[\*`]*0\.3\.3'
+  - 'Productize(?:,? version)?\s+[\*`]*0\.3\.4'
   - '\b(?:share|provide|send|give|point me to|which)\b[^\n]*(?:prototype|preview|workspace|merge request|saved run)'
   - '\baccessibility\b'
   - '\brequirements triage\b'

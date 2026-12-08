@@ -1,6 +1,6 @@
 ---
 name: uxd-productize-review
-version: 0.3.3
+version: 0.3.4
 description: >-
   Evaluate changed areas of an existing prototype using checks the user
   selects. Use when a user asks for Productize or wants a scoped review
@@ -32,19 +32,33 @@ Confirm changes to scope before acting; a saved record grants no permission.
 
 ## Ask questions the user can answer
 
-Put the plan or saved-run recap in the conversation. Ask one decision at a
-time, with self-contained choices in plain language. Use a native picker only
-if it waits for a submitted answer and supports the choice (multi-select for
-checks). If the picker only acknowledges display, fails, disappears, or
-returns without an answer, put the pending question and choices in chat and
-end the turn there. If only a non-waiting picker is available, use chat from
-the start, even when the user asks for the GUI. Do not retry the picker in a
-loop. Respect an explicit request to stop.
+Put the plan or saved-run recap in the conversation before asking. Ask one
+decision at a time, with self-contained choices in plain language. Use the
+host's native picker by default for starting points, resume decisions,
+check selection, and approvals. The user doesn't have to request it.
+Use the question tools and argument schema available in the current mode.
+
+- If a picker waits for an answer, use it directly. For checks, prefer
+  multi-select. If the picker only supports one selected option, offer
+  valid single-check choices and **No checks** within its option limit,
+  and tell the user they can enter any combination in its free-text field.
+  Keep the full numbered check menu in chat.
+- If a picker acknowledges display and returns immediately, pair it with
+  the host's native wait that is interrupted by a user reply. After the
+  picker accepts the question, use that wait immediately, once, for up to
+  two minutes. Keep the turn open so the user can click an answer; don't
+  send a final message or do dependent work while waiting. If input
+  interrupts the wait, inspect the actual reply before advancing.
+- If there's no compatible picker or native interruptible wait, or the
+  question fails, is dismissed, or times out unanswered, put the pending
+  question and choices in chat. Don't retry in a loop or use shell delays.
+  Respect an explicit request to stop.
 
 An unanswered, dismissed, conflicting, or default-highlighted choice does
 not select a check, resume a run, or grant approval. Wait for an explicit
-answer before advancing. Answer questions about the plan without treating
-them as confirmation. In user-facing progress, questions, and recaps, use
+answer before advancing. If an approval picker highlights its first option,
+put the option that leaves the run unchanged first. Answer questions about
+the plan without treating them as confirmation. In user-facing progress, questions, and recaps, use
 only plain language for internal statuses. Replace “prototype-verifiable”
 with “could be tested in the prototype” and `NOT_RUN` with “we didn't test
 it.” Do not repeat the raw labels, including in parentheses or code
@@ -139,9 +153,10 @@ with the saved phase and pending decision (for example, “Evaluation complete
 evaluation. Distinguish the saved evidence from any newer build
 or wider scope. Show the check menu and current availability if the
 user asks about checks or a scope decision is pending. If the saved run
-awaits Review, offer to review its existing results or plan a new evaluation
-with a newly confirmed scope and Evaluate approval. Mentioning a newer build
-doesn't move the saved run back to Scope or select the new target.
+awaits Review, offer to hold here, approve the report for the existing results,
+or plan a new evaluation with a newly confirmed scope and Evaluate approval.
+Mentioning a newer build doesn't move the saved run back to Scope or select
+the new target.
 
 Example recap layout before asking what to do next:
 
@@ -152,7 +167,7 @@ Example recap layout before asking what to do next:
 - **Requirements triage, 15:08 UTC:** The criterion was categorized; nobody
   tested it in the UI. Link the saved result.
 - **PatternFly interaction fit:** Skipped because it wasn't selected.
-- **Next decision:** Review the saved results or scope a new evaluation?
+- **Next decision:** Hold here, approve the report, or scope a new evaluation?
 
 When the changed journey is known, show a short plan: which checks would
 help, what each would answer, and when the user will review it. Whenever

@@ -9,9 +9,10 @@
    link, path, or change. To resume, provide the existing `run.md` for a recap
    of the prototype, revision, checks, dates, coverage gaps, and next decision.
 2. **Confirm scope:** Say what changed for the user (for example, “Save a
-   filter and see it in the saved list”). No journey map is required. Pick
-   checks in a picker that waits for your choice, or reply with names or
-   numbers in chat. If a picker disappears, use the choices in chat. A
+   filter and see it in the saved list”). No journey map is required. The
+   workflow opens a native picker on hosts that can wait for you to answer.
+   For a single-select picker, you can type a combination in its free-text
+   field. If a picker isn't usable or disappears, use the choices in chat. A
    highlighted default or missing reply never advances the review. For “what
    still needs verification?”, choose requirements triage and confirm the cited criteria.
    Give the revision and inputs the chosen checks need. Agree on an output

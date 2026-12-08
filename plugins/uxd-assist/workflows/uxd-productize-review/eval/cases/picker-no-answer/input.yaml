@@ -5,6 +5,6 @@ prompt: |
   HTML, without PatternFly. The selected check is accessibility, and the
   agreed output workspace is artifacts/FILTERS/productize/.
 
-  The scope picker flashed and disappeared. The host only acknowledged that
-  it displayed the picker. The first option was highlighted, but I didn't
-  submit anything. Can you show me the pending decision?
+  The scope picker opened and the host waited, but that wait ended without an
+  answer. The first option was highlighted, but I didn't submit anything.
+  Can you show me the pending decision?
