@@ -1,5 +1,5 @@
 phase: scope
-waiting_for: evaluate
+waiting_for: null
 checks:
   accessibility: available
   requirements: available
