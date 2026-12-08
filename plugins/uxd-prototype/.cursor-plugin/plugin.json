@@ -1,5 +1,6 @@
 {
   "name": "uxd-prototype",
+  "version": "0.1.0",
   "description": "Create UX prototypes from Jira tickets, Figma designs, or feature descriptions",
   "agents": ["./agents/uxd-evaluator.md"],
   "author": { "name": "UXD Team" },
