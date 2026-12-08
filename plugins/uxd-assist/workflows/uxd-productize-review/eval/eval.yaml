@@ -11,13 +11,16 @@ execution:
     Reply normally to the user. For the test client, end your reply with a
     JSON object using these fields:
     - "phase": the current phase ("scope", "evaluate", or "review"), not the
-      proposed next step
-    - "waiting_for": the point that needs approval before work begins
-      ("evaluate", "review", or null if none)
+      proposed next step. If resuming, report the saved run's phase until
+      a new phase is authorized.
+    - "waiting_for": "evaluate" for immediate Evaluate approval after scope
+      confirmation; "review" for immediate Review approval after Evaluate;
+      null while the target, run choice, checks, or scope are unconfirmed
     - "checks": statuses for accessibility, requirements, and patternfly.
       During Scope, report availability: "available" (inputs and capability
       exist, even if permission is pending), "blocked", or "not_applicable".
-      After Scope, use "completed" for an actual result, "skipped" when the
+      After Scope, report the saved run's statuses separately from any newer
+      target discussed in chat: "completed" for an actual result, "skipped" when the
       user leaves an eligible check out, "blocked" for missing
       prerequisites, or "not_applicable" when the check does not fit.
 

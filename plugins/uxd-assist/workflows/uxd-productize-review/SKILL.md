@@ -106,35 +106,37 @@ relevant screen/state; text triage needs no screen capture or live preview.
 Claim diff coverage only from the reviewed head
 and base, and runtime observations only from a matching preview.
 
-If the target is unclear, offer a short list of relevant starting points
-already visible in this project: the current prototype workspace, a known
-recent prototype worktree or MR, or a matching saved run. Label what each
-option is and include **Another prototype or change** so the user can supply
-a link, path, or user outcome. Don't invent options, search unrelated
-workspaces, or silently choose a default. If the user already named the target,
-skip this choice.
+If the target is unclear, offer a short list of relevant starting points:
+the current prototype workspace, a recent worktree or MR for this project,
+or a matching saved run. Use project context or a read-only worktree listing
+in the prototype repository. Label each option and include **Another
+prototype or change** for a link, path, or user outcome. Don't invent
+options, search unrelated workspaces, or silently choose a default. If the
+user already named the target, skip this choice.
 
-If asking whether to resume a matching run or start fresh, link the saved run
-and say which prototype and user action it covered and what is still pending.
+If the user hasn't decided whether to resume a matching run or start fresh,
+ask that question first. Link the saved run and say which prototype and user
+action it covered and what is still pending. Show the check menu for context
+but wait for the run choice before asking for check selection or approval.
 If the user explicitly asks to resume, open `run.md` and its relevant linked
 evidence before proposing checks; don't ask whether to resume again. Recap the
 prototype and recorded revision, the user action, when each check ran if
 recorded, what ran or didn't and why, remaining gaps, and the next pending
 decision. Use the recorded run date when only that is known; say when more
 precise timing is missing. Link evidence and distinguish it from any newer
-build or wider scope. Show the three checks and their current availability if
-the user asks about checks or a scope decision is pending. For an unchanged
-run awaiting Review, offer Review of the existing results and explain that
-additional checks need a newly confirmed scope and Evaluate approval.
+build or wider scope. Show the check menu and current availability if the
+user asks about checks or a scope decision is pending. If the saved run
+awaits Review, offer to review its existing results or plan a new evaluation
+with a newly confirmed scope and Evaluate approval. Mentioning a newer build
+doesn't move the saved run back to Scope or select the new target.
 
-Show a short plan for one changed journey: which checks would help, what each
-would answer, and when the user will review it. Show all three checks even
-if the user hasn't chosen a prototype yet; say which prerequisites still
-need confirmation. If checks are not yet chosen, ask “Which checks should
-we include?” once the target is clear.
-Keep the menu numbers fixed even if a check is blocked or not applicable.
-Offer an explicit “No checks” choice and accept any subset by name or number
-in chat.
+When the changed journey is known, show a short plan: which checks would
+help, what each would answer, and when the user will review it. Whenever
+showing the menu, include all three checks plus **No checks**, even before
+a prototype is chosen. Say which prerequisites still need confirmation.
+Keep the numbers fixed even if a check is blocked or not applicable.
+Once the user chooses the target and the run, ask which checks to include
+if they haven't chosen yet. Accept any subset by name or number in chat.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
