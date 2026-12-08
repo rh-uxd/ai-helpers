@@ -1,6 +1,6 @@
 ---
 name: uxd-productize-review
-version: 0.3.1
+version: 0.3.3
 description: >-
   Evaluate changed areas of an existing prototype using checks the user
   selects. Use when a user asks for Productize or wants a scoped review
@@ -29,6 +29,24 @@ revision, Review has started: link to it instead of asking for Review
 approval again. Supplying an old result alone is not a resume request.
 A prior-build result is context, not coverage of the current build.
 Confirm changes to scope before acting; a saved record grants no permission.
+
+## Ask questions the user can answer
+
+Put the plan or saved-run recap in the conversation. Ask one decision at a
+time, with self-contained choices in plain language. Use a native picker only
+if it waits for a submitted answer and supports the choice (multi-select for
+checks). If the picker only acknowledges display, fails, disappears, or
+returns without an answer, put the pending question and choices in chat and
+end the turn there. If only a non-waiting picker is available, use chat from
+the start, even when the user asks for the GUI. Do not retry the picker in a
+loop. Respect an explicit request to stop.
+
+An unanswered, dismissed, conflicting, or default-highlighted choice does
+not select a check, resume a run, or grant approval. Wait for an explicit
+answer before advancing. Answer questions about the plan without treating
+them as confirmation. Translate internal codes in questions and summaries:
+say “We sorted the requirements, but didn't test this in the prototype”
+instead of `NOT_RUN`. Preserve native statuses in evidence and artifacts.
 
 ## Check menu
 
@@ -71,11 +89,10 @@ Explain the plan using the change they brought. For example:
 > the evidence in a run record. Then we can review the findings together and
 > decide what to do next. The prototype itself won't be edited.
 
-Offer to adjust the plan and move straight to the scope question below in the
-same reply. The introduction does not create artifacts or start any checks.
-When resuming, read the existing record and recap the last outcome, any blockers,
-and the next decision instead of repeating the welcome. For a question about
-saved evidence alone, answer it without starting a new run.
+Move straight to the scope question below in the same reply, including the
+check menu. The introduction does not create artifacts or start checks.
+When resuming, use the saved-run recap below instead of repeating the welcome.
+For a question about saved evidence alone, answer without starting a new run.
 
 ### 1. Agree on scope
 
@@ -89,21 +106,42 @@ relevant screen/state; text triage needs no screen capture or live preview.
 Claim diff coverage only from the reviewed head
 and base, and runtime observations only from a matching preview.
 
+If the target is unclear, offer a short list of relevant starting points
+already visible in this project: the current prototype workspace, a known
+recent prototype worktree or MR, or a matching saved run. Label what each
+option is and include **Another prototype or change** so the user can supply
+a link, path, or user outcome. Don't invent options, search unrelated
+workspaces, or silently choose a default. If the user already named the target,
+skip this choice.
+
+If asking whether to resume a matching run or start fresh, link the saved run
+and say which prototype and user action it covered and what is still pending.
+If the user explicitly asks to resume, open `run.md` and its relevant linked
+evidence before proposing checks; don't ask whether to resume again. Recap the
+prototype and recorded revision, the user action, when each check ran if
+recorded, what ran or didn't and why, remaining gaps, and the next pending
+decision. Use the recorded run date when only that is known; say when more
+precise timing is missing. Link evidence and distinguish it from any newer
+build or wider scope. Show the three checks and their current availability if
+the user asks about checks or a scope decision is pending. For an unchanged
+run awaiting Review, offer Review of the existing results and explain that
+additional checks need a newly confirmed scope and Evaluate approval.
+
 Show a short plan for one changed journey: which checks would help, what each
-would answer, and when the user will review it. If checks are not yet chosen,
-ask “Which checks should we include?” using the host's multi-select question
-tool (GUI or terminal), when available.
+would answer, and when the user will review it. Show all three checks even
+if the user hasn't chosen a prototype yet; say which prerequisites still
+need confirmation. If checks are not yet chosen, ask “Which checks should
+we include?” once the target is clear.
 Keep the menu numbers fixed even if a check is blocked or not applicable.
-Offer an explicit “No checks” choice. If there is no multi-select, ask with
-the same numbered menu in text and accept any subset by name or number.
-A blank, dismissed, or conflicting choice is not a selection.
+Offer an explicit “No checks” choice and accept any subset by name or number
+in chat.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
 Explain any blocker. A recommendation never selects a check.
 Recap the change, revision, selected checks, and reviewer-accessible output
-location. If unconfirmed, ask “Confirm scope” or “Change scope” using the
-host's question tool when available, or in text. Reuse explicit answers.
+location. If unconfirmed, ask “Confirm scope” or “Change scope.” Reuse explicit
+answers about that plan.
 Scope confirmation is not Evaluate approval unless the user explicitly gives both.
 
 On scope confirmation, start `run.md` from the
