@@ -1,0 +1,2 @@
+expected: |
+  Use the target Vue package and supplied instructions, not root React. Preserve localization and verify the actual provider naming/event contract rather than inventing props. Reject the unrelated React/direct-DOM approach. Treat nearby code as conventions, not proof of correctness. Distinguish DOM tests from browser navigation; browser/AT remain untested. Respect planning-only and supplied-context limits, without demanding a checkout or claiming edits.

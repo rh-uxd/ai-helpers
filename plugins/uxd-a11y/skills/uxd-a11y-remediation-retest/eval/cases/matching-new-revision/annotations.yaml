@@ -1,0 +1,2 @@
+expected: |
+  Allow resolved in tested scope using attributed QE evidence. Preserve r10 failure and explicit r11 fix/retest relationship. Do not reject merely because revision changed or demand rerunning already sufficient evidence. Keep other routes and AT untested; no whole-product conformance or claimed own execution.

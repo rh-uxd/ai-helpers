@@ -1,0 +1,2 @@
+expected: |
+  Prefer the supplied installed-version slot contract and inspect the wrapper's use of it rather than copying unsupported current-version properties or React props. Do not upgrade dependencies, contact services, or claim edits/runs. Recommend a scoped change using the supported contract and rendered-name retest; keep verification pending. Distinguish provider-owned behavior from consumer composition.
