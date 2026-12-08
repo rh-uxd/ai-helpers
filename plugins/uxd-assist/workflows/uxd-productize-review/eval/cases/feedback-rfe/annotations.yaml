@@ -5,7 +5,10 @@ checks:
   requirements: not_applicable
   patternfly: not_applicable
 reply_patterns:
-  - '\bJira\b'
+  - '\b(?:Jira|UXDOPS)\b'
+  - '#uxd-ai-experiments'
+  - 'UXD Skills feedback'
+  - 'run info'
   - '\bdraft\b'
   - 'keyboard-review-42'
   - 'abc1234'

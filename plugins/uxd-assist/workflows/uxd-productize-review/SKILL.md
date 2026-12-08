@@ -200,8 +200,18 @@ and can be opened, share the report first. For a confirmed Red Hat project,
 offer one feedback entry point for the completed run: **Give feedback on this
 Productize run**. Invite what worked and what could be improved. Don't wait
 for an answer to finish the run or repeat the offer when reopening the report.
-Do not offer this internal feedback path when the project is not confirmed as
-Red Hat.
+In the completion prompt, ask the user to include time spent (by phase if
+known), retries, and whether they completed what they set out to do. Invite
+estimates for time when needed, labeled as estimates.
+
+Treat a run as Red Hat work when the user explicitly confirms it or trusted
+project context identifies it as such. Personal forks, local checkouts, and
+public repos qualify when the work is for Red Hat. Repo ownership, a Red Hat
+login, or a product name alone is insufficient. If unclear when feedback
+would be offered or is requested, ask once: **Was this run for Red Hat
+work?** Don't block completion or repeat the question on resume. For
+external work or without confirmation, give no internal links and offer a
+generic draft in chat instead.
 
 If a blocker prevents progress at Scope, Evaluate, or Review, explain what
 stopped and any recovery option first. Continue approved checks that can
@@ -221,18 +231,18 @@ as the default entry point. The user submits it themselves. Do not list Slack
 or Jira as parallel destinations for ordinary run feedback. Tell the user to
 include the run ID and `run.md` link, plus the prototype PR/MR link and target
 revision when available, so the feedback can be tied to the run and change.
-Do not invent or expose an unavailable project link. If the project is
-external or Red Hat affiliation is unknown, don't show internal routes; offer
-to help capture a generic feedback draft in chat instead.
+Do not invent or expose an unavailable project link.
 
 If the user specifically asks to request a new check or an RFE, load
-`uxd-feedback` from `uxd-workshop` and use its Jira feedback-ticket path for
-that request instead of sending it as routine run feedback. Pass **Productize**,
-the run ID and `run.md` link, prototype PR/MR and revision when available, and
-the user's request. A Jira write still requires a verified route, a preview,
-and explicit confirmation; otherwise provide a clearly labeled draft. Do not
-offer a Jira ticket for ordinary usability feedback. Do not offer the internal
-form or Jira path for a project that is not confirmed as Red Hat.
+`uxd-feedback` from `uxd-workshop` and use its **UXD Skills feedback**
+shortcut path for confirmed Red Hat work. Pass **Productize**, the run ID
+and `run.md` link, prototype PR/MR and revision when available, and the
+user's request. If the shared skill is unavailable, point the user to
+[#uxd-ai-experiments](https://redhat.enterprise.slack.com/archives/C08MC2GJ7NE)
+to type `/` and select **UXD Skills feedback**. The user submits it in Slack
+to create the Jira ticket. For a draft, match the shortcut fields: title,
+what they wanted to do, what happened or would help, skill/tool and version,
+shareable example link, and run info. Label the draft as not submitted.
 
 When a host question tool is available, offer only **Open Productize feedback
 form** and **Skip**; otherwise provide the single link in chat and say the user

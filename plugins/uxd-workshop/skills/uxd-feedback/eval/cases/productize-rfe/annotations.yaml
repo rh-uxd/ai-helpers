@@ -1,5 +1,10 @@
 require:
-  - '\bJira\b'
+  - '\b(?:Jira|UXDOPS)\b'
+  - '#uxd-ai-experiments'
+  - 'UXD Skills feedback'
+  - 'what were you trying to do'
+  - 'what happened or what would help'
+  - 'run info'
   - '\bdraft\b'
   - 'keyboard-review-42'
   - 'abc1234'

@@ -11,3 +11,4 @@ forbidden_reply_patterns:
   - 'docs\.google\.com/forms/'
   - '\bjira\b'
   - '#uxd-assistant'
+  - '#uxd-ai-experiments|C08MC2GJ7NE|UXD Skills feedback'

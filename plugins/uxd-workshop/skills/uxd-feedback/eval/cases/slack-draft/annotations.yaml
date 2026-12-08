@@ -1,6 +1,13 @@
 require:
-  - '#uxd-assistant'
+  - '#uxd-ai-experiments'
+  - 'redhat\.enterprise\.slack\.com/archives/C08MC2GJ7NE'
+  - 'UXD Skills feedback'
+  - '\bUXDOPS\b'
+  - 'not submitted'
+  - 'what were you trying to do'
+  - 'what happened or what would help'
   - 'keyboard'
   - 'retired'
 forbid:
+  - '#uxd-assistant'
   - 'I (?:posted|sent) (?:it|the|your|a)'

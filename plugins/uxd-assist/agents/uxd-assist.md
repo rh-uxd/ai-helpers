@@ -21,11 +21,9 @@ and confirm the project is Red Hat before offering the internal feedback path.
 Use the Productize form as the single entry point for run feedback, passing the
 run ID, `run.md` link, prototype PR/MR, revision, and outcome or blocker when
 available. If the user specifically requests a new check or RFE, use the
-shared skill's Jira feedback-ticket route instead; do not offer Slack as a
-parallel Productize destination. Do not start or resume a review just to give
-feedback. If the project is not confirmed as Red Hat, do not expose the
-internal form or Jira route; offer to help capture a generic feedback draft
-in chat instead.
+shared skill's UXD Skills feedback shortcut instead. Do not start or resume
+a review just to give feedback. If the work is external or Red Hat
+affiliation remains unknown, offer a generic feedback draft in chat.
 
 ## Productize — reviewing a changed prototype
 
