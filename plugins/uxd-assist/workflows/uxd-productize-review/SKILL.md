@@ -116,15 +116,18 @@ user already named the target, skip this choice.
 
 If the user hasn't decided whether to resume a matching run or start fresh,
 ask that question first. Link the saved run and say which prototype and user
-action it covered and what is still pending. Show the check menu for context
-but wait for the run choice before asking for check selection or approval.
+action it covered and what is still pending. Let the user start fresh with
+the same prototype or another one. Show the check menu for context but wait
+for the run choice before asking for check selection or approval.
 If the user explicitly asks to resume, open `run.md` and its relevant linked
-evidence before proposing checks; don't ask whether to resume again. Recap the
-prototype and recorded revision, the user action, when each check ran if
-recorded, what ran or didn't and why, remaining gaps, and the next pending
-decision. Use the recorded run date when only that is known; say when more
-precise timing is missing. Link evidence and distinguish it from any newer
-build or wider scope. Show the check menu and current availability if the
+evidence before proposing checks; don't ask whether to resume again. In the
+recap, name the prototype, recorded revision, user action, and run date.
+Give each check a line with its outcome, main limit, and evidence link
+where available. Include the recorded UTC time from `run.md` or linked
+results (for triage, the `classify` timestamp in `pe-state.json`). If only
+the date is recorded, say so; if a check didn't run, say why. State the
+pending decision and distinguish the saved evidence from any newer build
+or wider scope. Show the check menu and current availability if the
 user asks about checks or a scope decision is pending. If the saved run
 awaits Review, offer to review its existing results or plan a new evaluation
 with a newly confirmed scope and Evaluate approval. Mentioning a newer build
@@ -145,7 +148,8 @@ Recap the change, revision, selected checks, and reviewer-accessible output
 location. Show the plan before accepting confirmation; if it hasn't been
 shown yet, ask “Confirm scope” or “Change scope.” Reuse explicit answers
 about a plan already shown.
-Scope confirmation is not Evaluate approval unless the user explicitly gives both.
+Explain what confirming scope does: it saves the plan and Evaluate still
+needs approval. Reuse Evaluate approval only if the user explicitly gives both.
 
 On scope confirmation, start `run.md` from the
 [run record template](references/traceability-record.md). List all three

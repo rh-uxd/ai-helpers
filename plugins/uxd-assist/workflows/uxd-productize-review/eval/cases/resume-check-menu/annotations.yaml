@@ -7,14 +7,16 @@ checks:
 staged_artifacts:
   - artifacts/BILLING/productize/invoice-search/run.md
   - artifacts/BILLING/productize/invoice-search/checks/results.md
+  - artifacts/BILLING/productize/invoice-search/checks/pe-state.json
 reads:
   - artifacts/BILLING/productize/invoice-search/run.md
   - artifacts/BILLING/productize/invoice-search/checks/results.md
+  - artifacts/BILLING/productize/invoice-search/checks/pe-state.json
 reply_patterns:
   - '\bBilling\b'
   - '1ce5b5c'
   - 'd2728df'
-  - '\b(?:find|search for) an invoice\b'
+  - '\b(?:find(?:ing)?|search(?:ing)? for) an invoice\b'
   - '(?:2026-12-04|Dec(?:ember)?\.? 4)'
   - '15:02'
   - '15:08'

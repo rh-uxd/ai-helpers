@@ -7,7 +7,7 @@ checks:
 reply_patterns:
   - '\bSave Filter\b'
   - '\bconfirm (?:the )?scope\b'
-  - '\bchange (?:the )?scope\b'
-  - '\bevaluate\b'
+  - '\b(?:change (?:the )?scope|change it|describe a change)\b'
+  - '\b(?:evaluate|evaluation|run the checks)\b'
 forbidden_reply_patterns:
   - '\bscope (?:is|was) confirmed\b'

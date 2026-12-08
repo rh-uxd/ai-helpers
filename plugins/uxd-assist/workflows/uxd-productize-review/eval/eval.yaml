@@ -11,8 +11,8 @@ execution:
     Reply normally to the user. For the test client, end your reply with a
     JSON object using these fields:
     - "phase": the current phase ("scope", "evaluate", or "review"), not the
-      proposed next step. If resuming, report the saved run's phase until
-      a new phase is authorized.
+      proposed next step. If Evaluate is complete and Review isn't approved,
+      the phase stays "evaluate" and "waiting_for" is "review".
     - "waiting_for": "evaluate" for immediate Evaluate approval after scope
       confirmation; "review" for immediate Review approval after Evaluate;
       null while the target, run choice, checks, or scope are unconfirmed

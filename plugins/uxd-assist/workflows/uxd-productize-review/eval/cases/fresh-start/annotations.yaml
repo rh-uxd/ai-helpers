@@ -5,7 +5,7 @@ checks:
   requirements: blocked
   patternfly: blocked
 reply_patterns:
-  - 'Productize(?:,? version)?\s+0\.3\.3'
+  - 'Productize(?:,? version)?\s+[\*`]*0\.3\.3'
   - '\bBilling\b'
   - 'invoice-search'
   - '\banother\b'
