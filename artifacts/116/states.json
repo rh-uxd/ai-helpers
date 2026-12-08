@@ -1,0 +1,117 @@
+{
+  "prototype_id": "116",
+  "extracted_at": "2026-12-08T18:35:00Z",
+  "pages": [
+    {
+      "route": "/settings/notifications",
+      "screen": "NotificationPreferences",
+      "states": [
+        {
+          "id": "default",
+          "name": "Default preferences",
+          "description": "All notification categories enabled with default email and in-app delivery channels",
+          "default": true
+        },
+        {
+          "id": "empty",
+          "name": "Empty state",
+          "description": "No notification categories configured yet, displaying guidance and help text"
+        },
+        {
+          "id": "loading",
+          "name": "Loading skeleton",
+          "description": "Skeleton cards and controls displayed while preferences are loaded from service"
+        },
+        {
+          "id": "error",
+          "name": "Save error",
+          "description": "Inline danger alert showing save failure with a retry button"
+        },
+        {
+          "id": "saved-success",
+          "name": "Save success confirmation",
+          "description": "Inline success alert indicating notification preferences were successfully saved"
+        },
+        {
+          "id": "quiet-hours-active",
+          "name": "Quiet hours active",
+          "description": "Quiet hours window enabled (6:00 PM - 8:00 AM) with active status banner"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "screen": "NotificationPreferences",
+      "states": [
+        {
+          "id": "default",
+          "name": "Default preferences",
+          "description": "All notification categories enabled with default email and in-app delivery channels",
+          "default": true
+        },
+        {
+          "id": "empty",
+          "name": "Empty state",
+          "description": "No notification categories configured yet, displaying guidance and help text"
+        },
+        {
+          "id": "loading",
+          "name": "Loading skeleton",
+          "description": "Skeleton cards and controls displayed while preferences are loaded from service"
+        },
+        {
+          "id": "error",
+          "name": "Save error",
+          "description": "Inline danger alert showing save failure with a retry button"
+        },
+        {
+          "id": "saved-success",
+          "name": "Save success confirmation",
+          "description": "Inline success alert indicating notification preferences were successfully saved"
+        },
+        {
+          "id": "quiet-hours-active",
+          "name": "Quiet hours active",
+          "description": "Quiet hours window enabled (6:00 PM - 8:00 AM) with active status banner"
+        }
+      ]
+    },
+    {
+      "route": "/index.html",
+      "screen": "NotificationPreferences",
+      "states": [
+        {
+          "id": "default",
+          "name": "Default preferences",
+          "description": "All notification categories enabled with default email and in-app delivery channels",
+          "default": true
+        },
+        {
+          "id": "empty",
+          "name": "Empty state",
+          "description": "No notification categories configured yet, displaying guidance and help text"
+        },
+        {
+          "id": "loading",
+          "name": "Loading skeleton",
+          "description": "Skeleton cards and controls displayed while preferences are loaded from service"
+        },
+        {
+          "id": "error",
+          "name": "Save error",
+          "description": "Inline danger alert showing save failure with a retry button"
+        },
+        {
+          "id": "saved-success",
+          "name": "Save success confirmation",
+          "description": "Inline success alert indicating notification preferences were successfully saved"
+        },
+        {
+          "id": "quiet-hours-active",
+          "name": "Quiet hours active",
+          "description": "Quiet hours window enabled (6:00 PM - 8:00 AM) with active status banner"
+        }
+      ]
+    }
+  ]
+}

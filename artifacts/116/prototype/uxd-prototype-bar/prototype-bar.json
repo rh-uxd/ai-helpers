@@ -1,0 +1,112 @@
+{
+  "id": "116",
+  "title": "Notification Preferences Settings Page",
+  "jiraBaseUrl": "https://issues.example.com/browse/",
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "116",
+      "label": "GitHub Issue #116",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/116"
+    }
+  ],
+  "views": {
+    "prototype": null,
+    "eval": "/prototype-evaluations/116/"
+  },
+  "scenarios": [
+    {
+      "route": "/settings/notifications",
+      "id": "default",
+      "name": "Default preferences",
+      "default": true
+    },
+    {
+      "route": "/settings/notifications",
+      "id": "empty",
+      "name": "Empty state"
+    },
+    {
+      "route": "/settings/notifications",
+      "id": "loading",
+      "name": "Loading skeleton"
+    },
+    {
+      "route": "/settings/notifications",
+      "id": "error",
+      "name": "Save error"
+    },
+    {
+      "route": "/settings/notifications",
+      "id": "saved-success",
+      "name": "Save success confirmation"
+    },
+    {
+      "route": "/settings/notifications",
+      "id": "quiet-hours-active",
+      "name": "Quiet hours active"
+    },
+    {
+      "route": "/",
+      "id": "default",
+      "name": "Default preferences",
+      "default": true
+    },
+    {
+      "route": "/",
+      "id": "empty",
+      "name": "Empty state"
+    },
+    {
+      "route": "/",
+      "id": "loading",
+      "name": "Loading skeleton"
+    },
+    {
+      "route": "/",
+      "id": "error",
+      "name": "Save error"
+    },
+    {
+      "route": "/",
+      "id": "saved-success",
+      "name": "Save success confirmation"
+    },
+    {
+      "route": "/",
+      "id": "quiet-hours-active",
+      "name": "Quiet hours active"
+    },
+    {
+      "route": "/index.html",
+      "id": "default",
+      "name": "Default preferences",
+      "default": true
+    },
+    {
+      "route": "/index.html",
+      "id": "empty",
+      "name": "Empty state"
+    },
+    {
+      "route": "/index.html",
+      "id": "loading",
+      "name": "Loading skeleton"
+    },
+    {
+      "route": "/index.html",
+      "id": "error",
+      "name": "Save error"
+    },
+    {
+      "route": "/index.html",
+      "id": "saved-success",
+      "name": "Save success confirmation"
+    },
+    {
+      "route": "/index.html",
+      "id": "quiet-hours-active",
+      "name": "Quiet hours active"
+    }
+  ]
+}

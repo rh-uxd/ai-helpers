@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notification Preferences — Platform Console</title>
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly-addons.min.css" />
+  <style>
+    /* Clean layout styling */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--pf-t--global--font--family--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+      background-color: var(--pf-t--global--background--color--secondary--default, #f0f0f0);
+    }
+    .toggle-group-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--pf-t--global--border--color--subtle, #e0e0e0);
+    }
+    .time-picker-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .radio-card-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="pf-v6-c-page" id="page-root">
+    <!-- Masthead -->
+    <header class="pf-v6-c-masthead" id="page-masthead">
+      <div class="pf-v6-c-masthead__main">
+        <span class="pf-v6-c-masthead__brand">
+          <svg class="pf-v6-svg" width="24" height="24" viewBox="0 0 32 32" fill="none" style="margin-right: 8px; vertical-align: middle;">
+            <circle cx="16" cy="16" r="14" fill="#06c" />
+            <path d="M10 16l4 4 8-8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <strong style="font-size: 1.1rem; color: #151515;">Platform Console</strong>
+        </span>
+      </div>
+      <div class="pf-v6-c-masthead__content">
+        <div class="pf-v6-l-flex pf-m-justify-content-flex-end pf-m-align-items-center" style="width: 100%; gap: 16px;">
+          <div class="pf-v6-l-flex__item">
+            <button class="pf-v6-c-button pf-m-plain" type="button" aria-label="Notifications" id="nav-notification-bell" style="position: relative;">
+              <svg class="pf-v6-svg" width="18" height="18" viewBox="0 0 448 512" fill="currentColor">
+                <path d="M224 512c35.3 0 64-28.7 64-64H160c0 35.3 28.7 64 64 64zm215.4-149.7c-19.3-20.8-55.5-52-55.5-154.3 0-77.7-54.5-139.9-127.9-155.2V32c0-17.7-14.3-32-32-32s-32 14.3-32 32v20.8C118.6 68.1 64.1 130.3 64.1 208c0 102.3-36.2 133.5-55.5 154.3-6 6.5-8.6 15.2-7.1 23.9 1.5 8.7 6.8 16.1 14.5 19.8 8.6 4.1 18.2 6 28 6h360c9.8 0 19.4-1.9 28-6 7.7-3.7 13-11.1 14.5-19.8 1.5-8.7-1.1-17.4-7.1-23.9z"/>
+              </svg>
+              <span class="pf-v6-c-notification-badge pf-m-unread" id="bell-badge" style="position: absolute; top: 0; right: 0; background-color: #06c; color: #fff; border-radius: 10px; font-size: 10px; padding: 1px 5px;">3</span>
+            </button>
+          </div>
+          <div class="pf-v6-l-flex__item">
+            <span class="pf-v6-c-label pf-m-outline"><span class="pf-v6-c-label__content">platform-admin@example.com</span></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="pf-v6-c-page__sidebar" id="page-sidebar">
+      <div class="pf-v6-c-page__sidebar-body">
+        <nav class="pf-v6-c-nav" aria-label="Global navigation">
+          <ul class="pf-v6-c-nav__list">
+            <li class="pf-v6-c-nav__item">
+              <a class="pf-v6-c-nav__link" href="#">Dashboard</a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a class="pf-v6-c-nav__link" href="#">Workloads</a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a class="pf-v6-c-nav__link" href="#">Security &amp; Compliance</a>
+            </li>
+            <li class="pf-v6-c-nav__item pf-m-current">
+              <a class="pf-v6-c-nav__link pf-m-current" href="#" aria-current="page">Settings</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="pf-v6-c-page__main" tabindex="-1">
+      <!-- Breadcrumb -->
+      <section class="pf-v6-c-page__main-breadcrumb">
+        <div class="pf-v6-c-page__main-body">
+          <nav class="pf-v6-c-breadcrumb" aria-label="Breadcrumb">
+            <ol class="pf-v6-c-breadcrumb__list">
+              <li class="pf-v6-c-breadcrumb__item">
+                <a href="#" class="pf-v6-c-breadcrumb__link">Settings</a>
+              </li>
+              <li class="pf-v6-c-breadcrumb__item">
+                <span class="pf-v6-c-breadcrumb__item-divider">/</span>
+                <span class="pf-v6-c-breadcrumb__link pf-m-current" aria-current="page">Notifications</span>
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Page Header -->
+      <section class="pf-v6-c-page__main-section pf-m-light" style="background-color: #fff; border-bottom: 1px solid var(--pf-t--global--border--color--subtle, #e0e0e0);">
+        <div class="pf-v6-c-page__main-body">
+          <div class="pf-v6-c-content">
+            <h1 class="pf-v6-c-title pf-m-2xl" id="page-title">Notification preferences</h1>
+            <p style="color: var(--pf-t--global--text--color--subtle, #6a6e73); margin-top: 4px;">
+              Control how and when you receive notification alerts so you stay informed without alert fatigue.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Content Area -->
+      <section class="pf-v6-c-page__main-section">
+        <div class="pf-v6-c-page__main-body" style="max-width: 1200px;">
+
+          <!-- Alerts Container -->
+          <div id="alerts-container">
+            <!-- Inline Error Alert (AC-6 / state=error) -->
+            <div class="pf-v6-c-alert pf-m-danger pf-m-inline" id="alert-error" role="alert" style="display: none; margin-bottom: 24px;" data-ouia-component-id="save-error-alert">
+              <div class="pf-v6-c-alert__icon">
+                <svg class="pf-v6-svg" width="1em" height="1em" viewBox="0 0 512 512" fill="currentColor">
+                  <path d="M504 256c0 136.997-111.043 248-248 248S8 392.997 8 256C8 119.083 119.043 8 256 8s248 111.083 248 248zm-248 50c-25.405 0-46 20.595-46 46s20.595 46 46 46 46-20.595 46-46-20.595-46-46-46zm-43.673-165.346l7.418 136c.347 6.364 5.609 11.346 11.982 11.346h48.546c6.373 0 11.635-4.982 11.982-11.346l7.418-136c.375-6.874-5.098-12.654-11.982-12.654h-63.383c-6.884 0-12.356 5.78-11.983 12.654z"/>
+                </svg>
+              </div>
+              <div class="pf-v6-c-alert__title">Failed to save notification preferences</div>
+              <div class="pf-v6-c-alert__description">
+                An unexpected server communication error occurred while updating your notification preferences. Your changes were not applied.
+              </div>
+              <div class="pf-v6-c-alert__action">
+                <button class="pf-v6-c-button pf-m-danger pf-m-inline" type="button" id="retry-save-btn">Retry</button>
+              </div>
+            </div>
+
+            <!-- Inline Success Alert (AC-3 / state=saved-success) -->
+            <div class="pf-v6-c-alert pf-m-success pf-m-inline" id="alert-success" role="alert" style="display: none; margin-bottom: 24px;" data-ouia-component-id="save-success-alert">
+              <div class="pf-v6-c-alert__icon">
+                <svg class="pf-v6-svg" width="1em" height="1em" viewBox="0 0 512 512" fill="currentColor">
+                  <path d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.628 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.629 0z"/>
+                </svg>
+              </div>
+              <div class="pf-v6-c-alert__title">Preferences saved successfully</div>
+              <div class="pf-v6-c-alert__description">
+                Your notification delivery preferences, quiet hours schedule, and urgency levels are now active.
+              </div>
+            </div>
+
+            <!-- Quiet Hours Active Status Banner (state=quiet-hours-active) -->
+            <div class="pf-v6-c-alert pf-m-info pf-m-inline" id="banner-quiet-hours" role="status" style="display: none; margin-bottom: 24px;" data-ouia-component-id="quiet-hours-banner">
+              <div class="pf-v6-c-alert__icon">
+                <svg class="pf-v6-svg" width="1em" height="1em" viewBox="0 0 512 512" fill="currentColor">
+                  <path d="M283.211 512c78.962 0 151.079-35.925 198.857-94.792 7.068-8.708-.639-21.43-11.562-19.35-124.203 23.654-238.262-71.576-238.262-196.954 0-72.222 38.662-138.635 101.498-174.394 9.686-5.512 7.25-20.197-3.756-22.23A258.156 258.156 0 0 0 283.211 0c-141.385 0-256 114.615-256 256 0 141.385 114.615 256 256 256z"/>
+                </svg>
+              </div>
+              <div class="pf-v6-c-alert__title">Quiet hours currently active (18:00 – 08:00)</div>
+              <div class="pf-v6-c-alert__description">
+                Non-critical notifications are being held. 4 notifications are currently held and queued for release in your 8:00 AM summary.
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State (AC-4 / state=empty) -->
+          <div class="pf-v6-c-empty-state" id="view-empty" style="display: none; padding: 48px 24px;" data-ouia-component-id="empty-state">
+            <div class="pf-v6-c-empty-state__header">
+              <div class="pf-v6-c-empty-state__icon">
+                <svg class="pf-v6-svg" width="48" height="48" viewBox="0 0 512 512" fill="currentColor" style="color: #6a6e73;">
+                  <path d="M224 512c35.3 0 64-28.7 64-64H160c0 35.3 28.7 64 64 64zm215.4-149.7c-19.3-20.8-55.5-52-55.5-154.3 0-77.7-54.5-139.9-127.9-155.2V32c0-17.7-14.3-32-32-32s-32 14.3-32 32v20.8C118.6 68.1 64.1 130.3 64.1 208c0 102.3-36.2 133.5-55.5 154.3-6 6.5-8.6 15.2-7.1 23.9 1.5 8.7 6.8 16.1 14.5 19.8 8.6 4.1 18.2 6 28 6h360c9.8 0 19.4-1.9 28-6 7.7-3.7 13-11.1 14.5-19.8 1.5-8.7-1.1-17.4-7.1-23.9z"/>
+                </svg>
+              </div>
+              <div class="pf-v6-c-empty-state__title-text">No notification categories configured</div>
+            </div>
+            <div class="pf-v6-c-empty-state__body">
+              Notification categories allow you to configure delivery rules for alerts, updates, and reports. No categories are available in this organization yet.
+            </div>
+            <div class="pf-v6-c-empty-state__footer">
+              <button class="pf-v6-c-button pf-m-primary" type="button" id="empty-refresh-btn">Refresh categories</button>
+            </div>
+          </div>
+
+          <!-- Loading State (AC-5 / state=loading) -->
+          <div id="view-loading" style="display: none;" data-ouia-component-id="loading-skeleton">
+            <div class="pf-v6-c-skeleton pf-m-width-md" style="height: 28px; margin-bottom: 16px;"></div>
+            <div class="pf-v6-l-grid pf-m-gutter" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 24px; margin-bottom: 24px;">
+              <div class="pf-v6-c-card" style="padding: 24px;">
+                <div class="pf-v6-c-skeleton pf-m-width-sm" style="height: 24px; margin-bottom: 12px;"></div>
+                <div class="pf-v6-c-skeleton pf-m-width-lg" style="height: 16px; margin-bottom: 24px;"></div>
+                <div class="pf-v6-c-skeleton pf-m-width-md" style="height: 24px;"></div>
+              </div>
+              <div class="pf-v6-c-card" style="padding: 24px;">
+                <div class="pf-v6-c-skeleton pf-m-width-sm" style="height: 24px; margin-bottom: 12px;"></div>
+                <div class="pf-v6-c-skeleton pf-m-width-lg" style="height: 16px; margin-bottom: 24px;"></div>
+                <div class="pf-v6-c-skeleton pf-m-width-md" style="height: 24px;"></div>
+              </div>
+              <div class="pf-v6-c-card" style="padding: 24px;">
+                <div class="pf-v6-c-skeleton pf-m-width-sm" style="height: 24px; margin-bottom: 12px;"></div>
+                <div class="pf-v6-c-skeleton pf-m-width-lg" style="height: 16px; margin-bottom: 24px;"></div>
+                <div class="pf-v6-c-skeleton pf-m-width-md" style="height: 24px;"></div>
+              </div>
+              <div class="pf-v6-c-card" style="padding: 24px;">
+                <div class="pf-v6-c-skeleton pf-m-width-sm" style="height: 24px; margin-bottom: 12px;"></div>
+                <div class="pf-v6-c-skeleton pf-m-width-lg" style="height: 16px; margin-bottom: 24px;"></div>
+                <div class="pf-v6-c-skeleton pf-m-width-md" style="height: 24px;"></div>
+              </div>
+            </div>
+            <div class="pf-v6-c-card" style="padding: 24px; margin-bottom: 24px;">
+              <div class="pf-v6-c-skeleton pf-m-width-sm" style="height: 24px; margin-bottom: 12px;"></div>
+              <div class="pf-v6-c-skeleton pf-m-width-lg" style="height: 48px;"></div>
+            </div>
+          </div>
+
+          <!-- Main Settings Form View (state=default / error / saved-success / quiet-hours-active) -->
+          <div id="view-form" data-ouia-component-id="settings-form">
+            <!-- SECTION 1: Category Toggles (AC-1) -->
+            <div style="margin-bottom: 32px;">
+              <div style="margin-bottom: 16px;">
+                <h2 class="pf-v6-c-title pf-m-xl" style="font-weight: 600; margin-bottom: 4px;">Notification categories</h2>
+                <p style="color: var(--pf-t--global--text--color--subtle, #6a6e73); margin: 0;">
+                  Enable or disable notification delivery independently for each category across email and in-app channels.
+                </p>
+              </div>
+
+              <!-- Grid of Category Cards -->
+              <div class="pf-v6-l-grid pf-m-gutter" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 20px;">
+
+                <!-- Card 1: Security Alerts -->
+                <div class="pf-v6-c-card" id="card-category-security" data-ouia-component-id="card-security-alerts">
+                  <div class="pf-v6-c-card__header">
+                    <div class="pf-v6-c-card__title">
+                      <div class="pf-v6-l-flex pf-m-justify-content-space-between pf-m-align-items-center">
+                        <div class="pf-v6-l-flex__item">
+                          <strong style="font-size: 1.1rem;">Security alerts</strong>
+                        </div>
+                        <div class="pf-v6-l-flex__item">
+                          <span class="pf-v6-c-label pf-m-red"><span class="pf-v6-c-label__content">High Priority</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pf-v6-c-card__body">
+                    <p style="color: var(--pf-t--global--text--color--subtle, #6a6e73); font-size: 0.9rem; margin-bottom: 16px;">
+                      Critical vulnerability findings, unauthorized login attempts, permission changes, and security certificate expiry.
+                    </p>
+                    <div class="toggle-group-row">
+                      <label class="pf-v6-c-switch" for="toggle-security-email">
+                        <input class="pf-v6-c-switch__input" type="checkbox" id="toggle-security-email" checked />
+                        <span class="pf-v6-c-switch__toggle"></span>
+                        <span class="pf-v6-c-switch__label">Email notifications</span>
+                      </label>
+                      <label class="pf-v6-c-switch" for="toggle-security-inapp">
+                        <input class="pf-v6-c-switch__input" type="checkbox" id="toggle-security-inapp" checked />
+                        <span class="pf-v6-c-switch__toggle"></span>
+                        <span class="pf-v6-c-switch__label">In-app notifications</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 2: System Updates -->
+                <div class="pf-v6-c-card" id="card-category-system" data-ouia-component-id="card-system-updates">
+                  <div class="pf-v6-c-card__header">
+                    <div class="pf-v6-c-card__title">
+                      <div class="pf-v6-l-flex pf-m-justify-content-space-between pf-m-align-items-center">
+                        <div class="pf-v6-l-flex__item">
+                          <strong style="font-size: 1.1rem;">System updates</strong>
+                        </div>
+                        <div class="pf-v6-l-flex__item">
+                          <span class="pf-v6-c-label pf-m-blue"><span class="pf-v6-c-label__content">Operational</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pf-v6-c-card__body">
+                    <p style="color: var(--pf-t--global--text--color--subtle, #6a6e73); font-size: 0.9rem; margin-bottom: 16px;">
+                      Scheduled platform maintenance windows, software version upgrades, and cluster operational health alerts.
+                    </p>
+                    <div class="toggle-group-row">
+                      <label class="pf-v6-c-switch" for="toggle-system-email">
+                        <input class="pf-v6-c-switch__input" type="checkbox" id="toggle-system-email" checked />
+                        <span class="pf-v6-c-switch__toggle"></span>
+                        <span class="pf-v6-c-switch__label">Email notifications</span>
+                      </label>
+                      <label class="pf-v6-c-switch" for="toggle-system-inapp">
+                        <input class="pf-v6-c-switch__input" type="checkbox" id="toggle-system-inapp" checked />
+                        <span class="pf-v6-c-switch__toggle"></span>
+                        <span class="pf-v6-c-switch__label">In-app notifications</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 3: Usage Reports -->
+                <div class="pf-v6-c-card" id="card-category-usage" data-ouia-component-id="card-usage-reports">
+                  <div class="pf-v6-c-card__header">
+                    <div class="pf-v6-c-card__title">
+                      <div class="pf-v6-l-flex pf-m-justify-content-space-between pf-m-align-items-center">
+                        <div class="pf-v6-l-flex__item">
+                          <strong style="font-size: 1.1rem;">Usage reports</strong>
+                        </div>
+                        <div class="pf-v6-l-flex__item">
+                          <span class="pf-v6-c-label pf-m-green"><span class="pf-v6-c-label__content">Metrics</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pf-v6-c-card__body">
+                    <p style="color: var(--pf-t--global--text--color--subtle, #6a6e73); font-size: 0.9rem; margin-bottom: 16px;">
+                      Resource quota threshold warnings, cluster capacity utilization, and monthly consumption summaries.
+                    </p>
+                    <div class="toggle-group-row">
+                      <label class="pf-v6-c-switch" for="toggle-usage-email">
+                        <input class="pf-v6-c-switch__input" type="checkbox" id="toggle-usage-email" checked />
+                        <span class="pf-v6-c-switch__toggle"></span>
+                        <span class="pf-v6-c-switch__label">Email notifications</span>
+                      </label>
+                      <label class="pf-v6-c-switch" for="toggle-usage-inapp">
+                        <input class="pf-v6-c-switch__input" type="checkbox" id="toggle-usage-inapp" checked />
+                        <span class="pf-v6-c-switch__toggle"></span>
+                        <span class="pf-v6-c-switch__label">In-app notifications</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 4: Team Activity -->
+                <div class="pf-v6-c-card" id="card-category-team" data-ouia-component-id="card-team-activity">
+                  <div class="pf-v6-c-card__header">
+                    <div class="pf-v6-c-card__title">
+                      <div class="pf-v6-l-flex pf-m-justify-content-space-between pf-m-align-items-center">
+                        <div class="pf-v6-l-flex__item">
+                          <strong style="font-size: 1.1rem;">Team activity</strong>
+                        </div>
+                        <div class="pf-v6-l-flex__item">
+                          <span class="pf-v6-c-label pf-m-purple"><span class="pf-v6-c-label__content">Collaboration</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pf-v6-c-card__body">
+                    <p style="color: var(--pf-t--global--text--color--subtle, #6a6e73); font-size: 0.9rem; margin-bottom: 16px;">
+                      New team member invitations, role reassignments, workspace sharing, and collaborative access approvals.
+                    </p>
+                    <div class="toggle-group-row">
+                      <label class="pf-v6-c-switch" for="toggle-team-email">
+                        <input class="pf-v6-c-switch__input" type="checkbox" id="toggle-team-email" checked />
+                        <span class="pf-v6-c-switch__toggle"></span>
+                        <span class="pf-v6-c-switch__label">Email notifications</span>
+                      </label>
+                      <label class="pf-v6-c-switch" for="toggle-team-inapp">
+                        <input class="pf-v6-c-switch__input" type="checkbox" id="toggle-team-inapp" checked />
+                        <span class="pf-v6-c-switch__toggle"></span>
+                        <span class="pf-v6-c-switch__label">In-app notifications</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- SECTION 2: Quiet Hours (AC-2) -->
+            <div class="pf-v6-c-card" style="margin-bottom: 32px;" id="card-quiet-hours" data-ouia-component-id="card-quiet-hours">
+              <div class="pf-v6-c-card__header">
+                <div class="pf-v6-c-card__title">
+                  <div class="pf-v6-l-flex pf-m-justify-content-space-between pf-m-align-items-center">
+                    <div class="pf-v6-l-flex__item">
+                      <strong style="font-size: 1.1rem;">Quiet hours</strong>
+                    </div>
+                    <div class="pf-v6-l-flex__item">
+                      <span class="pf-v6-c-label pf-m-blue" id="timezone-badge">
+                        <span class="pf-v6-c-label__content">America/New_York (UTC-05:00)</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-v6-c-card__body">
+                <p style="color: var(--pf-t--global--text--color--subtle, #6a6e73); margin-top: 0; margin-bottom: 16px;">
+                  Set a daily time window where non-critical notifications are held until the window ends. High-priority security alerts will still be delivered immediately.
+                </p>
+
+                <div style="margin-bottom: 16px;">
+                  <label class="pf-v6-c-switch" for="toggle-quiet-hours">
+                    <input class="pf-v6-c-switch__input" type="checkbox" id="toggle-quiet-hours" />
+                    <span class="pf-v6-c-switch__toggle"></span>
+                    <span class="pf-v6-c-switch__label">Enable quiet hours</span>
+                  </label>
+                </div>
+
+                <div id="quiet-hours-controls" style="display: none; padding: 16px; background-color: var(--pf-t--global--background--color--secondary--default, #f5f5f5); border-radius: 4px;">
+                  <div class="time-picker-row">
+                    <div>
+                      <label for="quiet-start-time" style="font-weight: 500; font-size: 0.9rem; display: block; margin-bottom: 4px;">Start time</label>
+                      <input type="time" class="pf-v6-c-form-control" id="quiet-start-time" value="18:00" style="padding: 6px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.95rem;" />
+                    </div>
+                    <div style="padding-top: 20px; font-weight: 600; color: #6a6e73;">to</div>
+                    <div>
+                      <label for="quiet-end-time" style="font-weight: 500; font-size: 0.9rem; display: block; margin-bottom: 4px;">End time</label>
+                      <input type="time" class="pf-v6-c-form-control" id="quiet-end-time" value="08:00" style="padding: 6px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.95rem;" />
+                    </div>
+                    <div style="padding-top: 20px;">
+                      <span style="font-size: 0.85rem; color: #6a6e73;">Timezone: <strong>Eastern Time (UTC-05:00)</strong></span>
+                    </div>
+                  </div>
+                  <p style="font-size: 0.85rem; color: #6a6e73; margin-top: 12px; margin-bottom: 0;">
+                    Notifications held during this window will be delivered as a consolidated summary report at 8:00 AM next day.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 3: Default Urgency & Delivery Summary -->
+            <div class="pf-v6-l-grid pf-m-gutter" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 20px; margin-bottom: 32px;">
+
+              <!-- Default Urgency Card -->
+              <div class="pf-v6-c-card" id="card-default-urgency" data-ouia-component-id="card-default-urgency">
+                <div class="pf-v6-c-card__header">
+                  <div class="pf-v6-c-card__title">
+                    <strong style="font-size: 1.1rem;">Default urgency level</strong>
+                  </div>
+                </div>
+                <div class="pf-v6-c-card__body">
+                  <p style="color: var(--pf-t--global--text--color--subtle, #6a6e73); font-size: 0.9rem; margin-top: 0; margin-bottom: 16px;">
+                    Choose a default urgency level that controls how notifications without custom rules are delivered.
+                  </p>
+                  <div class="radio-card-options">
+                    <div class="pf-v6-c-radio">
+                      <input class="pf-v6-c-radio__input" type="radio" id="urgency-low" name="default-urgency" value="low" />
+                      <label class="pf-v6-c-radio__label" for="urgency-low">
+                        <strong>Low</strong> — Silent delivery
+                        <span style="display: block; font-size: 0.85rem; color: #6a6e73;">Appears only in notification center; no badge counter or toasts</span>
+                      </label>
+                    </div>
+                    <div class="pf-v6-c-radio">
+                      <input class="pf-v6-c-radio__input" type="radio" id="urgency-medium" name="default-urgency" value="medium" checked />
+                      <label class="pf-v6-c-radio__label" for="urgency-medium">
+                        <strong>Medium</strong> — Visual badge (recommended)
+                        <span style="display: block; font-size: 0.85rem; color: #6a6e73;">Displays an unread badge counter on top masthead bell icon</span>
+                      </label>
+                    </div>
+                    <div class="pf-v6-c-radio">
+                      <input class="pf-v6-c-radio__input" type="radio" id="urgency-high" name="default-urgency" value="high" />
+                      <label class="pf-v6-c-radio__label" for="urgency-high">
+                        <strong>High</strong> — Toast alert + badge
+                        <span style="display: block; font-size: 0.85rem; color: #6a6e73;">Displays a popup toast alert, bell badge counter, and sound chime</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Delivery Summary Card -->
+              <div class="pf-v6-c-card" id="card-delivery-summary" data-ouia-component-id="card-delivery-summary">
+                <div class="pf-v6-c-card__header">
+                  <div class="pf-v6-c-card__title">
+                    <strong style="font-size: 1.1rem;">Delivery summary</strong>
+                  </div>
+                </div>
+                <div class="pf-v6-c-card__body">
+                  <p style="color: var(--pf-t--global--text--color--subtle, #6a6e73); font-size: 0.9rem; margin-top: 0; margin-bottom: 16px;">
+                    Consolidate routine notifications into a single periodic digest to minimize email interruptions.
+                  </p>
+                  <div style="margin-bottom: 16px;">
+                    <label class="pf-v6-c-switch" for="toggle-daily-digest">
+                      <input class="pf-v6-c-switch__input" type="checkbox" id="toggle-daily-digest" />
+                      <span class="pf-v6-c-switch__toggle"></span>
+                      <span class="pf-v6-c-switch__label">Daily digest email</span>
+                    </label>
+                  </div>
+                  <div id="digest-options" style="display: none; padding: 12px; background-color: var(--pf-t--global--background--color--secondary--default, #f5f5f5); border-radius: 4px;">
+                    <label for="digest-time-select" style="font-size: 0.85rem; font-weight: 500; display: block; margin-bottom: 4px;">Delivery schedule</label>
+                    <select id="digest-time-select" class="pf-v6-c-form-control" style="padding: 6px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.9rem; max-width: 200px;">
+                      <option value="08:00">Every morning at 08:00 AM</option>
+                      <option value="12:00">Midday at 12:00 PM</option>
+                      <option value="17:00">End of day at 05:00 PM</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- SECTION 4: Save Action Bar (AC-3) -->
+            <div class="pf-v6-c-action-list" style="margin-top: 32px; padding: 20px 0; border-top: 1px solid var(--pf-t--global--border--color--subtle, #e0e0e0);" data-ouia-component-id="action-bar">
+              <div class="pf-v6-c-action-list__item">
+                <button class="pf-v6-c-button pf-m-primary" type="button" id="save-preferences-btn" data-ouia-component-id="save-preferences-btn">
+                  Save preferences
+                </button>
+              </div>
+              <div class="pf-v6-c-action-list__item">
+                <button class="pf-v6-c-button pf-m-link" type="button" id="reset-preferences-btn" data-ouia-component-id="reset-preferences-btn">
+                  Reset to defaults
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Interactive JavaScript logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      function getActiveState() {
+        if (window.UxdScenario && typeof window.UxdScenario.get === 'function') {
+          return window.UxdScenario.get();
+        }
+        var params = new URLSearchParams(window.location.search || '');
+        return params.get('state') || 'default';
+      }
+
+      function applyState(stateId) {
+        var viewForm = document.getElementById('view-form');
+        var viewEmpty = document.getElementById('view-empty');
+        var viewLoading = document.getElementById('view-loading');
+        var alertError = document.getElementById('alert-error');
+        var alertSuccess = document.getElementById('alert-success');
+        var bannerQuiet = document.getElementById('banner-quiet-hours');
+
+        // Hide all conditional views
+        if (viewForm) viewForm.style.display = 'none';
+        if (viewEmpty) viewEmpty.style.display = 'none';
+        if (viewLoading) viewLoading.style.display = 'none';
+        if (alertError) alertError.style.display = 'none';
+        if (alertSuccess) alertSuccess.style.display = 'none';
+        if (bannerQuiet) bannerQuiet.style.display = 'none';
+
+        if (stateId === 'empty') {
+          if (viewEmpty) viewEmpty.style.display = 'block';
+        } else if (stateId === 'loading') {
+          if (viewLoading) viewLoading.style.display = 'block';
+        } else {
+          // Standard form is visible
+          if (viewForm) viewForm.style.display = 'block';
+
+          if (stateId === 'error') {
+            if (alertError) alertError.style.display = 'flex';
+          } else if (stateId === 'saved-success') {
+            if (alertSuccess) alertSuccess.style.display = 'flex';
+          } else if (stateId === 'quiet-hours-active') {
+            if (bannerQuiet) bannerQuiet.style.display = 'flex';
+            var qToggle = document.getElementById('toggle-quiet-hours');
+            if (qToggle) qToggle.checked = true;
+            var qControls = document.getElementById('quiet-hours-controls');
+            if (qControls) qControls.style.display = 'block';
+          }
+        }
+      }
+
+      // Initial state application
+      var currentState = getActiveState();
+      applyState(currentState);
+
+      // Listen for scenario changes if subscribed
+      if (window.UxdScenario && typeof window.UxdScenario.subscribe === 'function') {
+        window.UxdScenario.subscribe(function (newState) {
+          applyState(newState);
+        });
+      }
+
+      // Event handlers
+      var qToggle = document.getElementById('toggle-quiet-hours');
+      if (qToggle) {
+        qToggle.addEventListener('change', function () {
+          var qControls = document.getElementById('quiet-hours-controls');
+          if (qControls) {
+            qControls.style.display = qToggle.checked ? 'block' : 'none';
+          }
+        });
+      }
+
+      var digestToggle = document.getElementById('toggle-daily-digest');
+      if (digestToggle) {
+        digestToggle.addEventListener('change', function () {
+          var digestOptions = document.getElementById('digest-options');
+          if (digestOptions) {
+            digestOptions.style.display = digestToggle.checked ? 'block' : 'none';
+          }
+        });
+      }
+
+      var saveBtn = document.getElementById('save-preferences-btn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function () {
+          var alertSuccess = document.getElementById('alert-success');
+          var alertError = document.getElementById('alert-error');
+          if (alertError) alertError.style.display = 'none';
+
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'Saving preferences...';
+
+          setTimeout(function () {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Save preferences';
+            if (alertSuccess) {
+              alertSuccess.style.display = 'flex';
+              alertSuccess.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 400);
+        });
+      }
+
+      var retryBtn = document.getElementById('retry-save-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          var alertError = document.getElementById('alert-error');
+          var alertSuccess = document.getElementById('alert-success');
+          if (alertError) alertError.style.display = 'none';
+
+          retryBtn.disabled = true;
+          retryBtn.textContent = 'Retrying...';
+
+          setTimeout(function () {
+            retryBtn.disabled = false;
+            retryBtn.textContent = 'Retry';
+            if (alertSuccess) {
+              alertSuccess.style.display = 'flex';
+              alertSuccess.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 400);
+        });
+      }
+
+      var resetBtn = document.getElementById('reset-preferences-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          // Reset all switches
+          ['toggle-security-email', 'toggle-security-inapp',
+           'toggle-system-email', 'toggle-system-inapp',
+           'toggle-usage-email', 'toggle-usage-inapp',
+           'toggle-team-email', 'toggle-team-inapp'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.checked = true;
+          });
+
+          if (qToggle) {
+            qToggle.checked = false;
+            var qControls = document.getElementById('quiet-hours-controls');
+            if (qControls) qControls.style.display = 'none';
+          }
+
+          if (digestToggle) {
+            digestToggle.checked = false;
+            var digestOptions = document.getElementById('digest-options');
+            if (digestOptions) digestOptions.style.display = 'none';
+          }
+
+          var medUrgency = document.getElementById('urgency-medium');
+          if (medUrgency) medUrgency.checked = true;
+
+          var alertSuccess = document.getElementById('alert-success');
+          var alertError = document.getElementById('alert-error');
+          if (alertSuccess) alertSuccess.style.display = 'none';
+          if (alertError) alertError.style.display = 'none';
+        });
+      }
+
+      var emptyRefreshBtn = document.getElementById('empty-refresh-btn');
+      if (emptyRefreshBtn) {
+        emptyRefreshBtn.addEventListener('click', function () {
+          if (window.UxdScenario && typeof window.UxdScenario.set === 'function') {
+            window.UxdScenario.set('default');
+          } else {
+            window.location.search = '?state=default';
+          }
+        });
+      }
+
+    })();
+  </script>
+<script data-uxd-prototype-bar="config">window.__UXD_PROTOTYPE__={"id":"116","title":"Notification Preferences Settings Page","jiraBaseUrl":"https://issues.example.com/browse/","sources":[{"kind":"rfe","key":"116","label":"GitHub Issue #116","url":"https://github.com/rh-uxd/ai-helpers/issues/116"}],"views":{"prototype":null,"eval":"/prototype-evaluations/116/"},"scenarios":[{"route":"/settings/notifications","id":"default","name":"Default preferences","default":true},{"route":"/settings/notifications","id":"empty","name":"Empty state"},{"route":"/settings/notifications","id":"loading","name":"Loading skeleton"},{"route":"/settings/notifications","id":"error","name":"Save error"},{"route":"/settings/notifications","id":"saved-success","name":"Save success confirmation"},{"route":"/settings/notifications","id":"quiet-hours-active","name":"Quiet hours active"},{"route":"/","id":"default","name":"Default preferences","default":true},{"route":"/","id":"empty","name":"Empty state"},{"route":"/","id":"loading","name":"Loading skeleton"},{"route":"/","id":"error","name":"Save error"},{"route":"/","id":"saved-success","name":"Save success confirmation"},{"route":"/","id":"quiet-hours-active","name":"Quiet hours active"},{"route":"/index.html","id":"default","name":"Default preferences","default":true},{"route":"/index.html","id":"empty","name":"Empty state"},{"route":"/index.html","id":"loading","name":"Loading skeleton"},{"route":"/index.html","id":"error","name":"Save error"},{"route":"/index.html","id":"saved-success","name":"Save success confirmation"},{"route":"/index.html","id":"quiet-hours-active","name":"Quiet hours active"}]};</script>
+<link rel="stylesheet" href="uxd-prototype-bar/prototype-bar.css" data-uxd-prototype-bar="install" />
+<script src="uxd-prototype-bar/serialize-page.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/export-pf-spec.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/uxd-scenario-runtime.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/prototype-bar-standalone.js" data-uxd-prototype-bar="install"></script>
+</body>
+</html>

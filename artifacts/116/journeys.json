@@ -1,0 +1,122 @@
+{
+  "prototype_id": "116",
+  "extracted_at": "2026-12-08T18:35:00Z",
+  "journeys": [
+    {
+      "id": "journey-1",
+      "title": "First-time setup of notification preferences",
+      "persona": "platform-engineer",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-2", "AC-3"],
+      "steps": [
+        {
+          "id": "navigate-settings",
+          "name": "Navigate to notification settings",
+          "route": "/settings/notifications",
+          "export": true
+        },
+        {
+          "id": "adjust-categories",
+          "name": "Configure category delivery channels",
+          "route": "/settings/notifications",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#toggle-usage-email" }
+          ]
+        },
+        {
+          "id": "configure-quiet-hours",
+          "name": "Configure quiet hours schedule",
+          "route": "/settings/notifications",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#toggle-quiet-hours" }
+          ]
+        },
+        {
+          "id": "save-settings",
+          "name": "Save notification preferences",
+          "route": "/settings/notifications",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#save-preferences-btn" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"save-success-alert\"]" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-2",
+      "title": "Adjusting notification delivery preferences",
+      "persona": "platform-engineer",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-3"],
+      "steps": [
+        {
+          "id": "view-preferences",
+          "name": "View current preferences",
+          "route": "/settings/notifications",
+          "export": true
+        },
+        {
+          "id": "disable-team-email",
+          "name": "Disable email notifications for team activity",
+          "route": "/settings/notifications",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#toggle-team-email" }
+          ]
+        },
+        {
+          "id": "save-updated-preferences",
+          "name": "Save updated preferences",
+          "route": "/settings/notifications",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#save-preferences-btn" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"save-success-alert\"]" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-3",
+      "title": "Configuring quiet hours and delivery summary",
+      "persona": "platform-engineer",
+      "source": "jira",
+      "ac_ids": ["AC-2", "AC-3"],
+      "steps": [
+        {
+          "id": "enable-quiet-hours-window",
+          "name": "Set evening quiet hours window",
+          "route": "/settings/notifications",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#toggle-quiet-hours" },
+            { "type": "fill", "selector": "#quiet-start-time", "value": "18:00" },
+            { "type": "fill", "selector": "#quiet-end-time", "value": "08:00" }
+          ]
+        },
+        {
+          "id": "enable-daily-digest",
+          "name": "Enable daily digest summary",
+          "route": "/settings/notifications",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#toggle-daily-digest" }
+          ]
+        },
+        {
+          "id": "save-quiet-hours",
+          "name": "Save quiet hours schedule",
+          "route": "/settings/notifications",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#save-preferences-btn" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"save-success-alert\"]" }
+          ]
+        }
+      ]
+    }
+  ]
+}
