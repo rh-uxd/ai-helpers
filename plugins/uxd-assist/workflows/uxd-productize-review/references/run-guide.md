@@ -34,10 +34,15 @@ can choose, review, and reopen the same results.
 
 ## Native wait
 
-In Codex Desktop Default mode, `request_user_input_async` takes `title`
-and `options`. If it acknowledges display, call the native `sleep` tool
-once with `duration_ms: 120000`; a user reply interrupts it. Use the
-submitted reply, not the acknowledgment, to make the decision.
+In Codex Desktop Default mode, call `request_user_input_async` and `sleep`
+as **direct tools**, outside `exec` or `ALL_TOOLS`. For example, use
+`{"questions":[{"title":"What would you like to do next?","options":["Hold here","Approve the report","Plan a new evaluation"]}]}`.
+On `{"accepted":true}`, call `sleep` immediately with
+`{"duration_ms":120000}`. A reply interrupts it; use the submitted reply
+to make the decision. Don't finish the turn before the wait returns.
+In Plan mode, use the direct waiting `request_user_input` tool with its
+own schema. Use chat if the direct tools for the current mode are unavailable
+or the wait ends without a reply.
 
 ## Local evidence handoff
 

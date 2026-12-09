@@ -39,7 +39,10 @@ Put the plan or saved-run recap in the conversation before asking. Ask one
 decision at a time, with self-contained choices in plain language. Use the
 host's native picker by default for starting points, resume decisions,
 check selection, and approvals. The user doesn't have to request it.
-Use the question tools and argument schema available in the current mode.
+Check the current mode's direct tools before falling back to chat. Native
+question tools can be available even when the connector catalog has none.
+If unsure, check the [native wait instructions](references/run-guide.md#native-wait)
+before sending the question as a final message.
 
 - If a picker waits for an answer, use it directly. For checks, prefer
   multi-select. If the picker only supports one selected option, offer
