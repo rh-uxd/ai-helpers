@@ -45,30 +45,13 @@ fi
 # --- Fetch issue content ---
 
 if [[ "${SOURCE}" == "jira" ]]; then
-  if [[ -z "${JIRA_BASE_URL:-}" && "${ISSUE_URL:-}" == *"atlassian.net"* ]]; then
-    JIRA_BASE_URL=$(echo "${ISSUE_URL}" | grep -oE 'https://[^/]+')
-    export JIRA_BASE_URL
-  fi
-  : "${JIRA_BASE_URL:?JIRA_BASE_URL must be set for Jira source}"
-  JIRA_TOKEN="${JIRA_TOKEN:-${FULLSEND_JIRA_TOKEN:-}}"
-  : "${JIRA_TOKEN:?JIRA_TOKEN must be set for Jira source}"
-  echo "Fetching Jira issue: ${ISSUE_NUMBER}"
+  echo "Jira-sourced run: ${ISSUE_NUMBER}. Skipping preflight validation."
+  echo "The agent will fetch issue content in the sandbox."
 
-  ISSUE_JSON=$(curl -sf \
-    -H "Authorization: Bearer ${JIRA_TOKEN}" \
-    -H "Content-Type: application/json" \
-    "${JIRA_BASE_URL}/rest/api/3/issue/${ISSUE_NUMBER}?fields=summary,description,labels" 2>/dev/null) || {
-    echo "ERROR: Could not fetch Jira issue ${ISSUE_NUMBER}. Cannot validate context."
-    exit 1
-  }
-
-  TITLE=$(echo "${ISSUE_JSON}" | jq -r '.fields.summary // ""')
-  BODY=$(echo "${ISSUE_JSON}" | jq -r '
-    .fields.description // {} |
-    [.. | .text? // empty] | join(" ")
-  ')
-  LABELS=$(echo "${ISSUE_JSON}" | jq -r '[.fields.labels[]?.name // empty] | join(",")')
-  SOURCE="jira"
+  # Write minimal issue context for the sandbox
+  echo "{\"source\": \"jira\", \"key\": \"${ISSUE_NUMBER}\", \"url\": \"${ISSUE_URL:-}\"}" \
+    > "${RUNNER_TEMP}/issue-context.json"
+  exit 0
 else
   echo "Fetching GitHub issue: ${REPO_FULL_NAME}#${ISSUE_NUMBER}"
 
