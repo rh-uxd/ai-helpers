@@ -26,7 +26,9 @@
 set -euo pipefail
 
 : "${REPO_FULL_NAME:?REPO_FULL_NAME must be set}"
-: "${ISSUE_NUMBER:?ISSUE_NUMBER must be set}"
+ISSUE_NUMBER="${ISSUE_NUMBER:-${FULLSEND_WORK_ITEM_KEY:-}}"
+: "${ISSUE_NUMBER:?ISSUE_NUMBER must be set (or FULLSEND_WORK_ITEM_KEY for Jira)}"
+export ISSUE_NUMBER
 
 # Skill's own thin-RFE threshold is 50 words
 MIN_DESCRIPTION_WORDS=50
