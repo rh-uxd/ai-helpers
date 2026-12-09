@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Dashboard with Activity Feed</title>
+  <!-- PatternFly 6 Stylesheets -->
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly-addons.min.css" />
+  <style>
+    :root {
+      --pf-v6-global--font-family--sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--pf-v6-global--font-family--sans-serif);
+      background-color: var(--pf-t--global--background--color--secondary--default, #f0f0f0);
+      color: var(--pf-t--global--text--color--regular, #151515);
+    }
+    /* Explicit CSS grid for standalone Page layout as required by PatternFly compliance */
+    .pf-v6-c-page {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      min-height: 100vh;
+      background-color: var(--pf-t--global--background--color--secondary--default, #f0f0f0);
+    }
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .status-badge-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .status-dot-available { background-color: #3e8635; }
+    .status-dot-focused { background-color: #ec7a08; }
+    .status-dot-meeting { background-color: #0066cc; }
+    .status-dot-ooo { background-color: #6a6e73; }
+
+    .feed-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 13px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .avatar-sc { background-color: #0066cc; }
+    .avatar-ar { background-color: #4cb140; }
+    .avatar-mt { background-color: #733f96; }
+    .avatar-ps { background-color: #f0ab00; color: #151515; }
+    .avatar-dk { background-color: #6a6e73; }
+
+    .feed-item {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--pf-t--global--border--color--default, #d2d2d2);
+      align-items: flex-start;
+      transition: background-color 0.15s ease;
+    }
+    .feed-item:last-child {
+      border-bottom: none;
+    }
+    .feed-item:hover {
+      background-color: #f5f5f5;
+    }
+    .feed-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .feed-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #6a6e73;
+    }
+    .trend-up-favorable {
+      color: #3e8635;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .trend-up-warning {
+      color: #c9190b;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(3, 3, 3, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 6px;
+      max-width: 650px;
+      width: 90%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      outline: none;
+    }
+    .skeleton-box {
+      background: linear-gradient(90deg, #eceff1 25%, #f5f7f8 50%, #eceff1 75%);
+      background-size: 200% 100%;
+      animation: skeleton-pulse 1.5s infinite;
+      border-radius: 4px;
+    }
+    @keyframes skeleton-pulse {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pf-v6-c-page" id="page-root">
+    <!-- Masthead -->
+    <header class="pf-v6-c-masthead" role="banner" style="background-color: #151515; color: #fff; padding: 0.75rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+      <div class="pf-v6-c-masthead__main" style="display: flex; align-items: center; gap: 1rem;">
+        <span style="font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ee0000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Red Hat UXD &bull; Team Space
+        </span>
+        <span class="pf-v6-c-label pf-m-blue" style="font-size: 11px; padding: 2px 8px;">Sprint 42 Active</span>
+      </div>
+      <div class="pf-v6-c-masthead__content" style="display: flex; align-items: center; gap: 1.5rem;">
+        <span style="font-size: 0.85rem; color: #d2d2d2; display: flex; align-items: center; gap: 6px;">
+          <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: #3e8635;"></span>
+          Feed Live Sync: <strong>Connected</strong>
+        </span>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 0.85rem; font-weight: 500;">Jordan Blake (Team Lead)</span>
+          <div class="feed-avatar" style="background-color: #004b95; width: 30px; height: 30px; font-size: 12px;">JB</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header Section -->
+    <section class="pf-v6-c-page__main-section" style="background-color: #ffffff; border-bottom: 1px solid #d2d2d2; padding: 1.25rem 1.5rem;">
+      <div class="dashboard-container" style="padding: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h1 class="pf-v6-c-title pf-m-2xl" style="margin: 0; font-size: 1.75rem; font-weight: 700;">Team Dashboard</h1>
+            <p style="margin: 4px 0 0 0; color: #6a6e73; font-size: 0.95rem;">
+              Stay informed on real-time activity, team member availability, and delivery trends without status interruptions.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <button class="pf-v6-c-button pf-m-secondary" id="refresh-dashboard-btn" type="button" style="display: inline-flex; align-items: center; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+              </svg>
+              Refresh data
+            </button>
+            <button class="pf-v6-c-button pf-m-primary" id="manage-team-btn" type="button">
+              Team Settings
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Body -->
+    <main class="pf-v6-c-page__main" id="main-content" role="main">
+      <div class="dashboard-container">
+
+        <!-- Error State Alert Container (Controlled by state or API errors) -->
+        <div id="activity-error-container" style="display: none; margin-bottom: 1.5rem;" data-ouia-component-id="activity-error-alert">
+          <div class="pf-v6-c-alert pf-m-danger pf-m-inline" style="border-left: 4px solid #c9190b; padding: 1rem; background: #faeae8; border-radius: 4px;">
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#c9190b" style="flex-shrink:0; margin-top:2px;" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+              </svg>
+              <div style="flex: 1;">
+                <h4 class="pf-v6-c-alert__title" style="font-weight: 700; color: #7d1007; margin: 0 0 4px 0;">
+                  Activity feed API failed to respond
+                </h4>
+                <div class="pf-v6-c-alert__description" style="color: #4d0a04; font-size: 0.9rem;">
+                  The activity event stream encountered a timeout error while retrieving the last 20 events.
+                </div>
+                <div style="margin-top: 10px;">
+                  <button class="pf-v6-c-button pf-m-danger pf-m-small" id="retry-activity-btn" data-ouia-component-id="retry-activity-button" type="button">
+                    Retry connection
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 1: Weekly Summary (Collapsible, collapsed by default) -->
+        <section aria-labelledby="weekly-summary-heading" style="margin-bottom: 1.75rem;">
+          <div class="pf-v6-c-card" style="border: 1px solid #d2d2d2; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); background: #ffffff;">
+            <div class="pf-v6-c-card__header" style="padding: 1rem 1.25rem;">
+              <button
+                class="pf-v6-c-expandable-section__toggle"
+                id="weekly-summary-toggle"
+                data-ouia-component-id="weekly-summary-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="weekly-summary-content"
+                style="background: none; border: none; padding: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; font-family: inherit;"
+              >
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <svg id="weekly-chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s ease; transform: rotate(0deg);" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                  <span id="weekly-summary-heading" style="font-weight: 700; font-size: 1.05rem; color: #151515;">
+                    Weekly Team Delivery Summary (Dec 2 &ndash; Dec 9)
+                  </span>
+                  <span class="pf-v6-c-label pf-m-blue" style="font-size: 12px; font-weight: 600;">4 aggregate metrics</span>
+                </div>
+                <span style="font-size: 0.85rem; color: #0066cc; font-weight: 500;" id="weekly-toggle-label">Expand summary &darr;</span>
+              </button>
+            </div>
+
+            <!-- Collapsible Body -->
+            <div
+              id="weekly-summary-content"
+              class="pf-v6-c-expandable-section__content"
+              hidden
+              style="padding: 0 1.25rem 1.25rem 1.25rem; border-top: 1px solid #f0f0f0;"
+            >
+              <div class="pf-v6-l-grid pf-m-gutter" id="weekly-stats-grid" data-ouia-component-id="weekly-stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <!-- Stat Tile 1: PRs Merged -->
+                <div class="pf-v6-c-card" style="background: #fafafa; border: 1px solid #e0e0e0; border-radius: 4px; padding: 1rem;">
+                  <div style="font-size: 0.85rem; color: #6a6e73; font-weight: 500; text-transform: uppercase;">PRs Merged</div>
+                  <div style="font-size: 2rem; font-weight: 700; color: #151515; margin: 4px 0 6px 0;">24</div>
+                  <div class="trend-up-favorable">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="18 15 12 9 6 15" transform="rotate(180 12 12)"></polyline>
+                    </svg>
+                    &uarr; +18% vs last week (20)
+                  </div>
+                </div>
+
+                <!-- Stat Tile 2: Issues Closed -->
+                <div class="pf-v6-c-card" style="background: #fafafa; border: 1px solid #e0e0e0; border-radius: 4px; padding: 1rem;">
+                  <div style="font-size: 0.85rem; color: #6a6e73; font-weight: 500; text-transform: uppercase;">Issues Closed</div>
+                  <div style="font-size: 2rem; font-weight: 700; color: #151515; margin: 4px 0 6px 0;">19</div>
+                  <div class="trend-up-favorable">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="18 15 12 9 6 15" transform="rotate(180 12 12)"></polyline>
+                    </svg>
+                    &uarr; +12% vs last week (17)
+                  </div>
+                </div>
+
+                <!-- Stat Tile 3: Deployments Completed -->
+                <div class="pf-v6-c-card" style="background: #fafafa; border: 1px solid #e0e0e0; border-radius: 4px; padding: 1rem;">
+                  <div style="font-size: 0.85rem; color: #6a6e73; font-weight: 500; text-transform: uppercase;">Deployments Completed</div>
+                  <div style="font-size: 2rem; font-weight: 700; color: #151515; margin: 4px 0 6px 0;">8</div>
+                  <div class="trend-up-favorable">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="18 15 12 9 6 15" transform="rotate(180 12 12)"></polyline>
+                    </svg>
+                    &uarr; +33% vs last week (6)
+                  </div>
+                </div>
+
+                <!-- Stat Tile 4: Review Turnaround Time (Bottleneck indicator) -->
+                <div class="pf-v6-c-card" style="background: #fff8f7; border: 1px solid #f0c3bf; border-radius: 4px; padding: 1rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                    <div style="font-size: 0.85rem; color: #7d1007; font-weight: 600; text-transform: uppercase;">Review Turnaround Time</div>
+                    <span class="pf-v6-c-label pf-m-orange" style="font-size: 10px; padding: 1px 6px;">Bottleneck</span>
+                  </div>
+                  <div style="font-size: 2rem; font-weight: 700; color: #c9190b; margin: 4px 0 6px 0;">4.2 hrs</div>
+                  <div class="trend-up-warning">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                    &uarr; +45% slower vs last week (2.9h target)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Team Member Status Cards -->
+        <section aria-labelledby="team-status-heading" style="margin-bottom: 2rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+            <div style="display: flex; align-items: baseline; gap: 8px;">
+              <h2 id="team-status-heading" style="font-size: 1.25rem; font-weight: 700; margin: 0;">Team Member Status</h2>
+              <span style="color: #6a6e73; font-size: 0.9rem;">(5 active members)</span>
+            </div>
+            <div style="font-size: 0.85rem; color: #6a6e73;">
+              Real-time availability updated live
+            </div>
+          </div>
+
+          <!-- Status Cards Grid -->
+          <div class="pf-v6-l-grid pf-m-gutter" id="status-cards-grid" data-ouia-component-id="status-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem;">
+
+            <!-- Card 1: Sarah Chen (Staff Engineer) - Focused -->
+            <div class="pf-v6-c-card" data-member-id="sarah-chen" style="border: 1px solid #d2d2d2; border-radius: 6px; background: #ffffff; display: flex; flex-direction: column;">
+              <div class="pf-v6-c-card__header" style="padding: 1rem; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 10px;">
+                <div class="feed-avatar avatar-sc">SC</div>
+                <div style="flex: 1; min-width: 0;">
+                  <h3 style="margin: 0; font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Sarah Chen</h3>
+                  <div style="font-size: 0.8rem; color: #6a6e73;">Staff Engineer</div>
+                </div>
+              </div>
+              <div class="pf-v6-c-card__body" style="padding: 1rem; flex: 1;">
+                <div style="margin-bottom: 0.75rem;">
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; display: block; margin-bottom: 4px;">Availability</span>
+                  <span class="pf-v6-c-label pf-m-orange" style="font-size: 0.8rem; display: inline-flex; align-items: center; padding: 3px 8px;">
+                    <span class="status-badge-dot status-dot-focused"></span>
+                    Focused
+                  </span>
+                </div>
+                <div>
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; display: block; margin-bottom: 4px;">Current Focus Area</span>
+                  <a
+                    href="javascript:void(0)"
+                    class="issue-context-link"
+                    data-issue-key="PROJ-456"
+                    data-ouia-component-id="issue-link-proj-456"
+                    style="font-size: 0.85rem; font-weight: 600; color: #0066cc; text-decoration: none; display: block; line-height: 1.35;"
+                    title="Click to view issue context without interrupting"
+                  >
+                    PROJ-456: API Gateway rate limiter migration
+                  </a>
+                  <div style="font-size: 0.75rem; color: #6a6e73; margin-top: 4px;">Last active: 18m ago</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Alex Rivera (Senior Frontend Dev) - Available -->
+            <div class="pf-v6-c-card" data-member-id="alex-rivera" style="border: 1px solid #d2d2d2; border-radius: 6px; background: #ffffff; display: flex; flex-direction: column;">
+              <div class="pf-v6-c-card__header" style="padding: 1rem; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 10px;">
+                <div class="feed-avatar avatar-ar">AR</div>
+                <div style="flex: 1; min-width: 0;">
+                  <h3 style="margin: 0; font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Alex Rivera</h3>
+                  <div style="font-size: 0.8rem; color: #6a6e73;">Senior Frontend Dev</div>
+                </div>
+              </div>
+              <div class="pf-v6-c-card__body" style="padding: 1rem; flex: 1;">
+                <div style="margin-bottom: 0.75rem;">
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; display: block; margin-bottom: 4px;">Availability</span>
+                  <span class="pf-v6-c-label pf-m-green" style="font-size: 0.8rem; display: inline-flex; align-items: center; padding: 3px 8px;">
+                    <span class="status-badge-dot status-dot-available"></span>
+                    Available
+                  </span>
+                </div>
+                <div>
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; display: block; margin-bottom: 4px;">Current Focus Area</span>
+                  <a
+                    href="javascript:void(0)"
+                    class="issue-context-link"
+                    data-issue-key="PROJ-512"
+                    data-ouia-component-id="issue-link-proj-512"
+                    style="font-size: 0.85rem; font-weight: 600; color: #0066cc; text-decoration: none; display: block; line-height: 1.35;"
+                  >
+                    PROJ-512: Team dashboard components
+                  </a>
+                  <div style="font-size: 0.75rem; color: #6a6e73; margin-top: 4px;">Last active: 5m ago</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Marcus Taylor (DevOps Engineer) - In a meeting -->
+            <div class="pf-v6-c-card" data-member-id="marcus-taylor" style="border: 1px solid #d2d2d2; border-radius: 6px; background: #ffffff; display: flex; flex-direction: column;">
+              <div class="pf-v6-c-card__header" style="padding: 1rem; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 10px;">
+                <div class="feed-avatar avatar-mt">MT</div>
+                <div style="flex: 1; min-width: 0;">
+                  <h3 style="margin: 0; font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Marcus Taylor</h3>
+                  <div style="font-size: 0.8rem; color: #6a6e73;">DevOps Engineer</div>
+                </div>
+              </div>
+              <div class="pf-v6-c-card__body" style="padding: 1rem; flex: 1;">
+                <div style="margin-bottom: 0.75rem;">
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; display: block; margin-bottom: 4px;">Availability</span>
+                  <span class="pf-v6-c-label pf-m-blue" style="font-size: 0.8rem; display: inline-flex; align-items: center; padding: 3px 8px;">
+                    <span class="status-badge-dot status-dot-meeting"></span>
+                    In a meeting
+                  </span>
+                </div>
+                <div>
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; display: block; margin-bottom: 4px;">Current Focus Area</span>
+                  <a
+                    href="javascript:void(0)"
+                    class="issue-context-link"
+                    data-issue-key="PROJ-489"
+                    data-ouia-component-id="issue-link-proj-489"
+                    style="font-size: 0.85rem; font-weight: 600; color: #0066cc; text-decoration: none; display: block; line-height: 1.35;"
+                  >
+                    PROJ-489: Canary deployment v2.14
+                  </a>
+                  <div style="font-size: 0.75rem; color: #6a6e73; margin-top: 4px;">Last active: 42m ago</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Priya Sharma (Full Stack Engineer) - Available -->
+            <div class="pf-v6-c-card" data-member-id="priya-sharma" style="border: 1px solid #d2d2d2; border-radius: 6px; background: #ffffff; display: flex; flex-direction: column;">
+              <div class="pf-v6-c-card__header" style="padding: 1rem; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 10px;">
+                <div class="feed-avatar avatar-ps">PS</div>
+                <div style="flex: 1; min-width: 0;">
+                  <h3 style="margin: 0; font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Priya Sharma</h3>
+                  <div style="font-size: 0.8rem; color: #6a6e73;">Full Stack Engineer</div>
+                </div>
+              </div>
+              <div class="pf-v6-c-card__body" style="padding: 1rem; flex: 1;">
+                <div style="margin-bottom: 0.75rem;">
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; display: block; margin-bottom: 4px;">Availability</span>
+                  <span class="pf-v6-c-label pf-m-green" style="font-size: 0.8rem; display: inline-flex; align-items: center; padding: 3px 8px;">
+                    <span class="status-badge-dot status-dot-available"></span>
+                    Available
+                  </span>
+                </div>
+                <div>
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; display: block; margin-bottom: 4px;">Current Focus Area</span>
+                  <a
+                    href="javascript:void(0)"
+                    class="issue-context-link"
+                    data-issue-key="PROJ-501"
+                    data-ouia-component-id="issue-link-proj-501"
+                    style="font-size: 0.85rem; font-weight: 600; color: #0066cc; text-decoration: none; display: block; line-height: 1.35;"
+                  >
+                    PROJ-501: Webhook retry mechanism
+                  </a>
+                  <div style="font-size: 0.75rem; color: #6a6e73; margin-top: 4px;">Last active: 1h ago</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 5: David Kim (Backend Developer) - Out of office -->
+            <div class="pf-v6-c-card" data-member-id="david-kim" style="border: 1px solid #d2d2d2; border-radius: 6px; background: #ffffff; display: flex; flex-direction: column;">
+              <div class="pf-v6-c-card__header" style="padding: 1rem; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 10px;">
+                <div class="feed-avatar avatar-dk">DK</div>
+                <div style="flex: 1; min-width: 0;">
+                  <h3 style="margin: 0; font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">David Kim</h3>
+                  <div style="font-size: 0.8rem; color: #6a6e73;">Backend Developer</div>
+                </div>
+              </div>
+              <div class="pf-v6-c-card__body" style="padding: 1rem; flex: 1;">
+                <div style="margin-bottom: 0.75rem;">
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; display: block; margin-bottom: 4px;">Availability</span>
+                  <span class="pf-v6-c-label pf-m-grey" style="font-size: 0.8rem; display: inline-flex; align-items: center; padding: 3px 8px; color: #6a6e73; background: #f0f0f0;">
+                    <span class="status-badge-dot status-dot-ooo"></span>
+                    Out of office
+                  </span>
+                </div>
+                <div>
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; display: block; margin-bottom: 4px;">Current Focus Area</span>
+                  <a
+                    href="javascript:void(0)"
+                    class="issue-context-link"
+                    data-issue-key="PROJ-433"
+                    data-ouia-component-id="issue-link-proj-433"
+                    style="font-size: 0.85rem; font-weight: 600; color: #0066cc; text-decoration: none; display: block; line-height: 1.35;"
+                  >
+                    PROJ-433: DB connection pooling
+                  </a>
+                  <div style="font-size: 0.75rem; color: #6a6e73; margin-top: 4px;">Last active: Yesterday</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Section 3: Activity Feed with Toolbar & Infinite Scroll -->
+        <section aria-labelledby="activity-feed-heading">
+          <div class="pf-v6-c-card" style="border: 1px solid #d2d2d2; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); background: #ffffff;">
+            <!-- Card Header & Toolbar -->
+            <div class="pf-v6-c-card__header" style="padding: 1.25rem 1.25rem 0.75rem 1.25rem; border-bottom: 1px solid #f0f0f0;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                <div>
+                  <h2 id="activity-feed-heading" style="font-size: 1.25rem; font-weight: 700; margin: 0;">Activity Feed</h2>
+                  <div style="font-size: 0.85rem; color: #6a6e73; margin-top: 2px;">
+                    Timeline of team commits, pull requests, deployments, and issue updates
+                  </div>
+                </div>
+                <div style="font-size: 0.85rem; color: #6a6e73;">
+                  <span id="feed-count-display">Showing 20 items</span>
+                </div>
+              </div>
+
+              <!-- PatternFly Toolbar for Filters -->
+              <div class="pf-v6-c-toolbar" style="padding: 0; background: transparent;">
+                <div class="pf-v6-c-toolbar__content" style="padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+                  <!-- Filter by Team Member -->
+                  <div class="pf-v6-c-toolbar__item" style="display: flex; align-items: center; gap: 6px;">
+                    <label for="member-filter-select" style="font-size: 0.85rem; font-weight: 600; color: #151515;">Member:</label>
+                    <select id="member-filter-select" data-ouia-component-id="filter-team-member" class="pf-v6-c-form-control" style="font-size: 0.85rem; padding: 4px 10px; border: 1px solid #d2d2d2; border-radius: 4px; background: #fff;">
+                      <option value="all">All Members (5)</option>
+                      <option value="Sarah Chen">Sarah Chen</option>
+                      <option value="Alex Rivera">Alex Rivera</option>
+                      <option value="Marcus Taylor">Marcus Taylor</option>
+                      <option value="Priya Sharma">Priya Sharma</option>
+                      <option value="David Kim">David Kim</option>
+                    </select>
+                  </div>
+
+                  <!-- Filter by Activity Type Button Group -->
+                  <div class="pf-v6-c-toolbar__item" style="display: flex; align-items: center; gap: 6px;">
+                    <span style="font-size: 0.85rem; font-weight: 600; color: #151515;">Activity Type:</span>
+                    <div style="display: inline-flex; border: 1px solid #d2d2d2; border-radius: 4px; overflow: hidden;" role="group" aria-label="Filter activity type">
+                      <button type="button" class="type-filter-btn pf-v6-c-button pf-m-small active" data-type="all" data-ouia-component-id="filter-activity-type-all" style="padding: 4px 10px; border-radius: 0; background: #0066cc; color: #fff; border: none; font-size: 0.8rem; cursor: pointer;">All</button>
+                      <button type="button" class="type-filter-btn pf-v6-c-button pf-m-small" data-type="commit" data-ouia-component-id="filter-activity-type-commits" style="padding: 4px 10px; border-radius: 0; background: #fff; color: #151515; border-left: 1px solid #d2d2d2; border-top: none; border-bottom: none; border-right: none; font-size: 0.8rem; cursor: pointer;">Commits</button>
+                      <button type="button" class="type-filter-btn pf-v6-c-button pf-m-small" data-type="review" data-ouia-component-id="filter-activity-type-reviews" style="padding: 4px 10px; border-radius: 0; background: #fff; color: #151515; border-left: 1px solid #d2d2d2; border-top: none; border-bottom: none; border-right: none; font-size: 0.8rem; cursor: pointer;">PR Reviews</button>
+                      <button type="button" class="type-filter-btn pf-v6-c-button pf-m-small" data-type="deployment" data-ouia-component-id="filter-activity-type-deployments" style="padding: 4px 10px; border-radius: 0; background: #fff; color: #151515; border-left: 1px solid #d2d2d2; border-top: none; border-bottom: none; border-right: none; font-size: 0.8rem; cursor: pointer;">Deployments</button>
+                      <button type="button" class="type-filter-btn pf-v6-c-button pf-m-small" data-type="issue" data-ouia-component-id="filter-activity-type-issues" style="padding: 4px 10px; border-radius: 0; background: #fff; color: #151515; border-left: 1px solid #d2d2d2; border-top: none; border-bottom: none; border-right: none; font-size: 0.8rem; cursor: pointer;">Issues</button>
+                    </div>
+                  </div>
+
+                  <!-- Active Filter Chips -->
+                  <div class="pf-v6-c-toolbar__item" id="filter-chips-container" style="display: none; align-items: center; gap: 6px;">
+                    <span style="font-size: 0.8rem; color: #6a6e73;">Active filters:</span>
+                    <span class="pf-v6-c-label pf-m-blue" id="active-filter-chip" style="font-size: 0.75rem; padding: 2px 8px; display: inline-flex; align-items: center; gap: 4px;">
+                      <span id="active-filter-text">Commits</span>
+                      <button type="button" id="clear-filter-btn" style="background: none; border: none; padding: 0; cursor: pointer; color: inherit; font-size: 14px; line-height: 1;" aria-label="Clear filter">&times;</button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Body / Feed Container -->
+            <div class="pf-v6-c-card__body" style="padding: 0;">
+
+              <!-- Loading Skeleton State (shown when state=loading) -->
+              <div id="feed-skeleton-container" data-ouia-component-id="activity-loading-skeleton" style="display: none; padding: 1.5rem;">
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                  <div style="display: flex; gap: 12px; align-items: center;">
+                    <div class="skeleton-box" style="width: 36px; height: 36px; border-radius: 50%;"></div>
+                    <div style="flex: 1;">
+                      <div class="skeleton-box" style="width: 40%; height: 16px; margin-bottom: 6px;"></div>
+                      <div class="skeleton-box" style="width: 25%; height: 12px;"></div>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 12px; align-items: center;">
+                    <div class="skeleton-box" style="width: 36px; height: 36px; border-radius: 50%;"></div>
+                    <div style="flex: 1;">
+                      <div class="skeleton-box" style="width: 60%; height: 16px; margin-bottom: 6px;"></div>
+                      <div class="skeleton-box" style="width: 30%; height: 12px;"></div>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 12px; align-items: center;">
+                    <div class="skeleton-box" style="width: 36px; height: 36px; border-radius: 50%;"></div>
+                    <div style="flex: 1;">
+                      <div class="skeleton-box" style="width: 50%; height: 16px; margin-bottom: 6px;"></div>
+                      <div class="skeleton-box" style="width: 20%; height: 12px;"></div>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 12px; align-items: center;">
+                    <div class="skeleton-box" style="width: 36px; height: 36px; border-radius: 50%;"></div>
+                    <div style="flex: 1;">
+                      <div class="skeleton-box" style="width: 55%; height: 16px; margin-bottom: 6px;"></div>
+                      <div class="skeleton-box" style="width: 35%; height: 12px;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Empty State (shown when state=empty or no results match) -->
+              <div id="feed-empty-container" data-ouia-component-id="activity-empty-state" style="display: none; padding: 3rem 1.5rem; text-align: center;">
+                <div class="pf-v6-c-empty-state" style="max-width: 500px; margin: 0 auto;">
+                  <div class="pf-v6-c-empty-state__icon" style="margin-bottom: 1rem;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6a6e73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                  </div>
+                  <h3 class="pf-v6-c-empty-state__title-text" style="font-size: 1.25rem; font-weight: 700; margin: 0 0 0.5rem 0;">
+                    No team activity recorded yet
+                  </h3>
+                  <div class="pf-v6-c-empty-state__body" style="color: #6a6e73; font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5;">
+                    Welcome to your new team dashboard! Connect your GitHub or GitLab repositories, CI/CD runners, and issue tracking projects to start seeing live updates as your team works.
+                  </div>
+                  <div class="pf-v6-c-empty-state__footer" style="display: flex; justify-content: center; gap: 0.75rem;">
+                    <button class="pf-v6-c-button pf-m-primary" type="button">Connect Git Repository</button>
+                    <button class="pf-v6-c-button pf-m-secondary" type="button">Invite Team Members</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Main Activity Feed Items List -->
+              <div id="activity-feed-list" data-ouia-component-id="activity-feed-list" role="feed" aria-busy="false" aria-label="Team activity timeline">
+                <!-- Dynamically generated or inlined feed items -->
+              </div>
+
+              <!-- Infinite Scroll Trigger Sentinel & Fallback Button -->
+              <div id="infinite-scroll-container" style="padding: 1rem; text-align: center; border-top: 1px solid #f0f0f0;">
+                <div id="infinite-scroll-sentinel" style="height: 20px;"></div>
+                <button
+                  type="button"
+                  id="load-more-btn"
+                  data-ouia-component-id="load-more-activity-button"
+                  class="pf-v6-c-button pf-m-secondary pf-m-small"
+                  style="font-size: 0.85rem;"
+                >
+                  Load more activity &darr;
+                </button>
+                <div id="all-loaded-text" style="display: none; font-size: 0.85rem; color: #6a6e73; padding: 0.5rem;">
+                  &check; All 30 team activities loaded
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Dialog for Finding Context on Active Issue (PROJ-456, etc.) -->
+  <div id="issue-modal-backdrop" class="modal-backdrop" style="display: none;" role="presentation">
+    <div
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-issue-title"
+      data-ouia-component-id="issue-detail-modal"
+      tabindex="-1"
+    >
+      <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #d2d2d2; display: flex; justify-content: space-between; align-items: center; background: #fafafa;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="pf-v6-c-label pf-m-blue" id="modal-issue-key-badge" style="font-weight: 700;">PROJ-456</span>
+          <h2 id="modal-issue-title" style="margin: 0; font-size: 1.15rem; font-weight: 700;">API Gateway rate limiter migration</h2>
+        </div>
+        <button type="button" id="modal-close-icon-btn" data-ouia-component-id="close-modal-icon-button" style="background: none; border: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: #6a6e73;" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <div style="padding: 1.5rem;">
+        <!-- Contextual guidance banner -->
+        <div style="background: #e7f1fa; border-left: 4px solid #0066cc; padding: 0.75rem 1rem; border-radius: 4px; margin-bottom: 1.25rem;">
+          <div style="font-size: 0.85rem; color: #002952; font-weight: 500;">
+            <strong>Contextual view:</strong> Inspected from Sarah Chen's status card. Status updates and linked artifacts are visible below without sending interruptions.
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+          <div>
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600;">Assignee</div>
+            <div style="font-size: 0.95rem; font-weight: 600; color: #151515; margin-top: 2px;" id="modal-assignee-name">Sarah Chen (Staff Engineer)</div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600;">Status &amp; Availability</div>
+            <div style="margin-top: 2px; display: flex; gap: 6px;">
+              <span class="pf-v6-c-label pf-m-blue" style="font-size: 11px;">In Progress</span>
+              <span class="pf-v6-c-label pf-m-orange" style="font-size: 11px;">Focused</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600;">Sprint &amp; Priority</div>
+            <div style="font-size: 0.9rem; color: #151515; margin-top: 2px;">Sprint 42 &bull; High Priority</div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600;">Target Completion</div>
+            <div style="font-size: 0.9rem; color: #151515; margin-top: 2px;">Tomorrow (Friday) 5:00 PM</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; margin-bottom: 4px;">Description &amp; Current Progress</div>
+          <p style="margin: 0 0 1rem 0; font-size: 0.9rem; color: #3c3f42; line-height: 1.45;" id="modal-description-text">
+            Migrating the Envoy distributed rate limiting service to Redis cluster. PR #892 opened for review with benchmark results showing &lt;1.2ms p99 latency overhead. No status meeting or ping needed.
+          </p>
+        </div>
+
+        <div style="background: #fafafa; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.75rem 1rem;">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: #6a6e73; font-weight: 600; margin-bottom: 6px;">Linked Artifacts</div>
+          <div style="display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem;">
+            <div>&bull; Pull Request: <a href="javascript:void(0)" style="color: #0066cc; font-weight: 600;">PR #892: Envoy rate limit service migration</a> (Approved by 1)</div>
+            <div>&bull; Recent Commit: <code style="background: #f0f0f0; padding: 2px 4px; border-radius: 3px;">a8f102c</code> ("refactor: token bucket redis pipeline")</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding: 1rem 1.5rem; border-top: 1px solid #d2d2d2; display: flex; justify-content: flex-end; gap: 0.75rem; background: #fafafa;">
+        <button type="button" class="pf-v6-c-button pf-m-primary" id="modal-close-btn" data-ouia-component-id="close-modal-button">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Implementation -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 30 rich activity feed items (20 initial, 10 for infinite scroll)
+      const ALL_ACTIVITIES = [
+        {
+          id: 1,
+          author: 'Alex Rivera',
+          avatarClass: 'avatar-ar',
+          initials: 'AR',
+          type: 'commit',
+          typeLabel: 'Commit',
+          badgeClass: 'pf-m-blue',
+          actionText: 'pushed commit',
+          artifactLabel: 'a8f102c',
+          artifactDesc: 'feat: implement infinite scroll in activity feed',
+          time: '5m ago'
+        },
+        {
+          id: 2,
+          author: 'Sarah Chen',
+          avatarClass: 'avatar-sc',
+          initials: 'SC',
+          type: 'review',
+          typeLabel: 'PR Review',
+          badgeClass: 'pf-m-green',
+          actionText: 'approved pull request',
+          artifactLabel: 'PR #892',
+          artifactDesc: 'Envoy rate limit service migration',
+          time: '18m ago'
+        },
+        {
+          id: 3,
+          author: 'Marcus Taylor',
+          avatarClass: 'avatar-mt',
+          initials: 'MT',
+          type: 'deployment',
+          typeLabel: 'Deployment',
+          badgeClass: 'pf-m-purple',
+          actionText: 'completed deployment',
+          artifactLabel: 'prod-canary-v2.14.0',
+          artifactDesc: 'Canary 10% traffic verified healthy',
+          time: '42m ago'
+        },
+        {
+          id: 4,
+          author: 'Priya Sharma',
+          avatarClass: 'avatar-ps',
+          initials: 'PS',
+          type: 'issue',
+          typeLabel: 'Issue Update',
+          badgeClass: 'pf-m-orange',
+          actionText: 'moved issue to In Progress',
+          artifactLabel: 'PROJ-501',
+          artifactDesc: 'Webhook retry mechanism',
+          time: '1h ago'
+        },
+        {
+          id: 5,
+          author: 'Sarah Chen',
+          avatarClass: 'avatar-sc',
+          initials: 'SC',
+          type: 'commit',
+          typeLabel: 'Commit',
+          badgeClass: 'pf-m-blue',
+          actionText: 'pushed commit',
+          artifactLabel: '9b32e11',
+          artifactDesc: 'refactor: cache layer for token verification',
+          time: '2h ago'
+        },
+        {
+          id: 6,
+          author: 'Alex Rivera',
+          avatarClass: 'avatar-ar',
+          initials: 'AR',
+          type: 'review',
+          typeLabel: 'PR Review',
+          badgeClass: 'pf-m-green',
+          actionText: 'opened pull request for review',
+          artifactLabel: 'PR #895',
+          artifactDesc: 'Fix dark mode contrast on status cards',
+          time: '2h ago'
+        },
+        {
+          id: 7,
+          author: 'Marcus Taylor',
+          avatarClass: 'avatar-mt',
+          initials: 'MT',
+          type: 'deployment',
+          typeLabel: 'Deployment',
+          badgeClass: 'pf-m-purple',
+          actionText: 'triggered automated pipeline',
+          artifactLabel: 'ci-e2e-matrix',
+          artifactDesc: 'Passed all 148 regression suites',
+          time: '3h ago'
+        },
+        {
+          id: 8,
+          author: 'Priya Sharma',
+          avatarClass: 'avatar-ps',
+          initials: 'PS',
+          type: 'review',
+          typeLabel: 'PR Review',
+          badgeClass: 'pf-m-green',
+          actionText: 'submitted review comment on',
+          artifactLabel: 'PR #892',
+          artifactDesc: 'LGTM, benchmark numbers look great',
+          time: '3h ago'
+        },
+        {
+          id: 9,
+          author: 'Alex Rivera',
+          avatarClass: 'avatar-ar',
+          initials: 'AR',
+          type: 'commit',
+          typeLabel: 'Commit',
+          badgeClass: 'pf-m-blue',
+          actionText: 'pushed commit',
+          artifactLabel: '7104ac8',
+          artifactDesc: 'test: add unit tests for filter toolbar',
+          time: '4h ago'
+        },
+        {
+          id: 10,
+          author: 'David Kim',
+          avatarClass: 'avatar-dk',
+          initials: 'DK',
+          type: 'issue',
+          typeLabel: 'Issue Update',
+          badgeClass: 'pf-m-orange',
+          actionText: 'updated issue priority & target',
+          artifactLabel: 'PROJ-433',
+          artifactDesc: 'DB connection pooling - scheduled for next sprint',
+          time: '5h ago'
+        },
+        {
+          id: 11,
+          author: 'Sarah Chen',
+          avatarClass: 'avatar-sc',
+          initials: 'SC',
+          type: 'review',
+          typeLabel: 'PR Review',
+          badgeClass: 'pf-m-green',
+          actionText: 'requested changes on',
+          artifactLabel: 'PR #891',
+          artifactDesc: 'Metrics exporter edge case handling',
+          time: '6h ago'
+        },
+        {
+          id: 12,
+          author: 'Marcus Taylor',
+          avatarClass: 'avatar-mt',
+          initials: 'MT',
+          type: 'deployment',
+          typeLabel: 'Deployment',
+          badgeClass: 'pf-m-purple',
+          actionText: 'deployed release candidate',
+          artifactLabel: 'staging-v2.14.0-rc2',
+          artifactDesc: 'Deployed to Staging US-East cluster',
+          time: '7h ago'
+        },
+        {
+          id: 13,
+          author: 'Alex Rivera',
+          avatarClass: 'avatar-ar',
+          initials: 'AR',
+          type: 'commit',
+          typeLabel: 'Commit',
+          badgeClass: 'pf-m-blue',
+          actionText: 'pushed commit',
+          artifactLabel: '5d120fb',
+          artifactDesc: 'docs: update setup instructions in README',
+          time: '8h ago'
+        },
+        {
+          id: 14,
+          author: 'Priya Sharma',
+          avatarClass: 'avatar-ps',
+          initials: 'PS',
+          type: 'commit',
+          typeLabel: 'Commit',
+          badgeClass: 'pf-m-blue',
+          actionText: 'pushed commit',
+          artifactLabel: 'e44a19b',
+          artifactDesc: 'fix: handle timeout exceptions gracefully',
+          time: '9h ago'
+        },
+        {
+          id: 15,
+          author: 'Sarah Chen',
+          avatarClass: 'avatar-sc',
+          initials: 'SC',
+          type: 'commit',
+          typeLabel: 'Commit',
+          badgeClass: 'pf-m-blue',
+          actionText: 'created feature branch',
+          artifactLabel: 'feat/gateway-v2',
+          artifactDesc: 'Tracking rate limiting cutover',
+          time: '10h ago'
+        },
+        {
+          id: 16,
+          author: 'Marcus Taylor',
+          avatarClass: 'avatar-mt',
+          initials: 'MT',
+          type: 'deployment',
+          typeLabel: 'Deployment',
+          badgeClass: 'pf-m-purple',
+          actionText: 'updated deployment rollback policy',
+          artifactLabel: 'prod-us-west',
+          artifactDesc: 'Automated 1-click rollback verification',
+          time: '11h ago'
+        },
+        {
+          id: 17,
+          author: 'Priya Sharma',
+          avatarClass: 'avatar-ps',
+          initials: 'PS',
+          type: 'review',
+          typeLabel: 'PR Review',
+          badgeClass: 'pf-m-green',
+          actionText: 'opened pull request',
+          artifactLabel: 'PR #890',
+          artifactDesc: 'Exponential backoff for webhook retries',
+          time: '12h ago'
+        },
+        {
+          id: 18,
+          author: 'Alex Rivera',
+          avatarClass: 'avatar-ar',
+          initials: 'AR',
+          type: 'review',
+          typeLabel: 'PR Review',
+          badgeClass: 'pf-m-green',
+          actionText: 'merged pull request into main',
+          artifactLabel: 'PR #888',
+          artifactDesc: 'Accessibility fixes for screen reader navigation',
+          time: '14h ago'
+        },
+        {
+          id: 19,
+          author: 'David Kim',
+          avatarClass: 'avatar-dk',
+          initials: 'DK',
+          type: 'commit',
+          typeLabel: 'Commit',
+          badgeClass: 'pf-m-blue',
+          actionText: 'pushed commit',
+          artifactLabel: '3a8f219',
+          artifactDesc: 'perf: optimize query planner for member lookup',
+          time: '16h ago'
+        },
+        {
+          id: 20,
+          author: 'Sarah Chen',
+          avatarClass: 'avatar-sc',
+          initials: 'SC',
+          type: 'issue',
+          typeLabel: 'Issue Update',
+          badgeClass: 'pf-m-orange',
+          actionText: 'closed completed issue',
+          artifactLabel: 'PROJ-420',
+          artifactDesc: 'Deprecate legacy auth token v1 endpoints',
+          time: '18h ago'
+        },
+        // Remaining 10 items for infinite scroll (total 30)
+        {
+          id: 21,
+          author: 'Marcus Taylor',
+          avatarClass: 'avatar-mt',
+          initials: 'MT',
+          type: 'review',
+          typeLabel: 'PR Review',
+          badgeClass: 'pf-m-green',
+          actionText: 'merged pull request into main',
+          artifactLabel: 'PR #885',
+          artifactDesc: 'Helm chart v3 migration and values cleanup',
+          time: '20h ago'
+        },
+        {
+          id: 22,
+          author: 'Alex Rivera',
+          avatarClass: 'avatar-ar',
+          initials: 'AR',
+          type: 'commit',
+          typeLabel: 'Commit',
+          badgeClass: 'pf-m-blue',
+          actionText: 'pushed commit',
+          artifactLabel: '11fe89a',
+          artifactDesc: 'refactor: extract status badge component',
+          time: '21h ago'
+        },
+        {
+          id: 23,
+          author: 'Priya Sharma',
+          avatarClass: 'avatar-ps',
+          initials: 'PS',
+          type: 'review',
+          typeLabel: 'PR Review',
+          badgeClass: 'pf-m-green',
+          actionText: 'approved pull request',
+          artifactLabel: 'PR #887',
+          artifactDesc: 'Update Redis client dependencies',
+          time: '22h ago'
+        },
+        {
+          id: 24,
+          author: 'Sarah Chen',
+          avatarClass: 'avatar-sc',
+          initials: 'SC',
+          type: 'issue',
+          typeLabel: 'Issue Update',
+          badgeClass: 'pf-m-orange',
+          actionText: 'commented on issue',
+          artifactLabel: 'PROJ-456',
+          artifactDesc: 'Architecture review signed off by security team',
+          time: '1d ago'
+        },
+        {
+          id: 25,
+          author: 'David Kim',
+          avatarClass: 'avatar-dk',
+          initials: 'DK',
+          type: 'issue',
+          typeLabel: 'Issue Update',
+          badgeClass: 'pf-m-orange',
+          actionText: 'closed completed issue',
+          artifactLabel: 'PROJ-411',
+          artifactDesc: 'Fix connection leak under high concurrency load',
+          time: '1d ago'
+        },
+        {
+          id: 26,
+          author: 'Marcus Taylor',
+          avatarClass: 'avatar-mt',
+          initials: 'MT',
+          type: 'deployment',
+          typeLabel: 'Deployment',
+          badgeClass: 'pf-m-purple',
+          actionText: 'completed deployment',
+          artifactLabel: 'prod-v2.13.4',
+          artifactDesc: 'Hotfix patch deployment in production',
+          time: '1d ago'
+        },
+        {
+          id: 27,
+          author: 'Alex Rivera',
+          avatarClass: 'avatar-ar',
+          initials: 'AR',
+          type: 'review',
+          typeLabel: 'PR Review',
+          badgeClass: 'pf-m-green',
+          actionText: 'opened pull request for review',
+          artifactLabel: 'PR #884',
+          artifactDesc: 'Responsive grid layout adjustments for mobile',
+          time: '1d ago'
+        },
+        {
+          id: 28,
+          author: 'Priya Sharma',
+          avatarClass: 'avatar-ps',
+          initials: 'PS',
+          type: 'commit',
+          typeLabel: 'Commit',
+          badgeClass: 'pf-m-blue',
+          actionText: 'pushed commit',
+          artifactLabel: '64ad902',
+          artifactDesc: 'chore: update linting rules & tsconfig',
+          time: '2d ago'
+        },
+        {
+          id: 29,
+          author: 'Sarah Chen',
+          avatarClass: 'avatar-sc',
+          initials: 'SC',
+          type: 'review',
+          typeLabel: 'PR Review',
+          badgeClass: 'pf-m-green',
+          actionText: 'opened pull request',
+          artifactLabel: 'PR #882',
+          artifactDesc: 'Distributed rate limiter core interfaces',
+          time: '2d ago'
+        },
+        {
+          id: 30,
+          author: 'Marcus Taylor',
+          avatarClass: 'avatar-mt',
+          initials: 'MT',
+          type: 'deployment',
+          typeLabel: 'Deployment',
+          badgeClass: 'pf-m-purple',
+          actionText: 'created git tag & release',
+          artifactLabel: 'v2.14.0-rc1',
+          artifactDesc: 'Sprint 42 Candidate Release',
+          time: '2d ago'
+        }
+      ];
+
+      // State Management
+      let loadedCount = 20;
+      let activeMemberFilter = 'all';
+      let activeTypeFilter = 'all';
+
+      const feedListEl = document.getElementById('activity-feed-list');
+      const feedCountEl = document.getElementById('feed-count-display');
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      const allLoadedText = document.getElementById('all-loaded-text');
+      const errorContainer = document.getElementById('activity-error-container');
+      const emptyContainer = document.getElementById('feed-empty-container');
+      const skeletonContainer = document.getElementById('feed-skeleton-container');
+      const weeklyToggle = document.getElementById('weekly-summary-toggle');
+      const weeklyContent = document.getElementById('weekly-summary-content');
+      const weeklyChevron = document.getElementById('weekly-chevron-icon');
+      const weeklyToggleLabel = document.getElementById('weekly-toggle-label');
+      const memberSelect = document.getElementById('member-filter-select');
+      const typeFilterButtons = document.querySelectorAll('.type-filter-btn');
+      const filterChipsContainer = document.getElementById('filter-chips-container');
+      const activeFilterText = document.getElementById('active-filter-text');
+      const clearFilterBtn = document.getElementById('clear-filter-btn');
+
+      // Issue Modal Elements
+      const issueModal = document.getElementById('issue-modal-backdrop');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalCloseIconBtn = document.getElementById('modal-close-icon-btn');
+      const modalIssueTitle = document.getElementById('modal-issue-title');
+      const modalIssueKeyBadge = document.getElementById('modal-issue-key-badge');
+      const modalAssigneeName = document.getElementById('modal-assignee-name');
+      const modalDescText = document.getElementById('modal-description-text');
+
+      // Issue context database
+      const ISSUE_DATA = {
+        'PROJ-456': {
+          key: 'PROJ-456',
+          title: 'API Gateway rate limiter migration',
+          assignee: 'Sarah Chen (Staff Engineer)',
+          status: 'In Progress',
+          desc: 'Migrating the Envoy distributed rate limiting service to Redis cluster. PR #892 opened for review with benchmark results showing <1.2ms p99 latency overhead. No status meeting or ping needed.'
+        },
+        'PROJ-512': {
+          key: 'PROJ-512',
+          title: 'Team dashboard components',
+          assignee: 'Alex Rivera (Senior Frontend Dev)',
+          status: 'In Progress',
+          desc: 'Implementing reusable PatternFly 6 status cards and infinite scroll activity feed timeline. PR #895 in active development.'
+        },
+        'PROJ-489': {
+          key: 'PROJ-489',
+          title: 'Canary deployment v2.14',
+          assignee: 'Marcus Taylor (DevOps Engineer)',
+          status: 'In Progress',
+          desc: 'Rollout of v2.14 canary cluster with 10% traffic routing. Monitoring error budgets and Prometheus latency metrics.'
+        },
+        'PROJ-501': {
+          key: 'PROJ-501',
+          title: 'Webhook retry mechanism',
+          assignee: 'Priya Sharma (Full Stack Engineer)',
+          status: 'In Progress',
+          desc: 'Adding exponential backoff and dead-letter queue processing for failed webhook delivery events. PR #890 open for review.'
+        },
+        'PROJ-433': {
+          key: 'PROJ-433',
+          title: 'DB connection pooling',
+          assignee: 'David Kim (Backend Developer)',
+          status: 'Scheduled',
+          desc: 'Optimizing PostgreSQL connection pool sizing with pgBouncer to prevent exhaustion during traffic spikes.'
+        }
+      };
+
+      // Determine active scenario from UxdScenario runtime or query param
+      function getActiveScenario() {
+        if (window.UxdScenario && typeof window.UxdScenario.get === 'function') {
+          return window.UxdScenario.get();
+        }
+        const params = new URLSearchParams(window.location.search);
+        return params.get('state') || 'default';
+      }
+
+      function renderFeed() {
+        // Filter list
+        const filtered = ALL_ACTIVITIES.filter(item => {
+          const matchMember = activeMemberFilter === 'all' || item.author === activeMemberFilter;
+          const matchType = activeTypeFilter === 'all' || item.type === activeTypeFilter;
+          return matchMember && matchType;
+        });
+
+        // Visible slice
+        const visibleItems = filtered.slice(0, loadedCount);
+
+        if (visibleItems.length === 0) {
+          feedListEl.innerHTML = '';
+          emptyContainer.style.display = 'block';
+          feedCountEl.textContent = 'Showing 0 items';
+          document.getElementById('infinite-scroll-container').style.display = 'none';
+          return;
+        }
+
+        emptyContainer.style.display = 'none';
+        document.getElementById('infinite-scroll-container').style.display = 'block';
+        feedCountEl.textContent = 'Showing ' + visibleItems.length + ' of ' + filtered.length + ' items';
+
+        feedListEl.innerHTML = visibleItems.map(item => `
+          <div class="feed-item" data-activity-type="${item.type}" data-author="${item.author}">
+            <div class="feed-avatar ${item.avatarClass}" aria-hidden="true">${item.initials}</div>
+            <div class="feed-content">
+              <div>
+                <strong>${item.author}</strong> ${item.actionText}
+                <a href="javascript:void(0)" class="artifact-link" style="color: #0066cc; font-weight: 600; text-decoration: none;">${item.artifactLabel}</a>
+                <span style="color: #3c3f42;"> &mdash; ${item.artifactDesc}</span>
+              </div>
+              <div class="feed-meta">
+                <span class="pf-v6-c-label ${item.badgeClass}" style="font-size: 11px; padding: 1px 6px;">${item.typeLabel}</span>
+                <span>&bull;</span>
+                <span>${item.time}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        if (visibleItems.length >= filtered.length) {
+          loadMoreBtn.style.display = 'none';
+          allLoadedText.style.display = 'block';
+        } else {
+          loadMoreBtn.style.display = 'inline-block';
+          allLoadedText.style.display = 'none';
+        }
+      }
+
+      // Infinite Scroll Handler
+      function loadNextBatch() {
+        if (loadedCount < ALL_ACTIVITIES.length) {
+          loadedCount = Math.min(loadedCount + 10, ALL_ACTIVITIES.length);
+          renderFeed();
+        }
+      }
+
+      loadMoreBtn.addEventListener('click', loadNextBatch);
+
+      // Intersection Observer for Infinite Scroll
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && loadedCount < ALL_ACTIVITIES.length && emptyContainer.style.display !== 'block') {
+              loadNextBatch();
+            }
+          });
+        }, { threshold: 0.1 });
+        const sentinel = document.getElementById('infinite-scroll-sentinel');
+        if (sentinel) observer.observe(sentinel);
+      }
+
+      // Weekly Summary Toggle (Acceptance Criterion: Collapsed by default, expandable)
+      weeklyToggle.addEventListener('click', function () {
+        const isExpanded = weeklyToggle.getAttribute('aria-expanded') === 'true';
+        const nextState = !isExpanded;
+        weeklyToggle.setAttribute('aria-expanded', String(nextState));
+        weeklyContent.hidden = !nextState;
+        if (nextState) {
+          weeklyChevron.style.transform = 'rotate(90deg)';
+          weeklyToggleLabel.textContent = 'Collapse summary &uarr;';
+        } else {
+          weeklyChevron.style.transform = 'rotate(0deg)';
+          weeklyToggleLabel.textContent = 'Expand summary &darr;';
+        }
+      });
+
+      // Member Filter Handler
+      memberSelect.addEventListener('change', function () {
+        activeMemberFilter = this.value;
+        loadedCount = 20; // reset pagination
+        updateFilterUI();
+        renderFeed();
+      });
+
+      // Activity Type Filter Handler
+      typeFilterButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          typeFilterButtons.forEach(b => {
+            b.classList.remove('active');
+            b.style.background = '#fff';
+            b.style.color = '#151515';
+          });
+          this.classList.add('active');
+          this.style.background = '#0066cc';
+          this.style.color = '#fff';
+          activeTypeFilter = this.getAttribute('data-type');
+          loadedCount = 20;
+          updateFilterUI();
+          renderFeed();
+        });
+      });
+
+      function updateFilterUI() {
+        const hasFilter = activeMemberFilter !== 'all' || activeTypeFilter !== 'all';
+        if (hasFilter) {
+          filterChipsContainer.style.display = 'inline-flex';
+          const labels = [];
+          if (activeMemberFilter !== 'all') labels.push('Member: ' + activeMemberFilter);
+          if (activeTypeFilter !== 'all') {
+            const btn = document.querySelector(`.type-filter-btn[data-type="${activeTypeFilter}"]`);
+            labels.push('Type: ' + (btn ? btn.textContent : activeTypeFilter));
+          }
+          activeFilterText.textContent = labels.join(' | ');
+        } else {
+          filterChipsContainer.style.display = 'none';
+        }
+      }
+
+      clearFilterBtn.addEventListener('click', function () {
+        activeMemberFilter = 'all';
+        activeTypeFilter = 'all';
+        memberSelect.value = 'all';
+        typeFilterButtons.forEach(b => {
+          if (b.getAttribute('data-type') === 'all') {
+            b.classList.add('active');
+            b.style.background = '#0066cc';
+            b.style.color = '#fff';
+          } else {
+            b.classList.remove('active');
+            b.style.background = '#fff';
+            b.style.color = '#151515';
+          }
+        });
+        updateFilterUI();
+        renderFeed();
+      });
+
+      // Issue Context Modal (Finding context flow)
+      function openIssueModal(issueKey) {
+        const data = ISSUE_DATA[issueKey] || {
+          key: issueKey,
+          title: 'Active Issue Details',
+          assignee: 'Team Member',
+          desc: 'Current active ticket context for this team member.'
+        };
+        modalIssueKeyBadge.textContent = data.key;
+        modalIssueTitle.textContent = data.title;
+        modalAssigneeName.textContent = data.assignee;
+        modalDescText.textContent = data.desc;
+        issueModal.style.display = 'flex';
+        modalCloseBtn.focus();
+      }
+
+      function closeIssueModal() {
+        issueModal.style.display = 'none';
+      }
+
+      document.addEventListener('click', function (e) {
+        const link = e.target.closest('.issue-context-link');
+        if (link) {
+          e.preventDefault();
+          const key = link.getAttribute('data-issue-key');
+          openIssueModal(key);
+        }
+      });
+
+      modalCloseBtn.addEventListener('click', closeIssueModal);
+      modalCloseIconBtn.addEventListener('click', closeIssueModal);
+      issueModal.addEventListener('click', function (e) {
+        if (e.target === issueModal) closeIssueModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && issueModal.style.display === 'flex') {
+          closeIssueModal();
+        }
+      });
+
+      // Error retry button
+      document.getElementById('retry-activity-btn').addEventListener('click', function () {
+        errorContainer.style.display = 'none';
+        skeletonContainer.style.display = 'none';
+        feedListEl.style.display = 'block';
+        renderFeed();
+      });
+
+      // Apply initial state from query or scenario
+      function applyState(scenario) {
+        // Reset containers
+        errorContainer.style.display = 'none';
+        skeletonContainer.style.display = 'none';
+        emptyContainer.style.display = 'none';
+        feedListEl.style.display = 'block';
+
+        if (scenario === 'loading') {
+          skeletonContainer.style.display = 'block';
+          feedListEl.style.display = 'none';
+          document.getElementById('infinite-scroll-container').style.display = 'none';
+          feedCountEl.textContent = 'Loading items...';
+        } else if (scenario === 'empty') {
+          feedListEl.innerHTML = '';
+          emptyContainer.style.display = 'block';
+          document.getElementById('infinite-scroll-container').style.display = 'none';
+          feedCountEl.textContent = 'Showing 0 items';
+        } else if (scenario === 'load-error') {
+          errorContainer.style.display = 'block';
+          feedListEl.innerHTML = '';
+          document.getElementById('infinite-scroll-container').style.display = 'none';
+          feedCountEl.textContent = 'Feed unavailable';
+        } else if (scenario === 'filtered-commits') {
+          const commitBtn = document.querySelector('.type-filter-btn[data-type="commit"]');
+          if (commitBtn) commitBtn.click();
+        } else {
+          // default
+          renderFeed();
+        }
+      }
+
+      // Initialize
+      const currentScenario = getActiveScenario();
+      applyState(currentScenario);
+
+      // Subscribe to UxdScenario changes if available
+      if (window.UxdScenario && typeof window.UxdScenario.subscribe === 'function') {
+        window.UxdScenario.subscribe(applyState);
+      }
+    })();
+  </script>
+<script data-uxd-prototype-bar="config">window.__UXD_PROTOTYPE__={"id":"122","title":"Team dashboard with activity feed","jiraBaseUrl":"https://issues.example.com/browse/","sources":[{"kind":"rfe","key":"122","label":"Issue #122","url":"https://github.com/rh-uxd/ai-helpers/issues/122"}],"views":{"prototype":null,"eval":"/prototype-evaluations/122/"},"scenarios":[{"route":"/","id":"default","name":"Populated dashboard","default":true},{"route":"/","id":"empty","name":"Empty state (new team)"},{"route":"/","id":"loading","name":"Loading skeleton"},{"route":"/","id":"load-error","name":"Activity API failure"},{"route":"/","id":"filtered-commits","name":"Filtered by commits"}]};</script>
+<link rel="stylesheet" href="uxd-prototype-bar/prototype-bar.css" data-uxd-prototype-bar="install" />
+<script src="uxd-prototype-bar/serialize-page.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/export-pf-spec.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/uxd-scenario-runtime.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/prototype-bar-standalone.js" data-uxd-prototype-bar="install"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "prototype_id": "122",
+  "title": "Team dashboard with activity feed",
+  "source": {
+    "type": "jira",
+    "reference": "122",
+    "rfe_count": 1
+  },
+  "source_rfes": ["122"],
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "122",
+      "label": "Issue #122",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/122"
+    }
+  ],
+  "build_mode": "standalone-html",
+  "decision_mode": "skip",
+  "status": "draft",
+  "iteration": 0,
+  "prototype_path": "artifacts/122/prototype",
+  "screens": ["TeamDashboard"],
+  "journeys_path": "artifacts/122/journeys.json",
+  "states_path": "artifacts/122/states.json",
+  "design_spec_path": "artifacts/122/122-design-spec.md",
+  "prototype_bar": true,
+  "exports": {
+    "path": "artifacts/122/exports",
+    "count": 0
+  },
+  "assumptions": [
+    "Rendered 5 team member status cards displaying 4 distinct availability states (Available, Focused, In a meeting, Out of office).",
+    "Infinite scroll triggers when scrolling near the bottom of the activity feed container, supplemented by an explicit 'Load more activity' button for accessibility.",
+    "Weekly summary collapsible section presents 4 aggregate stat tiles with direction and sentiment indicators.",
+    "Issue details context modal provides full context for active issues such as PROJ-456 without leaving the dashboard."
+  ],
+  "created_at": "2026-12-09T15:00:00Z",
+  "updated_at": null,
+  "refinement_history": []
+}

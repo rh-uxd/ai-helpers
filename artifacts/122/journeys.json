@@ -1,0 +1,81 @@
+{
+  "prototype_id": "122",
+  "extracted_at": "2026-12-09T15:00:00Z",
+  "journeys": [
+    {
+      "id": "journey-1",
+      "title": "Morning check-in",
+      "persona": "team-lead",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-2", "AC-3"],
+      "steps": [
+        {
+          "id": "dashboard-overview",
+          "name": "Scan team dashboard",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "filter-activity-commits",
+          "name": "Filter activity feed by commits",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"filter-activity-type-commits\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"activity-feed-list\"]" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-2",
+      "title": "Finding context on active issue",
+      "persona": "team-lead",
+      "source": "jira",
+      "ac_ids": ["AC-2"],
+      "steps": [
+        {
+          "id": "view-member-focus",
+          "name": "View member status card focus area",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "open-issue-details",
+          "name": "Open active issue details dialog",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"issue-link-proj-456\"]" },
+            { "type": "wait_for", "selector": "[role=\"dialog\"][data-ouia-component-id=\"issue-detail-modal\"]" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-3",
+      "title": "Weekly review prep",
+      "persona": "team-lead",
+      "source": "jira",
+      "ac_ids": ["AC-3"],
+      "steps": [
+        {
+          "id": "collapsed-summary",
+          "name": "View collapsed weekly summary",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "expand-summary",
+          "name": "Expand weekly summary metrics",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"weekly-summary-toggle\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"weekly-stats-grid\"]" }
+          ]
+        }
+      ]
+    }
+  ]
+}

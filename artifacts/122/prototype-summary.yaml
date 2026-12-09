@@ -1,0 +1,27 @@
+prototype_summary:
+  prototype_id: "122"
+  title: "Team dashboard with activity feed"
+
+  source:
+    type: jira
+    reference: "122"
+    rfe_count: 1
+
+  build_mode: standalone-html
+  decision_mode: skip
+
+  files_created: 9
+  files_modified: 0
+  screens:
+    - TeamDashboard
+  journeys_path: artifacts/122/journeys.json
+  states_path: artifacts/122/states.json
+  design_spec_path: artifacts/122/122-design-spec.md
+  prototype_bar: true
+  prototype_path: artifacts/122/prototype
+
+  iteration: 0
+  status: draft
+
+  created_at: "2026-12-09T15:00:00Z"
+  updated_at: null

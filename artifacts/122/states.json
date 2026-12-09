@@ -1,0 +1,38 @@
+{
+  "prototype_id": "122",
+  "extracted_at": "2026-12-09T15:00:00Z",
+  "pages": [
+    {
+      "route": "/",
+      "screen": "TeamDashboard",
+      "states": [
+        {
+          "id": "default",
+          "name": "Populated dashboard",
+          "description": "Team member status cards, recent 20 activity items, and collapsed weekly summary",
+          "default": true
+        },
+        {
+          "id": "empty",
+          "name": "Empty state (new team)",
+          "description": "New team with no activity; empty state with onboarding guidance and invite button"
+        },
+        {
+          "id": "loading",
+          "name": "Loading skeleton",
+          "description": "Skeleton cards and feed items displayed during data fetch"
+        },
+        {
+          "id": "load-error",
+          "name": "Activity API failure",
+          "description": "Inline critical alert indicating activity API failure with retry action"
+        },
+        {
+          "id": "filtered-commits",
+          "name": "Filtered by commits",
+          "description": "Activity feed filtered to commits only with active filter chip"
+        }
+      ]
+    }
+  ]
+}
