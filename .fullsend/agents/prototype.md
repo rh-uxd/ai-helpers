@@ -151,7 +151,7 @@ validated against `prototype-result.schema.json`:
   "prototype_type": "standalone",
   "journeys_count": 3,
   "closes_issue": false,
-  "pr_body": "## UX Prototype: Feature Name\n\n**Prototype ID:** ISSUE-123 | **Type:** standalone | **Journeys:** 3\n\n### Preview\nA live preview link will be posted as a comment once CI completes.\n\nTo preview locally:\n```\ngit clone https://github.com/rh-uxd/ai-helpers.git && cd ai-helpers\ngit checkout agent/ISSUE-123-ISSUE-123\nopen artifacts/ISSUE-123/prototype/index.html\n```\n\n### User Journeys\n- Create item\n- Edit item\n\n### Artifacts\n- `artifacts/ISSUE-123/prototype/` — runnable prototype\n- `artifacts/ISSUE-123/journeys.json` — journey definitions\n- `artifacts/ISSUE-123/ISSUE-123-design-spec.md` — QE companion"
+  "pr_body": "## UX Prototype: Feature Name\n\n**Prototype ID:** ISSUE-123 | **Type:** standalone | **Journeys:** 3\n\n### Preview\n```\ngit clone https://github.com/rh-uxd/ai-helpers.git && cd ai-helpers\ngit checkout agent/ISSUE-123-ISSUE-123\nopen artifacts/ISSUE-123/prototype/index.html\n```\n\n### User Journeys\n- Create item\n- Edit item\n\n### Artifacts\n- `artifacts/ISSUE-123/prototype/` — runnable prototype\n- `artifacts/ISSUE-123/journeys.json` — journey definitions\n- `artifacts/ISSUE-123/ISSUE-123-design-spec.md` — QE companion"
 }
 ```
 
