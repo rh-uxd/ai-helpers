@@ -23,10 +23,13 @@ certify readiness, or publish.
 ## Context management
 
 Use inputs already provided; ask only for gaps that could change the plan.
-When reopening a run, read `run.md` and the relevant saved results instead
-of rerunning. If the report links to this record and names the same prototype
-revision, Review has started: link to it instead of asking for Review
-approval again. Supplying an old result alone is not a resume request.
+When reopening a run, read `run.md` and its relevant evidence instead of
+rerunning. Open the report beside the record before saying Review has
+started: it must link back to this record and name the same revision.
+If Evaluate is complete and the report is absent, say “No report yet —
+waiting for Review approval,” even if the record says “Pending review.”
+If the report exists but can't be verified, explain the gap before offering
+to write anything. Supplying an old result alone is not a resume request.
 A prior-build result is context, not coverage of the current build.
 Confirm changes to scope before acting; a saved record grants no permission.
 
@@ -43,9 +46,9 @@ Use the question tools and argument schema available in the current mode.
   valid single-check choices and **No checks** within its option limit,
   and tell the user they can enter any combination in its free-text field.
   Keep the full numbered check menu in chat.
-- If a picker acknowledges display and returns immediately, pair it with
-  the host's native wait that is interrupted by a user reply. After the
-  picker accepts the question, use that wait immediately, once, for up to
+- If a picker acknowledges display and returns immediately, use the
+  [native wait instructions](references/run-guide.md#native-wait). After
+  the picker accepts the question, wait immediately, once, for up to
   two minutes. Keep the turn open so the user can click an answer; don't
   send a final message or do dependent work while waiting. If input
   interrupts the wait, inspect the actual reply before advancing.
@@ -68,7 +71,9 @@ formatting. Preserve them in the linked evidence and artifacts.
 
 Show all three choices with the producing skill and what the check answers.
 Say what is available, blocked by a missing prerequisite, or not applicable.
-Available does not mean approved to run.
+Available does not mean approved to run. This workflow offers only these
+three checks; ask what the user wants to learn if their request is unclear.
+Don't offer requirements verification or other checks outside this menu.
 
 1. **Accessibility** — `uxd-a11y-review` for the agreed journey on the matching
    preview. See [coverage](references/accessibility-coverage.md). If runtime
@@ -148,9 +153,9 @@ Give each check its own line with its recorded UTC time, outcome, main
 limit, and evidence link where available. Get the time from `run.md` or linked
 results (for triage, the `classify` timestamp in `pe-state.json`). If only
 the date is recorded, say so; if a check didn't run, say why. Label the recap
-with the saved phase and pending decision (for example, “Evaluation complete
-— waiting for Review approval”), not “Agree on scope” for a completed
-evaluation. Distinguish the saved evidence from any newer build
+with the active Productize version and the saved phase, for example
+“Productize {version} · Evaluation complete — waiting for Review approval.”
+Distinguish the saved evidence from any newer build
 or wider scope. Show the check menu and current availability if the
 user asks about checks or a scope decision is pending. If the saved run
 awaits Review, offer to hold here, approve the report for the existing results,

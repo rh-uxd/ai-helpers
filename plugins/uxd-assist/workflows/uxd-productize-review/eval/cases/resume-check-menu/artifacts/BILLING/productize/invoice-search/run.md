@@ -8,3 +8,4 @@
 - PatternFly interaction fit was not selected.
 - [Check results and coverage](checks/results.md)
 - Evaluate ended. Combined report awaits Review approval.
+- Human review status: Pending review.

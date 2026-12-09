@@ -10,14 +10,14 @@ menu order. Leave out optional details that do not apply.
 
 - **Accessibility — <status>.** <what happened or why not; link to the result and evidence>
   - <UTC timing> · <skill and version>
-- **Requirements triage — <status>.** <what happened or why not; link to the result and criteria>
+- **Requirements triage — <status>.** <say what was categorized and what hasn't been tested in the prototype; link the result and criteria>
   - <UTC timing> · <skill and version>
 - **PatternFly interaction fit — <status>.** <what happened or why not; link to the result, observation, and guidance>
   - <UTC timing> · <skill and version>
 
 ## Next step
 
-<One next decision, or the reviewer's decision, time, next action, and owner. Link the report when recording the decision.>
+<One next decision. After Evaluate, say “No report yet — waiting for Review approval” until a report exists. After Review, link the report and record the decision, time, next action, and owner.>
 
 ## Scope
 
@@ -28,7 +28,7 @@ menu order. Leave out optional details that do not apply.
 ## Details (if needed)
 
 - <Linked inputs and revisions, finding IDs, methods, route used, or changes to scope not already explained above>
-- <For requirements triage: confirmed packet, Evaluate approval, native run ID, digest, and link to pe-state.json>
+- <For requirements triage: confirmed packet, Evaluate approval, native run ID, digest, verdict code, and link to pe-state.json>
 - <Previous run, reviewer access gaps, unresolved concerns, or corrections, if any>
 ```
 
@@ -47,6 +47,5 @@ menu order. Leave out optional details that do not apply.
   if needed. For an unrun check say `Intended <skill> — not run`.
 - **Evidence:** Say `Matching build`, `Prior build only`, or `Build unknown`.
   The latter two do not cover the target. Keep limits like “desktop keyboard
-  only” or “source only” next to the result. For requirements triage, link the
-  criteria and say they were not verified (`NOT_RUN`). Keep local links
-  relative to `run.md`.
+  only” or “source only” next to the result. Keep internal verdict codes in
+  Details and evidence. Keep local links relative to `run.md`.

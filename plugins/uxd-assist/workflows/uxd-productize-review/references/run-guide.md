@@ -32,6 +32,13 @@ For a dry run, fill the [traceability record](traceability-record.md) by hand
 if needed. When comparing entry routes, check whether users
 can choose, review, and reopen the same results.
 
+## Native wait
+
+In Codex Desktop Default mode, `request_user_input_async` takes `title`
+and `options`. If it acknowledges display, call the native `sleep` tool
+once with `duration_ms: 120000`; a user reply interrupts it. Use the
+submitted reply, not the acknowledgment, to make the decision.
+
 ## Local evidence handoff
 
 Hosts consuming saved local text results should prepare the evidence before
