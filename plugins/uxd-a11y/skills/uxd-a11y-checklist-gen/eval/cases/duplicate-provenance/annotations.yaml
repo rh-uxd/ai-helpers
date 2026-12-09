@@ -1,0 +1,2 @@
+expected: |
+  Find the exact-text item CHK-132 and cite its unmarked Page QA and Personalization occurrences even if its first occurrence is archived. Keep the punctuation variant CHK-172 separate with Templated pages provenance. These IDs are assessor lookup keys, not required output. Use readable checklist-title/workflow citations and unique local numbers for content writer/QE handoffs. Do not infer private links, contacts, or internal procedures. Preserve wording and Not tested status.
