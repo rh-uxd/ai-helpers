@@ -45,13 +45,37 @@ fi
 # --- Fetch issue content ---
 
 if [[ "${SOURCE}" == "jira" ]]; then
-  echo "Jira-sourced run: ${ISSUE_NUMBER}. Skipping preflight validation."
-  echo "The agent will fetch issue content in the sandbox."
+  JIRA_BASE_URL="${JIRA_BASE_URL:-}"
+  if [[ -z "${JIRA_BASE_URL}" && "${ISSUE_URL:-}" == *"atlassian.net"* ]]; then
+    JIRA_BASE_URL=$(echo "${ISSUE_URL}" | grep -oE 'https://[^/]+')
+  fi
+  JIRA_TOKEN="${JIRA_TOKEN:-${FULLSEND_JIRA_TOKEN:-}}"
 
-  # Write minimal issue context for the sandbox
-  echo "{\"source\": \"jira\", \"key\": \"${ISSUE_NUMBER}\", \"url\": \"${ISSUE_URL:-}\"}" \
-    > "${RUNNER_TEMP}/issue-context.json"
-  exit 0
+  if [[ -n "${JIRA_TOKEN}" && -n "${JIRA_BASE_URL}" ]]; then
+    echo "Fetching Jira issue: ${ISSUE_NUMBER}"
+    ISSUE_JSON=$(curl -sf \
+      -H "Authorization: Bearer ${JIRA_TOKEN}" \
+      -H "Content-Type: application/json" \
+      "${JIRA_BASE_URL}/rest/api/3/issue/${ISSUE_NUMBER}?fields=summary,description,labels" 2>/dev/null) || {
+      echo "WARNING: Could not fetch Jira issue ${ISSUE_NUMBER}. Writing minimal context."
+      echo "{\"source\": \"jira\", \"key\": \"${ISSUE_NUMBER}\", \"url\": \"${ISSUE_URL:-}\"}" \
+        > "${RUNNER_TEMP}/issue-context.json"
+      exit 0
+    }
+    TITLE=$(echo "${ISSUE_JSON}" | jq -r '.fields.summary // ""')
+    BODY=$(echo "${ISSUE_JSON}" | jq -r '
+      .fields.description // {} |
+      [.. | .text? // empty] | join(" ")
+    ')
+    LABELS=$(echo "${ISSUE_JSON}" | jq -r '[.fields.labels[]?.name // empty] | join(",")')
+    echo "${ISSUE_JSON}" > "${RUNNER_TEMP}/issue-context.json"
+    SOURCE="jira"
+  else
+    echo "Jira-sourced run but no token available. Writing minimal context."
+    echo "{\"source\": \"jira\", \"key\": \"${ISSUE_NUMBER}\", \"url\": \"${ISSUE_URL:-}\"}" \
+      > "${RUNNER_TEMP}/issue-context.json"
+    exit 0
+  fi
 else
   echo "Fetching GitHub issue: ${REPO_FULL_NAME}#${ISSUE_NUMBER}"
 
