@@ -1,0 +1,36 @@
+{
+  "prototype_id": "122",
+  "user_stories": [
+    {
+      "id": "US-1",
+      "persona": "team-lead",
+      "statement": "As a team lead, I need a dashboard that shows me what my team has been working on so I can stay informed without interrupting people with status requests.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-1",
+          "description": "Activity feed shows most recent 20 items with infinite scroll"
+        },
+        {
+          "id": "AC-2",
+          "description": "Each status card shows real-time availability badge"
+        },
+        {
+          "id": "AC-3",
+          "description": "Weekly summary is collapsed by default, expandable"
+        },
+        {
+          "id": "AC-4",
+          "description": "Empty state: new team with no activity shows onboarding guidance"
+        },
+        {
+          "id": "AC-5",
+          "description": "Loading state: skeleton cards and feed items while data loads"
+        },
+        {
+          "id": "AC-6",
+          "description": "Error state: inline alert if the activity API fails, with retry"
+        }
+      ]
+    }
+  ]
+}

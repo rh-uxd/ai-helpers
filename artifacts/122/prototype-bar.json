@@ -1,0 +1,50 @@
+{
+  "id": "122",
+  "title": "Team dashboard with activity feed",
+  "jiraBaseUrl": "https://issues.example.com/browse/",
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "122",
+      "label": "GitHub Issue #122",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/122"
+    }
+  ],
+  "views": {
+    "prototype": null,
+    "eval": "/prototype-evaluations/122/"
+  },
+  "scenarios": [
+    {
+      "route": "/",
+      "id": "default",
+      "name": "Populated dashboard",
+      "default": true
+    },
+    {
+      "route": "/",
+      "id": "empty",
+      "name": "Empty state (new team)"
+    },
+    {
+      "route": "/",
+      "id": "loading",
+      "name": "Loading state"
+    },
+    {
+      "route": "/",
+      "id": "api-error",
+      "name": "Activity API error"
+    },
+    {
+      "route": "/",
+      "id": "expanded-summary",
+      "name": "Weekly summary expanded"
+    },
+    {
+      "route": "/",
+      "id": "filtered-reviews",
+      "name": "Filtered feed (PR reviews)"
+    }
+  ]
+}

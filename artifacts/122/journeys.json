@@ -1,0 +1,105 @@
+{
+  "prototype_id": "122",
+  "extracted_at": "2026-12-09T15:00:00Z",
+  "journeys": [
+    {
+      "id": "journey-1",
+      "title": "Morning check-in",
+      "persona": "team-lead",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-2", "AC-3"],
+      "steps": [
+        {
+          "id": "view-dashboard",
+          "name": "View team dashboard",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "expand-weekly-summary",
+          "name": "Expand weekly summary",
+          "route": "/",
+          "export": true,
+          "actions": [
+            {
+              "type": "click",
+              "selector": "[data-ouia-component-id=\"weekly-summary-toggle\"]"
+            },
+            {
+              "type": "wait_for",
+              "selector": "[data-ouia-component-id=\"stat-tile-prs\"]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-2",
+      "title": "Finding context without interruption",
+      "persona": "team-lead",
+      "source": "jira",
+      "ac_ids": ["AC-2"],
+      "steps": [
+        {
+          "id": "view-status-cards",
+          "name": "Inspect team status cards",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "open-issue-drawer",
+          "name": "Open issue context drawer",
+          "route": "/",
+          "export": true,
+          "actions": [
+            {
+              "type": "click",
+              "selector": "[data-ouia-component-id=\"issue-link-PROJ-456\"]"
+            },
+            {
+              "type": "wait_for",
+              "selector": "[data-ouia-component-id=\"issue-context-drawer\"]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-3",
+      "title": "Weekly review prep and bottleneck identification",
+      "persona": "team-lead",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-3"],
+      "steps": [
+        {
+          "id": "expand-summary-stats",
+          "name": "Examine weekly metrics",
+          "route": "/",
+          "export": true,
+          "actions": [
+            {
+              "type": "click",
+              "selector": "[data-ouia-component-id=\"weekly-summary-toggle\"]"
+            }
+          ]
+        },
+        {
+          "id": "filter-feed-reviews",
+          "name": "Filter feed to PR reviews",
+          "route": "/",
+          "export": true,
+          "actions": [
+            {
+              "type": "click",
+              "selector": "[data-ouia-component-id=\"filter-type-reviews\"]"
+            },
+            {
+              "type": "wait_for",
+              "selector": "[data-ouia-component-id=\"feed-item-review-1\"]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

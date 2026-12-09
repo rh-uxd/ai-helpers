@@ -1,0 +1,43 @@
+{
+  "prototype_id": "122",
+  "extracted_at": "2026-12-09T15:00:00Z",
+  "pages": [
+    {
+      "route": "/",
+      "screen": "TeamDashboard",
+      "states": [
+        {
+          "id": "default",
+          "name": "Populated dashboard",
+          "description": "Dashboard loaded with 5 team member status cards, 20 recent activity feed items, and collapsed weekly summary",
+          "default": true
+        },
+        {
+          "id": "empty",
+          "name": "Empty state (new team)",
+          "description": "New team onboarding guidance displayed with empty state card, guidance steps, and CTA to invite team members"
+        },
+        {
+          "id": "loading",
+          "name": "Loading state",
+          "description": "Skeleton placeholders rendered across team status cards and activity timeline while data loads"
+        },
+        {
+          "id": "api-error",
+          "name": "Activity API error",
+          "description": "Inline danger alert displayed above activity feed with error details and retry button"
+        },
+        {
+          "id": "expanded-summary",
+          "name": "Weekly summary expanded",
+          "description": "Weekly summary expanded on load displaying aggregate stat tiles with trend indicators"
+        },
+        {
+          "id": "filtered-reviews",
+          "name": "Filtered feed (PR reviews)",
+          "description": "Activity feed filtered to show PR reviews only with active filter chip and matching review events"
+        }
+      ]
+    }
+  ]
+}

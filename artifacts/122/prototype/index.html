@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Dashboard with Activity Feed</title>
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly-addons.min.css">
+  <style>
+    /* Explicit CSS grid for PatternFly 6 standalone page layout */
+    body {
+      margin: 0;
+      font-family: var(--pf-t--global--font--family--body, 'Red Hat Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif);
+      color: var(--pf-t--global--text--color--regular, #151515);
+      background-color: var(--pf-t--global--background--color--secondary--default, #f0f0f0);
+    }
+    .pf-v6-c-page {
+      display: grid;
+      grid-template-areas:
+        "masthead masthead"
+        "sidebar main";
+      grid-template-columns: 240px 1fr;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+    }
+    .pf-v6-c-masthead {
+      grid-area: masthead;
+      background-color: #151515;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      height: 70px;
+      z-index: 200;
+    }
+    .pf-v6-c-masthead__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+    }
+    .pf-v6-c-page__sidebar {
+      grid-area: sidebar;
+      background-color: #212427;
+      color: #d2d2d2;
+      border-right: 1px solid #3c3f42;
+      padding-top: 1rem;
+    }
+    .pf-v6-c-nav__link {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      color: #d2d2d2;
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      font-size: 0.95rem;
+    }
+    .pf-v6-c-nav__link:hover {
+      background-color: #3c3f42;
+      color: #fff;
+    }
+    .pf-v6-c-nav__link.pf-m-current {
+      background-color: #3c3f42;
+      color: #fff;
+      border-left-color: #0066cc;
+      font-weight: 600;
+    }
+    .pf-v6-c-page__main {
+      grid-area: main;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .page-header-section {
+      background-color: #ffffff;
+      border-bottom: 1px solid #d2d2d2;
+      padding: 1.5rem 2rem;
+    }
+    .page-content-section {
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Status badge colors */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .status-badge::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .status-available {
+      background-color: #edf8e9;
+      color: #1e4f18;
+      border: 1px solid #bde5ab;
+    }
+    .status-available::before { background-color: #3e8635; }
+    .status-meeting {
+      background-color: #fff4e5;
+      color: #7a3d00;
+      border: 1px solid #fed699;
+    }
+    .status-meeting::before { background-color: #ec7a08; }
+    .status-focused {
+      background-color: #f2f0fc;
+      color: #3f2f87;
+      border: 1px solid #cbc1f5;
+    }
+    .status-focused::before { background-color: #6a6e9f; }
+    .status-ooo {
+      background-color: #f0f0f0;
+      color: #4d4d4d;
+      border: 1px solid #d2d2d2;
+    }
+    .status-ooo::before { background-color: #6a6e73; }
+
+    /* Cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .status-card {
+      background: #ffffff;
+      border: 1px solid #d2d2d2;
+      border-radius: 8px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .status-card:hover {
+      border-color: #0066cc;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .member-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .member-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .member-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #0066cc;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .member-name {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0;
+      color: #151515;
+    }
+    .member-role {
+      font-size: 0.8rem;
+      color: #6a6e73;
+      margin: 0;
+    }
+    .focus-area-box {
+      background-color: #f5f5f5;
+      border-left: 3px solid #0066cc;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.85rem;
+    }
+    .focus-area-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #6a6e73;
+      margin-bottom: 0.25rem;
+    }
+    .focus-issue-link {
+      font-weight: 600;
+      color: #0066cc;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .focus-issue-link:hover {
+      text-decoration: underline;
+    }
+    .card-footer-meta {
+      font-size: 0.75rem;
+      color: #6a6e73;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.5rem;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    /* Weekly summary section */
+    .weekly-summary-card {
+      background: #ffffff;
+      border: 1px solid #d2d2d2;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .summary-toggle-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #151515;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .summary-toggle-btn:hover {
+      background-color: #f5f5f5;
+    }
+    .summary-toggle-btn:focus-visible {
+      outline: 2px solid #0066cc;
+      outline-offset: -2px;
+    }
+    .summary-toggle-icon {
+      transition: transform 0.2s ease;
+    }
+    .summary-toggle-btn[aria-expanded="true"] .summary-toggle-icon {
+      transform: rotate(180deg);
+    }
+    .summary-content {
+      padding: 0 1.25rem 1.25rem 1.25rem;
+      display: none;
+      border-top: 1px solid #f0f0f0;
+      background: #fafafa;
+    }
+    .summary-content.is-open {
+      display: block;
+    }
+    .stats-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .stat-tile {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .stat-tile-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #6a6e73;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-tile-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #151515;
+      line-height: 1.2;
+    }
+    .stat-trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+    .trend-up-good { color: #3e8635; }
+    .trend-down-alert { color: #c9190b; }
+    .trend-down-good { color: #3e8635; }
+
+    /* Activity feed */
+    .activity-section-card {
+      background: #ffffff;
+      border: 1px solid #d2d2d2;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .feed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #f0f0f0;
+      margin-bottom: 1rem;
+    }
+    .feed-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .filter-select {
+      height: 36px;
+      padding: 0 0.75rem;
+      border: 1px solid #8a8d90;
+      border-radius: 4px;
+      background-color: #fff;
+      font-size: 0.875rem;
+      color: #151515;
+    }
+    .filter-select:focus {
+      border-color: #0066cc;
+      outline: 2px solid #0066cc;
+    }
+    .active-filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .filter-chip {
+      background-color: #e7f1fa;
+      color: #0066cc;
+      border: 1px solid #bee1f4;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .filter-chip-remove {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #0066cc;
+      font-weight: 700;
+      padding: 0;
+      line-height: 1;
+    }
+
+    /* Feed list */
+    .timeline-feed {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .feed-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      position: relative;
+    }
+    .feed-item:last-child {
+      border-bottom: none;
+    }
+    .feed-item-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .feed-icon-commit { background: #e7f1fa; color: #0066cc; }
+    .feed-icon-review { background: #f2f0fc; color: #6a6e9f; }
+    .feed-icon-deploy { background: #edf8e9; color: #3e8635; }
+    .feed-icon-issue { background: #fff4e5; color: #ec7a08; }
+
+    .feed-item-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .feed-item-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .feed-item-user {
+      font-weight: 600;
+      color: #151515;
+      font-size: 0.95rem;
+    }
+    .feed-item-time {
+      font-size: 0.8rem;
+      color: #6a6e73;
+      white-space: nowrap;
+    }
+    .feed-item-desc {
+      font-size: 0.9rem;
+      color: #3c3f42;
+      margin: 0.2rem 0;
+    }
+    .feed-artifact-link {
+      color: #0066cc;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .feed-artifact-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Infinite scroll / load more */
+    .feed-load-more {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid #f0f0f0;
+      margin-top: 0.5rem;
+    }
+
+    /* Context Drawer / Modal for Issue */
+    .issue-modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(3, 3, 3, 0.6);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .issue-modal-backdrop.is-visible {
+      display: flex;
+    }
+    .issue-modal-content {
+      background: #ffffff;
+      border-radius: 8px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      overflow: hidden;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .issue-modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #d2d2d2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fafafa;
+    }
+    .issue-modal-body {
+      padding: 1.5rem;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    .issue-modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #d2d2d2;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      background: #fafafa;
+    }
+
+    /* Skeleton loader styling */
+    .skeleton-box {
+      background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+      background-size: 200% 100%;
+      animation: skeletonLoading 1.5s infinite;
+      border-radius: 4px;
+    }
+    @keyframes skeletonLoading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @media (max-width: 800px) {
+      .pf-v6-c-page {
+        grid-template-areas:
+          "masthead"
+          "main";
+        grid-template-columns: 1fr;
+      }
+      .pf-v6-c-page__sidebar {
+        display: none;
+      }
+      .page-content-section, .page-header-section {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pf-v6-c-page" id="app-root">
+    <!-- Masthead -->
+    <header class="pf-v6-c-masthead" role="banner">
+      <div class="pf-v6-c-masthead__brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span>TeamPulse Dashboard</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.875rem;">
+        <span style="display: flex; align-items: center; gap: 0.5rem; color: #d2d2d2;">
+          <span style="width: 8px; height: 8px; background-color: #3e8635; border-radius: 50%; display: inline-block;"></span>
+          Team: <strong>Core Platform</strong>
+        </span>
+        <span style="color: #8a8d90;">|</span>
+        <span style="color: #8a8d90;" id="last-updated-text">Updated just now</span>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <nav class="pf-v6-c-page__sidebar" aria-label="Global navigation">
+      <div class="pf-v6-c-nav">
+        <ul class="pf-v6-c-nav__list" role="list">
+          <li class="pf-v6-c-nav__item">
+            <a href="#dashboard" class="pf-v6-c-nav__link pf-m-current" aria-current="page">
+              Team Overview
+            </a>
+          </li>
+          <li class="pf-v6-c-nav__item">
+            <a href="#projects" class="pf-v6-c-nav__link">Active Projects</a>
+          </li>
+          <li class="pf-v6-c-nav__item">
+            <a href="#members" class="pf-v6-c-nav__link">Team Directory</a>
+          </li>
+          <li class="pf-v6-c-nav__item">
+            <a href="#analytics" class="pf-v6-c-nav__link">Weekly Metrics</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Page Content -->
+    <main class="pf-v6-c-page__main" id="main-content" tabindex="-1">
+      <!-- Page Header -->
+      <section class="page-header-section">
+        <div style="margin-bottom: 0.5rem; font-size: 0.85rem; color: #6a6e73;">
+          Teams &gt; Core Platform &gt; <strong>Dashboard</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h1 class="pf-v6-c-title pf-m-2xl" style="font-size: 1.85rem; font-weight: 700; margin: 0 0 0.25rem 0;">
+              Core Platform Team Dashboard
+            </h1>
+            <p style="margin: 0; color: #6a6e73; font-size: 0.95rem;">
+              Stay informed on current focus, member availability, and recent team activity without interruption.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <button class="pf-v6-c-button pf-m-secondary" id="refresh-dashboard-btn" style="padding: 0.4rem 0.8rem; font-size: 0.875rem; border: 1px solid #d2d2d2; border-radius: 4px; background: #fff; cursor: pointer;">
+              Refresh Data
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alert Container (For Error State) -->
+      <div id="page-alert-container" style="padding: 1rem 2rem 0 2rem; display: none;">
+        <div class="pf-v6-c-alert pf-m-danger pf-m-inline" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background-color: #faeae8; border-left: 4px solid #c9190b; border-radius: 4px;">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span style="color: #c9190b; font-weight: 700; font-size: 1.25rem;">!</span>
+            <div>
+              <strong style="color: #7d1007;">Failed to load activity stream</strong>
+              <div style="font-size: 0.875rem; color: #151515;">The team activity service returned a 503 Service Unavailable error. Status cards are displaying cached data.</div>
+            </div>
+          </div>
+          <button class="pf-v6-c-button pf-m-link" id="retry-api-btn" data-ouia-component-id="retry-api-btn" style="background: none; border: none; color: #0066cc; font-weight: 600; cursor: pointer; text-decoration: underline;">
+            Retry Connection
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Body Container -->
+      <section class="page-content-section" id="content-container">
+
+        <!-- 1. Collapsible Weekly Summary Section -->
+        <div class="weekly-summary-card" id="weekly-summary-container">
+          <button
+            class="summary-toggle-btn"
+            id="weekly-summary-toggle"
+            data-ouia-component-id="weekly-summary-toggle"
+            aria-expanded="false"
+            aria-controls="weekly-summary-panel"
+          >
+            <span style="display: flex; align-items: center; gap: 0.5rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Weekly Summary &amp; Aggregate Trends (Past 7 Days)</span>
+              <span class="pf-v6-c-label pf-m-blue" style="font-size: 0.75rem; padding: 0.15rem 0.5rem; background: #e7f1fa; color: #0066cc; border-radius: 4px; font-weight: normal;">Collapsible</span>
+            </span>
+            <span class="summary-toggle-icon" aria-hidden="true">&#9660;</span>
+          </button>
+          <div class="summary-content" id="weekly-summary-panel" role="region" aria-labelledby="weekly-summary-toggle">
+            <div class="stats-tiles-grid" id="stats-tiles-wrapper">
+              <div class="stat-tile" data-ouia-component-id="stat-tile-prs">
+                <div class="stat-tile-title">PRs Merged</div>
+                <div class="stat-tile-value">24</div>
+                <div class="stat-trend trend-up-good">
+                  <span>&#9650; +12%</span>
+                  <span style="color: #6a6e73; font-weight: normal; font-size: 0.75rem;">vs last week (21)</span>
+                </div>
+              </div>
+              <div class="stat-tile" data-ouia-component-id="stat-tile-issues">
+                <div class="stat-tile-title">Issues Closed</div>
+                <div class="stat-tile-value">18</div>
+                <div class="stat-trend trend-up-good">
+                  <span>&#9650; +5%</span>
+                  <span style="color: #6a6e73; font-weight: normal; font-size: 0.75rem;">vs last week (17)</span>
+                </div>
+              </div>
+              <div class="stat-tile" data-ouia-component-id="stat-tile-deployments">
+                <div class="stat-tile-title">Deployments Completed</div>
+                <div class="stat-tile-value">7</div>
+                <div class="stat-trend trend-down-alert">
+                  <span>&#9660; -2</span>
+                  <span style="color: #6a6e73; font-weight: normal; font-size: 0.75rem;">vs last week (9)</span>
+                </div>
+              </div>
+              <div class="stat-tile" data-ouia-component-id="stat-tile-turnaround">
+                <div class="stat-tile-title">Review Turnaround Time</div>
+                <div class="stat-tile-value">4.2h</div>
+                <div class="stat-trend trend-down-good">
+                  <span>&#9660; -18%</span>
+                  <span style="color: #6a6e73; font-weight: normal; font-size: 0.75rem;">faster turnaround (5.1h)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Team Member Status Cards Section -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+            <h2 class="pf-v6-c-title pf-m-lg" style="font-size: 1.25rem; font-weight: 700; margin: 0;">
+              Team Member Focus &amp; Real-time Availability
+            </h2>
+            <span style="font-size: 0.85rem; color: #6a6e73;" id="team-count-text">5 Active Members</span>
+          </div>
+          <div class="cards-grid" id="status-cards-grid">
+            <!-- Cards rendered dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- 3. Team Activity Feed Section -->
+        <div class="activity-section-card" id="activity-feed-section">
+          <div class="feed-toolbar">
+            <div>
+              <h2 class="pf-v6-c-title pf-m-lg" style="font-size: 1.25rem; font-weight: 700; margin: 0;">
+                Live Team Activity Feed
+              </h2>
+              <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem; color: #6a6e73;" id="feed-count-summary">
+                Showing 20 most recent actions with continuous timeline updates
+              </p>
+            </div>
+            <div class="feed-filters">
+              <label for="filter-activity-type" style="font-size: 0.85rem; font-weight: 600; color: #151515;">Type:</label>
+              <select id="filter-activity-type" class="filter-select" data-ouia-component-id="filter-type-select">
+                <option value="all">All Activity Types</option>
+                <option value="commit">Commits</option>
+                <option value="review">PR Reviews</option>
+                <option value="deploy">Deployments</option>
+                <option value="issue">Issue Updates</option>
+              </select>
+
+              <label for="filter-team-member" style="font-size: 0.85rem; font-weight: 600; color: #151515; margin-left: 0.5rem;">Member:</label>
+              <select id="filter-team-member" class="filter-select" data-ouia-component-id="filter-member-select">
+                <option value="all">All Members</option>
+                <option value="Sarah Chen">Sarah Chen</option>
+                <option value="Marcus Vance">Marcus Vance</option>
+                <option value="Priya Patel">Priya Patel</option>
+                <option value="Alex Rivera">Alex Rivera</option>
+                <option value="Jordan Taylor">Jordan Taylor</option>
+              </select>
+
+              <button id="clear-filters-btn" style="display: none; padding: 0.35rem 0.65rem; background: #fff; border: 1px solid #d2d2d2; border-radius: 4px; font-size: 0.8rem; cursor: pointer; color: #0066cc;">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Filter Indicator -->
+          <div id="active-filter-chips" class="active-filter-chips" style="display: none;">
+            <span style="font-size: 0.8rem; color: #6a6e73;">Active filters:</span>
+            <span id="chip-type" class="filter-chip" style="display: none;">
+              <span id="chip-type-text">Type</span>
+              <button class="filter-chip-remove" onclick="resetTypeFilter()">&times;</button>
+            </span>
+            <span id="chip-member" class="filter-chip" style="display: none;">
+              <span id="chip-member-text">Member</span>
+              <button class="filter-chip-remove" onclick="resetMemberFilter()">&times;</button>
+            </span>
+          </div>
+
+          <!-- Activity List -->
+          <ul class="timeline-feed" id="activity-timeline-list" role="feed" aria-busy="false" aria-label="Team activity timeline">
+            <!-- Timeline items rendered dynamically -->
+          </ul>
+
+          <!-- Infinite Scroll / Load More Footer -->
+          <div class="feed-load-more" id="feed-footer-actions">
+            <button
+              class="pf-v6-c-button pf-m-secondary"
+              id="load-more-feed-btn"
+              data-ouia-component-id="load-more-btn"
+              style="padding: 0.5rem 1.5rem; font-size: 0.9rem; font-weight: 600; border: 1px solid #0066cc; color: #0066cc; background: #fff; border-radius: 4px; cursor: pointer;"
+            >
+              Load Older Activity
+            </button>
+            <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #6a6e73;" id="feed-pagination-status">
+              Displaying 20 of 64 events
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Empty State Container (Used when state=empty) -->
+        <div id="empty-state-view" style="display: none; padding: 3rem 1.5rem; background: #fff; border: 1px solid #d2d2d2; border-radius: 8px; text-align: center;">
+          <div style="max-width: 500px; margin: 0 auto;">
+            <div style="width: 64px; height: 64px; margin: 0 auto 1.5rem auto; border-radius: 50%; background: #e7f1fa; color: #0066cc; display: flex; align-items: center; justify-content: center; font-size: 1.75rem;">
+              &#9776;
+            </div>
+            <h2 class="pf-v6-c-title pf-m-xl" style="font-size: 1.5rem; font-weight: 700; margin: 0 0 0.5rem 0;">
+              Welcome to your new team dashboard
+            </h2>
+            <p style="color: #6a6e73; font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5;">
+              No team activity has been recorded yet. Connect your repositories and invite your team members to start streaming real-time status and activity updates.
+            </p>
+            <div style="text-align: left; background: #f9f9f9; padding: 1rem 1.25rem; border-radius: 6px; border: 1px solid #e0e0e0; margin-bottom: 1.5rem; font-size: 0.875rem;">
+              <strong style="display: block; margin-bottom: 0.5rem; color: #151515;">Quick setup steps:</strong>
+              <ol style="margin: 0; padding-left: 1.25rem; color: #4d4d4d; line-height: 1.6;">
+                <li>Invite team members to the Core Platform workspace</li>
+                <li>Link GitHub/GitLab repositories for commit &amp; PR tracking</li>
+                <li>Connect CI/CD deployment pipelines</li>
+              </ol>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 0.75rem;">
+              <button class="pf-v6-c-button pf-m-primary" style="padding: 0.5rem 1.25rem; background: #0066cc; color: #fff; border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">
+                Invite Team Members
+              </button>
+              <button class="pf-v6-c-button pf-m-secondary" style="padding: 0.5rem 1.25rem; background: #fff; color: #0066cc; border: 1px solid #0066cc; border-radius: 4px; font-weight: 600; cursor: pointer;">
+                Connect Integrations
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Context Modal / Drawer for Issue Context (Flow 2: Finding context) -->
+    <div class="issue-modal-backdrop" id="issue-context-drawer" data-ouia-component-id="issue-context-drawer" role="dialog" aria-modal="true" aria-labelledby="issue-modal-title">
+      <div class="issue-modal-content">
+        <div class="issue-modal-header">
+          <div>
+            <span class="pf-v6-c-label pf-m-blue" style="font-size: 0.75rem; padding: 0.2rem 0.5rem; background: #e7f1fa; color: #0066cc; border-radius: 4px; font-weight: 600;" id="modal-issue-key">
+              PROJ-456
+            </span>
+            <h3 id="issue-modal-title" style="margin: 0.35rem 0 0 0; font-size: 1.2rem; font-weight: 700; color: #151515;">
+              Refactor auth middleware
+            </h3>
+          </div>
+          <button id="close-modal-btn" data-ouia-component-id="close-drawer-btn" style="background: none; border: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: #6a6e73;" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="issue-modal-body">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; font-size: 0.875rem;">
+            <div>
+              <span style="color: #6a6e73; display: block; font-size: 0.75rem; text-transform: uppercase;">Assignee</span>
+              <strong id="modal-assignee">Sarah Chen</strong>
+            </div>
+            <div>
+              <span style="color: #6a6e73; display: block; font-size: 0.75rem; text-transform: uppercase;">Status</span>
+              <span class="status-badge status-available" style="padding: 0.15rem 0.5rem; font-size: 0.75rem;">In Progress</span>
+            </div>
+            <div>
+              <span style="color: #6a6e73; display: block; font-size: 0.75rem; text-transform: uppercase;">Active Branch</span>
+              <code style="background: #f0f0f0; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.8rem;" id="modal-branch">feature/auth-jwt-refresh</code>
+            </div>
+            <div>
+              <span style="color: #6a6e73; display: block; font-size: 0.75rem; text-transform: uppercase;">Pull Request</span>
+              <a href="#" style="color: #0066cc; font-weight: 600;" id="modal-pr">PR #342 (Open)</a>
+            </div>
+          </div>
+          <div>
+            <h4 style="font-size: 0.95rem; font-weight: 600; margin: 0 0 0.5rem 0;">Issue Summary</h4>
+            <p style="font-size: 0.9rem; color: #3c3f42; margin: 0 0 1rem 0; line-height: 1.5;" id="modal-desc">
+              Migrating token validation routines to async JWT middleware to reduce authentication latency on API gateway endpoints. All downstream microservices benefit from centralized claims verification.
+            </p>
+          </div>
+          <div>
+            <h4 style="font-size: 0.95rem; font-weight: 600; margin: 0 0 0.5rem 0;">Recent Commits on this Issue</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.85rem;" id="modal-commits">
+              <li style="padding: 0.35rem 0; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between;">
+                <span><code>e4f89a1</code> Add token blacklisting cache</span>
+                <span style="color: #6a6e73;">25m ago</span>
+              </li>
+              <li style="padding: 0.35rem 0; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between;">
+                <span><code>c8b12f4</code> Handle expired refresh tokens gracefully</span>
+                <span style="color: #6a6e73;">2h ago</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="issue-modal-footer">
+          <button id="modal-secondary-btn" style="padding: 0.4rem 0.9rem; background: #fff; border: 1px solid #d2d2d2; border-radius: 4px; font-size: 0.875rem; cursor: pointer;">
+            Close
+          </button>
+          <a href="#" id="modal-primary-link" style="padding: 0.4rem 0.9rem; background: #0066cc; color: #fff; border-radius: 4px; text-decoration: none; font-size: 0.875rem; font-weight: 600;">
+            Open in Tracker &#8599;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prototype Data & Script Logic -->
+  <script>
+    // Team member dataset
+    const TEAM_MEMBERS = [
+      {
+        id: "sarah",
+        name: "Sarah Chen",
+        role: "Lead Software Engineer",
+        initials: "SC",
+        avatarBg: "#0066cc",
+        status: "available",
+        statusLabel: "Available",
+        focusIssue: "PROJ-456",
+        focusTitle: "Refactor auth middleware",
+        lastActive: "12 minutes ago",
+        branch: "feature/auth-jwt-refresh",
+        pr: "PR #342",
+        description: "Migrating token validation routines to async JWT middleware to reduce authentication latency on API gateway endpoints."
+      },
+      {
+        id: "marcus",
+        name: "Marcus Vance",
+        role: "Senior Frontend Engineer",
+        initials: "MV",
+        avatarBg: "#ec7a08",
+        status: "meeting",
+        statusLabel: "In a meeting",
+        focusIssue: "PROJ-482",
+        focusTitle: "PatternFly 6 theme integration",
+        lastActive: "34 minutes ago",
+        branch: "feature/pf6-design-tokens",
+        pr: "PR #349",
+        description: "Aligning frontend components with PatternFly 6 theme variables and responsive container queries."
+      },
+      {
+        id: "priya",
+        name: "Priya Patel",
+        role: "DevOps & SRE",
+        initials: "PP",
+        avatarBg: "#6a6e9f",
+        status: "focused",
+        statusLabel: "Focused",
+        focusIssue: "PROJ-430",
+        focusTitle: "Multi-region canary deployment",
+        lastActive: "5 minutes ago",
+        branch: "infra/canary-rollout-v2",
+        pr: "PR #338",
+        description: "Setting up ArgoCD automated canary progression with latency threshold rollback gates."
+      },
+      {
+        id: "alex",
+        name: "Alex Rivera",
+        role: "Software Engineer",
+        initials: "AR",
+        avatarBg: "#3e8635",
+        status: "available",
+        statusLabel: "Available",
+        focusIssue: "PROJ-491",
+        focusTitle: "Async queue dead-letter handler",
+        lastActive: "1 hour ago",
+        branch: "feature/dlq-retry-policy",
+        pr: "PR #351",
+        description: "Adding exponential backoff and persistent dead-letter queue storage for failed async job payloads."
+      },
+      {
+        id: "jordan",
+        name: "Jordan Taylor",
+        role: "QA Engineer",
+        initials: "JT",
+        avatarBg: "#6a6e73",
+        status: "ooo",
+        statusLabel: "Out of office",
+        focusIssue: "PROJ-477",
+        focusTitle: "End-to-end load test suite",
+        lastActive: "Yesterday",
+        branch: "test/k6-load-benchmark",
+        pr: "PR #340",
+        description: "Scripting distributed K6 scenarios simulating 10k concurrent users across authenticated checkout routes."
+      }
+    ];
+
+    // Activity feed dataset (20 initial items + 10 additional for infinite scroll)
+    const ALL_ACTIVITIES = [
+      {
+        id: "act-1",
+        user: "Sarah Chen",
+        type: "commit",
+        typeLabel: "Commit",
+        icon: "&#128187;",
+        iconClass: "feed-icon-commit",
+        time: "10 minutes ago",
+        desc: "pushed 2 commits to",
+        target: "feature/auth-jwt-refresh",
+        targetUrl: "#",
+        detail: "Add token blacklisting cache in Redis"
+      },
+      {
+        id: "act-2",
+        user: "Marcus Vance",
+        type: "review",
+        typeLabel: "PR Review",
+        icon: "&#128065;",
+        iconClass: "feed-icon-review",
+        time: "25 minutes ago",
+        desc: "approved pull request",
+        target: "PR #342: Refactor auth middleware",
+        targetUrl: "#",
+        detail: "LGTM! The claim extraction looks solid and tests pass cleanly."
+      },
+      {
+        id: "act-3",
+        user: "Priya Patel",
+        type: "deploy",
+        typeLabel: "Deployment",
+        icon: "&#128640;",
+        iconClass: "feed-icon-deploy",
+        time: "45 minutes ago",
+        desc: "deployed release to",
+        target: "staging-cluster-us-east (build #108)",
+        targetUrl: "#",
+        detail: "All 18 health checks healthy. Automated smoke test passed."
+      },
+      {
+        id: "act-4",
+        user: "Alex Rivera",
+        type: "commit",
+        typeLabel: "Commit",
+        icon: "&#128187;",
+        iconClass: "feed-icon-commit",
+        time: "1 hour ago",
+        desc: "committed to",
+        target: "feature/dlq-retry-policy",
+        targetUrl: "#",
+        detail: "Implement jittered backoff algorithm for retry consumer"
+      },
+      {
+        id: "act-5",
+        user: "Sarah Chen",
+        type: "review",
+        typeLabel: "PR Review",
+        icon: "&#128065;",
+        iconClass: "feed-icon-review",
+        time: "2 hours ago",
+        desc: "requested changes on",
+        target: "PR #347: Update API gateway routes",
+        targetUrl: "#",
+        detail: "Please ensure backwards compatibility for v1 authorization headers."
+      },
+      {
+        id: "act-6",
+        user: "Jordan Taylor",
+        type: "issue",
+        typeLabel: "Issue Update",
+        icon: "&#9993;",
+        iconClass: "feed-icon-issue",
+        time: "3 hours ago",
+        desc: "closed issue",
+        target: "PROJ-412: Flaky test in payment mock",
+        targetUrl: "#",
+        detail: "Resolved via deterministic seed generation in test harness."
+      },
+      {
+        id: "act-7",
+        user: "Marcus Vance",
+        type: "commit",
+        typeLabel: "Commit",
+        icon: "&#128187;",
+        iconClass: "feed-icon-commit",
+        time: "3 hours ago",
+        desc: "pushed commit to",
+        target: "feature/pf6-design-tokens",
+        targetUrl: "#",
+        detail: "Update button color tokens for dark mode compatibility"
+      },
+      {
+        id: "act-8",
+        user: "Priya Patel",
+        type: "issue",
+        typeLabel: "Issue Update",
+        icon: "&#9993;",
+        iconClass: "feed-icon-issue",
+        time: "4 hours ago",
+        desc: "commented on",
+        target: "PROJ-430: Multi-region canary deployment",
+        targetUrl: "#",
+        detail: "Canary routing rules tested in staging; latency degradation is below 1%."
+      },
+      {
+        id: "act-9",
+        user: "Alex Rivera",
+        type: "review",
+        typeLabel: "PR Review",
+        icon: "&#128065;",
+        iconClass: "feed-icon-review",
+        time: "5 hours ago",
+        desc: "approved pull request",
+        target: "PR #348: Kafka consumer partition rebalance fix",
+        targetUrl: "#",
+        detail: "Nice catch on the consumer group heartbeat timeout."
+      },
+      {
+        id: "act-10",
+        user: "Sarah Chen",
+        type: "issue",
+        typeLabel: "Issue Update",
+        icon: "&#9993;",
+        iconClass: "feed-icon-issue",
+        time: "6 hours ago",
+        desc: "updated status of",
+        target: "PROJ-456: Refactor auth middleware",
+        targetUrl: "#",
+        detail: "Moved from 'To Do' to 'In Progress'"
+      },
+      {
+        id: "act-11",
+        user: "Jordan Taylor",
+        type: "commit",
+        typeLabel: "Commit",
+        icon: "&#128187;",
+        iconClass: "feed-icon-commit",
+        time: "7 hours ago",
+        desc: "pushed 4 commits to",
+        target: "test/k6-load-benchmark",
+        targetUrl: "#",
+        detail: "Add spike test scenarios up to 15,000 requests/sec"
+      },
+      {
+        id: "act-12",
+        user: "Priya Patel",
+        type: "deploy",
+        typeLabel: "Deployment",
+        icon: "&#128640;",
+        iconClass: "feed-icon-deploy",
+        time: "8 hours ago",
+        desc: "promoted build to",
+        target: "production-eu-west (build #107)",
+        targetUrl: "#",
+        detail: "Zero-downtime rolling update complete across 12 pods."
+      },
+      {
+        id: "act-13",
+        user: "Marcus Vance",
+        type: "review",
+        typeLabel: "PR Review",
+        icon: "&#128065;",
+        iconClass: "feed-icon-review",
+        time: "9 hours ago",
+        desc: "commented on pull request",
+        target: "PR #345: Responsive card layout overhaul",
+        targetUrl: "#",
+        detail: "Consider using PatternFly Gallery layout with CSS grid for smoother wrapping."
+      },
+      {
+        id: "act-14",
+        user: "Alex Rivera",
+        type: "issue",
+        typeLabel: "Issue Update",
+        icon: "&#9993;",
+        iconClass: "feed-icon-issue",
+        time: "10 hours ago",
+        desc: "created issue",
+        target: "PROJ-495: Investigate memory leak in worker pool",
+        targetUrl: "#",
+        detail: "Memory profile shows uncollected socket buffers after TLS handshakes."
+      },
+      {
+        id: "act-15",
+        user: "Sarah Chen",
+        type: "commit",
+        typeLabel: "Commit",
+        icon: "&#128187;",
+        iconClass: "feed-icon-commit",
+        time: "11 hours ago",
+        desc: "pushed commit to",
+        target: "feature/auth-jwt-refresh",
+        targetUrl: "#",
+        detail: "Handle RSA public key rotation with caching TTL"
+      },
+      {
+        id: "act-16",
+        user: "Jordan Taylor",
+        type: "review",
+        typeLabel: "PR Review",
+        icon: "&#128065;",
+        iconClass: "feed-icon-review",
+        time: "12 hours ago",
+        desc: "approved pull request",
+        target: "PR #339: Cypress smoke test suite optimization",
+        targetUrl: "#",
+        detail: "Parallel run time dropped from 14m to 4.5m."
+      },
+      {
+        id: "act-17",
+        user: "Marcus Vance",
+        type: "commit",
+        typeLabel: "Commit",
+        icon: "&#128187;",
+        iconClass: "feed-icon-commit",
+        time: "13 hours ago",
+        desc: "merged pull request",
+        target: "PR #336: Design tokens v2 sync",
+        targetUrl: "#",
+        detail: "Merged into branch `main` by Marcus Vance"
+      },
+      {
+        id: "act-18",
+        user: "Priya Patel",
+        type: "commit",
+        typeLabel: "Commit",
+        icon: "&#128187;",
+        iconClass: "feed-icon-commit",
+        time: "14 hours ago",
+        desc: "pushed commit to",
+        target: "infra/terraform-vpc-peering",
+        targetUrl: "#",
+        detail: "Configure cross-account peering route tables"
+      },
+      {
+        id: "act-19",
+        user: "Alex Rivera",
+        type: "deploy",
+        typeLabel: "Deployment",
+        icon: "&#128640;",
+        iconClass: "feed-icon-deploy",
+        time: "16 hours ago",
+        desc: "deployed sandbox release",
+        target: "dev-sandbox-04 (build #32)",
+        targetUrl: "#",
+        detail: "Ephemeral environment created for PROJ-491 validation."
+      },
+      {
+        id: "act-20",
+        user: "Sarah Chen",
+        type: "review",
+        typeLabel: "PR Review",
+        icon: "&#128065;",
+        iconClass: "feed-icon-review",
+        time: "18 hours ago",
+        desc: "approved pull request",
+        target: "PR #331: Security audit dependency updates",
+        targetUrl: "#",
+        detail: "All CVEs patched. Zero breaking changes verified."
+      },
+      // Older items loaded by infinite scroll
+      {
+        id: "act-21",
+        user: "Marcus Vance",
+        type: "commit",
+        typeLabel: "Commit",
+        icon: "&#128187;",
+        iconClass: "feed-icon-commit",
+        time: "1 day ago",
+        desc: "committed to",
+        target: "feature/accessibility-aria-fix",
+        targetUrl: "#",
+        detail: "Add ARIA labels to expandable card headers"
+      },
+      {
+        id: "act-22",
+        user: "Jordan Taylor",
+        type: "issue",
+        typeLabel: "Issue Update",
+        icon: "&#9993;",
+        iconClass: "feed-icon-issue",
+        time: "1 day ago",
+        desc: "verified issue fix",
+        target: "PROJ-405: Session timeout modal dismissal",
+        targetUrl: "#",
+        detail: "Tested across Firefox, Chrome, and Safari."
+      },
+      {
+        id: "act-23",
+        user: "Priya Patel",
+        type: "deploy",
+        typeLabel: "Deployment",
+        icon: "&#128640;",
+        iconClass: "feed-icon-deploy",
+        time: "1 day ago",
+        desc: "deployed release to",
+        target: "production-us-east (build #106)",
+        targetUrl: "#",
+        detail: "Scheduled weekly maintenance deployment succeeded."
+      },
+      {
+        id: "act-24",
+        user: "Alex Rivera",
+        type: "review",
+        typeLabel: "PR Review",
+        icon: "&#128065;",
+        iconClass: "feed-icon-review",
+        time: "2 days ago",
+        desc: "reviewed pull request",
+        target: "PR #328: Optimize database connection pool",
+        targetUrl: "#",
+        detail: "Connection limits look balanced for our current cluster size."
+      }
+    ];
+
+    let currentVisibleCount = 20;
+    let selectedTypeFilter = "all";
+    let selectedMemberFilter = "all";
+
+    // Detect active scenario state (?state=<id>)
+    function getActiveState() {
+      if (window.UxdScenario && typeof window.UxdScenario.get === "function") {
+        return window.UxdScenario.get();
+      }
+      const params = new URLSearchParams(window.location.search);
+      return params.get("state") || "default";
+    }
+
+    // Render Status Cards
+    function renderStatusCards(skeleton = false) {
+      const grid = document.getElementById("status-cards-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      if (skeleton) {
+        for (let i = 0; i < 5; i++) {
+          const card = document.createElement("div");
+          card.className = "status-card";
+          card.innerHTML = `
+            <div class="member-header">
+              <div class="member-info">
+                <div class="skeleton-box" style="width: 42px; height: 42px; border-radius: 50%;"></div>
+                <div>
+                  <div class="skeleton-box" style="width: 120px; height: 16px; margin-bottom: 6px;"></div>
+                  <div class="skeleton-box" style="width: 80px; height: 12px;"></div>
+                </div>
+              </div>
+              <div class="skeleton-box" style="width: 70px; height: 22px; border-radius: 999px;"></div>
+            </div>
+            <div class="skeleton-box" style="width: 100%; height: 50px;"></div>
+            <div class="skeleton-box" style="width: 100%; height: 14px;"></div>
+          `;
+          grid.appendChild(card);
+        }
+        return;
+      }
+
+      TEAM_MEMBERS.forEach(member => {
+        const card = document.createElement("div");
+        card.className = "status-card";
+        card.setAttribute("data-ouia-component-id", `status-card-${member.id}`);
+
+        card.innerHTML = `
+          <div class="member-header">
+            <div class="member-info">
+              <div class="member-avatar" style="background-color: ${member.avatarBg};" aria-hidden="true">
+                ${member.initials}
+              </div>
+              <div>
+                <h3 class="member-name">${member.name}</h3>
+                <p class="member-role">${member.role}</p>
+              </div>
+            </div>
+            <span class="status-badge status-${member.status}" data-ouia-component-id="availability-badge-${member.id}">
+              ${member.statusLabel}
+            </span>
+          </div>
+
+          <div class="focus-area-box">
+            <div class="focus-area-label">Current Focus Area</div>
+            <a
+              href="javascript:void(0)"
+              class="focus-issue-link"
+              data-ouia-component-id="issue-link-${member.focusIssue}"
+              onclick="openIssueModal('${member.id}')"
+              title="Click to view issue context without interrupting"
+            >
+              ${member.focusIssue}: ${member.focusTitle}
+            </a>
+          </div>
+
+          <div class="card-footer-meta">
+            <span>Branch: <code style="font-size: 0.75rem;">${member.branch.split("/")[1] || member.branch}</code></span>
+            <span>Active ${member.lastActive}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Render Activity Feed items
+    function renderActivityFeed(skeleton = false) {
+      const feedList = document.getElementById("activity-timeline-list");
+      const summaryText = document.getElementById("feed-count-summary");
+      const paginationStatus = document.getElementById("feed-pagination-status");
+      const footerActions = document.getElementById("feed-footer-actions");
+
+      if (!feedList) return;
+      feedList.innerHTML = "";
+
+      if (skeleton) {
+        footerActions.style.display = "none";
+        for (let i = 0; i < 6; i++) {
+          const li = document.createElement("li");
+          li.className = "feed-item";
+          li.innerHTML = `
+            <div class="skeleton-box" style="width: 36px; height: 36px; border-radius: 50%;"></div>
+            <div style="flex: 1;">
+              <div class="skeleton-box" style="width: 30%; height: 16px; margin-bottom: 8px;"></div>
+              <div class="skeleton-box" style="width: 70%; height: 14px; margin-bottom: 6px;"></div>
+              <div class="skeleton-box" style="width: 50%; height: 12px;"></div>
+            </div>
+          `;
+          feedList.appendChild(li);
+        }
+        return;
+      }
+
+      footerActions.style.display = "block";
+
+      // Filter dataset
+      let filtered = ALL_ACTIVITIES.filter(item => {
+        if (selectedTypeFilter !== "all" && item.type !== selectedTypeFilter) return false;
+        if (selectedMemberFilter !== "all" && item.user !== selectedMemberFilter) return false;
+        return true;
+      });
+
+      const displayItems = filtered.slice(0, currentVisibleCount);
+
+      if (displayItems.length === 0) {
+        feedList.innerHTML = `
+          <li style="padding: 2rem; text-align: center; color: #6a6e73;">
+            <p style="margin: 0 0 0.5rem 0; font-size: 1rem; font-weight: 600;">No activities match selected filters</p>
+            <p style="margin: 0; font-size: 0.85rem;">Try choosing different criteria or clear filters.</p>
+          </li>
+        `;
+        paginationStatus.textContent = "0 events matching filters";
+        document.getElementById("load-more-feed-btn").style.display = "none";
+        return;
+      }
+
+      displayItems.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "feed-item";
+        li.setAttribute("data-ouia-component-id", `feed-item-${item.type}-${index + 1}`);
+
+        li.innerHTML = `
+          <div class="feed-item-icon ${item.iconClass}" aria-hidden="true">
+            ${item.icon}
+          </div>
+          <div class="feed-item-content">
+            <div class="feed-item-header">
+              <span class="feed-item-user">${item.user}</span>
+              <span class="feed-item-time">${item.time}</span>
+            </div>
+            <p class="feed-item-desc">
+              ${item.desc}
+              <a href="${item.targetUrl}" class="feed-artifact-link">${item.target}</a>
+            </p>
+            <p style="margin: 0.15rem 0 0 0; font-size: 0.85rem; color: #6a6e73; font-style: italic;">
+              "${item.detail}"
+            </p>
+          </div>
+        `;
+        feedList.appendChild(li);
+      });
+
+      paginationStatus.textContent = `Displaying ${displayItems.length} of ${filtered.length} events`;
+      const loadMoreBtn = document.getElementById("load-more-feed-btn");
+      if (displayItems.length >= filtered.length) {
+        loadMoreBtn.style.display = "none";
+      } else {
+        loadMoreBtn.style.display = "inline-block";
+      }
+    }
+
+    // Modal Issue Context Controller
+    function openIssueModal(memberId) {
+      const member = TEAM_MEMBERS.find(m => m.id === memberId);
+      if (!member) return;
+
+      document.getElementById("modal-issue-key").textContent = member.focusIssue;
+      document.getElementById("issue-modal-title").textContent = member.focusTitle;
+      document.getElementById("modal-assignee").textContent = member.name;
+      document.getElementById("modal-branch").textContent = member.branch;
+      document.getElementById("modal-pr").textContent = member.pr;
+      document.getElementById("modal-desc").textContent = member.description;
+
+      const backdrop = document.getElementById("issue-context-drawer");
+      backdrop.classList.add("is-visible");
+      document.getElementById("close-modal-btn").focus();
+    }
+
+    function closeIssueModal() {
+      const backdrop = document.getElementById("issue-context-drawer");
+      backdrop.classList.remove("is-visible");
+    }
+
+    // Weekly Summary Toggle
+    function setupWeeklySummaryToggle(initialExpanded = false) {
+      const toggleBtn = document.getElementById("weekly-summary-toggle");
+      const content = document.getElementById("weekly-summary-panel");
+
+      if (!toggleBtn || !content) return;
+
+      if (initialExpanded) {
+        toggleBtn.setAttribute("aria-expanded", "true");
+        content.classList.add("is-open");
+      } else {
+        toggleBtn.setAttribute("aria-expanded", "false");
+        content.classList.remove("is-open");
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        const isExp = toggleBtn.getAttribute("aria-expanded") === "true";
+        toggleBtn.setAttribute("aria-expanded", !isExp);
+        if (isExp) {
+          content.classList.remove("is-open");
+        } else {
+          content.classList.add("is-open");
+        }
+      });
+    }
+
+    // Filter Listeners
+    function setupFilters() {
+      const typeSelect = document.getElementById("filter-activity-type");
+      const memberSelect = document.getElementById("filter-team-member");
+      const clearBtn = document.getElementById("clear-filters-btn");
+      const chipsContainer = document.getElementById("active-filter-chips");
+      const chipType = document.getElementById("chip-type");
+      const chipTypeText = document.getElementById("chip-type-text");
+      const chipMember = document.getElementById("chip-member");
+      const chipMemberText = document.getElementById("chip-member-text");
+
+      function updateFilterUI() {
+        selectedTypeFilter = typeSelect.value;
+        selectedMemberFilter = memberSelect.value;
+
+        let hasFilters = false;
+        if (selectedTypeFilter !== "all") {
+          hasFilters = true;
+          chipType.style.display = "inline-flex";
+          chipTypeText.textContent = `Type: ${typeSelect.options[typeSelect.selectedIndex].text}`;
+        } else {
+          chipType.style.display = "none";
+        }
+
+        if (selectedMemberFilter !== "all") {
+          hasFilters = true;
+          chipMember.style.display = "inline-flex";
+          chipMemberText.textContent = `Member: ${selectedMemberFilter}`;
+        } else {
+          chipMember.style.display = "none";
+        }
+
+        chipsContainer.style.display = hasFilters ? "flex" : "none";
+        clearBtn.style.display = hasFilters ? "inline-block" : "none";
+
+        renderActivityFeed();
+      }
+
+      typeSelect.addEventListener("change", updateFilterUI);
+      memberSelect.addEventListener("change", updateFilterUI);
+
+      clearBtn.addEventListener("click", () => {
+        typeSelect.value = "all";
+        memberSelect.value = "all";
+        updateFilterUI();
+      });
+
+      window.resetTypeFilter = () => {
+        typeSelect.value = "all";
+        updateFilterUI();
+      };
+      window.resetMemberFilter = () => {
+        memberSelect.value = "all";
+        updateFilterUI();
+      };
+    }
+
+    // Infinite scroll button
+    function setupLoadMore() {
+      const loadBtn = document.getElementById("load-more-feed-btn");
+      if (!loadBtn) return;
+      loadBtn.addEventListener("click", () => {
+        currentVisibleCount += 10;
+        renderActivityFeed();
+      });
+    }
+
+    // Modal Close setup
+    function setupModalListeners() {
+      document.getElementById("close-modal-btn").addEventListener("click", closeIssueModal);
+      document.getElementById("modal-secondary-btn").addEventListener("click", closeIssueModal);
+      document.getElementById("issue-context-drawer").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("issue-context-drawer")) {
+          closeIssueModal();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeIssueModal();
+      });
+    }
+
+    // Refresh simulation
+    function setupRefresh() {
+      document.getElementById("refresh-dashboard-btn").addEventListener("click", () => {
+        const text = document.getElementById("last-updated-text");
+        text.textContent = "Updating...";
+        setTimeout(() => {
+          text.textContent = "Updated just now";
+          renderStatusCards();
+          renderActivityFeed();
+        }, 500);
+      });
+    }
+
+    // Initialize based on URL state (?state=<id>)
+    function init() {
+      const state = getActiveState();
+      console.log(`[TeamDashboard] Initializing with scenario state: "${state}"`);
+
+      setupModalListeners();
+      setupFilters();
+      setupLoadMore();
+      setupRefresh();
+
+      const alertContainer = document.getElementById("page-alert-container");
+      const emptyView = document.getElementById("empty-state-view");
+      const summaryCard = document.getElementById("weekly-summary-container");
+      const cardsGrid = document.getElementById("status-cards-grid");
+      const feedSection = document.getElementById("activity-feed-section");
+
+      if (state === "empty") {
+        // Empty state: Hide regular widgets, display onboarding empty state
+        summaryCard.style.display = "none";
+        cardsGrid.parentElement.style.display = "none";
+        feedSection.style.display = "none";
+        emptyView.style.display = "block";
+        return;
+      }
+
+      if (state === "loading") {
+        // Loading state: Show skeletons
+        setupWeeklySummaryToggle(false);
+        renderStatusCards(true);
+        renderActivityFeed(true);
+        return;
+      }
+
+      if (state === "api-error") {
+        // Error state: Show inline danger alert with retry action
+        alertContainer.style.display = "block";
+        setupWeeklySummaryToggle(false);
+        renderStatusCards(false);
+        renderActivityFeed(false);
+
+        const retryBtn = document.getElementById("retry-api-btn");
+        retryBtn.addEventListener("click", () => {
+          alertContainer.style.display = "none";
+          if (window.UxdScenario && typeof window.UxdScenario.set === "function") {
+            window.UxdScenario.set("default");
+          } else {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("state");
+            window.location.href = url.toString();
+          }
+        });
+        return;
+      }
+
+      if (state === "expanded-summary") {
+        // Expanded summary on load
+        setupWeeklySummaryToggle(true);
+        renderStatusCards(false);
+        renderActivityFeed(false);
+        return;
+      }
+
+      if (state === "filtered-reviews") {
+        // Pre-filtered feed: PR reviews
+        setupWeeklySummaryToggle(false);
+        renderStatusCards(false);
+        const typeSelect = document.getElementById("filter-activity-type");
+        typeSelect.value = "review";
+        typeSelect.dispatchEvent(new Event("change"));
+        return;
+      }
+
+      // Default state: Populated, summary collapsed
+      setupWeeklySummaryToggle(false);
+      renderStatusCards(false);
+      renderActivityFeed(false);
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+<script data-uxd-prototype-bar="config">window.__UXD_PROTOTYPE__={"id":"122","title":"Team dashboard with activity feed","jiraBaseUrl":"https://issues.example.com/browse/","sources":[{"kind":"rfe","key":"122","label":"GitHub Issue #122","url":"https://github.com/rh-uxd/ai-helpers/issues/122"}],"views":{"prototype":null,"eval":"/prototype-evaluations/122/"},"scenarios":[{"route":"/","id":"default","name":"Populated dashboard","default":true},{"route":"/","id":"empty","name":"Empty state (new team)"},{"route":"/","id":"loading","name":"Loading state"},{"route":"/","id":"api-error","name":"Activity API error"},{"route":"/","id":"expanded-summary","name":"Weekly summary expanded"},{"route":"/","id":"filtered-reviews","name":"Filtered feed (PR reviews)"}]};</script>
+<link rel="stylesheet" href="uxd-prototype-bar/prototype-bar.css" data-uxd-prototype-bar="install" />
+<script src="uxd-prototype-bar/serialize-page.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/export-pf-spec.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/uxd-scenario-runtime.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/prototype-bar-standalone.js" data-uxd-prototype-bar="install"></script>
+</body>
+</html>
