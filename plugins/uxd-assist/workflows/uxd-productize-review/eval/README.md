@@ -22,5 +22,8 @@ do not automatically select this suite in PR CI.
 The suite is text-only. To test the native picker, load the draft by absolute
 path in the desktop client and verify the displayed version. Resume a copy
 of the [saved-run fixture](cases/resume-check-menu/artifacts/BILLING/productize/invoice-search/run.md)
-with its `checks/` directory. Confirm the choices open automatically, **Hold
-here** leaves the run unchanged, and an unanswered wait falls back to chat.
+with its `checks/` directory. In Codex Desktop without the waiting picker in
+Default mode, expect a brief explanation and a choice to switch to Plan or
+reply in chat. In Plan mode, confirm the picker opens and **Hold here** leaves
+the run unchanged. To test a new scope, confirm it in Plan, switch back to
+Default in the same thread, and verify checks still need Evaluate approval.

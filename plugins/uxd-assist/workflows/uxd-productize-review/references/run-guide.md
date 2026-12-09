@@ -32,17 +32,26 @@ For a dry run, fill the [traceability record](traceability-record.md) by hand
 if needed. When comparing entry routes, check whether users
 can choose, review, and reopen the same results.
 
-## Native wait
+## Planning-mode handoff
 
-In Codex Desktop Default mode, call `request_user_input_async` and `sleep`
-as **direct tools**, outside `exec` or `ALL_TOOLS`. For example, use
-`{"questions":[{"title":"What would you like to do next?","options":["Hold here","Approve the report","Plan a new evaluation"]}]}`.
-On `{"accepted":true}`, call `sleep` immediately with
-`{"duration_ms":120000}`. A reply interrupts it; use the submitted reply
-to make the decision. Don't finish the turn before the wait returns.
-In Plan mode, use the direct waiting `request_user_input` tool with its
-own schema. Use chat if the direct tools for the current mode are unavailable
-or the wait ends without a reply.
+In Codex Desktop, use the direct `request_user_input` tool when it can wait
+for an answer. If Default mode only offers the async picker, don't use it
+for Productize decisions. Explain once before scope or resume:
+
+> Switch to **Plan** in this thread for clickable choices. We'll use them
+> to agree on what to review and which checks would help. Codex Desktop's
+> Default-mode picker can disappear before you answer. You can also stay
+> here and reply in chat. Neither choice starts any checks.
+
+The user switches modes; Productize doesn't change their settings. In Plan
+mode, ask one question at a time and summarize the confirmed scope in chat.
+No artifacts or checks start there. When the user wants to proceed, ask
+them to switch back to **Default** in the same thread. Carry forward the
+confirmed scope, and ask for separate Evaluate approval before checking,
+or Review approval before creating a report. If the user already explicitly
+approved Review in Plan mode, carry that approval forward for the same
+report; the mode switch itself grants no approval. Accept typed approval
+in Default mode; don't send the user back to Plan for that approval.
 
 ## Local evidence handoff
 

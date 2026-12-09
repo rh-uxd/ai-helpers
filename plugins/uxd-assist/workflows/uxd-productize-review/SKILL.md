@@ -39,26 +39,20 @@ Put the plan or saved-run recap in the conversation before asking. Ask one
 decision at a time, with self-contained choices in plain language. Use the
 host's native picker by default for starting points, resume decisions,
 check selection, and approvals. The user doesn't have to request it.
-Check the current mode's direct tools before falling back to chat. Native
-question tools can be available even when the connector catalog has none.
-If unsure, check the [native wait instructions](references/run-guide.md#native-wait)
-before sending the question as a final message.
+Check the current mode's direct tools; the connector catalog may omit them.
+If the host only offers a non-waiting picker, follow the
+[planning-mode handoff](references/run-guide.md#planning-mode-handoff)
+before asking the first scope or resume question. Honor a preference for
+chat without asking the user to switch modes.
 
 - If a picker waits for an answer, use it directly. For checks, prefer
   multi-select. If the picker only supports one selected option, offer
   valid single-check choices and **No checks** within its option limit,
   and tell the user they can enter any combination in its free-text field.
   Keep the full numbered check menu in chat.
-- If a picker acknowledges display and returns immediately, use the
-  [native wait instructions](references/run-guide.md#native-wait). After
-  the picker accepts the question, wait immediately, once, for up to
-  two minutes. Keep the turn open so the user can click an answer; don't
-  send a final message or do dependent work while waiting. If input
-  interrupts the wait, inspect the actual reply before advancing.
-- If there's no compatible picker or native interruptible wait, or the
-  question fails, is dismissed, or times out unanswered, put the pending
-  question and choices in chat. Don't retry in a loop or use shell delays.
-  Respect an explicit request to stop.
+- If a waiting picker is unavailable, fails, or is dismissed without a
+  submission, put the pending question and choices in chat. Respect an
+  explicit request to stop.
 
 An unanswered, dismissed, conflicting, or default-highlighted choice does
 not select a check, resume a run, or grant approval. Wait for an explicit
@@ -195,7 +189,12 @@ about a plan already shown.
 Explain what confirming scope does: it saves the plan and Evaluate still
 needs approval. Reuse Evaluate approval only if the user explicitly gives both.
 
-On scope confirmation, start `run.md` from the
+In a planning-only mode, keep confirmed scope in chat. Ask the user to
+return to a mode that can write and run checks; reuse the confirmed plan
+in the same thread, then ask separately for Evaluate approval. Switching
+modes grants no approval.
+
+Once scope is confirmed and the current mode allows writes, start `run.md` from the
 [run record template](references/traceability-record.md). List all three
 checks first. Record the confirmed scope, target revision, UTC confirmation
 time, and next decision. Do not write for a tentative proposal. Wait for
