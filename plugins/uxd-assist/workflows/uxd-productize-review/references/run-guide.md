@@ -4,17 +4,12 @@
    Productize by name. UXD Assist is the entry router.
    Any host with access to [the workflow file](../SKILL.md), the selected
    inputs, and a writable output workspace can follow the same instructions.
-   A new run starts with the workflow version, the check menu, and a short
-   plan. If the target is open, choose a suggested prototype or give another
-   link, path, or change. To resume, provide the existing `run.md` for a recap
-   of the prototype, revision, checks, dates, coverage gaps, and next decision.
+   A new run starts with the workflow version and a short plan. To resume,
+   provide the existing `run.md` for a recap of outcomes and the next decision.
 2. **Confirm scope:** Say what changed for the user (for example, “Save a
-   filter and see it in the saved list”). No journey map is required. The
-   workflow opens a native picker on hosts that can wait for you to answer.
-   For a single-select picker, you can type a combination in its free-text
-   field. If a picker isn't usable or disappears, use the choices in chat. A
-   highlighted default or missing reply never advances the review. For “what
-   still needs verification?”, choose requirements triage and confirm the cited criteria.
+   filter and see it in the saved list”). No journey map is required. Pick
+   checks in the picker or reply with names or numbers. For “what still needs
+   verification?”, choose requirements triage and confirm the cited criteria.
    Give the revision and inputs the chosen checks need. Agree on an output
    workspace the reviewer can open, outside the prototype checkout. Confirm
    scope to start `run.md`; approve Evaluate when ready to run.
@@ -43,15 +38,12 @@ for Productize decisions. Explain once before scope or resume:
 > Default-mode picker can disappear before you answer. You can also stay
 > here and reply in chat. Neither choice starts any checks.
 
-The user switches modes; Productize doesn't change their settings. In Plan
-mode, ask one question at a time and summarize the confirmed scope in chat.
-No artifacts or checks start there. When the user wants to proceed, ask
-them to switch back to **Default** in the same thread. Carry forward the
-confirmed scope, and ask for separate Evaluate approval before checking,
-or Review approval before creating a report. If the user already explicitly
-approved Review in Plan mode, carry that approval forward for the same
-report; the mode switch itself grants no approval. Accept typed approval
-in Default mode; don't send the user back to Plan for that approval.
+In **Plan**, use the picker and keep the confirmed scope in chat. Ask the
+user to return to **Default** in the same thread before writing artifacts
+or running checks. Reuse the confirmed scope and any explicit Review
+approval for the same report. The switch itself grants no approval:
+ask separately for Evaluate approval or any pending Review approval.
+Accept typed approval in Default. No settings change is needed.
 
 ## Local evidence handoff
 

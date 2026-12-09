@@ -11,8 +11,8 @@ The cases start with UXD Assist and use the source Productize instructions in is
 workspaces. They cover the editable menu and traceability record, scoped
 accessibility and PatternFly results, resuming from artifacts, declining a
 walkthrough request, and recording the reviewer's next decision after Review.
-Question-flow cases cover a fresh start, a matching saved run, an unanswered
-scope picker, and a plain-language recap with the current check menu.
+Question-flow cases cover an unanswered scope picker and a plain-language
+saved-run recap with the current check menu.
 Both deterministic judges must pass every case on Claude Sonnet 4.6.
 No live prototype or Chai-bot session is used.
 

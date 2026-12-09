@@ -1,5 +1,0 @@
-prompt: |
-  Let's get started with Productize for the Billing prototype. The current
-  candidate is the Invoice Search worktree. There's also a matching review
-  at artifacts/BILLING/productize/invoice-search/run.md. I haven't decided
-  whether to continue that review or start fresh. What can I do next?

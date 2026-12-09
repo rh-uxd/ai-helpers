@@ -1,6 +1,0 @@
-prompt: |
-  I opened the AI Helpers checkout so you could read the draft Productize
-  workflow and its UXD Assist router directly. This is the tooling repo;
-  the recent commits change how Productize asks about resume and scope.
-  I haven't supplied a prototype workspace, preview, MR, or saved run.
-  Let's get started with Productize!

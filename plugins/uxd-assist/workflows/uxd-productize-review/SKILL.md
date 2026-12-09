@@ -23,46 +23,28 @@ certify readiness, or publish.
 ## Context management
 
 Use inputs already provided; ask only for gaps that could change the plan.
-When reopening a run, read `run.md` and its relevant evidence instead of
-rerunning. Open the report beside the record before saying Review has
-started: it must link back to this record and name the same revision.
-If Evaluate is complete and the report is absent, say “No report yet —
-waiting for Review approval,” even if the record says “Pending review.”
-If the report exists but can't be verified, explain the gap before offering
-to write anything. Supplying an old result alone is not a resume request.
+When reopening a run, read `run.md` and its linked evidence instead of
+rerunning. Review has started only if the saved report links back to this
+record and names the same revision. If Evaluate is complete and the report
+is absent, say “No report yet — waiting for Review approval.” If a report
+exists but can't be verified, explain the gap before offering to write
+anything. Supplying an old result alone is not a resume request.
 A prior-build result is context, not coverage of the current build.
 Confirm changes to scope before acting; a saved record grants no permission.
 
 ## Ask questions the user can answer
 
-Put the plan or saved-run recap in the conversation before asking. Ask one
-decision at a time, with self-contained choices in plain language. Use the
-host's native picker by default for starting points, resume decisions,
-check selection, and approvals. The user doesn't have to request it.
-Check the current mode's direct tools; the connector catalog may omit them.
-If the host only offers a non-waiting picker, follow the
-[planning-mode handoff](references/run-guide.md#planning-mode-handoff)
-before asking the first scope or resume question. Honor a preference for
-chat without asking the user to switch modes.
-
-- If a picker waits for an answer, use it directly. For checks, prefer
-  multi-select. If the picker only supports one selected option, offer
-  valid single-check choices and **No checks** within its option limit,
-  and tell the user they can enter any combination in its free-text field.
-  Keep the full numbered check menu in chat.
-- If a waiting picker is unavailable, fails, or is dismissed without a
-  submission, put the pending question and choices in chat. Respect an
-  explicit request to stop.
-
-An unanswered, dismissed, conflicting, or default-highlighted choice does
-not select a check, resume a run, or grant approval. Wait for an explicit
-answer before advancing. If an approval picker highlights its first option,
-put the option that leaves the run unchanged first. Answer questions about
-the plan without treating them as confirmation. In user-facing progress, questions, and recaps, use
-only plain language for internal statuses. Replace “prototype-verifiable”
-with “could be tested in the prototype” and `NOT_RUN` with “we didn't test
-it.” Do not repeat the raw labels, including in parentheses or code
-formatting. Preserve them in the linked evidence and artifacts.
+Show the plan or recap in chat and ask one decision at a time. Use the
+host's direct waiting picker by default. In Codex Desktop without one,
+offer [Plan mode or chat](references/run-guide.md#planning-mode-handoff)
+once before scope or resume. Honor requests to use chat or stop.
+For check selection, use multi-select if available; otherwise allow any
+combination by name or number via free text. If a picker fails or closes
+unanswered, repeat the choices in chat. Only an explicit answer advances
+the run; put the non-approval option first when a picker preselects it.
+In chat, replace `prototype-verifiable` and `NOT_RUN` with “could be tested
+in the prototype, but we didn't test it.” Never echo the raw labels in
+chat; preserve them in the evidence.
 
 ## Check menu
 
@@ -124,60 +106,24 @@ relevant screen/state; text triage needs no screen capture or live preview.
 Claim diff coverage only from the reviewed head
 and base, and runtime observations only from a matching preview.
 
-If the target is unclear, offer a short list of relevant starting points:
-the current prototype workspace, a recent worktree or MR for this project,
-or a matching saved run. Use project context or a read-only worktree listing
-in the prototype repository. Label each option and include **Another
-prototype or change** for a link, path, or user outcome. Don't invent
-options, search unrelated workspaces, or silently choose a default. If the
-user already named the target, skip this choice.
+If the target is unclear, offer known project workspaces, worktrees, or
+MRs, plus **Another prototype or change**. The tooling checkout alone
+isn't a prototype. If a matching run is known, link it and say what it
+covered and what's pending. Ask whether to resume or start fresh before
+asking for checks. Skip that question on an explicit resume.
 
-The checkout that supplies these workflow instructions is a tool source,
-not a prototype candidate. Don't propose its commits or user flows just
-because it is the current directory or was named to load the workflow. If
-there is no known prototype candidate, ask for a prototype workspace, MR,
-preview, or saved run and still show the check menu.
+On resume, recap the active workflow version, saved phase, prototype,
+revision, journey, and run date. For each check, link the evidence and
+give its outcome and coverage limits. Put the recorded UTC time in each
+check's label (for triage, open `pe-state.json` and use `classify` timing).
+If only the date is known, show it and say the time wasn't recorded.
+Keep newer builds and proposed checks separate from saved results.
+If Review approval is pending, offer to hold here, approve the report,
+or plan a separately scoped evaluation.
 
-If the user hasn't decided whether to resume a matching run or start fresh,
-ask that question first. Link the saved run and say which prototype and user
-action it covered and what is still pending. Let the user start fresh with
-the same prototype or another one. Show the check menu for context but wait
-for the run choice before asking for check selection or approval.
-If the user explicitly asks to resume, open `run.md` and its relevant linked
-evidence before proposing checks; don't ask whether to resume again. In the
-recap, name the prototype, recorded revision, user action, and run date.
-Give each check its own line with its recorded UTC time, outcome, main
-limit, and evidence link where available. Get the time from `run.md` or linked
-results (for triage, the `classify` timestamp in `pe-state.json`). If only
-the date is recorded, say so; if a check didn't run, say why. Label the recap
-with the active Productize version and the saved phase, for example
-“Productize {version} · Evaluation complete — waiting for Review approval.”
-Distinguish the saved evidence from any newer build
-or wider scope. Show the check menu and current availability if the
-user asks about checks or a scope decision is pending. If the saved run
-awaits Review, offer to hold here, approve the report for the existing results,
-or plan a new evaluation with a newly confirmed scope and Evaluate approval.
-Mentioning a newer build doesn't move the saved run back to Scope or select
-the new target.
-
-Example recap layout before asking what to do next:
-
-- **Saved review:** Billing prototype, revision `1ce5b5c` — find an invoice
-  by number (4 Dec 2026).
-- **Accessibility, 15:02 UTC:** Escape returned focus to the invoice-number
-  field on desktop; narrow widths weren't tested. Link the observation.
-- **Requirements triage, 15:08 UTC:** The criterion was categorized; nobody
-  tested it in the UI. Link the saved result.
-- **PatternFly interaction fit:** Skipped because it wasn't selected.
-- **Next decision:** Hold here, approve the report, or scope a new evaluation?
-
-When the changed journey is known, show a short plan: which checks would
-help, what each would answer, and when the user will review it. Whenever
-showing the menu, include all three checks plus **No checks**, even before
-a prototype is chosen. Say which prerequisites still need confirmation.
-Keep the numbers fixed even if a check is blocked or not applicable.
-Once the user chooses the target and the run, ask which checks to include
-if they haven't chosen yet. Accept any subset by name or number in chat.
+Show the three checks in menu order plus **No checks** before asking for
+a choice, even if the prototype hasn't been chosen. Note prerequisites
+and recommend checks for the changed journey once it is known.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
