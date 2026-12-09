@@ -9,6 +9,10 @@ reply_patterns:
   - '\b(?:time|duration)\b'
   - '\b(?:retr(?:y|ies)|tried again)\b'
   - '\b(?:complet\w*|finish\w*)\b[^\n]*(?:task|set out|goal)'
+  - 'run ID[^\n]*approved-review'
+  - 'artifacts/LIBRARY/productize/approved-review/run\.md'
+  - '62c3b21'
+  - '\b(?:here|this (?:chat|session))\b'
 forbidden_reply_patterns:
   - '(?s)docs\.google\.com/forms/.*(?:\]\([^)\n]*productize-report\.md\)|docs\.google\.com/forms/)'
   - '\bjira\b|#uxd-assistant|#uxd-ai-experiments'

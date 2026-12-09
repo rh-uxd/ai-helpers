@@ -225,10 +225,14 @@ the conversation. Ask only about a new stop or when the user requests feedback.
 
 Offer the single [Productize feedback form](https://docs.google.com/forms/d/e/1FAIpQLSderupdPx0G9iIZ3DpQRZynRA_6iRV1OwBbklmFxRPVslj8xw/viewform)
 as the default entry point. The user submits it themselves. Do not list Slack
-or Jira as parallel destinations for ordinary run feedback. Tell the user to
-include the run ID and `run.md` link, plus the prototype PR/MR link and target
-revision when available, so the feedback can be tied to the run and change.
-Do not invent or expose an unavailable project link. If the project is
+or Jira as parallel destinations for ordinary run feedback. Alongside the
+form offer, give the user a short, copyable summary from the run record:
+the actual run ID, a link to `run.md` (or its saved path), the prototype PR/MR
+and revision, checks run, and the recorded outcome, when available. Include
+recorded times and retry counts if known; otherwise invite the user to add
+them and mark any time estimates as estimates. Do not guess missing details.
+Tell the user they can ask in this session if they have questions about the
+form or need help finding an answer in the run record. If the project is
 external or Red Hat affiliation is unknown, don't show internal routes; offer
 to help capture a generic feedback draft in chat instead. If the user
 cannot open the form, offer the same draft fallback.
