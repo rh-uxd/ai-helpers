@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
   deploy:
@@ -102,17 +103,31 @@ jobs:
           git commit -m "chore: deploy prototype preview for #${PROTO_ID}"
           git push origin main
 
-          # Comment on the PR with the preview URL
+          # Find the prototype PR
           PR_NUMBER=$(gh pr list --repo "${{ github.repository }}" --state open \
             --json number,headRefName --jq ".[] | select(.headRefName | contains(\"${PROTO_ID}\")) | .number" 2>/dev/null | head -1)
 
           if [[ -n "${PR_NUMBER}" ]]; then
+            # Convert to draft to prevent CODEOWNERS reviewer pinging
+            gh pr ready --undo "${PR_NUMBER}" --repo "${{ github.repository }}" 2>/dev/null || true
+
+            # Comment on the PR with the preview URL
             gh pr comment "${PR_NUMBER}" --repo "${{ github.repository }}" \
               --body "### Prototype Preview
 
           ${PREVIEW_URL}
 
           This preview will be removed when this PR is closed."
+          fi
+
+          # Comment on the original issue so the requester sees the preview
+          if [[ -n "${PROTO_ID}" ]]; then
+            gh issue comment "${PROTO_ID}" --repo "${{ github.repository }}" \
+              --body "### Prototype Preview
+
+          ${PREVIEW_URL}
+
+          To refine, re-run \`/fs-prototype\` on this issue." 2>/dev/null || true
           fi
 
   cleanup:

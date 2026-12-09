@@ -29,6 +29,7 @@ Do not assume separately installed plugins are siblings of this skill. If a help
 - Do not override PatternFly component internals, `.pf-v*` selectors, or spacing/padding to compensate for missing wrappers. Review inline styles, CSS modules, stylesheets, CSS-in-JS, and local token overrides as well as obvious selectors.
 - If custom CSS is necessary for an unsupported requirement, keep it narrowly scoped. Verify why supported props, composition, utilities, or tokens are insufficient, and briefly explain the exception in the final summary. Using a token alone does not justify an override.
 - For standalone HTML, use documented PatternFly HTML component structures/classes for the selected version. Supply JavaScript, ARIA state updates, focus management, and keyboard behavior required by those examples. Do not emit React-only props into HTML or treat styled markup as a working control.
+- For standalone HTML using PatternFly's Page layout, the React Page component applies CSS grid automatically but the CDN stylesheet alone does not. Add explicit CSS grid rules so sidebar and main content areas render side by side instead of stacking or overlapping. Verify the page shell structure against the PatternFly HTML Page examples for the target version.
 
 ## Post-generation code checks
 

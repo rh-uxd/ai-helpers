@@ -6,9 +6,9 @@ definitions, page state coverage, and a QE-companion design spec.
 
 ## When to use
 
-Label an issue `ready-to-prototype` or comment `/fs-prototype` on an issue
-that describes a feature you want to visualize. The agent generates a
-prototype and opens a draft PR with the result.
+Comment `/fs-prototype` on an issue that describes a feature you want to
+visualize. The agent generates a prototype, opens a draft PR, and posts
+a preview URL directly on the issue.
 
 ## Prerequisites
 
@@ -67,17 +67,15 @@ agent generates UI prototypes and cannot prototype backend-only features.
 
 | Trigger | Source | How it works |
 |---------|--------|-------------|
-| `ready-to-prototype` label | GitHub issue | Fullsend dispatch workflow detects the label |
 | `/fs-prototype` comment | GitHub issue | Fullsend dispatch workflow detects the slash command |
-| `ready-to-prototype` label | Jira issue | Jira poller dispatches via GitHub |
 | `/fs-prototype` comment | Jira issue | Jira poller dispatches via GitHub |
 
 ## What you get
 
 When the agent completes, you receive:
 
-1. **A draft PR** with the prototype code and artifacts
-2. **A comment on your issue** (GitHub or Jira) with a link to the PR
+1. **A preview URL** posted directly on the issue you commented on
+2. **A draft PR** with the prototype artifacts (mark ready for review to approve the design intent)
 
 The PR contains:
 
@@ -91,16 +89,17 @@ The PR contains:
 
 ## How to preview
 
-After the PR is created, clone the branch and serve the prototype locally:
+A preview URL is posted on the issue automatically once the prototype deploys to GitHub Pages.
+
+To preview locally instead:
 
 ```bash
-git fetch origin prototype/ISSUE-123
-git checkout prototype/ISSUE-123
-npx serve artifacts/ISSUE-123/prototype/
+git clone https://github.com/rh-uxd/ai-helpers.git && cd ai-helpers
+git checkout agent/123-feature-name
+open artifacts/123/prototype/index.html
 ```
 
-Open `http://localhost:3000` in your browser. Use URL parameters to switch
-states: `?state=empty`, `?state=loading`, `?state=error`.
+Use URL parameters to switch states: `?state=empty`, `?state=loading`, `?state=error`.
 
 ## Configuration
 
@@ -141,8 +140,6 @@ prototyping.
 
 ## Limitations
 
-- **No live preview URL** — the prototype must be served locally. GitHub
-  Pages or Vercel preview deployment is a planned follow-up.
 - **Standalone only** — workspace integration (building within an existing
   codebase) is not yet supported in autonomous mode.
 - **No interactive design decisions** — the agent uses sensible defaults.

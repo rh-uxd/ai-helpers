@@ -61,11 +61,13 @@ Retrieve the prototyping skill and its key references before starting work:
 SKILL_VERSION="uxd-prototype-create@2.0.1"
 SKILL_BASE="https://raw.githubusercontent.com/rh-uxd/ai-helpers/${SKILL_VERSION}/plugins/uxd-prototype/skills/uxd-prototype-create"
 
-mkdir -p /tmp/uxd-prototype-skill/references
+mkdir -p /tmp/uxd-prototype-skill/references/templates
 curl -sSfL "${SKILL_BASE}/SKILL.md" -o /tmp/uxd-prototype-skill/SKILL.md
 curl -sSfL "${SKILL_BASE}/references/output-formats.md" -o /tmp/uxd-prototype-skill/references/output-formats.md
 curl -sSfL "${SKILL_BASE}/references/patternfly-compliance.md" -o /tmp/uxd-prototype-skill/references/patternfly-compliance.md
 curl -sSfL "${SKILL_BASE}/references/state-brainstorm.md" -o /tmp/uxd-prototype-skill/references/state-brainstorm.md
+curl -sSfL "${SKILL_BASE}/references/design-spec.md" -o /tmp/uxd-prototype-skill/references/design-spec.md
+curl -sSfL "${SKILL_BASE}/references/templates/design-spec.md" -o /tmp/uxd-prototype-skill/references/templates/design-spec.md
 ```
 
 If the fetch fails, fall back to the `prototype-context` skill loaded in

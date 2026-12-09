@@ -73,20 +73,24 @@ FULL_TEXT="${TITLE} ${BODY}"
 TITLE_SAFE="${TITLE//::/ }"
 echo "Issue title: ${TITLE_SAFE}"
 
-# --- Check for duplicate prototype PR ---
+# --- Close existing prototype PR (close-and-replace) ---
 
 if [[ "${SOURCE}" == "github" ]]; then
-  EXISTING_PR=$(GH_TOKEN="${GH_TOKEN}" gh api \
+  OLD_PR_JSON=$(GH_TOKEN="${GH_TOKEN}" gh api \
     "repos/${REPO_FULL_NAME}/pulls?state=open&per_page=100" \
-    --jq "[.[] | select(.head.ref == \"prototype/${ISSUE_NUMBER}\" or (.head.ref | startswith(\"prototype/${ISSUE_NUMBER}-\")))] | length" \
-    2>/dev/null) || {
-    echo "WARNING: Could not check for duplicate prototype PRs. Proceeding."
-    EXISTING_PR=0
-  }
+    --jq "[.[] | select(.head.ref | startswith(\"agent/${ISSUE_NUMBER}-\"))] | .[0] | {number, branch: .head.ref}" \
+    2>/dev/null) || OLD_PR_JSON=""
 
-  if [[ "${EXISTING_PR}" -gt 0 ]]; then
-    echo "INFO: An open prototype PR already exists for issue #${ISSUE_NUMBER}. Skipping."
-    exit 1
+  OLD_PR_NUMBER=$(echo "${OLD_PR_JSON}" | jq -r '.number // empty' 2>/dev/null)
+  OLD_PR_BRANCH=$(echo "${OLD_PR_JSON}" | jq -r '.branch // empty' 2>/dev/null)
+
+  if [[ -n "${OLD_PR_NUMBER}" && "${OLD_PR_NUMBER}" != "null" ]]; then
+    echo "INFO: Closing existing prototype PR #${OLD_PR_NUMBER} (branch: ${OLD_PR_BRANCH})"
+    GH_TOKEN="${GH_TOKEN}" gh pr close "${OLD_PR_NUMBER}" \
+      --repo "${REPO_FULL_NAME}" \
+      --comment "Superseded by a new prototype run." 2>/dev/null || true
+    GH_TOKEN="${GH_TOKEN}" gh api -X DELETE \
+      "repos/${REPO_FULL_NAME}/git/refs/heads/${OLD_PR_BRANCH}" 2>/dev/null || true
   fi
 fi
 
