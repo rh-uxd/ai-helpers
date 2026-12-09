@@ -33,10 +33,24 @@ export ISSUE_NUMBER
 # Skill's own thin-RFE threshold is 50 words
 MIN_DESCRIPTION_WORDS=50
 
+# --- Detect source ---
+
+SOURCE="github"
+if [[ "${FULLSEND_TRACKER:-}" == "jira" || "${FULLSEND_WORK_ITEM_SOURCE:-}" == "jira" ]]; then
+  SOURCE="jira"
+elif [[ "${ISSUE_URL:-}" == *"atlassian.net"* ]]; then
+  SOURCE="jira"
+fi
+
 # --- Fetch issue content ---
 
-if [[ "${FULLSEND_TRACKER:-}" == "jira" ]]; then
+if [[ "${SOURCE}" == "jira" ]]; then
+  if [[ -z "${JIRA_BASE_URL:-}" && "${ISSUE_URL:-}" == *"atlassian.net"* ]]; then
+    JIRA_BASE_URL=$(echo "${ISSUE_URL}" | grep -oE 'https://[^/]+')
+    export JIRA_BASE_URL
+  fi
   : "${JIRA_BASE_URL:?JIRA_BASE_URL must be set for Jira source}"
+  JIRA_TOKEN="${JIRA_TOKEN:-${FULLSEND_JIRA_TOKEN:-}}"
   : "${JIRA_TOKEN:?JIRA_TOKEN must be set for Jira source}"
   echo "Fetching Jira issue: ${ISSUE_NUMBER}"
 
