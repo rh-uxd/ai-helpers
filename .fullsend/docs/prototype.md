@@ -74,8 +74,8 @@ agent generates UI prototypes and cannot prototype backend-only features.
 
 When the agent completes, you receive:
 
-1. **A preview URL** posted directly on the issue you commented on
-2. **A draft PR** with the prototype artifacts (mark ready for review to approve the design intent)
+1. **A PR** with the prototype artifacts on a feature branch
+2. The PR body includes local preview instructions and a summary of what was built
 
 The PR contains:
 
@@ -89,9 +89,7 @@ The PR contains:
 
 ## How to preview
 
-A preview URL is posted on the issue automatically once the prototype deploys to GitHub Pages.
-
-To preview locally instead:
+Clone the prototype branch and open the HTML directly:
 
 ```bash
 git clone https://github.com/rh-uxd/ai-helpers.git && cd ai-helpers
