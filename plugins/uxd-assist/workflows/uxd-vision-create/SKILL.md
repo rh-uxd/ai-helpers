@@ -1,13 +1,13 @@
 ---
 name: uxd-vision-create
-version: 0.2.2
+version: 0.3.0
 description: >-
   Coordinate problem framing, paired journey mapping, narrative, prototyping,
   and review for a future-state UX vision. Use when planning a vision prototype
   or facilitating the workshops that shape one.
 audience: "UX designers, product managers, and engineering partners"
 inputs: "A product area or problem, available user evidence, and optionally a target prototype workspace"
-outputs: "A problem brief, paired vision journey map, experience narrative, interactive prototype, and review plan"
+outputs: "A problem brief, paired vision journey map, experience narrative, interactive prototype, review plan, and a traceable run record"
 ---
 
 # UX Vision Workflow
@@ -32,6 +32,8 @@ Before invoking a stage skill or creating or editing artifacts, show a short num
 4. **Review and refine** — assess the experience, apply the changes you select, and prepare a stakeholder walkthrough.
 
 Invite the user to adjust the scope, order, or outputs and wait for agreement before starting the proposed work. If the user has already authorized this concrete plan, show a brief recap and proceed without asking again. On resuming an effort, recap progress and remaining steps instead of repeating the welcome or onboarding; seek renewed agreement only when the plan materially changes.
+
+When the user agrees to the plan, start the [run record](#run-record). On resuming, read the existing `run.md` and recap from it.
 
 ## 1. Ground the problem
 
@@ -108,6 +110,26 @@ When deriving prototype artifacts:
 Use `uxd-prototype-evaluate` only when there is a Jira story and reachable prototype/workspace for its acceptance-criteria and usability workflow. For a static design critique, select `uxd-evaluate-design-heuristics` from `uxd-research` instead.
 
 Use `uxd-experience-review` from `uxd-workshop` with the brief, paired map, final narrative, and prototype to judge whether the experience carries the framed problem. The review recommends changes; the designer selects which to apply. Give only those selected changes to `uxd-prototype-create` for refinement, then use `uxd-experience-review` to check the updated experience and prepare the stakeholder demo. Keep reviewed evidence, assumptions, unresolved gaps, and supplied product principles visible without claiming downstream stakeholder alignment or adoption.
+
+## Run record
+
+Keep a `run.md` that shows what actually happened in this vision effort, using the [run record template](references/run-record.md). It lets a reviewer, or a later session, see which stages ran, which artifact revisions and skill versions were used, and what the team decided.
+
+- Create it in the consumer project at `.artifacts/vision-runs/<run-name>/run.md`, or `.artifacts/{ID}/vision-runs/<run-name>/run.md` when an ID is known. Format a new `<run-name>` as `YYYY-MM-DD_HH-mm-ss-UTC_<slug>`: the current UTC date and time, then a short lowercase kebab-case description of the problem. Use the run name as the run ID. When resuming, reuse the existing run name; do not create a new one or overwrite prior runs.
+- Record the workflow version from this file's frontmatter. Add the installed `ai-helpers` revision when it can be confirmed; otherwise write `Unknown`.
+- After each stage, update its status, artifact link and revision, timing, the skill and version that ran, and the reviewer's decision. Mark a stage `Completed` only when its artifact exists and was reviewed.
+- Carry open research gaps and the assumptions the prototype relies on into the record. Record blocked stages, plan changes, and any unplanned help from the build team.
+- At the end of Review, record the next decision and owner.
+
+The run record is evidence of what happened, not approval of the vision.
+
+## Share feedback
+
+After Review, once the run record shows the next decision, offer one feedback entry point for a confirmed Red Hat project: the [Explore feedback form](https://docs.google.com/forms/d/e/1FAIpQLSfKEChohT0Zt5ITLQPDRDYxUkLObgplMs6ZG1nSECyIxHBZFA/viewform). Invite what worked, what could be improved, and a few quick numbers about the run. The user submits it themselves. Ask them to include the run ID and `run.md` link. Don't wait for an answer to finish the run.
+
+If a blocker stops a stage, explain what stopped and any recovery option first, then offer the same form once per unresolved blocker. Examples include required access that can't be resolved or a stage skill that can't produce its artifact. Routine approvals, missing inputs the user can provide, skipped stages, and cancellations do not trigger the offer. When resuming, don't offer again for a blocker already recorded.
+
+For a request for a new capability or a skill change, point the user to the **UXD Skills feedback** shortcut in `#uxd-ai-experiments`, which creates a UXDOPS ticket. If the project is external or Red Hat affiliation is unknown, don't show these internal routes; offer to help capture a feedback draft in chat instead. Feedback never changes the run's plan, artifacts, or approvals.
 
 ## Working agreements and handoff
 
