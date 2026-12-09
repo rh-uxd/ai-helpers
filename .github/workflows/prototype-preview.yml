@@ -36,50 +36,54 @@ jobs:
             exit 0
           fi
 
-          echo "artifact_id=${ARTIFACT_ID}" >> "${GITHUB_OUTPUT}"
-          echo "skip=false" >> "${GITHUB_OUTPUT}"
-
-          # Extract the issue number from the artifact
-          gh api "repos/${{ github.repository }}/actions/runs/${RUN_ID}/artifacts" \
-            --jq '.artifacts[] | select(.name == "fullsend-prototype") | .name' > /dev/null
-
-          # Download and extract the artifact to find the issue number
+          # Download artifact to get the prototype ID from agent-result.json
           mkdir -p /tmp/proto-artifact
           gh api "repos/${{ github.repository }}/actions/artifacts/${ARTIFACT_ID}/zip" > /tmp/proto-artifact.zip
           cd /tmp/proto-artifact && unzip -q ../proto-artifact.zip
 
-          # Find the prototype directory (artifacts/{ID}/prototype/)
-          PROTO_ID=$(ls -d iteration-*/output/artifacts/*/prototype 2>/dev/null | head -1 | grep -o 'artifacts/[^/]*' | cut -d/ -f2 || echo "")
-          if [[ -z "${PROTO_ID}" ]]; then
-            # Try alternative path structure
-            PROTO_ID=$(find . -name "prototype" -type d -path "*/artifacts/*" | head -1 | grep -o 'artifacts/[^/]*' | cut -d/ -f2 || echo "")
-          fi
+          # Extract prototype_id from agent-result.json
+          PROTO_ID=$(find . -name "agent-result.json" -exec jq -r '.prototype_id // empty' {} \; 2>/dev/null | head -1)
 
           if [[ -z "${PROTO_ID}" ]]; then
-            echo "Could not find prototype ID in artifact. Skipping."
+            echo "Could not find prototype ID in agent-result.json. Skipping."
             echo "skip=true" >> "${GITHUB_OUTPUT}"
             exit 0
           fi
 
+          echo "skip=false" >> "${GITHUB_OUTPUT}"
           echo "proto_id=${PROTO_ID}" >> "${GITHUB_OUTPUT}"
           echo "Found prototype ID: ${PROTO_ID}"
 
-      - name: Extract prototype files
+      - name: Extract prototype files from PR branch
         if: steps.find.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           PROTO_ID="${{ steps.find.outputs.proto_id }}"
           mkdir -p /tmp/preview
 
-          # Find and copy the prototype HTML files
-          PROTO_DIR=$(find /tmp/proto-artifact -name "prototype" -type d -path "*/artifacts/${PROTO_ID}/*" | head -1)
-          if [[ -n "${PROTO_DIR}" ]]; then
-            cp -r "${PROTO_DIR}"/* /tmp/preview/
-            echo "Prototype files copied from: ${PROTO_DIR}"
-            ls -la /tmp/preview/
-          else
-            echo "No prototype directory found"
+          # Find the open PR for this prototype
+          PR_BRANCH=$(gh pr list --repo "${{ github.repository }}" --state open \
+            --json headRefName --jq ".[] | select(.headRefName | contains(\"${PROTO_ID}\")) | .headRefName" 2>/dev/null | head -1)
+
+          if [[ -z "${PR_BRANCH}" ]]; then
+            echo "No open PR found for prototype ${PROTO_ID}. Skipping."
             exit 1
           fi
+
+          echo "Fetching prototype files from branch: ${PR_BRANCH}"
+          git fetch origin "${PR_BRANCH}"
+          git checkout "origin/${PR_BRANCH}" -- "artifacts/${PROTO_ID}/prototype/" 2>/dev/null || {
+            echo "No prototype directory found on branch ${PR_BRANCH}"
+            exit 1
+          }
+
+          cp -r "artifacts/${PROTO_ID}/prototype/"* /tmp/preview/
+          echo "Prototype files extracted from branch"
+          ls -la /tmp/preview/
+
+          # Clean up the checkout
+          git checkout -- . 2>/dev/null || true
 
       - name: Deploy to GitHub Pages
         if: steps.find.outputs.skip != 'true'
@@ -141,7 +145,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Find closed PRs with prototype branches (closed in the last 7 days)
+          # Find closed PRs with prototype branches
           CLOSED_PROTOS=$(gh pr list --repo "${{ github.repository }}" --state closed \
             --json headRefName,closedAt \
             --jq '[.[] | select(.headRefName | startswith("agent/"))] | .[].headRefName' 2>/dev/null || echo "")
