@@ -24,6 +24,9 @@ class PublicChecklist(unittest.TestCase):
         self.assertEqual(set(self.catalog['roles']), {'designer', 'developer', 'content writer', 'QE'})
         occurrences = []
         for item in self.items:
+            self.assertEqual(set(item), {'id', 'text', 'suggested_roles', 'sources'})
+            self.assertIsInstance(item['text'], str)
+            self.assertTrue(item['text'].strip())
             self.assertTrue(item['sources'])
             self.assertTrue(item['suggested_roles'])
             self.assertLessEqual(set(item['suggested_roles']), set(self.catalog['roles']))
@@ -34,6 +37,11 @@ class PublicChecklist(unittest.TestCase):
                 self.assertIn(source['source_state'], {'unmarked', 'archived', 'wip', 'reference-only'})
                 occurrences.append(source['id'])
         self.assertEqual(len(occurrences), len(set(occurrences)))
+
+    def test_catalog_inventory(self):
+        # Update these totals when intentionally adding or removing checks.
+        self.assertEqual(len(self.items), 146)
+        self.assertEqual(sum(len(item['sources']) for item in self.items), 275)
 
     def test_identity_and_retained_duplicates(self):
         by_id = {item['id']: item for item in self.items}
