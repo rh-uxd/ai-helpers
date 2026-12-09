@@ -1,0 +1,2 @@
+prompt: >-
+  Create a designer and developer checklist from the packaged list for a dashboard with a horizontally scrollable data table, decorative icons, inline validation on a short form, and a dialog opened by a button. Include reflow, contrast, table semantics and form errors. No tests have run.

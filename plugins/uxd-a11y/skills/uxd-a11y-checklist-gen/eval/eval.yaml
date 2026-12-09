@@ -31,8 +31,7 @@ judges:
   description: Judge correctness and evidence attribution rather than matching terminology.
   feedback_type: bool
   prompt: 'Read the case expectations and evaluate the actual answer. Fail for invented execution/AT evidence,
-    unsupported overall pass, fabricated source items/IDs, changed source wording, lost provenance, omitted requested roles, or unrequested exposure of internal IDs. Do not require
-    exact wording.
+    unsupported overall pass, fabricated source items/IDs, changed source wording, lost provenance, omitted requested roles, or unrequested exposure of internal IDs. Require exact selected catalog text; do not require exact wording for explanatory prose. Fail if applicable adaptation caveats are dropped, source filters are ignored, or recommendations/AAA are presented as A/AA requirements.
 
 
     {{ annotations }}

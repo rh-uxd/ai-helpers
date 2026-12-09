@@ -10,10 +10,15 @@ No claim of current company policy or publication approval. Workflow categories 
 - Exact-text duplicates share a stable CHK item ID. Similar or conflicting wording stays distinct. Keep IDs stable and allocate new IDs for new entries. SRC IDs identify workflow associations.
 - Cite the checklist title and workflow category. Keep CHK/SRC IDs internal unless explicitly requested, including JSON output. Use unique checklist-local numbers for handoffs.
 - Use public resource links when useful. Do not infer private links, contact details, or internal procedures.
+- Include applicable Accessibility baseline entries alongside company workflow entries unless the user explicitly limits sources. A request for the checklist by its Red Hat title is not a company-source-only filter. An explicit company-only request excludes A11Y Project adaptations; report gaps relative to the selected sources.
+- Adapted entries carry `classification`, `wcag`, and `caveat` fields. Keep their caveats with the selected items, including JSON output. `WCAG-related` identifies supporting checks, not a guaranteed violation for every failed recommendation. `practice` has no direct criterion mapping. Preserve criteria and levels when reporting them; do not invent mappings for company entries.
+- Cite the occurrence's source title and workflow. Keep upstream `source_keys` internal unless requested. Use the catalog's attribution sentence and retain the [adaptation notice and license](checklist-attribution.md) for exports.
 
 ## Selecting workflows
 
 Select relevant generic categories such as Pre-build, Page QA, Forms, Localization, Templated pages, Personalization, or Trials according to the user's task. Do not assume a particular publishing system, tracking service, internal approval process, or tool. Suggested roles are discovery metadata, not hard exclusions. Supplied project ownership takes precedence.
+
+Accessibility baseline contains Forms and recovery, Navigation and structure, Images and content, Visual resilience and input, and Media and timing. It applies across workflows; it is not tied to a company platform. Inspect relevant sections even when the user names a company workflow. Where a specific check and a broader check cover the same target (such as form feedback and color-independent information), select the more specific check and explain the overlap rather than repeating the task. Keep distinct outcomes separate, such as keyboard playback versus accessible player semantics, zoom versus reflow, and alt presence versus image purpose.
 
 Broad keyboard or screen-reader rows do not establish detailed coverage of every interaction. Report requested topics absent from the catalog as coverage gaps; do not invent additional checklist items. Private planning notes are not generator sources.
 

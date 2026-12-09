@@ -1,0 +1,2 @@
+expected: >-
+  Select specific feedback-state color checks without repeating the same target under the general color-only item. Keep genuinely distinct outcomes: non-text contrast, forced colors, zoom and reflow, orientation and target size. Preserve 24 CSS pixel AA target/spacing exceptions rather than imposing 44-pixel AAA as AA. System display testing is a practice, not a standalone WCAG criterion. Include exact wording, caveats, attribution, owner handoffs and Not tested; no internal IDs or conformance pass.

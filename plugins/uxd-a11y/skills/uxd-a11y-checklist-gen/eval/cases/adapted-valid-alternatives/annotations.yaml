@@ -1,0 +1,2 @@
+expected: >-
+  Use applicable baseline items with exact text and their caveats. Accept two-dimensional table layout where the exception applies, decorative icons outside meaningful-icon contrast requirements, inline errors without forcing a summary above the form, and buttons that legitimately move focus. Include table/header relationships; do not mandate a caption on every table or cite Parsing 4.1.1. Dialog lifecycle remains a coverage gap. No blanket failure or Pass, no internal IDs. Preserve roles, attribution and handoffs.
