@@ -17,7 +17,7 @@ When a user wants to give feedback about a UXD workflow, skill, plugin, or
 tool, explicitly load `uxd-feedback` from `uxd-workshop` if available
 ([source checkout](../../uxd-workshop/skills/uxd-feedback/SKILL.md)).
 For Productize, read its [feedback instructions](../workflows/uxd-productize-review/SKILL.md#share-feedback)
-and use its Red Hat product or internal-access criteria before offering the
+and use its Red Hat project criteria before offering the
 internal feedback path.
 Use the Productize form as the single entry point for run feedback, passing the
 run ID, `run.md` link, prototype PR/MR, revision, and outcome or blocker when

@@ -205,17 +205,10 @@ offer when reopening the report.
 Do not offer this internal feedback path when the project is not confirmed as
 Red Hat.
 
-For explicitly external work, use the generic draft path. Otherwise, if
-Red Hat context is not already established, use the scoped product or
-session access to resolve it.
-A project scoped to a Red Hat product (for example, OpenShift AI) qualifies
-even in a personal repo. Otherwise, confirmed access to a protected Red Hat
-resource through an existing authenticated connection is sufficient.
-Reuse access already observed;
-if needed, use a read-only check through an already configured internal
-connection without sending any run data. A public site, login prompt, failed
-check, or untested connection is not evidence of access. If neither signal is
-available, use the generic draft path.
+Use the project scope to identify Red Hat work. A project scoped to a Red Hat
+product (for example, OpenShift AI) qualifies even in a personal repo. If
+the work is explicitly external or its Red Hat context is unknown, use the
+generic draft path. The responder form handles any sign-in it requires.
 
 If a blocker prevents progress at Scope, Evaluate, or Review, explain what
 stopped and any recovery option first. Continue approved checks that can

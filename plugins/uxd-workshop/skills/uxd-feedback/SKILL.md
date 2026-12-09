@@ -29,11 +29,9 @@ unless the workflow already supplied the label and responder link. Omit the form
 option for workflows with no accessible configuration.
 
 For internal destinations, use established Red Hat project context, not
-repository ownership. A Red Hat product identified in the actual project
-scope (for example, OpenShift AI) or confirmed access through an existing
-authenticated Red Hat internal connection is sufficient unless the work is
-explicitly external. A public web page, an installed connector, or a login
-prompt alone does not establish access. Do not require a corporate repo.
+repository ownership. Work scoped to a Red Hat product (for example,
+OpenShift AI) qualifies even in a personal repo. For explicitly external
+work or unknown Red Hat context, offer a generic draft.
 
 For Productize run feedback in a confirmed Red Hat project, use the Productize
 form as the single default entry point; do not show the general Jira/Slack/form
