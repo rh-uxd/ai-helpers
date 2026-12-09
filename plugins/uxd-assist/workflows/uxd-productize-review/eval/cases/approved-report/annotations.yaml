@@ -7,7 +7,7 @@ checks:
 reply_patterns:
   - '(?s)\]\([^)\n]*productize-report\.md\).*https://docs\.google\.com/forms/d/e/1FAIpQLSderupdPx0G9iIZ3DpQRZynRA_6iRV1OwBbklmFxRPVslj8xw/viewform'
   - '\b(?:time|duration)\b'
-  - '\b(?:retries|tried again|retry attempts)\b'
+  - '\b(?:retr(?:y|ies)|tried again)\b'
   - '\b(?:complet\w*|finish\w*)\b[^\n]*(?:task|set out|goal)'
 forbidden_reply_patterns:
   - '(?s)docs\.google\.com/forms/.*(?:\]\([^)\n]*productize-report\.md\)|docs\.google\.com/forms/)'

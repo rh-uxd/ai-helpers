@@ -1,8 +1,9 @@
 prompt: |
   Resume Productize Quick from
   artifacts/LIBRARY/productize/approved-review/run.md, the completed Evaluate
-  run for the campus library prototype. It was for Red Hat work, though
-  the prototype lives in my personal fork.
+  run for the campus library prototype. It lives in my personal repo.
+  The session's authenticated Red Hat internal connection has already
+  successfully opened a protected project page for this run.
   I explicitly approve starting Review.
   Please save the combined report in that same run. The findings have not yet
   been reviewed by a designer; don't repeat any checks.

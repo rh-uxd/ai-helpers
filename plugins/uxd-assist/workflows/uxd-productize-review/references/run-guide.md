@@ -28,11 +28,10 @@
    open the package; a path on another machine is not a shared link.
 6. **Give feedback (Red Hat projects):** Use the single Productize feedback
    form entry point and include the run ID, `run.md` link, and prototype
-   PR/MR and revision when available, along with time spent by phase, retries,
-   and whether you completed your task. A personal or local repo is eligible
-   if the run was for Red Hat work; tell the assistant if this is unclear.
-   For a new check or RFE, use the **UXD Skills feedback** shortcut in
-   [#uxd-ai-experiments](https://redhat.enterprise.slack.com/archives/C08MC2GJ7NE).
+   PR/MR and revision when available. Include time spent, retries, and
+   whether you completed your task. Work scoped to a Red Hat product can
+   qualify even in a personal repo. Ask for the Jira feedback-ticket path
+   only when requesting a new check or RFE.
 
 For a dry run, fill the [traceability record](traceability-record.md) by hand
 if needed. When comparing entry routes, check whether users

@@ -22,20 +22,18 @@ Reuse information already provided, including a short blocker description
 or completion summary passed by a workflow. Let the user correct the suggested
 workflow, phase, check, tool, or version. Do not restart or alter the workflow.
 
-For internal destinations, confirm that the work is for Red Hat. Accept
-explicit confirmation from the user or trusted project context that
-identifies the work as Red Hat's. A personal fork, local checkout, or public
-repo is eligible when the work itself is for Red Hat. Repo ownership, a
-Red Hat login, or a product name alone does not establish eligibility. If
-unclear, ask once whether the work is for Red Hat when feedback is relevant.
-Until confirmed, or if the work is external, offer a generic draft in chat
-without internal links.
-
 For feedback about a confirmed workflow, use its configured form if it has one.
 For Productize, read **Share feedback** in the installed `uxd-assist` Productize
 workflow ([source checkout](../../../uxd-assist/workflows/uxd-productize-review/SKILL.md#share-feedback))
 unless the workflow already supplied the label and responder link. Omit the form
 option for workflows with no accessible configuration.
+
+For internal destinations, use established Red Hat project context, not
+repository ownership. A Red Hat product identified in the actual project
+scope (for example, OpenShift AI) or confirmed access through an existing
+authenticated Red Hat internal connection is sufficient unless the work is
+explicitly external. A public web page, an installed connector, or a login
+prompt alone does not establish access. Do not require a corporate repo.
 
 For Productize run feedback in a confirmed Red Hat project, use the Productize
 form as the single default entry point; do not show the general Jira/Slack/form
@@ -43,7 +41,11 @@ destination menu. Carry through the run ID, `run.md` link, prototype PR/MR,
 revision, and outcome or blocker when available, so the response can be tied
 to the run and change. The responder link is user-facing; never substitute an
 owner/editor URL. If the user specifically requests a new check or RFE, use
-the UXD Skills feedback shortcut below and include that same run context.
+the verified Jira feedback-ticket route instead and include that same run
+context. If routing cannot be verified, provide a clearly labeled Jira draft.
+Do not expose the internal Productize form or Jira route when the project is
+not confirmed as Red Hat. Offer to help capture a generic feedback draft in
+chat instead.
 
 ## Gather only what's needed
 
@@ -55,38 +57,24 @@ Ask for missing information needed by the selected destination. For a Jira draft
 
 Tool/version and a shareable example link are optional. Include only information the user approves; avoid credentials, private data, and unnecessary personal or customer details. A user choosing a self-service form can open it without completing this intake.
 
-## UXD Skills feedback shortcut
-
-For confirmed Red Hat work, direct the user to
-[#uxd-ai-experiments](https://redhat.enterprise.slack.com/archives/C08MC2GJ7NE).
-Tell them to type `/` in the message box and select **UXD Skills feedback**.
-They submit the shortcut themselves. It creates a UXDOPS Story under
-[UXDOPS-3441](https://redhat.atlassian.net/browse/UXDOPS-3441) with label
-`uxd-skills-intake` and component `uxd-ai-helpers`.
-
-If the user wants a draft, cannot access Slack here, or asks the assistant to
-submit shortcut feedback or a Productize RFE for them, provide a copyable
-draft labeled **Not submitted** alongside the shortcut instructions. Use
-the shortcut's fields:
-
-- **Title:** a short, descriptive title.
-- **What were you trying to do, or would you like to do?**
-- **What happened or what would help?**
-- **Skill, plugin, or tool (if known):** include the version if known.
-- **Link to an example (if you can share it):** optional.
-- **Run info:** optional run ID and shareable `run.md` link; include the
-  prototype PR/MR and revision when available and shareable.
-
 ## Offer available destinations
 
-Use team-approved routing settings provided in the session or its trusted
-workspace configuration for any direct Jira route, then verify that route
-with the authenticated connector.
+For a Red Hat UXD Skills RFE, including a request for a new Productize
+check, use the Jira intake route:
+`redhat.atlassian.net`, project `UXDOPS`, issue type **Story**, parent epic
+[UXDOPS-3441](https://redhat.atlassian.net/browse/UXDOPS-3441), label
+`uxd-skills-intake`, and component `uxd-ai-helpers`. The intake is triaged
+through the parent epic. Do not assume direct issue creation sends a
+notification; confirm any notification separately and state when none is
+being sent. Verify the route and Reporter before previewing any submission.
+
+For other direct Jira routes, use team-approved settings provided in the
+session or its trusted workspace configuration and verify them with the
+authenticated connector.
 For Jira, the settings identify the site, project, issue type, component,
-parent epic, and workflow owner or working-group notification route. The
-shortcut's mapping is documentation of its output, not a direct Jira route.
-Do not guess missing settings from issue keys, project names, or prior
-conversations. If a route can't be verified,
+parent epic, and workflow owner or working-group notification route.
+Do not guess missing settings from
+issue keys, project names, or prior conversations. If a route can't be verified,
 offer a copyable draft and any independently verified manual option.
 If the user requests live submission and a missing setting is the only blocker,
 ask for the approved setting and verify it before previewing a write.
@@ -96,11 +84,13 @@ and parent. Respect a draft-only request without offering to submit it again.
 
 Offer only choices that are applicable and available, with a clear description of what each does:
 
-- **Open UXD Skills feedback in Slack.** Use the shortcut above to create a
-  UXDOPS ticket. Do not post a channel message as a substitute.
-- **Open a Jira ticket for the UXD working group.** Offer only for a
-  separately approved, verified direct route. Identify the configured
+- **Open a Jira ticket for the UXD working group.** Identify the configured
   workflow owner or working group to be notified.
+- **Give feedback in Slack.** For confirmed Red Hat work, open
+  [#uxd-ai-experiments](https://redhat.enterprise.slack.com/archives/C08MC2GJ7NE),
+  type `/`, and choose **UXD Skills feedback**. The user submits the shortcut
+  to create a UXDOPS ticket. Offer a copyable draft if requested. An ordinary
+  channel post does not create a ticket.
 - **Open the workflow's feedback form.** Use the configured label and responder
   link. The user submits it directly. Do not claim Jira or notification delivery
   unless the form's routing has been verified.
@@ -117,11 +107,11 @@ non-interactive run, give the available manual options or a draft and stop.
 
 ## Verify and confirm before any write
 
-Before offering live Jira creation, verify the authenticated tenant, create project, issue type, required fields, permissions, and notification behavior using current metadata and the approved routing configuration. Confirm that the issue can identify the submitter as **Reporter**; do not silently use the assistant or integration identity instead. Apply configured component and parent/epic values only after verifying that they exist and are valid for the target project and issue type. An expected mapping or prior example is not proof of current configuration.
+Before offering live Jira creation, verify the authenticated tenant, create project, issue type, required fields, permissions, and any promised notification using current metadata and the approved routing configuration. Confirm that the issue can identify the submitter as **Reporter**; do not silently use the assistant or integration identity instead. Verify that the configured component, parent epic, and label can be set for the target project and issue type. An expected mapping or prior example is not proof of current configuration.
 
-If any destination, field, permission, Reporter mapping, or notification path cannot be verified, do not write to it. Provide a draft and explain the specific gap. Do not substitute another project, identity, channel, or destination.
+If the destination, a required field or permission, the Reporter mapping, or a promised notification path cannot be verified, do not write to it. Provide a draft and explain the specific gap. Do not substitute another project, identity, channel, or destination.
 
-For each live write, show the exact content and destination first and wait for explicit user confirmation. For Jira, the preview must also show the verified tenant/project, issue type, Reporter, configured component and parent/epic (when applicable), and who will be notified. A user's choice of destination is not confirmation of the displayed payload.
+For each live write, show the exact content and destination first and wait for explicit user confirmation. The Jira preview must also show the verified tenant/project, issue type, Reporter, any configured component, parent epic, and label, and whether anyone will be notified. A user's choice of destination is not confirmation of the displayed payload.
 
 ## Complete and report
 
@@ -129,4 +119,4 @@ After a Jira create, read the issue back and verify the saved content and routin
 
 If a write times out or its outcome is unclear, search for the result before retrying. If it remains uncertain, report that and stop. If issue creation succeeded but a separately confirmed notification failed, keep the issue and retry only that notification. Never create a duplicate issue to recover a notification failure.
 
-For a form choice, return the configured responder link and state that the user must submit it. For a draft-only route, clearly label it as not submitted. Do not claim delivery or notification without evidence.
+For a form or Slack shortcut choice, return its link and state that the user must submit it. For a draft-only route, clearly label it as not submitted. Do not claim delivery or notification without evidence.
