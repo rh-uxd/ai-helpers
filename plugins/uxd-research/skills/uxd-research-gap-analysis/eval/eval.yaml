@@ -1,0 +1,82 @@
+name: uxd-research-gap-analysis-eval
+description: Evaluate gap-analysis skill's ability to identify unsupported claims and missing information in feature requests
+
+skill: uxd-research-gap-analysis
+
+execution:
+  mode: case
+  arguments: "{artifact_path}"
+
+runner:
+  type: claude-code
+  plugin_dirs:
+    - ./plugins/uxd-research
+
+models:
+  skill: claude-sonnet-5-5
+  judge: claude-sonnet-5-5
+
+permissions:
+  allow: []
+  deny:
+    - "mcp__*"
+
+dataset:
+  path: cases
+  schema: |
+    Each case directory contains:
+    - input.md: A feature request or product brief with unsupported claims and missing information
+    - annotations.yaml: expected_gaps (list of High/Medium gaps that should be identified)
+    Judges verify the skill identifies the expected gaps in its output.
+
+traces:
+  stdout: true
+  stderr: true
+  events: true
+  metrics: true
+
+judges:
+  - name: identifies_critical_gaps
+    description: Skill identifies High-severity gaps in unsupported claims and missing information
+    check: |
+      expected_gaps = outputs.get("annotations", {}).get("expected_gaps", [])
+      if not expected_gaps:
+          return True, "No expected gaps defined; test passes"
+
+      text = outputs.get("conversation", "").lower()
+      found_gaps = []
+
+      for gap in expected_gaps:
+          gap_lower = gap.lower()
+          if gap_lower in text:
+              found_gaps.append(gap)
+
+      if not found_gaps:
+          return False, f"No expected gaps found in output. Expected to find: {expected_gaps}"
+
+      if len(found_gaps) >= len(expected_gaps) * 0.8:
+          return True, f"Found {len(found_gaps)}/{len(expected_gaps)} expected gaps"
+
+      return False, f"Only found {len(found_gaps)}/{len(expected_gaps)} expected gaps. Missing: {set(expected_gaps) - set(found_gaps)}"
+
+  - name: gap_organization
+    description: Output is organized with Unsupported Claims and Missing Information sections
+    check: |
+      text = outputs.get("conversation", "").lower()
+
+      has_claims_section = "unsupported claim" in text
+      has_missing_section = "missing information" in text or "missing" in text
+      has_severity = "high" in text or "medium" in text
+      has_roadmap = "research roadmap" in text or "roadmap" in text
+
+      sections_found = [
+          has_claims_section,
+          has_missing_section,
+          has_severity,
+          has_roadmap
+      ]
+
+      if sum(sections_found) >= 3:
+          return True, f"Output contains expected structure (claims: {has_claims_section}, missing: {has_missing_section}, severity: {has_severity}, roadmap: {has_roadmap})"
+
+      return False, f"Output missing key sections. Claims: {has_claims_section}, Missing: {has_missing_section}, Severity: {has_severity}, Roadmap: {has_roadmap}"
