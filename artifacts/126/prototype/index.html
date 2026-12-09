@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resource Management — Quick Actions Toolbar</title>
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly-addons.min.css" />
+  <style>
+    /* CSS Grid layout for standalone PatternFly page */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--pf-t--global--font--family--default, "Red Hat Text", RedHatText, Overpass, OpenSans, Helvetica, Arial, sans-serif);
+      background-color: var(--pf-t--global--background--color--primary--default, #ffffff);
+      color: var(--pf-t--global--color--primary--default, #151515);
+    }
+    .pf-v6-c-page {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      grid-template-columns: 240px 1fr;
+      grid-template-areas:
+        "header header"
+        "sidebar main";
+      min-height: 100vh;
+    }
+    .pf-v6-c-page__header {
+      grid-area: header;
+      background-color: #151515;
+      color: #ffffff;
+      border-bottom: 1px solid #3c3f42;
+    }
+    .pf-v6-c-page__sidebar {
+      grid-area: sidebar;
+      background-color: #f0f0f0;
+      border-right: 1px solid #d2d2d2;
+    }
+    .pf-v6-c-page__main {
+      grid-area: main;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-color: #f5f5f5;
+      min-height: calc(100vh - 60px);
+    }
+    .pf-v6-c-masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+    }
+    .pf-v6-c-masthead__brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #ffffff;
+    }
+    .pf-v6-c-masthead__content {
+      font-size: 0.875rem;
+      color: #d2d2d2;
+    }
+    .pf-v6-c-page__main-breadcrumb {
+      padding: 16px 24px 0 24px;
+    }
+    .pf-v6-c-page__main-section {
+      padding: 16px 24px 32px 24px;
+    }
+    .pf-v6-c-page__main-section.pf-m-light {
+      background-color: #ffffff;
+      border-bottom: 1px solid #d2d2d2;
+    }
+    .resource-content-card {
+      background-color: #ffffff;
+      border-radius: 4px;
+      border: 1px solid #d2d2d2;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .status-running .status-dot { background-color: #3e8635; }
+    .status-stopped .status-dot { background-color: #6a6e73; }
+    .status-failed .status-dot { background-color: #c9190b; }
+
+    /* Floating Quick Actions Toolbar */
+    .quick-actions-floating-toolbar {
+      position: fixed;
+      bottom: 28px;
+      left: calc(240px + ((100vw - 240px) / 2));
+      transform: translateX(-50%);
+      z-index: 500;
+      background-color: #ffffff;
+      border: 1px solid #b8bbbe;
+      border-radius: 8px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease-in-out;
+    }
+    @media (max-width: 768px) {
+      .quick-actions-floating-toolbar {
+        left: 50%;
+        bottom: 16px;
+        width: 90%;
+        justify-content: space-between;
+      }
+    }
+    .quick-actions-floating-toolbar.hidden {
+      display: none !important;
+    }
+
+    /* Modal dialog styling */
+    .pf-v6-c-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0, 0, 0, 0.65);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pf-v6-c-modal-box {
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      width: 560px;
+      max-width: 90vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pf-v6-c-modal-box__header {
+      padding: 20px 24px;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pf-v6-c-modal-box__body {
+      padding: 24px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .pf-v6-c-modal-box__footer {
+      padding: 16px 24px;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      background-color: #fafafa;
+    }
+
+    /* Dropdown menu */
+    .menu-dropdown {
+      position: absolute;
+      bottom: 50px;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid #d2d2d2;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      min-width: 180px;
+      z-index: 600;
+      display: flex;
+      flex-direction: column;
+      padding: 4px 0;
+    }
+    .menu-dropdown.hidden {
+      display: none;
+    }
+    .menu-dropdown button {
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      text-align: left;
+      font-size: 0.875rem;
+      color: #151515;
+      cursor: pointer;
+      width: 100%;
+    }
+    .menu-dropdown button:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Toast container */
+    .toast-container {
+      position: fixed;
+      top: 64px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 380px;
+      max-width: 90vw;
+    }
+    .toast-card {
+      background: #ffffff;
+      border: 1px solid #d2d2d2;
+      border-left: 4px solid #3e8635;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+    }
+    .toast-card.toast-destructive {
+      border-left-color: #c9190b;
+    }
+    .toast-card.toast-info {
+      border-left-color: #0066cc;
+    }
+
+    /* Skeleton loaders */
+    .skeleton-line {
+      height: 16px;
+      background: linear-gradient(90deg, #ececec 25%, #f7f7f7 50%, #ececec 75%);
+      background-size: 200% 100%;
+      animation: skeleton-loading 1.5s infinite;
+      border-radius: 4px;
+    }
+    @keyframes skeleton-loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="pf-v6-c-page" id="page">
+  <!-- Masthead -->
+  <div class="pf-v6-c-page__header">
+    <header class="pf-v6-c-masthead" role="banner" id="masthead">
+      <div class="pf-v6-c-masthead__main">
+        <span class="pf-v6-c-masthead__brand">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="4" fill="#EE0000" />
+            <path d="M7 16h18M16 7v18" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          OpenShift Console
+        </span>
+      </div>
+      <div class="pf-v6-c-masthead__content">
+        Project: <strong style="color: #ffffff;">production-apps</strong>
+      </div>
+    </header>
+  </div>
+
+  <!-- Sidebar Nav -->
+  <aside class="pf-v6-c-page__sidebar" id="sidebar">
+    <div class="pf-v6-c-page__sidebar-body" style="padding: 16px 0;">
+      <nav class="pf-v6-c-nav" aria-label="Global">
+        <ul class="pf-v6-c-nav__list" style="list-style: none; padding: 0; margin: 0;">
+          <li class="pf-v6-c-nav__item">
+            <a href="#" class="pf-v6-c-nav__link" style="display: block; padding: 8px 24px; color: #151515; text-decoration: none;">Overview</a>
+          </li>
+          <li class="pf-v6-c-nav__item">
+            <a href="#" class="pf-v6-c-nav__link pf-m-current" aria-current="page" style="display: block; padding: 8px 24px; font-weight: 700; color: #0066cc; background: #e7f1fa; text-decoration: none; border-left: 3px solid #0066cc;">Resources &amp; Pods</a>
+          </li>
+          <li class="pf-v6-c-nav__item">
+            <a href="#" class="pf-v6-c-nav__link" style="display: block; padding: 8px 24px; color: #151515; text-decoration: none;">Deployments</a>
+          </li>
+          <li class="pf-v6-c-nav__item">
+            <a href="#" class="pf-v6-c-nav__link" style="display: block; padding: 8px 24px; color: #151515; text-decoration: none;">Services &amp; Routes</a>
+          </li>
+          <li class="pf-v6-c-nav__item">
+            <a href="#" class="pf-v6-c-nav__link" style="display: block; padding: 8px 24px; color: #151515; text-decoration: none;">ConfigMaps &amp; Secrets</a>
+          </li>
+          <li class="pf-v6-c-nav__item">
+            <a href="#" class="pf-v6-c-nav__link" style="display: block; padding: 8px 24px; color: #151515; text-decoration: none;">Project Settings</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="pf-v6-c-page__main" id="main-content" role="main">
+    <!-- Breadcrumb & Header -->
+    <div class="pf-v6-c-page__main-breadcrumb">
+      <nav class="pf-v6-c-breadcrumb" aria-label="Breadcrumb">
+        <ol class="pf-v6-c-breadcrumb__list" style="list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; font-size: 0.875rem; color: #6a6e73;">
+          <li><a href="#" style="color: #0066cc; text-decoration: none;">Workloads</a></li>
+          <li>/</li>
+          <li style="color: #151515; font-weight: 600;">Pods</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="pf-v6-c-page__main-section pf-m-light">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <h1 class="pf-v6-c-title pf-m-2xl" id="page-title" style="margin: 0 0 4px 0; font-size: 1.75rem; font-weight: 700;">Pods</h1>
+          <p class="pf-v6-c-page__main-section-description" style="margin: 0; color: #6a6e73; font-size: 0.95rem;">
+            Manage and monitor pod workloads in project <strong>production-apps</strong>. Select items to perform quick bulk operations.
+          </p>
+        </div>
+        <div>
+          <button class="pf-v6-c-button pf-m-primary" id="btn-create-pod" data-ouia-component-id="create-resource-button">Create Pod</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Body -->
+    <div class="pf-v6-c-page__main-section">
+      <!-- Error Alert State Container -->
+      <div id="error-alert-container" style="display: none; margin-bottom: 20px;">
+        <div class="pf-v6-c-alert pf-m-danger" aria-label="Danger Alert" style="border: 1px solid #c9190b; border-left: 4px solid #c9190b; background: #faeae8; padding: 16px; border-radius: 4px;">
+          <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="#c9190b"><path d="M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0zm1 15H9v-2h2v2zm0-4H9V5h2v6z"/></svg>
+            <div style="flex: 1;">
+              <h4 class="pf-v6-c-alert__title" style="font-weight: 700; margin: 0 0 6px 0; color: #7d1007;">
+                Bulk action failed: Unable to stop 2 of 4 selected resources
+              </h4>
+              <div class="pf-v6-c-alert__description" style="font-size: 0.875rem; color: #151515;">
+                <p style="margin: 0 0 8px 0;">An API error occurred while processing the bulk stop request. The following resources failed:</p>
+                <ul style="margin: 0 0 12px 20px; padding: 0;">
+                  <li><strong>pod-alpha</strong>: Resource locked by backup process (code: 409 Conflict)</li>
+                  <li><strong>pod-beta</strong>: Node communication timeout (code: 504 Gateway Timeout)</li>
+                </ul>
+                <div style="display: flex; gap: 8px;">
+                  <button class="pf-v6-c-button pf-m-danger" style="font-size: 0.8rem; padding: 4px 12px;" onclick="alert('Retrying action...')">Retry action</button>
+                  <button class="pf-v6-c-button pf-m-link" style="font-size: 0.8rem; padding: 4px 12px; color: #7d1007;" onclick="document.getElementById('error-alert-container').style.display='none'">Dismiss</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Skeleton Container -->
+      <div id="loading-skeleton-container" style="display: none;">
+        <div class="resource-content-card" style="padding: 24px;">
+          <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+            <div class="skeleton-line" style="width: 200px; height: 32px;"></div>
+            <div class="skeleton-line" style="width: 140px; height: 32px;"></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="skeleton-line" style="width: 100%; height: 28px;"></div>
+            <div class="skeleton-line" style="width: 100%; height: 28px;"></div>
+            <div class="skeleton-line" style="width: 100%; height: 28px;"></div>
+            <div class="skeleton-line" style="width: 100%; height: 28px;"></div>
+            <div class="skeleton-line" style="width: 100%; height: 28px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State Container -->
+      <div id="empty-state-container" class="resource-content-card" style="display: none; padding: 64px 24px; text-align: center;">
+        <div style="max-width: 480px; margin: 0 auto;">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" style="margin-bottom: 16px;">
+            <rect width="64" height="64" rx="32" fill="#f0f0f0" />
+            <path d="M22 32h20M32 22v20" stroke="#6a6e73" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <h2 class="pf-v6-c-title pf-m-lg" style="margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 700;">No resources found</h2>
+          <p style="color: #6a6e73; font-size: 0.95rem; margin: 0 0 24px 0;">
+            No pod resources have been created in project <strong>production-apps</strong> yet. Create your first resource to get started with workload management.
+          </p>
+          <button class="pf-v6-c-button pf-m-primary" onclick="alert('Navigating to pod creation wizard...')">Create resource</button>
+        </div>
+      </div>
+
+      <!-- Main Data Table Container -->
+      <div id="table-container" class="resource-content-card">
+        <!-- Table Toolbar -->
+        <div style="padding: 16px; border-bottom: 1px solid #d2d2d2; display: flex; justify-content: space-between; align-items: center; background: #fafafa; gap: 12px; flex-wrap: wrap;">
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <input type="text" placeholder="Search by name or label..." style="padding: 6px 12px; border: 1px solid #b8bbbe; border-radius: 4px; font-size: 0.875rem; width: 240px;" />
+            <select style="padding: 6px 12px; border: 1px solid #b8bbbe; border-radius: 4px; font-size: 0.875rem; background: #fff;">
+              <option>Status: All</option>
+              <option>Status: Running</option>
+              <option>Status: Stopped</option>
+            </select>
+          </div>
+          <div style="font-size: 0.875rem; color: #6a6e73;" id="table-item-count">
+            Showing 8 items
+          </div>
+        </div>
+
+        <!-- Table -->
+        <table class="pf-v6-c-table pf-m-grid-md" id="resource-table" style="width: 100%; border-collapse: collapse;" role="grid">
+          <thead>
+            <tr style="border-bottom: 2px solid #d2d2d2; background-color: #fafafa; text-align: left; font-size: 0.875rem; color: #151515;">
+              <th style="padding: 12px 16px; width: 44px;">
+                <input type="checkbox" id="select-all-resources" data-ouia-component-id="select-all-resources" title="Select all items" />
+              </th>
+              <th style="padding: 12px 16px; font-weight: 600;">Name</th>
+              <th style="padding: 12px 16px; font-weight: 600;">Status</th>
+              <th style="padding: 12px 16px; font-weight: 600;">Project</th>
+              <th style="padding: 12px 16px; font-weight: 600;">Labels</th>
+              <th style="padding: 12px 16px; font-weight: 600;">Restarts</th>
+              <th style="padding: 12px 16px; font-weight: 600;">Age</th>
+            </tr>
+          </thead>
+          <tbody id="resource-table-body">
+            <!-- Row 1: pod-alpha (Stopped) -->
+            <tr id="row-pod-alpha" style="border-bottom: 1px solid #e0e0e0; font-size: 0.875rem;">
+              <td style="padding: 12px 16px;">
+                <input type="checkbox" class="row-checkbox" id="select-pod-pod-alpha" data-ouia-component-id="select-pod-pod-alpha" data-id="pod-alpha" data-name="pod-alpha" data-status="stopped" />
+              </td>
+              <td style="padding: 12px 16px; font-weight: 600; color: #0066cc;">pod-alpha</td>
+              <td style="padding: 12px 16px;">
+                <span class="status-badge status-stopped" id="status-pod-alpha"><span class="status-dot"></span> Stopped</span>
+              </td>
+              <td style="padding: 12px 16px;">production-apps</td>
+              <td style="padding: 12px 16px;" id="labels-pod-alpha"><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">tier: frontend</span></td>
+              <td style="padding: 12px 16px;">3</td>
+              <td style="padding: 12px 16px;">4 days</td>
+            </tr>
+            <!-- Row 2: pod-beta (Running) -->
+            <tr id="row-pod-beta" style="border-bottom: 1px solid #e0e0e0; font-size: 0.875rem;">
+              <td style="padding: 12px 16px;">
+                <input type="checkbox" class="row-checkbox" id="select-pod-pod-beta" data-ouia-component-id="select-pod-pod-beta" data-id="pod-beta" data-name="pod-beta" data-status="running" />
+              </td>
+              <td style="padding: 12px 16px; font-weight: 600; color: #0066cc;">pod-beta</td>
+              <td style="padding: 12px 16px;">
+                <span class="status-badge status-running" id="status-pod-beta"><span class="status-dot"></span> Running</span>
+              </td>
+              <td style="padding: 12px 16px;">production-apps</td>
+              <td style="padding: 12px 16px;" id="labels-pod-beta"><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">tier: backend</span></td>
+              <td style="padding: 12px 16px;">0</td>
+              <td style="padding: 12px 16px;">12 days</td>
+            </tr>
+            <!-- Row 3: pod-gamma (Stopped) -->
+            <tr id="row-pod-gamma" style="border-bottom: 1px solid #e0e0e0; font-size: 0.875rem;">
+              <td style="padding: 12px 16px;">
+                <input type="checkbox" class="row-checkbox" id="select-pod-pod-gamma" data-ouia-component-id="select-pod-pod-gamma" data-id="pod-gamma" data-name="pod-gamma" data-status="stopped" />
+              </td>
+              <td style="padding: 12px 16px; font-weight: 600; color: #0066cc;">pod-gamma</td>
+              <td style="padding: 12px 16px;">
+                <span class="status-badge status-stopped" id="status-pod-gamma"><span class="status-dot"></span> Stopped</span>
+              </td>
+              <td style="padding: 12px 16px;">production-apps</td>
+              <td style="padding: 12px 16px;" id="labels-pod-gamma"><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">tier: api</span></td>
+              <td style="padding: 12px 16px;">1</td>
+              <td style="padding: 12px 16px;">2 days</td>
+            </tr>
+            <!-- Row 4: pod-delta (Running) -->
+            <tr id="row-pod-delta" style="border-bottom: 1px solid #e0e0e0; font-size: 0.875rem;">
+              <td style="padding: 12px 16px;">
+                <input type="checkbox" class="row-checkbox" id="select-pod-pod-delta" data-ouia-component-id="select-pod-pod-delta" data-id="pod-delta" data-name="pod-delta" data-status="running" />
+              </td>
+              <td style="padding: 12px 16px; font-weight: 600; color: #0066cc;">pod-delta</td>
+              <td style="padding: 12px 16px;">
+                <span class="status-badge status-running" id="status-pod-delta"><span class="status-dot"></span> Running</span>
+              </td>
+              <td style="padding: 12px 16px;">production-apps</td>
+              <td style="padding: 12px 16px;" id="labels-pod-delta"><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">tier: cache</span></td>
+              <td style="padding: 12px 16px;">0</td>
+              <td style="padding: 12px 16px;">15 days</td>
+            </tr>
+            <!-- Row 5: pod-epsilon (Running) -->
+            <tr id="row-pod-epsilon" style="border-bottom: 1px solid #e0e0e0; font-size: 0.875rem;">
+              <td style="padding: 12px 16px;">
+                <input type="checkbox" class="row-checkbox" id="select-pod-pod-epsilon" data-ouia-component-id="select-pod-pod-epsilon" data-id="pod-epsilon" data-name="pod-epsilon" data-status="running" />
+              </td>
+              <td style="padding: 12px 16px; font-weight: 600; color: #0066cc;">pod-epsilon</td>
+              <td style="padding: 12px 16px;">
+                <span class="status-badge status-running" id="status-pod-epsilon"><span class="status-dot"></span> Running</span>
+              </td>
+              <td style="padding: 12px 16px;">production-apps</td>
+              <td style="padding: 12px 16px;" id="labels-pod-epsilon"><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">tier: worker</span></td>
+              <td style="padding: 12px 16px;">0</td>
+              <td style="padding: 12px 16px;">18 days</td>
+            </tr>
+            <!-- Row 6: pod-zeta (Stopped) -->
+            <tr id="row-pod-zeta" style="border-bottom: 1px solid #e0e0e0; font-size: 0.875rem;">
+              <td style="padding: 12px 16px;">
+                <input type="checkbox" class="row-checkbox" id="select-pod-pod-zeta" data-ouia-component-id="select-pod-pod-zeta" data-id="pod-zeta" data-name="pod-zeta" data-status="stopped" />
+              </td>
+              <td style="padding: 12px 16px; font-weight: 600; color: #0066cc;">pod-zeta</td>
+              <td style="padding: 12px 16px;">
+                <span class="status-badge status-stopped" id="status-pod-zeta"><span class="status-dot"></span> Stopped</span>
+              </td>
+              <td style="padding: 12px 16px;">production-apps</td>
+              <td style="padding: 12px 16px;" id="labels-pod-zeta"><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">tier: batch</span></td>
+              <td style="padding: 12px 16px;">5</td>
+              <td style="padding: 12px 16px;">1 day</td>
+            </tr>
+            <!-- Row 7: pod-eta (Running) -->
+            <tr id="row-pod-eta" style="border-bottom: 1px solid #e0e0e0; font-size: 0.875rem;">
+              <td style="padding: 12px 16px;">
+                <input type="checkbox" class="row-checkbox" id="select-pod-pod-eta" data-ouia-component-id="select-pod-pod-eta" data-id="pod-eta" data-name="pod-eta" data-status="running" />
+              </td>
+              <td style="padding: 12px 16px; font-weight: 600; color: #0066cc;">pod-eta</td>
+              <td style="padding: 12px 16px;">
+                <span class="status-badge status-running" id="status-pod-eta"><span class="status-dot"></span> Running</span>
+              </td>
+              <td style="padding: 12px 16px;">production-apps</td>
+              <td style="padding: 12px 16px;" id="labels-pod-eta"><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">tier: db-proxy</span></td>
+              <td style="padding: 12px 16px;">0</td>
+              <td style="padding: 12px 16px;">9 days</td>
+            </tr>
+            <!-- Row 8: pod-theta (Running) -->
+            <tr id="row-pod-theta" style="border-bottom: 1px solid #e0e0e0; font-size: 0.875rem;">
+              <td style="padding: 12px 16px;">
+                <input type="checkbox" class="row-checkbox" id="select-pod-pod-theta" data-ouia-component-id="select-pod-pod-theta" data-id="pod-theta" data-name="pod-theta" data-status="running" />
+              </td>
+              <td style="padding: 12px 16px; font-weight: 600; color: #0066cc;">pod-theta</td>
+              <td style="padding: 12px 16px;">
+                <span class="status-badge status-running" id="status-pod-theta"><span class="status-dot"></span> Running</span>
+              </td>
+              <td style="padding: 12px 16px;">production-apps</td>
+              <td style="padding: 12px 16px;" id="labels-pod-theta"><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">tier: auth</span></td>
+              <td style="padding: 12px 16px;">0</td>
+              <td style="padding: 12px 16px;">22 days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Floating Quick Actions Toolbar -->
+<div class="quick-actions-floating-toolbar hidden" id="quick-actions-toolbar" data-ouia-component-id="quick-actions-toolbar" role="toolbar" aria-label="Quick resource actions">
+  <!-- Selection count badge -->
+  <div style="display: flex; align-items: center; gap: 8px;">
+    <span class="pf-v6-c-badge pf-m-read" id="selected-count-badge" data-ouia-component-id="selection-count-badge" style="background-color: #0066cc; color: #ffffff; font-weight: 700; padding: 4px 10px; border-radius: 12px;">
+      0 selected
+    </span>
+    <button class="pf-v6-c-button pf-m-plain" id="action-clear-selection" title="Clear selection" style="background: none; border: none; cursor: pointer; color: #6a6e73; padding: 4px;">✕</button>
+  </div>
+
+  <div style="width: 1px; height: 24px; background: #d2d2d2;"></div>
+
+  <!-- Primary contextual actions -->
+  <div style="display: flex; align-items: center; gap: 8px; position: relative;">
+    <button class="pf-v6-c-button pf-m-secondary" id="action-restart" data-ouia-component-id="action-restart" style="padding: 6px 14px; font-size: 0.875rem; border-radius: 4px; border: 1px solid #0066cc; color: #0066cc; background: #ffffff; cursor: pointer; font-weight: 600;">
+      Restart
+    </button>
+    <button class="pf-v6-c-button pf-m-secondary" id="action-stop" data-ouia-component-id="action-stop" style="padding: 6px 14px; font-size: 0.875rem; border-radius: 4px; border: 1px solid #6a6e73; color: #151515; background: #ffffff; cursor: pointer; font-weight: 600;">
+      Stop
+    </button>
+    <button class="pf-v6-c-button pf-m-danger" id="action-delete" data-ouia-component-id="action-delete" style="padding: 6px 14px; font-size: 0.875rem; border-radius: 4px; border: 1px solid #c9190b; color: #ffffff; background: #c9190b; cursor: pointer; font-weight: 600;">
+      Delete
+    </button>
+
+    <!-- More actions toggle & dropdown -->
+    <button class="pf-v6-c-menu-toggle" id="quick-actions-dropdown-toggle" data-ouia-component-id="quick-actions-dropdown-toggle" style="padding: 6px 12px; font-size: 0.875rem; border: 1px solid #b8bbbe; border-radius: 4px; background: #ffffff; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+      Actions ▾
+    </button>
+
+    <div class="menu-dropdown hidden" id="quick-actions-menu">
+      <button id="menu-item-add-label" data-ouia-component-id="menu-item-add-label">Add label</button>
+      <button id="menu-item-move-project" data-ouia-component-id="menu-item-move-project">Move to project</button>
+      <div style="height: 1px; background: #e0e0e0; margin: 4px 0;"></div>
+      <button id="menu-item-restart" data-ouia-component-id="menu-item-restart">Restart selected</button>
+      <button id="menu-item-stop" data-ouia-component-id="menu-item-stop">Stop selected</button>
+      <button id="menu-item-delete" data-ouia-component-id="menu-item-delete" style="color: #c9190b;">Delete selected</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal Backdrop & Box -->
+<div class="pf-v6-c-backdrop" id="modal-backdrop" style="display: none;">
+  <div class="pf-v6-c-modal-box" id="confirm-modal" data-ouia-component-id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="pf-v6-c-modal-box__header">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span id="modal-icon-container"></span>
+        <span id="confirm-modal-title">Confirm Action</span>
+      </div>
+      <button class="pf-v6-c-button pf-m-plain" id="modal-close-x" style="background:none; border:none; font-size:1.2rem; cursor:pointer;">✕</button>
+    </div>
+    <div class="pf-v6-c-modal-box__body">
+      <p id="confirm-modal-description" style="margin: 0 0 12px 0;">
+        Are you sure you want to perform this action?
+      </p>
+
+      <div style="background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 12px; margin-bottom: 16px; max-height: 140px; overflow-y: auto;">
+        <strong style="display: block; margin-bottom: 6px; font-size: 0.85rem; color: #6a6e73;">Affected resources:</strong>
+        <ul id="confirm-affected-list" style="margin: 0; padding-left: 20px; font-size: 0.9rem;"></ul>
+      </div>
+
+      <!-- Type-to-confirm section for 5+ bulk delete -->
+      <div id="type-to-confirm-container" style="display: none; border-top: 1px solid #e0e0e0; padding-top: 16px; margin-top: 8px;">
+        <label for="type-to-confirm-input" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem;">
+          To confirm deletion of 5 or more resources, type the project name <strong style="color: #c9190b;">production-apps</strong> below:
+        </label>
+        <input type="text" id="type-to-confirm-input" data-ouia-component-id="type-to-confirm-input" class="pf-v6-c-form-control" placeholder="Type 'production-apps' to confirm" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid #b8bbbe; border-radius: 4px; font-size: 0.9rem;" />
+        <p id="type-confirm-error" style="color: #c9190b; font-size: 0.8rem; margin: 4px 0 0 0; display: none;">Project name does not match.</p>
+      </div>
+    </div>
+    <div class="pf-v6-c-modal-box__footer">
+      <button class="pf-v6-c-button pf-m-link" id="confirm-modal-cancel" data-ouia-component-id="confirm-modal-cancel" style="background: none; border: none; color: #0066cc; cursor: pointer; padding: 8px 16px; font-size: 0.875rem;">Cancel</button>
+      <button class="pf-v6-c-button pf-m-primary" id="confirm-modal-submit" data-ouia-component-id="confirm-modal-submit" style="padding: 8px 18px; border-radius: 4px; font-size: 0.875rem; font-weight: 600; cursor: pointer; border: none;">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Label Modal -->
+<div class="pf-v6-c-backdrop" id="label-backdrop" style="display: none;">
+  <div class="pf-v6-c-modal-box" id="label-modal" data-ouia-component-id="label-modal" role="dialog" aria-modal="true" aria-labelledby="label-modal-title">
+    <div class="pf-v6-c-modal-box__header">
+      <span id="label-modal-title">Add Label to Selected Pod(s)</span>
+      <button class="pf-v6-c-button pf-m-plain" id="label-close-x" style="background:none; border:none; font-size:1.2rem; cursor:pointer;">✕</button>
+    </div>
+    <div class="pf-v6-c-modal-box__body">
+      <p style="margin: 0 0 16px 0; color: #6a6e73; font-size: 0.9rem;">
+        Select a label to apply to the selected resource(s):
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem; padding: 6px; border-radius: 4px; background: #fafafa; border: 1px solid #e0e0e0;">
+          <input type="radio" name="label-choice" value="tier: frontend" id="label-option-env-prod" data-ouia-component-id="label-option-env-prod" checked />
+          <span><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">tier: frontend</span> (Frontend tier components)</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem; padding: 6px; border-radius: 4px; background: #fafafa; border: 1px solid #e0e0e0;">
+          <input type="radio" name="label-choice" value="tier: backend" />
+          <span><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">tier: backend</span> (Backend service API)</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem; padding: 6px; border-radius: 4px; background: #fafafa; border: 1px solid #e0e0e0;">
+          <input type="radio" name="label-choice" value="env: production" />
+          <span><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">env: production</span> (Production cluster flag)</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem; padding: 6px; border-radius: 4px; background: #fafafa; border: 1px solid #e0e0e0;">
+          <input type="radio" name="label-choice" value="release: v2.4" />
+          <span><span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">release: v2.4</span> (Active release track)</span>
+        </label>
+      </div>
+    </div>
+    <div class="pf-v6-c-modal-box__footer">
+      <button class="pf-v6-c-button pf-m-link" id="label-modal-cancel" style="background: none; border: none; color: #0066cc; cursor: pointer; padding: 8px 16px;">Cancel</button>
+      <button class="pf-v6-c-button pf-m-primary" id="label-modal-submit" data-ouia-component-id="label-modal-submit" style="padding: 8px 18px; border-radius: 4px; font-size: 0.875rem; font-weight: 600; cursor: pointer; background: #0066cc; color: #fff; border: none;">Apply label</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notifications Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Interactivity & State Engine Script -->
+<script>
+  (function () {
+    // Current state resolver
+    function getActiveState() {
+      if (window.UxdScenario && typeof window.UxdScenario.get === 'function') {
+        return window.UxdScenario.get();
+      }
+      var params = new URLSearchParams(window.location.search);
+      return params.get('state') || 'default';
+    }
+
+    var state = getActiveState();
+    var currentAction = null;
+    var lastLabeledPods = [];
+    var lastOldLabels = {};
+
+    // Elements
+    var toolbar = document.getElementById('quick-actions-toolbar');
+    var badge = document.getElementById('selected-count-badge');
+    var selectAll = document.getElementById('select-all-resources');
+    var rowCheckboxes = Array.from(document.querySelectorAll('.row-checkbox'));
+    var actionRestart = document.getElementById('action-restart');
+    var actionStop = document.getElementById('action-stop');
+    var actionDelete = document.getElementById('action-delete');
+    var actionClear = document.getElementById('action-clear-selection');
+    var dropdownToggle = document.getElementById('quick-actions-dropdown-toggle');
+    var dropdownMenu = document.getElementById('quick-actions-menu');
+    var toastContainer = document.getElementById('toast-container');
+
+    // Modals
+    var modalBackdrop = document.getElementById('modal-backdrop');
+    var confirmTitle = document.getElementById('confirm-modal-title');
+    var confirmDesc = document.getElementById('confirm-modal-description');
+    var confirmList = document.getElementById('confirm-affected-list');
+    var typeConfirmContainer = document.getElementById('type-to-confirm-container');
+    var typeConfirmInput = document.getElementById('type-to-confirm-input');
+    var confirmSubmit = document.getElementById('confirm-modal-submit');
+    var confirmCancel = document.getElementById('confirm-modal-cancel');
+    var modalCloseX = document.getElementById('modal-close-x');
+
+    var labelBackdrop = document.getElementById('label-backdrop');
+    var labelSubmit = document.getElementById('label-modal-submit');
+    var labelCancel = document.getElementById('label-modal-cancel');
+    var labelCloseX = document.getElementById('label-close-x');
+
+    function getSelectedCheckboxes() {
+      return rowCheckboxes.filter(function (cb) { return cb.checked && cb.closest('tr').style.display !== 'none'; });
+    }
+
+    function updateToolbar() {
+      var selected = getSelectedCheckboxes();
+      var count = selected.length;
+
+      if (count === 0) {
+        toolbar.classList.add('hidden');
+        selectAll.checked = false;
+        selectAll.indeterminate = false;
+        return;
+      }
+
+      toolbar.classList.remove('hidden');
+      badge.textContent = count + ' selected';
+
+      // Select all checkbox state
+      var visibleRows = rowCheckboxes.filter(function (cb) { return cb.closest('tr').style.display !== 'none'; });
+      if (count === visibleRows.length) {
+        selectAll.checked = true;
+        selectAll.indeterminate = false;
+      } else {
+        selectAll.checked = false;
+        selectAll.indeterminate = true;
+      }
+
+      // Contextual action availability
+      var hasRunning = selected.some(function (cb) { return cb.dataset.status === 'running'; });
+      var hasStopped = selected.some(function (cb) { return cb.dataset.status === 'stopped'; });
+
+      // Restart: available for all selected resources (restarts stopped or running)
+      actionRestart.disabled = false;
+      actionRestart.style.opacity = '1';
+      actionRestart.title = 'Restart selected resources';
+
+      // Stop: only enabled if at least one selected resource is currently running!
+      if (!hasRunning && hasStopped) {
+        actionStop.disabled = true;
+        actionStop.style.opacity = '0.5';
+        actionStop.title = 'Selected resources are already stopped';
+      } else {
+        actionStop.disabled = false;
+        actionStop.style.opacity = '1';
+        actionStop.title = 'Stop selected resources';
+      }
+
+      // Delete is always enabled
+      actionDelete.disabled = false;
+    }
+
+    // Row selection listeners
+    rowCheckboxes.forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        updateToolbar();
+      });
+    });
+
+    selectAll.addEventListener('change', function () {
+      var checked = selectAll.checked;
+      rowCheckboxes.forEach(function (cb) {
+        if (cb.closest('tr').style.display !== 'none') {
+          cb.checked = checked;
+        }
+      });
+      updateToolbar();
+    });
+
+    actionClear.addEventListener('click', function () {
+      rowCheckboxes.forEach(function (cb) { cb.checked = false; });
+      updateToolbar();
+    });
+
+    // Dropdown toggle
+    dropdownToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      dropdownMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', function () {
+      dropdownMenu.classList.add('hidden');
+    });
+
+    // Toast generator
+    function showToast(options) {
+      // options: { id, title, message, isDestructive, undoCallback, ouiaId }
+      var toast = document.createElement('div');
+      toast.className = 'toast-card' + (options.isDestructive ? ' toast-destructive' : '');
+      if (options.ouiaId) {
+        toast.setAttribute('data-ouia-component-id', options.ouiaId);
+      }
+      if (options.id) {
+        toast.id = options.id;
+      }
+
+      var contentDiv = document.createElement('div');
+      contentDiv.style.display = 'flex';
+      contentDiv.style.alignItems = 'center';
+      contentDiv.style.gap = '8px';
+
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = '<strong>' + options.title + '</strong> ' + (options.message || '');
+      contentDiv.appendChild(textSpan);
+
+      if (options.undoCallback) {
+        var undoBtn = document.createElement('button');
+        undoBtn.id = 'toast-undo-button';
+        undoBtn.setAttribute('data-ouia-component-id', 'toast-undo-button');
+        undoBtn.className = 'pf-v6-c-button pf-m-link pf-m-inline';
+        undoBtn.style.color = '#0066cc';
+        undoBtn.style.textDecoration = 'underline';
+        undoBtn.style.cursor = 'pointer';
+        undoBtn.style.background = 'none';
+        undoBtn.style.border = 'none';
+        undoBtn.style.fontWeight = '600';
+        undoBtn.style.marginLeft = '8px';
+        undoBtn.textContent = 'Undo';
+        undoBtn.onclick = function () {
+          options.undoCallback();
+          toast.remove();
+        };
+        contentDiv.appendChild(undoBtn);
+      }
+
+      var closeBtn = document.createElement('button');
+      closeBtn.style.background = 'none';
+      closeBtn.style.border = 'none';
+      closeBtn.style.cursor = 'pointer';
+      closeBtn.style.color = '#6a6e73';
+      closeBtn.style.marginLeft = '12px';
+      closeBtn.textContent = '✕';
+      closeBtn.onclick = function () { toast.remove(); };
+
+      toast.appendChild(contentDiv);
+      toast.appendChild(closeBtn);
+      toastContainer.appendChild(toast);
+
+      // Auto dismiss after 8 seconds
+      setTimeout(function () {
+        if (toast.parentNode) toast.remove();
+      }, 8000);
+    }
+
+    // Modal helpers
+    function openConfirmModal(config) {
+      currentAction = config.action;
+      confirmTitle.textContent = config.title;
+      confirmDesc.textContent = config.description;
+      confirmSubmit.textContent = config.submitText || 'Confirm';
+      confirmSubmit.className = config.isDanger ? 'pf-v6-c-button pf-m-danger' : 'pf-v6-c-button pf-m-primary';
+      confirmSubmit.style.background = config.isDanger ? '#c9190b' : '#0066cc';
+      confirmSubmit.style.color = '#ffffff';
+
+      // Populate affected list
+      confirmList.innerHTML = '';
+      config.items.forEach(function (item) {
+        var li = document.createElement('li');
+        li.textContent = item;
+        confirmList.appendChild(li);
+      });
+
+      // Type-to-confirm input for bulk delete of 5+ items
+      if (config.requireTypeConfirm) {
+        typeConfirmContainer.style.display = 'block';
+        typeConfirmInput.value = '';
+        confirmSubmit.disabled = true;
+        confirmSubmit.style.opacity = '0.5';
+        typeConfirmInput.oninput = function () {
+          if (typeConfirmInput.value.trim() === 'production-apps') {
+            confirmSubmit.disabled = false;
+            confirmSubmit.style.opacity = '1';
+          } else {
+            confirmSubmit.disabled = true;
+            confirmSubmit.style.opacity = '0.5';
+          }
+        };
+      } else {
+        typeConfirmContainer.style.display = 'none';
+        confirmSubmit.disabled = false;
+        confirmSubmit.style.opacity = '1';
+      }
+
+      modalBackdrop.style.display = 'flex';
+    }
+
+    function closeConfirmModal() {
+      modalBackdrop.style.display = 'none';
+      currentAction = null;
+    }
+
+    confirmCancel.onclick = closeConfirmModal;
+    modalCloseX.onclick = closeConfirmModal;
+
+    // Action handlers
+    actionRestart.onclick = function () {
+      var selected = getSelectedCheckboxes();
+      if (!selected.length) return;
+      var names = selected.map(function (cb) { return cb.dataset.name; });
+      openConfirmModal({
+        action: 'restart',
+        title: 'Restart ' + names.length + ' pod' + (names.length > 1 ? 's' : '') + '?',
+        description: 'Restarting will initiate a graceful restart of the selected pods in production-apps.',
+        items: names,
+        isDanger: false,
+        submitText: 'Restart',
+        requireTypeConfirm: false
+      });
+    };
+
+    actionStop.onclick = function () {
+      var selected = getSelectedCheckboxes();
+      if (!selected.length) return;
+      var names = selected.map(function (cb) { return cb.dataset.name; });
+      openConfirmModal({
+        action: 'stop',
+        title: 'Stop ' + names.length + ' pod' + (names.length > 1 ? 's' : '') + '?',
+        description: 'Stopping will terminate running containers. Any unsaved work in these pods will be lost.',
+        items: names,
+        isDanger: true,
+        submitText: 'Stop pods',
+        requireTypeConfirm: false
+      });
+    };
+
+    actionDelete.onclick = function () {
+      var selected = getSelectedCheckboxes();
+      if (!selected.length) return;
+      var names = selected.map(function (cb) { return cb.dataset.name; });
+      openConfirmModal({
+        action: 'delete',
+        title: 'Delete ' + names.length + ' resource' + (names.length > 1 ? 's' : '') + '?',
+        description: 'This is a permanent destructive action. The following resources will be permanently removed from project production-apps:',
+        items: names,
+        isDanger: true,
+        submitText: 'Delete',
+        requireTypeConfirm: names.length >= 5
+      });
+    };
+
+    confirmSubmit.onclick = function () {
+      var selected = getSelectedCheckboxes();
+      var count = selected.length;
+      var names = selected.map(function (cb) { return cb.dataset.name; });
+
+      if (currentAction === 'restart') {
+        closeConfirmModal();
+        selected.forEach(function (cb) {
+          cb.dataset.status = 'running';
+          var stEl = document.getElementById('status-' + cb.dataset.id);
+          if (stEl) {
+            stEl.className = 'status-badge status-running';
+            stEl.innerHTML = '<span class="status-dot"></span> Running';
+          }
+          cb.checked = false;
+        });
+        updateToolbar();
+        showToast({
+          id: 'toast-restart-success',
+          ouiaId: 'toast-restart-success',
+          title: count + ' pod' + (count > 1 ? 's' : '') + ' restarting',
+          message: 'Initiated restart in production-apps.'
+        });
+      } else if (currentAction === 'stop') {
+        closeConfirmModal();
+        selected.forEach(function (cb) {
+          cb.dataset.status = 'stopped';
+          var stEl = document.getElementById('status-' + cb.dataset.id);
+          if (stEl) {
+            stEl.className = 'status-badge status-stopped';
+            stEl.innerHTML = '<span class="status-dot"></span> Stopped';
+          }
+          cb.checked = false;
+        });
+        updateToolbar();
+        showToast({
+          id: 'toast-stop-success',
+          ouiaId: 'toast-stop-success',
+          title: count + ' pod' + (count > 1 ? 's' : '') + ' stopped',
+          message: 'Containers stopped successfully.'
+        });
+      } else if (currentAction === 'delete') {
+        closeConfirmModal();
+        selected.forEach(function (cb) {
+          var tr = cb.closest('tr');
+          if (tr) tr.style.display = 'none';
+          cb.checked = false;
+        });
+        var remaining = rowCheckboxes.filter(function (cb) { return cb.closest('tr').style.display !== 'none'; });
+        document.getElementById('table-item-count').textContent = 'Showing ' + remaining.length + ' items';
+        if (remaining.length === 0) {
+          document.getElementById('table-container').style.display = 'none';
+          document.getElementById('empty-state-container').style.display = 'block';
+        }
+        updateToolbar();
+        showToast({
+          id: 'toast-delete-success',
+          ouiaId: 'toast-delete-success',
+          title: count + ' resource' + (count > 1 ? 's' : '') + ' deleted',
+          message: 'Permanently removed from production-apps.',
+          isDestructive: true
+        });
+      }
+    };
+
+    // Label Modal Handling
+    document.getElementById('menu-item-add-label').onclick = function () {
+      dropdownMenu.classList.add('hidden');
+      var selected = getSelectedCheckboxes();
+      if (!selected.length) return;
+      labelBackdrop.style.display = 'flex';
+    };
+    labelCancel.onclick = function () { labelBackdrop.style.display = 'none'; };
+    labelCloseX.onclick = function () { labelBackdrop.style.display = 'none'; };
+
+    labelSubmit.onclick = function () {
+      var selected = getSelectedCheckboxes();
+      var count = selected.length;
+      var chosenLabel = (document.querySelector('input[name="label-choice"]:checked') || {}).value || 'tier: frontend';
+      labelBackdrop.style.display = 'none';
+
+      lastLabeledPods = [];
+      lastOldLabels = {};
+
+      selected.forEach(function (cb) {
+        var id = cb.dataset.id;
+        var labelCell = document.getElementById('labels-' + id);
+        if (labelCell) {
+          lastOldLabels[id] = labelCell.innerHTML;
+          lastLabeledPods.push(id);
+          labelCell.innerHTML = '<span class="pf-v6-c-badge pf-m-read" style="background:#e7f1fa; color:#0066cc;">' + chosenLabel + '</span>';
+        }
+        cb.checked = false;
+      });
+
+      updateToolbar();
+
+      var singlePodName = selected[0] ? selected[0].dataset.name : '';
+      var toastMessage = count === 1 ? "Label '" + chosenLabel + "' added to " + singlePodName : "Label '" + chosenLabel + "' added to " + count + " pods";
+
+      showToast({
+        id: 'toast-label-success',
+        ouiaId: 'toast-label-success',
+        title: toastMessage,
+        undoCallback: function () {
+          lastLabeledPods.forEach(function (podId) {
+            var cell = document.getElementById('labels-' + podId);
+            if (cell && lastOldLabels[podId]) {
+              cell.innerHTML = lastOldLabels[podId];
+            }
+          });
+          showToast({
+            id: 'toast-undo-success',
+            ouiaId: 'toast-undo-success',
+            title: 'Label change undone',
+            message: 'Previous labels restored.'
+          });
+        }
+      });
+    };
+
+    document.getElementById('menu-item-restart').onclick = function () {
+      dropdownMenu.classList.add('hidden');
+      actionRestart.click();
+    };
+    document.getElementById('menu-item-stop').onclick = function () {
+      dropdownMenu.classList.add('hidden');
+      actionStop.click();
+    };
+    document.getElementById('menu-item-delete').onclick = function () {
+      dropdownMenu.classList.add('hidden');
+      actionDelete.click();
+    };
+    document.getElementById('menu-item-move-project').onclick = function () {
+      dropdownMenu.classList.add('hidden');
+      var selected = getSelectedCheckboxes();
+      if (!selected.length) return;
+      var count = selected.length;
+      showToast({
+        id: 'toast-move-success',
+        ouiaId: 'toast-move-success',
+        title: count + ' pod' + (count > 1 ? 's' : '') + ' moved to staging-apps',
+        message: 'Resources reassigned.',
+        undoCallback: function () {
+          showToast({
+            id: 'toast-undo-success',
+            ouiaId: 'toast-undo-success',
+            title: 'Move undone',
+            message: 'Resources moved back to production-apps.'
+          });
+        }
+      });
+    };
+
+    // ----------------------------------------------------
+    // Scenario / State Seeding on load
+    // ----------------------------------------------------
+    if (state === 'empty') {
+      document.getElementById('table-container').style.display = 'none';
+      document.getElementById('empty-state-container').style.display = 'block';
+      toolbar.classList.add('hidden');
+    } else if (state === 'loading') {
+      document.getElementById('table-container').style.display = 'none';
+      document.getElementById('loading-skeleton-container').style.display = 'block';
+      toolbar.classList.add('hidden');
+    } else if (state === 'error') {
+      document.getElementById('error-alert-container').style.display = 'block';
+    } else if (state === 'selected-stopped') {
+      // Pre-select 3 stopped pods (pod-alpha, pod-gamma, pod-zeta)
+      ['pod-alpha', 'pod-gamma', 'pod-zeta'].forEach(function (id) {
+        var cb = document.getElementById('select-pod-' + id);
+        if (cb) cb.checked = true;
+      });
+      updateToolbar();
+    } else if (state === 'selected-bulk-delete') {
+      // Pre-select 7 resources (all except pod-theta)
+      ['pod-alpha', 'pod-beta', 'pod-gamma', 'pod-delta', 'pod-epsilon', 'pod-zeta', 'pod-eta'].forEach(function (id) {
+        var cb = document.getElementById('select-pod-' + id);
+        if (cb) cb.checked = true;
+      });
+      updateToolbar();
+    } else {
+      // default: no items selected
+      updateToolbar();
+    }
+  })();
+</script>
+<script data-uxd-prototype-bar="config">window.__UXD_PROTOTYPE__={"id":"126","title":"Quick actions toolbar for resource management","jiraBaseUrl":"https://issues.example.com/browse/","sources":[{"kind":"rfe","key":"126","label":"Issue #126","url":"https://github.com/rh-uxd/ai-helpers/issues/126"}],"views":{"prototype":null,"eval":"/prototype-evaluations/126/"},"scenarios":[{"route":"/index.html","id":"default","name":"Populated list (none selected)","default":true},{"route":"/index.html","id":"selected-stopped","name":"3 stopped pods selected"},{"route":"/index.html","id":"selected-bulk-delete","name":"7 resources selected (type-to-confirm threshold)"},{"route":"/index.html","id":"empty","name":"Empty state"},{"route":"/index.html","id":"loading","name":"Loading skeleton"},{"route":"/index.html","id":"error","name":"API action failure"}]};</script>
+<link rel="stylesheet" href="uxd-prototype-bar/prototype-bar.css" data-uxd-prototype-bar="install" />
+<script src="uxd-prototype-bar/serialize-page.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/export-pf-spec.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/uxd-scenario-runtime.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/prototype-bar-standalone.js" data-uxd-prototype-bar="install"></script>
+</body>
+</html>

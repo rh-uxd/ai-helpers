@@ -1,0 +1,43 @@
+{
+  "prototype_id": "126",
+  "extracted_at": "2026-12-09T19:45:00Z",
+  "pages": [
+    {
+      "route": "/index.html",
+      "screen": "ResourceManagement",
+      "states": [
+        {
+          "id": "default",
+          "name": "Populated list (none selected)",
+          "description": "Resource list loaded with 8 items across running and stopped states; floating toolbar hidden",
+          "default": true
+        },
+        {
+          "id": "selected-stopped",
+          "name": "3 stopped pods selected",
+          "description": "3 stopped pods selected; floating toolbar visible with Restart enabled and Stop disabled"
+        },
+        {
+          "id": "selected-bulk-delete",
+          "name": "7 resources selected (type-to-confirm threshold)",
+          "description": "7 resources selected; floating toolbar visible showing 7 selected badge and Delete action requiring type-to-confirm"
+        },
+        {
+          "id": "empty",
+          "name": "Empty state",
+          "description": "No resources in project; guidance and primary button to create first resource displayed"
+        },
+        {
+          "id": "loading",
+          "name": "Loading skeleton",
+          "description": "Skeleton table rows and skeleton toolbar rendered while resource metrics and states are loading"
+        },
+        {
+          "id": "error",
+          "name": "API action failure",
+          "description": "Inline danger alert visible detailing failed bulk action with per-resource error breakdown"
+        }
+      ]
+    }
+  ]
+}

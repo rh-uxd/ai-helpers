@@ -1,0 +1,177 @@
+{
+  "prototype_id": "126",
+  "extracted_at": "2026-12-09T19:45:00Z",
+  "journeys": [
+    {
+      "id": "journey-1",
+      "title": "Bulk restart stopped pods",
+      "persona": "platform-administrator",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-2", "AC-3"],
+      "steps": [
+        {
+          "id": "select-stopped-pods",
+          "name": "Select stopped pods",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"select-pod-pod-alpha\"]" },
+            { "type": "click", "selector": "[data-ouia-component-id=\"select-pod-pod-gamma\"]" },
+            { "type": "click", "selector": "[data-ouia-component-id=\"select-pod-pod-zeta\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"quick-actions-toolbar\"]" }
+          ]
+        },
+        {
+          "id": "open-restart-confirm",
+          "name": "Open restart confirmation dialog",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"action-restart\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"confirm-modal\"]" }
+          ]
+        },
+        {
+          "id": "confirm-restart-action",
+          "name": "Confirm restart and observe toast",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"confirm-modal-submit\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"toast-restart-success\"]" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-2",
+      "title": "Bulk delete with type-to-confirm",
+      "persona": "platform-administrator",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-3", "AC-4"],
+      "steps": [
+        {
+          "id": "select-many-resources",
+          "name": "Select 7 resources exceeding threshold",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"select-all-resources\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"quick-actions-toolbar\"]" }
+          ]
+        },
+        {
+          "id": "open-delete-modal",
+          "name": "Open destructive delete confirmation modal",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"action-delete\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"confirm-modal\"]" }
+          ]
+        },
+        {
+          "id": "type-confirm-and-delete",
+          "name": "Type project name to confirm and delete",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "fill", "selector": "[data-ouia-component-id=\"type-to-confirm-input\"]", "value": "production-apps" },
+            { "type": "click", "selector": "[data-ouia-component-id=\"confirm-modal-submit\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"toast-delete-success\"]" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-3",
+      "title": "Quick label with undo",
+      "persona": "platform-administrator",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-2", "AC-5"],
+      "steps": [
+        {
+          "id": "select-single-pod",
+          "name": "Select a single pod",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"select-pod-pod-alpha\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"quick-actions-toolbar\"]" }
+          ]
+        },
+        {
+          "id": "open-add-label-modal",
+          "name": "Open Add Label modal from actions menu",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"quick-actions-dropdown-toggle\"]" },
+            { "type": "click", "selector": "[data-ouia-component-id=\"menu-item-add-label\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"label-modal\"]" }
+          ]
+        },
+        {
+          "id": "apply-label-toast",
+          "name": "Apply label and observe undo toast",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"label-option-env-prod\"]" },
+            { "type": "click", "selector": "[data-ouia-component-id=\"label-modal-submit\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"toast-label-success\"]" }
+          ]
+        },
+        {
+          "id": "click-undo",
+          "name": "Undo label application",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"toast-undo-button\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"toast-undo-success\"]" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-4",
+      "title": "Bulk stop running pods",
+      "persona": "platform-administrator",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-2", "AC-3"],
+      "steps": [
+        {
+          "id": "select-running-pod",
+          "name": "Select running pods",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"select-pod-pod-beta\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"quick-actions-toolbar\"]" }
+          ]
+        },
+        {
+          "id": "confirm-stop",
+          "name": "Open stop confirmation modal",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"action-stop\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"confirm-modal\"]" }
+          ]
+        },
+        {
+          "id": "execute-stop",
+          "name": "Execute stop and observe status change",
+          "route": "/index.html",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "[data-ouia-component-id=\"confirm-modal-submit\"]" },
+            { "type": "wait_for", "selector": "[data-ouia-component-id=\"toast-stop-success\"]" }
+          ]
+        }
+      ]
+    }
+  ]
+}

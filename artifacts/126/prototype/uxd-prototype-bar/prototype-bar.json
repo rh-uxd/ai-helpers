@@ -1,0 +1,50 @@
+{
+  "id": "126",
+  "title": "Quick actions toolbar for resource management",
+  "jiraBaseUrl": "https://issues.example.com/browse/",
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "126",
+      "label": "Issue #126",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/126"
+    }
+  ],
+  "views": {
+    "prototype": null,
+    "eval": "/prototype-evaluations/126/"
+  },
+  "scenarios": [
+    {
+      "route": "/index.html",
+      "id": "default",
+      "name": "Populated list (none selected)",
+      "default": true
+    },
+    {
+      "route": "/index.html",
+      "id": "selected-stopped",
+      "name": "3 stopped pods selected"
+    },
+    {
+      "route": "/index.html",
+      "id": "selected-bulk-delete",
+      "name": "7 resources selected (type-to-confirm threshold)"
+    },
+    {
+      "route": "/index.html",
+      "id": "empty",
+      "name": "Empty state"
+    },
+    {
+      "route": "/index.html",
+      "id": "loading",
+      "name": "Loading skeleton"
+    },
+    {
+      "route": "/index.html",
+      "id": "error",
+      "name": "API action failure"
+    }
+  ]
+}

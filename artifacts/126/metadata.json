@@ -1,0 +1,37 @@
+{
+  "prototype_id": "126",
+  "title": "Quick actions toolbar for resource management",
+  "source": {
+    "type": "jira",
+    "reference": "126",
+    "rfe_count": 1
+  },
+  "source_rfes": ["126"],
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "126",
+      "label": "Issue #126",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/126"
+    }
+  ],
+  "build_mode": "standalone-html",
+  "decision_mode": "skip",
+  "status": "draft",
+  "iteration": 0,
+  "workspace_path": "artifacts/126/prototype",
+  "screens": ["ResourceManagement"],
+  "journeys_path": "artifacts/126/journeys.json",
+  "states_path": "artifacts/126/states.json",
+  "design_spec_path": "artifacts/126/126-design-spec.md",
+  "prototype_bar": true,
+  "assumptions": [
+    "Resources modeled as pods in project 'production-apps'",
+    "Destructive actions include Delete and Stop; reversible actions include Add label and Move to project",
+    "Type-to-confirm for bulk delete requires typing the project name 'production-apps'",
+    "Floating toolbar appears at bottom center of the viewport whenever 1 or more items are selected"
+  ],
+  "created_at": "2026-12-09T19:45:00Z",
+  "updated_at": null,
+  "refinement_history": []
+}

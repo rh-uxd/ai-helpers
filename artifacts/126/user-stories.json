@@ -1,0 +1,65 @@
+{
+  "prototype_id": "126",
+  "extracted_at": "2026-12-09T19:45:00Z",
+  "source": {
+    "type": "github-issue",
+    "reference": "126",
+    "url": "https://github.com/rh-uxd/ai-helpers/issues/126"
+  },
+  "personas": [
+    {
+      "id": "platform-administrator",
+      "name": "Platform Administrator",
+      "role": "Manages cluster infrastructure, workloads, and resources"
+    }
+  ],
+  "user_stories": [
+    {
+      "id": "US-1",
+      "persona": "platform-administrator",
+      "statement": "As a platform administrator, I need a quick actions toolbar that lets me perform common resource management tasks without navigating through multiple pages."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "title": "Floating toolbar appearance",
+      "statement": "Toolbar appears when at least 1 item is selected, hides when none selected"
+    },
+    {
+      "id": "AC-2",
+      "title": "Contextual action availability",
+      "statement": "Action availability updates dynamically based on selected resource states"
+    },
+    {
+      "id": "AC-3",
+      "title": "Destructive confirmation",
+      "statement": "Confirmation modal required for all destructive actions"
+    },
+    {
+      "id": "AC-4",
+      "title": "Type-to-confirm threshold",
+      "statement": "Type-to-confirm required for bulk delete of 5+ items"
+    },
+    {
+      "id": "AC-5",
+      "title": "Toast with undo",
+      "statement": "Toast notifications with undo for reversible actions"
+    },
+    {
+      "id": "AC-6",
+      "title": "Empty state",
+      "statement": "Empty state: no resources in the list shows guidance to create first resource"
+    },
+    {
+      "id": "AC-7",
+      "title": "Loading state",
+      "statement": "Loading state: skeleton toolbar while resource states load"
+    },
+    {
+      "id": "AC-8",
+      "title": "Error state",
+      "statement": "Error state: inline alert if bulk action API fails with per-resource error details"
+    }
+  ]
+}
