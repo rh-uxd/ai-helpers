@@ -43,5 +43,5 @@ This table is **curated** and can lag new marketplace skills. If nothing here ma
 
 - Peer review / design critique / facilitate a critique session
 - Multiple dimensions at once (layout + a11y + content + stage-scoped feedback)
-- Prepare / format a critique request
+- Draft a written critique request (`request`), or recommend where feedback should land (`where`)
 - Artifact is a skill, research doc, or mixed brief that needs critique process + optional leaf skills

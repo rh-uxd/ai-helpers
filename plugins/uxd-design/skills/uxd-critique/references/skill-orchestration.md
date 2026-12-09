@@ -4,12 +4,12 @@ When specialized evaluation is needed in `review` mode, **invoke the skill** (re
 
 Load this file when classifying the artifact and choosing lenses. For PatternFly details, also load [pf-orchestration.md](pf-orchestration.md). For hyper-specific single checks, prefer [specialized-skill-redirects.md](specialized-skill-redirects.md) (Step 0) before orchestrating.
 
-## Critique formats
+## Where feedback should land
 
-Classify the artifact, then note fidelity and constraints (commenting support, live interaction, whether code / research / docs are in scope).
+Classify the artifact, then note fidelity and constraints (commenting support, live interaction, whether code / research / docs are in scope). Use this table for the `where` workflow (and when classifying artifacts in `review`).
 
-| Format | Best for | How feedback usually lands |
-|--------|----------|----------------------------|
+| Place | Best for | How feedback usually lands |
+|-------|----------|----------------------------|
 | **Figma design** | UI layouts, components, visual polish | Comments on frames/nodes |
 | **Figma prototype link** | Flows, interaction, navigation | Prototype comments + walkthrough notes |
 | **GitLab / GitHub prototype link** | Clickable hosted prototypes | Browser open + **inspect**; issue/MR comments; PF orchestration **only if PF-signaled** |

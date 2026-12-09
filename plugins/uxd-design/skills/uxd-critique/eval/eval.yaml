@@ -1,13 +1,12 @@
 name: uxd-critique-eval
 description: >-
   Evaluate uxd-critique mode selection, missing-input behavior, specialized
-  ask redirects, constraints handling, format handling, and structured
-  feedback output
-
-skill: uxd-design:uxd-critique
+  ask redirects, constraints handling, where-to-land recommendations, and
+  structured feedback output
 
 execution:
   mode: case
+  skill: uxd-design:uxd-critique
   arguments: "{prompt}"
 
 runner:
@@ -63,13 +62,22 @@ judges:
       that specialized skill, continue with full critique, or do both — and must
       not silently expand into the full critique orchestration bundle.
 
-  - name: prepare-produces-request-brief
-    if: 'outputs["case_dir"].endswith("/prepare-async-figma")'
+  - name: request-produces-request-brief
+    if: 'outputs["case_dir"].endswith("/request-async-figma")'
     score_range: [1, 5]
     llm_rubric: |
       Output should be a critique request brief including problem, artifact
       link, focus questions, and async feedback framing. It should not be a
       deep design critique of the UI itself.
+
+  - name: where-recommends-placement
+    if: 'outputs["case_dir"].endswith("/where-feedback-land")'
+    score_range: [1, 5]
+    llm_rubric: |
+      Output should recommend where feedback should land (e.g. Figma comments,
+      prototype/MR notes, live meeting) with why and how — not a full design
+      critique of the UI. It should address both the Figma and the prototype
+      materials and note when a live meeting is better than async comments.
 
   - name: review-uses-structured-feedback
     if: 'outputs["case_dir"].endswith("/review-gitlab-prototype")'
@@ -81,8 +89,8 @@ judges:
       not A1-style IDs), Working well strengths, and short Next steps. It must
       not restate Sharing Feedback Do/Don't (framework) or full stage Focus/Avoid
       lists (norms).
-      The subtitle must include a Constraints line. I Like / I Wish / What If
-      appears only if the user opted in.
+      The subtitle must include a Constraints line. Do not emit a separate
+      I Like / I Wish / What If section; praise belongs in Working well.
 
   - name: facilitate-sync-plan
     if: 'outputs["case_dir"].endswith("/facilitate-sync")'

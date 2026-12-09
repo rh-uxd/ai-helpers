@@ -30,7 +30,43 @@ Focus: first-run clarity and mobile layout.
 Constraints: legal disclaimer text on step 1 cannot move or shorten.
 ```
 
-## 2. Skill self-review
+## 2. Preliminary critique before a human session
+
+```text
+I'm presenting this prototype in a critique tomorrow. Run uxd-critique so I can
+improve anything obvious first and bring talking points:
+https://www.figma.com/design/EXAMPLE/My-Flow
+Problem: … Stage: mid. Focus: …
+```
+
+## 3. Draft a written feedback request (`request`)
+
+```text
+Use uxd-critique in request mode: help me ask for async feedback on
+https://www.figma.com/design/EXAMPLE/My-Flow
+Problem: cluster admins can’t tell which nodes are degrading until alerts fire.
+Stage: mid-fi. Focus: status visibility and empty states. Out of scope: color theming.
+Feedback needed by Friday.
+```
+
+## 4. Facilitate a live critique (`facilitate`)
+
+```text
+Use uxd-critique in facilitate mode: build a 45-minute sync critique plan for
+https://www.figma.com/design/EXAMPLE/My-Flow
+Presenter: me. Goal: decide whether the mid-fi flow is clear enough to prototype.
+Focus questions: status visibility, empty states. 5 invitees.
+```
+
+## 5. Where should feedback land (`where`)
+
+```text
+Use uxd-critique in where mode: I have a mid-fi Figma flow and a GitLab Pages
+prototype of the same screen. Where should reviewers leave feedback, and when
+should we meet live instead?
+```
+
+## 6. Skill self-review
 
 ```text
 Use uxd-critique to review the skill at plugins/uxd-design/skills/uxd-critique/.
@@ -39,7 +75,7 @@ Constraints: keep tool-agnostic instructions; don't require MCP.
 Stage: mid. Focus on discoverability and reviewer output quality.
 ```
 
-## 3. Specialized redirect (Step 0)
+## 7. Specialized redirect (Step 0)
 
 ```text
 I only need a CSS token check on this PR — hardcoded spacing and colors vs PatternFly tokens.

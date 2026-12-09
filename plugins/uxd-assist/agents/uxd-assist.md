@@ -34,7 +34,7 @@ When Figma URLs are in the conversation, or the user requests design critique, c
 
 | Skill | What it does |
 |-------|-------------|
-| `/uxd-design:uxd-critique` | Design critique with structured feedback (key takeaway, priorities, what’s working, next steps), matched to how finished the work is — prepare, facilitate, or review designs, prototypes, PRs/MRs, boards, skills, research, and docs (orchestrates `uxd-research`; PatternFly skills only when PF-signaled) |
+| `/uxd-design:uxd-critique` | Design critique with structured feedback (key takeaway, priorities, what’s working, next steps), matched to how finished the work is — AI critique or preliminary pass before a human critique; also facilitate, draft a feedback request, or recommend where feedback should land for designs, prototypes, PRs/MRs, boards, skills, research, and docs (orchestrates `uxd-research`; PatternFly skills only when PF-signaled) |
 | `/uxd-design:uxd-figma-read` | Retrieve screenshots, structure, and design tokens from a Figma file |
 | `/uxd-research:uxd-evaluate-design-heuristics` | Score a design against accessibility, visual hierarchy, content, and state coverage heuristics |
 | `/uxd-research:uxd-evaluate-code-heuristics` | Evaluate code changes against UX heuristics |

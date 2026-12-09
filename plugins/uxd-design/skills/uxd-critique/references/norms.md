@@ -2,7 +2,7 @@
 
 Stage Focus/Avoid and presenter / reviewer / facilitator behavior during a critique.
 
-Prep questions, feedback quality (actionable/specific/Observation method), Sharing Feedback Do/Don’t, and I Like / I Wish / What If live in [design-critique-framework.md](design-critique-framework.md) — load that for Before the Critique; do not duplicate it here.
+Prep questions, feedback quality (actionable/specific/Observation method), and Sharing Feedback Do/Don’t live in [design-critique-framework.md](design-critique-framework.md) — load that for Before the Critique; do not duplicate it here.
 
 Do **not** paste stage Focus/Avoid or role lists into user-facing critique notes.
 

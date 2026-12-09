@@ -1,6 +1,6 @@
 # Design Critique Framework
 
-Canonical source for **Presenter Preparation**, **feedback quality** (what good feedback looks like), and optional **I Like / I Wish / What If**.
+Canonical source for **Presenter Preparation**, **feedback quality** (what good feedback looks like), and how I like / I wish / what-if intent maps into the main critique (plus optional What if exploration).
 
 Stage Focus/Avoid and presenter / reviewer / facilitator role behavior live in [norms.md](norms.md) — do not duplicate them here.
 
@@ -15,6 +15,7 @@ If the presenter skips prep (or answers only partially) and you still need conte
 ### Presenter Preparation
 
 1. **State the context**
+   - Whose work is this — **your own**, a **colleague’s**, or an **external product area**?
    - What problem are you solving?
    - Who is the target user?
    - What constraints exist? (Legal rules, brand standards, and technical limits that cannot change — plus any other hard bounds.)
@@ -80,17 +81,16 @@ Think **Observation → Impact → Suggestion**, then write it as short plain pr
 
 Also honor presenter **constraints** (see `SKILL.md`) and stage Focus/Avoid in [norms.md](norms.md).
 
-## Optional Feedback Format
+## Mapping like / wish / what-if into the main critique
 
-Ask whether the user wants **"I Like, I Wish, What If"**. Include that section only if they say yes.
+Do **not** output a separate I Like / I Wish / What If section — it gets lost beside the main note. Fold into critique notes:
 
-### The "I Like, I Wish, What If" Method
+| Intent | Put it in |
+|--------|-----------|
+| What’s working | **Working well** |
+| What to improve | **Fix first** / **Also improve** |
+| Idea to try | “What if we…” inside **Also improve**, **Next**, or **Open question** |
 
-**I Like...** — What's working well  
-"I like how the onboarding flow reduces friction."
+### Optional: What if (explore)
 
-**I Wish...** — Opportunities for improvement  
-"I wish the error states were more helpful."
-
-**What If...** — Ideas to explore  
-"What if we added a progress indicator?"
+If the presenter may want more speculative ideas, ask once: whether they want a short **What if (explore)** list. Include that section only if they say yes.
