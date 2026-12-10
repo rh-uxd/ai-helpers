@@ -32,7 +32,7 @@ if [[ -n "${PROTO_DIR}" && -d "${PROTO_DIR}/src" ]]; then
     echo "React build succeeded"
     cd "${OLDPWD}"
     cd "${REPO_DIR}"
-    git add "${PROTO_DIR#${REPO_DIR}/}/dist/"
+    git add -f "${PROTO_DIR#${REPO_DIR}/}/dist/"
     git commit --amend --no-edit
     cd "${OLDPWD}"
   else
