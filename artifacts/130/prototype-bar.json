@@ -1,0 +1,22 @@
+{
+  "id": "130",
+  "title": "User profile settings page",
+  "sources": [
+    {
+      "kind": "issue",
+      "key": "130",
+      "label": "Issue #130",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/130"
+    }
+  ],
+  "views": {
+    "prototype": null,
+    "eval": "/prototype-evaluations/130/"
+  },
+  "scenarios": [
+    { "route": "/settings/profile", "id": "default", "name": "Populated profile", "default": true },
+    { "route": "/settings/profile", "id": "empty", "name": "Empty connected services" },
+    { "route": "/settings/profile", "id": "loading", "name": "Loading state" },
+    { "route": "/settings/profile", "id": "error", "name": "Save error state" }
+  ]
+}

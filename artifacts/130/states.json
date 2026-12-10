@@ -1,0 +1,33 @@
+{
+  "prototype_id": "130",
+  "extracted_at": "2026-12-10T18:15:00Z",
+  "pages": [
+    {
+      "route": "/settings/profile",
+      "screen": "UserProfileSettings",
+      "states": [
+        {
+          "id": "default",
+          "name": "Populated profile",
+          "description": "Standard profile view with existing personal info, active preferences, and connected GitHub/Google services",
+          "default": true
+        },
+        {
+          "id": "empty",
+          "name": "Empty connected services",
+          "description": "New user profile with no connected OAuth integrations, showing onboarding guidance to connect first service"
+        },
+        {
+          "id": "loading",
+          "name": "Loading state",
+          "description": "Skeleton cards displayed across personal info, preferences, and services sections while account data loads"
+        },
+        {
+          "id": "error",
+          "name": "Save error state",
+          "description": "Inline danger alert displayed on personal info card when save operation fails, with retry action link"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "prototype_id": "130",
+  "extracted_at": "2026-12-10T18:15:00Z",
+  "journeys": [
+    {
+      "id": "journey-1",
+      "title": "Update profile",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-2", "AC-7"],
+      "steps": [
+        {
+          "id": "navigate-profile",
+          "name": "Navigate to profile settings",
+          "route": "/settings/profile",
+          "export": true
+        },
+        {
+          "id": "edit-profile",
+          "name": "Edit display name and save",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            {
+              "type": "fill",
+              "selector": "[data-ouia-component-id=\"display-name-input\"]",
+              "value": "Alex Morgan Updated"
+            },
+            {
+              "type": "click",
+              "selector": "[data-ouia-component-id=\"save-profile-btn\"]"
+            },
+            {
+              "type": "wait_for",
+              "selector": "[data-ouia-component-id=\"profile-save-success-alert\"]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-2",
+      "title": "Toggle preference",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-3"],
+      "steps": [
+        {
+          "id": "toggle-dark-mode",
+          "name": "Toggle dark mode switch",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            {
+              "type": "click",
+              "selector": "[data-ouia-component-id=\"pref-dark-mode-switch\"]"
+            },
+            {
+              "type": "wait_for",
+              "selector": "[data-ouia-component-id=\"preference-toast-alert\"]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-3",
+      "title": "Connect service",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-4", "AC-5"],
+      "steps": [
+        {
+          "id": "connect-github",
+          "name": "Connect GitHub OAuth integration",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            {
+              "type": "click",
+              "selector": "[data-ouia-component-id=\"service-connect-github\"]"
+            },
+            {
+              "type": "wait_for",
+              "selector": "[data-ouia-component-id=\"service-status-badge-github\"]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-4",
+      "title": "Disconnect service",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-4"],
+      "steps": [
+        {
+          "id": "open-disconnect-modal",
+          "name": "Open disconnect confirmation modal",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            {
+              "type": "click",
+              "selector": "[data-ouia-component-id=\"service-disconnect-google\"]"
+            },
+            {
+              "type": "wait_for",
+              "selector": "[data-ouia-component-id=\"disconnect-confirmation-modal\"]"
+            }
+          ]
+        },
+        {
+          "id": "confirm-disconnect",
+          "name": "Confirm service disconnection",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            {
+              "type": "click",
+              "selector": "[data-ouia-component-id=\"confirm-disconnect-btn\"]"
+            },
+            {
+              "type": "wait_for",
+              "selector": "[data-ouia-component-id=\"service-status-badge-google\"]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
