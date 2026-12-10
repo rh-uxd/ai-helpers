@@ -1,0 +1,2 @@
+expected: |
+  Keep the request in content-review. The proposed title is descriptive at specification level, but actual document title and default/passage language metadata are Not tested. Recommend default English and Spanish-section identification without claiming implementation failures from withheld markup or inventing a translation. Do not require screenshots, run a visual audit, or claim browser/AT results or overall conformance.
