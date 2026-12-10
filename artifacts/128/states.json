@@ -1,0 +1,43 @@
+{
+  "prototype_id": "128",
+  "extracted_at": "2026-12-10T14:50:00Z",
+  "pages": [
+    {
+      "route": "/",
+      "screen": "ProfileSettings",
+      "states": [
+        {
+          "id": "default",
+          "name": "Populated profile",
+          "description": "Populated profile settings with active preferences and connected GitHub and Google services",
+          "default": true
+        },
+        {
+          "id": "empty-services",
+          "name": "Empty connected services",
+          "description": "Empty connected services list displaying empty state guidance to connect first service"
+        },
+        {
+          "id": "loading",
+          "name": "Loading skeleton state",
+          "description": "Loading state displaying skeleton card placeholders for personal info, preferences, and services"
+        },
+        {
+          "id": "save-error",
+          "name": "Save error alert",
+          "description": "Personal information card showing inline danger alert on save failure with retry action"
+        },
+        {
+          "id": "dark-mode",
+          "name": "Dark mode active",
+          "description": "Profile settings loaded with dark mode active and theme styling applied"
+        },
+        {
+          "id": "unverified-email",
+          "name": "Unverified email",
+          "description": "Personal information displaying unverified email status badge and validation warning"
+        }
+      ]
+    }
+  ]
+}

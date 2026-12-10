@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile Settings — Console Platform</title>
+  <!-- PatternFly 6 CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly-addons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* PatternFly 6 standalone page grid layout */
+    .pf-v6-c-page {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "sidebar main";
+      grid-template-rows: auto 1fr;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+      background-color: var(--pf-t--global--background--color--secondary--default, #f0f0f0);
+    }
+    .pf-v6-c-page__header {
+      grid-area: header;
+      z-index: 500;
+    }
+    .pf-v6-c-page__sidebar {
+      grid-area: sidebar;
+      border-right: 1px solid var(--pf-t--global--border--color--default, #d2d2d2);
+      background-color: var(--pf-t--global--background--color--primary--default, #ffffff);
+    }
+    .pf-v6-c-page__main {
+      grid-area: main;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .service-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--pf-t--global--border--color--subtle, #e0e0e0);
+    }
+    .service-row:last-child {
+      border-bottom: none;
+    }
+    .service-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .service-icon {
+      font-size: 1.75rem;
+      width: 2.25rem;
+      text-align: center;
+    }
+    .toast-container {
+      position: fixed;
+      top: 3.5rem;
+      right: 1.5rem;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast-notification {
+      pointer-events: auto;
+      min-width: 280px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 0.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="pf-v6-c-page__body">
+  <div class="pf-v6-c-page" id="page">
+    <!-- Masthead -->
+    <div class="pf-v6-c-page__header">
+      <header class="pf-v6-c-masthead" id="masthead">
+        <div class="pf-v6-c-masthead__main">
+          <span class="pf-v6-c-masthead__brand">
+            <span class="pf-v6-c-brand" style="display: flex; align-items: center; font-size: 1.125rem; font-weight: 600; text-decoration: none; color: inherit;">
+              <i class="fas fa-cubes" style="color: var(--pf-t--global--color--brand--default, #0066cc); margin-right: 0.5rem;" aria-hidden="true"></i>
+              Platform Console
+            </span>
+          </span>
+        </div>
+        <div class="pf-v6-c-masthead__content">
+          <div style="display: flex; align-items: center; justify-content: flex-end; gap: 1rem; width: 100%;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span class="pf-v6-c-avatar pf-m-sm">
+                <img class="pf-v6-c-avatar__image" id="top-nav-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24' fill='%236a6e73'><circle cx='12' cy='8' r='4'/><path d='M12 14c-5 0-8 3-8 6v1h16v-1c0-3-3-6-8-6z'/></svg>" alt="Alex Rivera avatar" style="border-radius: 50%; width: 32px; height: 32px;" />
+              </span>
+              <span id="top-nav-username" style="font-weight: 500; font-size: 0.875rem;">Alex Rivera</span>
+            </div>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="pf-v6-c-page__sidebar pf-m-expanded" id="page-sidebar">
+      <div class="pf-v6-c-page__sidebar-body">
+        <nav class="pf-v6-c-nav" id="page-nav" aria-label="Global navigation">
+          <ul class="pf-v6-c-nav__list">
+            <li class="pf-v6-c-nav__item">
+              <a href="#dashboard" class="pf-v6-c-nav__link">
+                <span class="pf-v6-c-nav__link-text"><i class="fas fa-chart-line" style="margin-right: 8px;" aria-hidden="true"></i> Dashboard</span>
+              </a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a href="#projects" class="pf-v6-c-nav__link">
+                <span class="pf-v6-c-nav__link-text"><i class="fas fa-folder" style="margin-right: 8px;" aria-hidden="true"></i> Projects</span>
+              </a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a href="#pipelines" class="pf-v6-c-nav__link">
+                <span class="pf-v6-c-nav__link-text"><i class="fas fa-stream" style="margin-right: 8px;" aria-hidden="true"></i> Pipelines</span>
+              </a>
+            </li>
+            <li class="pf-v6-c-nav__item">
+              <a href="#settings" class="pf-v6-c-nav__link pf-m-current" aria-current="page">
+                <span class="pf-v6-c-nav__link-text"><i class="fas fa-cog" style="margin-right: 8px;" aria-hidden="true"></i> Settings</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="pf-v6-c-page__main" tabindex="-1" id="main-content">
+      <!-- Breadcrumb & Page Header -->
+      <section class="pf-v6-c-page__main-section pf-m-light" style="padding: 1.5rem 2rem 1rem;">
+        <nav class="pf-v6-c-breadcrumb" aria-label="Breadcrumb">
+          <ol class="pf-v6-c-breadcrumb__list">
+            <li class="pf-v6-c-breadcrumb__item">
+              <a href="#settings" class="pf-v6-c-breadcrumb__link">Settings</a>
+            </li>
+            <li class="pf-v6-c-breadcrumb__item">
+              <span class="pf-v6-c-breadcrumb__item-divider">/</span>
+              <span class="pf-v6-c-breadcrumb__link pf-m-current" aria-current="page">Profile</span>
+            </li>
+          </ol>
+        </nav>
+        <div class="pf-v6-c-content" style="margin-top: 0.5rem;">
+          <h1 class="pf-v6-c-title pf-m-2xl" id="heading-profile-settings">Profile Settings</h1>
+          <p class="pf-v6-c-content--p" style="color: var(--pf-t--global--text--color--subtle, #6a6e73);">
+            Manage your personal profile, console display preferences, and external OAuth integrations in one place.
+          </p>
+        </div>
+      </section>
+
+      <!-- Content Sections -->
+      <section class="pf-v6-c-page__main-section" style="padding: 1.5rem 2rem;">
+        <!-- Loading Skeleton Container (active in ?state=loading) -->
+        <div id="loading-skeleton-view" style="display: none;">
+          <div class="settings-grid">
+            <div class="pf-v6-c-card">
+              <div class="pf-v6-c-card__header">
+                <div class="pf-v6-c-skeleton" style="width: 50%; height: 24px;"></div>
+              </div>
+              <div class="pf-v6-c-card__body">
+                <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
+                  <div class="pf-v6-c-skeleton pf-m-circle" style="width: 72px; height: 72px;"></div>
+                  <div class="pf-v6-c-skeleton" style="width: 120px; height: 32px;"></div>
+                </div>
+                <div class="pf-v6-c-skeleton" style="width: 100%; height: 36px; margin-bottom: 1rem;"></div>
+                <div class="pf-v6-c-skeleton" style="width: 100%; height: 36px; margin-bottom: 1rem;"></div>
+                <div class="pf-v6-c-skeleton" style="width: 100%; height: 36px; margin-bottom: 1rem;"></div>
+              </div>
+              <div class="pf-v6-c-card__footer">
+                <div class="pf-v6-c-skeleton" style="width: 120px; height: 36px;"></div>
+              </div>
+            </div>
+
+            <div class="pf-v6-c-card">
+              <div class="pf-v6-c-card__header">
+                <div class="pf-v6-c-skeleton" style="width: 40%; height: 24px;"></div>
+              </div>
+              <div class="pf-v6-c-card__body">
+                <div class="pf-v6-c-skeleton" style="width: 100%; height: 48px; margin-bottom: 1rem;"></div>
+                <div class="pf-v6-c-skeleton" style="width: 100%; height: 48px; margin-bottom: 1rem;"></div>
+                <div class="pf-v6-c-skeleton" style="width: 100%; height: 48px; margin-bottom: 1rem;"></div>
+                <div class="pf-v6-c-skeleton" style="width: 70%; height: 36px;"></div>
+              </div>
+            </div>
+
+            <div class="pf-v6-c-card" style="grid-column: 1 / -1;">
+              <div class="pf-v6-c-card__header">
+                <div class="pf-v6-c-skeleton" style="width: 30%; height: 24px;"></div>
+              </div>
+              <div class="pf-v6-c-card__body">
+                <div class="pf-v6-c-skeleton" style="width: 100%; height: 56px; margin-bottom: 1rem;"></div>
+                <div class="pf-v6-c-skeleton" style="width: 100%; height: 56px; margin-bottom: 1rem;"></div>
+                <div class="pf-v6-c-skeleton" style="width: 100%; height: 56px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Normal Cards Container -->
+        <div id="settings-cards-view" class="settings-grid">
+
+          <!-- 1. Personal Information Card -->
+          <div class="pf-v6-c-card" id="card-personal-info">
+            <div class="pf-v6-c-card__header">
+              <div class="pf-v6-c-card__title">
+                <h2 class="pf-v6-c-title pf-m-lg">Personal Information</h2>
+              </div>
+            </div>
+            <div class="pf-v6-c-card__body">
+              <form class="pf-v6-c-form" id="personal-info-form" novalidate onsubmit="return false;">
+                <!-- Avatar Upload & Preview -->
+                <div class="pf-v6-c-form__group">
+                  <div class="pf-v6-c-form__group-label">
+                    <label class="pf-v6-c-form__label" for="personal-avatar">
+                      <span class="pf-v6-c-form__label-text" style="font-weight: 600;">Profile Avatar</span>
+                    </label>
+                  </div>
+                  <div class="pf-v6-c-form__group-control">
+                    <div style="display: flex; align-items: center; gap: 1.25rem;">
+                      <img id="avatar-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 24 24' fill='%230066cc'><circle cx='12' cy='8' r='4'/><path d='M12 14c-5 0-8 3-8 6v1h16v-1c0-3-3-6-8-6z'/></svg>" alt="Profile avatar preview" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--pf-t--global--border--color--default, #d2d2d2);" />
+                      <div>
+                        <input type="file" id="personal-avatar" accept="image/*" style="display: none;" />
+                        <button type="button" class="pf-v6-c-button pf-m-secondary pf-m-small" id="btn-upload-avatar">
+                          <i class="fas fa-upload" style="margin-right: 6px;" aria-hidden="true"></i> Upload photo
+                        </button>
+                        <p style="font-size: 0.75rem; color: var(--pf-t--global--text--color--subtle, #6a6e73); margin-top: 0.25rem;">
+                          JPG, PNG or GIF. Preview available before save.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Display Name -->
+                <div class="pf-v6-c-form__group">
+                  <div class="pf-v6-c-form__group-label">
+                    <label class="pf-v6-c-form__label" for="personal-name">
+                      <span class="pf-v6-c-form__label-text" style="font-weight: 600;">Display Name</span>
+                      <span class="pf-v6-c-form__label-required" aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  <div class="pf-v6-c-form__group-control">
+                    <input class="pf-v6-c-form-control" type="text" id="personal-name" name="personal-name" value="Alex Rivera" required aria-label="Display Name" />
+                  </div>
+                </div>
+
+                <!-- Email Address with Verified Badge -->
+                <div class="pf-v6-c-form__group">
+                  <div class="pf-v6-c-form__group-label" style="display: flex; justify-content: space-between; align-items: center;">
+                    <label class="pf-v6-c-form__label" for="personal-email">
+                      <span class="pf-v6-c-form__label-text" style="font-weight: 600;">Email Address</span>
+                      <span class="pf-v6-c-form__label-required" aria-hidden="true">*</span>
+                    </label>
+                    <span id="email-badge-container">
+                      <span class="pf-v6-c-badge pf-m-read" id="email-badge" style="background-color: var(--pf-t--global--color--status--success--default, #3e8635); color: #ffffff;">
+                        <i class="fas fa-check-circle" aria-hidden="true" style="margin-right: 4px;"></i> Verified
+                      </span>
+                    </span>
+                  </div>
+                  <div class="pf-v6-c-form__group-control">
+                    <input class="pf-v6-c-form-control" type="email" id="personal-email" name="personal-email" value="alex.rivera@example.com" required aria-label="Email Address" />
+                    <div id="email-error-message" class="pf-v6-c-form__helper-text" style="display: none; color: var(--pf-t--global--color--status--danger--default, #c9190b); font-size: 0.8125rem; margin-top: 0.25rem;">
+                      <i class="fas fa-exclamation-circle" aria-hidden="true"></i> Please enter a valid email address (e.g. user@example.com).
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Job Title -->
+                <div class="pf-v6-c-form__group">
+                  <div class="pf-v6-c-form__group-label">
+                    <label class="pf-v6-c-form__label" for="personal-title">
+                      <span class="pf-v6-c-form__label-text" style="font-weight: 600;">Job Title</span>
+                    </label>
+                  </div>
+                  <div class="pf-v6-c-form__group-control">
+                    <input class="pf-v6-c-form-control" type="text" id="personal-title" name="personal-title" value="Platform Engineer" aria-label="Job Title" />
+                  </div>
+                </div>
+
+                <!-- Inline Success Alert -->
+                <div class="pf-v6-c-alert pf-m-success pf-m-inline" id="personal-success-alert" style="display: none; margin-top: 1rem;" aria-label="Success alert">
+                  <div class="pf-v6-c-alert__icon"><i class="fas fa-fw fa-check-circle" aria-hidden="true"></i></div>
+                  <h4 class="pf-v6-c-alert__title"><span class="pf-v6-u-screen-reader">Success:</span>Profile information saved successfully.</h4>
+                </div>
+
+                <!-- Inline Error Alert with Retry -->
+                <div class="pf-v6-c-alert pf-m-danger pf-m-inline" id="personal-error-alert" style="display: none; margin-top: 1rem;" aria-label="Danger alert">
+                  <div class="pf-v6-c-alert__icon"><i class="fas fa-fw fa-exclamation-circle" aria-hidden="true"></i></div>
+                  <h4 class="pf-v6-c-alert__title"><span class="pf-v6-u-screen-reader">Error:</span>Failed to save profile changes.</h4>
+                  <div class="pf-v6-c-alert__description">
+                    <p style="font-size: 0.875rem; margin-top: 0.25rem;">A server communication error occurred. Please check your network connection and retry.</p>
+                  </div>
+                  <div class="pf-v6-c-alert__action" style="margin-top: 0.5rem;">
+                    <button class="pf-v6-c-button pf-m-link" id="personal-retry-btn" type="button" style="padding: 0; font-size: 0.875rem;">
+                      <i class="fas fa-redo" style="margin-right: 4px;" aria-hidden="true"></i> Retry save
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <div class="pf-v6-c-card__footer" style="padding-top: 0.5rem;">
+              <button type="button" class="pf-v6-c-button pf-m-primary" id="personal-save-btn">
+                Save changes
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Preferences Card -->
+          <div class="pf-v6-c-card" id="card-preferences">
+            <div class="pf-v6-c-card__header">
+              <div class="pf-v6-c-card__title">
+                <h2 class="pf-v6-c-title pf-m-lg">Preferences</h2>
+              </div>
+            </div>
+            <div class="pf-v6-c-card__body">
+              <p style="font-size: 0.875rem; color: var(--pf-t--global--text--color--subtle, #6a6e73); margin-bottom: 1.5rem;">
+                Customize your interface experience. Changes are saved automatically.
+              </p>
+
+              <!-- Dark mode toggle -->
+              <div class="pf-v6-c-switch" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                <div>
+                  <label class="pf-v6-c-switch__label" for="pref-dark-mode" style="font-weight: 600; cursor: pointer; display: block;">Dark mode</label>
+                  <span style="font-size: 0.8125rem; color: var(--pf-t--global--text--color--subtle, #6a6e73);">Apply high-contrast dark theme across all console pages</span>
+                </div>
+                <input class="pf-v6-c-switch__input" type="checkbox" id="pref-dark-mode" aria-label="Dark mode switch" />
+                <span class="pf-v6-c-switch__toggle"><span class="pf-v6-c-switch__toggle-icon"><i class="fas fa-check" aria-hidden="true"></i></span></span>
+              </div>
+
+              <!-- Compact table view toggle -->
+              <div class="pf-v6-c-switch" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                <div>
+                  <label class="pf-v6-c-switch__label" for="pref-compact-view" style="font-weight: 600; cursor: pointer; display: block;">Compact table view</label>
+                  <span style="font-size: 0.8125rem; color: var(--pf-t--global--text--color--subtle, #6a6e73);">Condense padding in resource lists and data grids</span>
+                </div>
+                <input class="pf-v6-c-switch__input" type="checkbox" id="pref-compact-view" aria-label="Compact table view switch" />
+                <span class="pf-v6-c-switch__toggle"><span class="pf-v6-c-switch__toggle-icon"><i class="fas fa-check" aria-hidden="true"></i></span></span>
+              </div>
+
+              <!-- Auto-refresh dashboards toggle -->
+              <div class="pf-v6-c-switch" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                <div>
+                  <label class="pf-v6-c-switch__label" for="pref-auto-refresh" style="font-weight: 600; cursor: pointer; display: block;">Auto-refresh dashboards</label>
+                  <span style="font-size: 0.8125rem; color: var(--pf-t--global--text--color--subtle, #6a6e73);">Periodically refresh metrics and activity telemetry (30s)</span>
+                </div>
+                <input class="pf-v6-c-switch__input" type="checkbox" id="pref-auto-refresh" checked aria-label="Auto-refresh dashboards switch" />
+                <span class="pf-v6-c-switch__toggle"><span class="pf-v6-c-switch__toggle-icon"><i class="fas fa-check" aria-hidden="true"></i></span></span>
+              </div>
+
+              <!-- Default landing page dropdown -->
+              <div class="pf-v6-c-form__group" style="margin-top: 1rem;">
+                <div class="pf-v6-c-form__group-label">
+                  <label class="pf-v6-c-form__label" for="pref-landing-page">
+                    <span class="pf-v6-c-form__label-text" style="font-weight: 600;">Default landing page</span>
+                  </label>
+                </div>
+                <div class="pf-v6-c-form__group-control">
+                  <select class="pf-v6-c-form-control" id="pref-landing-page" aria-label="Default landing page select" style="width: 100%; max-width: 320px;">
+                    <option value="Dashboard" selected>Dashboard</option>
+                    <option value="Projects">Projects</option>
+                    <option value="Pipelines">Pipelines</option>
+                  </select>
+                </div>
+                <p style="font-size: 0.8125rem; color: var(--pf-t--global--text--color--subtle, #6a6e73); margin-top: 0.25rem;">
+                  Initial view shown after sign-in.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Connected Services Card -->
+          <div class="pf-v6-c-card" id="card-connected-services" style="grid-column: 1 / -1;">
+            <div class="pf-v6-c-card__header">
+              <div class="pf-v6-c-card__title">
+                <h2 class="pf-v6-c-title pf-m-lg">Connected Services</h2>
+              </div>
+            </div>
+            <div class="pf-v6-c-card__body">
+              <p style="font-size: 0.875rem; color: var(--pf-t--global--text--color--subtle, #6a6e73); margin-bottom: 1rem;">
+                Manage third-party OAuth integrations and synchronization for repositories and pipelines.
+              </p>
+
+              <!-- Services List -->
+              <div id="services-list-container">
+                <!-- GitHub -->
+                <div class="service-row" id="service-row-github">
+                  <div class="service-info">
+                    <div class="service-icon" style="color: #24292e;"><i class="fab fa-github" aria-hidden="true"></i></div>
+                    <div>
+                      <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <strong style="font-size: 1rem;">GitHub</strong>
+                        <span id="service-github-badge">
+                          <span class="pf-v6-c-badge pf-m-read" style="background-color: var(--pf-t--global--color--status--success--default, #3e8635); color: #fff;">Connected</span>
+                        </span>
+                      </div>
+                      <div id="service-github-meta" style="font-size: 0.8125rem; color: var(--pf-t--global--text--color--subtle, #6a6e73); margin-top: 0.2rem;">
+                        Linked: <span id="service-github-user" style="font-weight: 500;">@alexrivera-gh</span> · Last synced: <span id="service-github-sync">Today at 2:15 PM</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="service-action">
+                    <span id="service-github-connected">
+                      <button type="button" class="pf-v6-c-button pf-m-secondary pf-m-small" id="btn-disconnect-github">
+                        Disconnect
+                      </button>
+                    </span>
+                    <span id="service-github-disconnected" style="display: none;">
+                      <button type="button" class="pf-v6-c-button pf-m-primary pf-m-small" id="btn-connect-github">
+                        Connect
+                      </button>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- GitLab -->
+                <div class="service-row" id="service-row-gitlab">
+                  <div class="service-info">
+                    <div class="service-icon" style="color: #fc6d26;"><i class="fab fa-gitlab" aria-hidden="true"></i></div>
+                    <div>
+                      <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <strong style="font-size: 1rem;">GitLab</strong>
+                        <span id="service-gitlab-badge">
+                          <span class="pf-v6-c-badge pf-m-read">Disconnected</span>
+                        </span>
+                      </div>
+                      <div id="service-gitlab-meta" style="font-size: 0.8125rem; color: var(--pf-t--global--text--color--subtle, #6a6e73); margin-top: 0.2rem;">
+                        Not connected. Link account to import projects and repositories.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="service-action">
+                    <span id="service-gitlab-connected" style="display: none;">
+                      <button type="button" class="pf-v6-c-button pf-m-secondary pf-m-small" id="btn-disconnect-gitlab">
+                        Disconnect
+                      </button>
+                    </span>
+                    <span id="service-gitlab-disconnected">
+                      <button type="button" class="pf-v6-c-button pf-m-primary pf-m-small" id="btn-connect-gitlab">
+                        Connect
+                      </button>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Google -->
+                <div class="service-row" id="service-row-google">
+                  <div class="service-info">
+                    <div class="service-icon" style="color: #ea4335;"><i class="fab fa-google" aria-hidden="true"></i></div>
+                    <div>
+                      <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <strong style="font-size: 1rem;">Google</strong>
+                        <span id="service-google-badge">
+                          <span class="pf-v6-c-badge pf-m-read" style="background-color: var(--pf-t--global--color--status--success--default, #3e8635); color: #fff;">Connected</span>
+                        </span>
+                      </div>
+                      <div id="service-google-meta" style="font-size: 0.8125rem; color: var(--pf-t--global--text--color--subtle, #6a6e73); margin-top: 0.2rem;">
+                        Linked: <span id="service-google-user" style="font-weight: 500;">alex.rivera@gmail.com</span> · Last synced: <span id="service-google-sync">Today at 10:00 AM</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="service-action">
+                    <span id="service-google-connected">
+                      <button type="button" class="pf-v6-c-button pf-m-secondary pf-m-small" id="btn-disconnect-google">
+                        Disconnect
+                      </button>
+                    </span>
+                    <span id="service-google-disconnected" style="display: none;">
+                      <button type="button" class="pf-v6-c-button pf-m-primary pf-m-small" id="btn-connect-google">
+                        Connect
+                      </button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Empty State (shown in ?state=empty-services) -->
+              <div class="pf-v6-c-empty-state" id="services-empty-state" style="display: none; padding: 2.5rem 1.5rem; text-align: center;">
+                <div class="pf-v6-c-empty-state__header">
+                  <div class="pf-v6-c-empty-state__icon" style="font-size: 2.5rem; color: var(--pf-t--global--text--color--subtle, #6a6e73); margin-bottom: 0.75rem;">
+                    <i class="fas fa-link-slash" aria-hidden="true"></i>
+                  </div>
+                  <h3 class="pf-v6-c-empty-state__title-text" style="font-size: 1.25rem; font-weight: 600;">No connected services</h3>
+                </div>
+                <div class="pf-v6-c-empty-state__body" style="max-width: 500px; margin: 0 auto 1.5rem; color: var(--pf-t--global--text--color--subtle, #6a6e73); font-size: 0.875rem;">
+                  You have not connected any external integrations yet. Connect an OAuth service like GitHub or GitLab to import repositories, synchronize builds, and enable single sign-on.
+                </div>
+                <div class="pf-v6-c-empty-state__footer">
+                  <div class="pf-v6-c-empty-state__actions">
+                    <button class="pf-v6-c-button pf-m-primary" id="btn-empty-connect-first" type="button">
+                      <i class="fab fa-github" style="margin-right: 6px;" aria-hidden="true"></i> Connect GitHub service
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Disconnect Confirmation Modal Backdrop -->
+  <div id="disconnect-modal-backdrop" class="pf-v6-c-backdrop" style="display: none; position: fixed; inset: 0; background-color: rgba(3, 3, 3, 0.65); z-index: 10000; align-items: center; justify-content: center;">
+    <div class="pf-v6-c-modal-box pf-m-sm" id="disconnect-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="disconnect-modal-title" aria-describedby="disconnect-modal-desc" style="background: var(--pf-t--global--background--color--primary--default, #ffffff); border-radius: 4px; max-width: 480px; width: 100%; margin: 1.5rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+      <header class="pf-v6-c-modal-box__header" style="padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--pf-t--global--border--color--subtle, #e0e0e0);">
+        <h2 class="pf-v6-c-modal-box__title" id="disconnect-modal-title" style="font-size: 1.125rem; font-weight: 700; margin: 0;">
+          <i class="fas fa-exclamation-triangle" style="color: var(--pf-t--global--color--status--warning--default, #c58c00); margin-right: 6px;" aria-hidden="true"></i>
+          Disconnect Service
+        </h2>
+        <button type="button" class="pf-v6-c-button pf-m-plain" id="btn-close-modal" aria-label="Close dialog" style="font-size: 1.25rem; line-height: 1; cursor: pointer;">✕</button>
+      </header>
+      <div class="pf-v6-c-modal-box__body" id="disconnect-modal-desc" style="padding: 1.25rem 1.5rem; font-size: 0.9375rem;">
+        Are you sure you want to disconnect <strong id="disconnect-target-name">Google</strong>?
+        Associated OAuth tokens will be revoked and automated synchronization will cease immediately.
+      </div>
+      <footer class="pf-v6-c-modal-box__footer" style="padding: 1rem 1.5rem; display: flex; gap: 0.75rem; justify-content: flex-end; background-color: var(--pf-t--global--background--color--secondary--default, #f8f8f8); border-top: 1px solid var(--pf-t--global--border--color--subtle, #e0e0e0);">
+        <button class="pf-v6-c-button pf-m-danger" id="btn-confirm-disconnect" type="button">
+          Disconnect service
+        </button>
+        <button class="pf-v6-c-button pf-m-link" id="btn-cancel-disconnect" type="button">
+          Cancel
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container">
+    <div class="pf-v6-c-alert pf-m-success toast-notification" id="toast-notification" style="display: none;" aria-label="Toast alert">
+      <div class="pf-v6-c-alert__icon"><i class="fas fa-fw fa-check-circle" aria-hidden="true"></i></div>
+      <h4 class="pf-v6-c-alert__title" id="toast-title">Preference saved</h4>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      // State resolver
+      function getActiveState() {
+        if (window.UxdScenario && typeof window.UxdScenario.get === 'function') {
+          return window.UxdScenario.get();
+        }
+        var params = new URLSearchParams(window.location.search || '');
+        return params.get('state') || 'default';
+      }
+
+      var activeState = getActiveState();
+
+      // Elements
+      var nameInput = document.getElementById('personal-name');
+      var emailInput = document.getElementById('personal-email');
+      var titleInput = document.getElementById('personal-title');
+      var emailBadge = document.getElementById('email-badge');
+      var emailError = document.getElementById('email-error-message');
+      var avatarInput = document.getElementById('personal-avatar');
+      var avatarBtn = document.getElementById('btn-upload-avatar');
+      var avatarPreview = document.getElementById('avatar-preview');
+      var topNavAvatar = document.getElementById('top-nav-avatar');
+      var saveBtn = document.getElementById('personal-save-btn');
+      var retryBtn = document.getElementById('personal-retry-btn');
+      var successAlert = document.getElementById('personal-success-alert');
+      var errorAlert = document.getElementById('personal-error-alert');
+
+      var darkModeSwitch = document.getElementById('pref-dark-mode');
+      var compactViewSwitch = document.getElementById('pref-compact-view');
+      var autoRefreshSwitch = document.getElementById('pref-auto-refresh');
+      var landingPageSelect = document.getElementById('pref-landing-page');
+      var toast = document.getElementById('toast-notification');
+      var toastTitle = document.getElementById('toast-title');
+
+      var servicesList = document.getElementById('services-list-container');
+      var servicesEmpty = document.getElementById('services-empty-state');
+      var emptyConnectFirstBtn = document.getElementById('btn-empty-connect-first');
+
+      var disconnectModal = document.getElementById('disconnect-modal-backdrop');
+      var disconnectTargetName = document.getElementById('disconnect-target-name');
+      var btnConfirmDisconnect = document.getElementById('btn-confirm-disconnect');
+      var btnCancelDisconnect = document.getElementById('btn-cancel-disconnect');
+      var btnCloseModal = document.getElementById('btn-close-modal');
+
+      var pendingDisconnectService = null;
+      var toastTimer = null;
+
+      // Toast notification helper
+      function showToast(message) {
+        if (!toast) return;
+        toastTitle.textContent = message || 'Preference saved';
+        toast.style.display = 'flex';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.style.display = 'none';
+        }, 3000);
+      }
+
+      // Email format validation
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim());
+      }
+
+      // Apply Dark Mode
+      function applyDarkMode(enabled) {
+        document.documentElement.classList.toggle('pf-v6-theme-dark', enabled);
+        if (darkModeSwitch) {
+          darkModeSwitch.checked = enabled;
+        }
+      }
+
+      // Check if all services are disconnected
+      function checkAllDisconnected() {
+        var ghDisc = document.getElementById('service-github-disconnected').style.display !== 'none';
+        var glDisc = document.getElementById('service-gitlab-disconnected').style.display !== 'none';
+        var goDisc = document.getElementById('service-google-disconnected').style.display !== 'none';
+        return ghDisc && glDisc && goDisc;
+      }
+
+      function updateServicesEmptyState() {
+        if (checkAllDisconnected()) {
+          servicesList.style.display = 'none';
+          servicesEmpty.style.display = 'block';
+        } else {
+          servicesList.style.display = 'block';
+          servicesEmpty.style.display = 'none';
+        }
+      }
+
+      // Setup State based on ?state=<id>
+      function applyInitialState(state) {
+        if (state === 'loading') {
+          document.getElementById('loading-skeleton-view').style.display = 'block';
+          document.getElementById('settings-cards-view').style.display = 'none';
+          return;
+        }
+
+        document.getElementById('loading-skeleton-view').style.display = 'none';
+        document.getElementById('settings-cards-view').style.display = 'grid';
+
+        if (state === 'empty-services') {
+          // Set all services disconnected
+          setServiceStatus('github', false);
+          setServiceStatus('gitlab', false);
+          setServiceStatus('google', false);
+          updateServicesEmptyState();
+        } else if (state === 'save-error') {
+          errorAlert.style.display = 'flex';
+          successAlert.style.display = 'none';
+        } else if (state === 'dark-mode') {
+          applyDarkMode(true);
+        } else if (state === 'unverified-email') {
+          emailBadge.textContent = 'Unverified';
+          emailBadge.style.backgroundColor = 'var(--pf-t--global--color--status--warning--default, #c58c00)';
+          emailInput.value = 'alex.rivera@unverified-domain.org';
+        }
+      }
+
+      // Service connection status updater
+      function setServiceStatus(service, connected, username, syncTime) {
+        var connectedSpan = document.getElementById('service-'.concat(service, '-connected'));
+        var disconnectedSpan = document.getElementById('service-'.concat(service, '-disconnected'));
+        var badge = document.getElementById('service-'.concat(service, '-badge'));
+        var meta = document.getElementById('service-'.concat(service, '-meta'));
+
+        if (connected) {
+          connectedSpan.style.display = '';
+          disconnectedSpan.style.display = 'none';
+          badge.innerHTML = '<span class="pf-v6-c-badge pf-m-read" style="background-color: var(--pf-t--global--color--status--success--default, #3e8635); color: #fff;">Connected</span>';
+          meta.innerHTML = 'Linked: <span style="font-weight: 500;">' + (username || '@user') + '</span> · Last synced: <span>' + (syncTime || 'Just now') + '</span>';
+        } else {
+          connectedSpan.style.display = 'none';
+          disconnectedSpan.style.display = '';
+          badge.innerHTML = '<span class="pf-v6-c-badge pf-m-read">Disconnected</span>';
+          meta.textContent = 'Not connected. Link account to import projects and repositories.';
+        }
+      }
+
+      // Event Listeners: Avatar Upload
+      if (avatarBtn && avatarInput) {
+        avatarBtn.addEventListener('click', function () {
+          avatarInput.click();
+        });
+
+        avatarInput.addEventListener('change', function () {
+          var file = avatarInput.files && avatarInput.files[0];
+          if (file) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+              avatarPreview.src = e.target.result;
+              topNavAvatar.src = e.target.result;
+              showToast('Avatar preview updated');
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+
+      // Event Listeners: Personal Info Form Save
+      function handleSave() {
+        var email = emailInput.value.trim();
+        if (!isValidEmail(email)) {
+          emailError.style.display = 'block';
+          emailInput.setAttribute('aria-invalid', 'true');
+          successAlert.style.display = 'none';
+          errorAlert.style.display = 'none';
+          emailInput.focus();
+          return;
+        }
+
+        emailError.style.display = 'none';
+        emailInput.removeAttribute('aria-invalid');
+
+        // Check if testing save-error scenario explicitly
+        if (activeState === 'save-error' && !handleSave.retrying) {
+          errorAlert.style.display = 'flex';
+          successAlert.style.display = 'none';
+          return;
+        }
+
+        // Happy path save
+        errorAlert.style.display = 'none';
+        successAlert.style.display = 'flex';
+        var updatedName = nameInput.value.trim() || 'Alex Rivera';
+        document.getElementById('top-nav-username').textContent = updatedName;
+        showToast('Profile saved successfully');
+      }
+
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function () {
+          handleSave.retrying = false;
+          handleSave();
+        });
+      }
+
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          handleSave.retrying = true;
+          handleSave();
+        });
+      }
+
+      // Event Listeners: Preferences Auto-save
+      if (darkModeSwitch) {
+        darkModeSwitch.addEventListener('change', function () {
+          applyDarkMode(darkModeSwitch.checked);
+          showToast('Preference saved');
+        });
+      }
+
+      if (compactViewSwitch) {
+        compactViewSwitch.addEventListener('change', function () {
+          showToast('Preference saved');
+        });
+      }
+
+      if (autoRefreshSwitch) {
+        autoRefreshSwitch.addEventListener('change', function () {
+          showToast('Preference saved');
+        });
+      }
+
+      if (landingPageSelect) {
+        landingPageSelect.addEventListener('change', function () {
+          showToast('Preference saved');
+        });
+      }
+
+      // Event Listeners: Connected Services Connect
+      function wireConnectButton(service, defaultUser) {
+        var btn = document.getElementById('btn-connect-'.concat(service));
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          btn.disabled = true;
+          btn.textContent = 'Connecting...';
+          setTimeout(function () {
+            btn.disabled = false;
+            btn.textContent = 'Connect';
+            setServiceStatus(service, true, defaultUser, 'Just now');
+            updateServicesEmptyState();
+            showToast('Connected ' + service.toUpperCase() + ' successfully');
+          }, 400);
+        });
+      }
+
+      wireConnectButton('github', '@alexrivera-gh');
+      wireConnectButton('gitlab', '@alexrivera-gl');
+      wireConnectButton('google', 'alex.rivera@gmail.com');
+
+      if (emptyConnectFirstBtn) {
+        emptyConnectFirstBtn.addEventListener('click', function () {
+          setServiceStatus('github', true, '@alexrivera-gh', 'Just now');
+          updateServicesEmptyState();
+          showToast('Connected GITHUB successfully');
+        });
+      }
+
+      // Event Listeners: Connected Services Disconnect Modal
+      function openDisconnectModal(service, displayName) {
+        pendingDisconnectService = service;
+        disconnectTargetName.textContent = displayName;
+        disconnectModal.style.display = 'flex';
+        btnConfirmDisconnect.focus();
+      }
+
+      function closeDisconnectModal() {
+        disconnectModal.style.display = 'none';
+        pendingDisconnectService = null;
+      }
+
+      var disconnectGH = document.getElementById('btn-disconnect-github');
+      if (disconnectGH) {
+        disconnectGH.addEventListener('click', function () {
+          openDisconnectModal('github', 'GitHub');
+        });
+      }
+
+      var disconnectGL = document.getElementById('btn-disconnect-gitlab');
+      if (disconnectGL) {
+        disconnectGL.addEventListener('click', function () {
+          openDisconnectModal('gitlab', 'GitLab');
+        });
+      }
+
+      var disconnectGoogle = document.getElementById('btn-disconnect-google');
+      if (disconnectGoogle) {
+        disconnectGoogle.addEventListener('click', function () {
+          openDisconnectModal('google', 'Google');
+        });
+      }
+
+      if (btnConfirmDisconnect) {
+        btnConfirmDisconnect.addEventListener('click', function () {
+          if (pendingDisconnectService) {
+            setServiceStatus(pendingDisconnectService, false);
+            updateServicesEmptyState();
+            showToast('Disconnected ' + pendingDisconnectService.toUpperCase());
+          }
+          closeDisconnectModal();
+        });
+      }
+
+      if (btnCancelDisconnect) {
+        btnCancelDisconnect.addEventListener('click', closeDisconnectModal);
+      }
+      if (btnCloseModal) {
+        btnCloseModal.addEventListener('click', closeDisconnectModal);
+      }
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && disconnectModal.style.display === 'flex') {
+          closeDisconnectModal();
+        }
+      });
+
+      // Initial execution
+      applyInitialState(activeState);
+
+      // Support file:// execution for Prototype Bar config
+      window.addEventListener('DOMContentLoaded', function () {
+        if (window.__UXD_PROTOTYPE__ && Array.isArray(window.__UXD_PROTOTYPE__.scenarios)) {
+          var curPath = (window.location && window.location.pathname) || '/';
+          var existingForPath = window.__UXD_PROTOTYPE__.scenarios.filter(function(s) { return s.route === curPath; });
+          if (existingForPath.length === 0) {
+            var baseScenarios = window.__UXD_PROTOTYPE__.scenarios.slice();
+            baseScenarios.forEach(function(s) {
+              window.__UXD_PROTOTYPE__.scenarios.push({
+                route: curPath,
+                id: s.id,
+                name: s.name,
+                default: s.default
+              });
+            });
+          }
+        }
+      });
+    })();
+  </script>
+<script data-uxd-prototype-bar="config">window.__UXD_PROTOTYPE__={"id":"128","title":"User profile settings page","jiraBaseUrl":"https://issues.example.com/browse/","sources":[{"kind":"rfe","key":"128","label":"Issue #128","url":"https://github.com/rh-uxd/ai-helpers/issues/128"}],"views":{"prototype":null,"eval":"/prototype-evaluations/128/"},"scenarios":[{"route":"/","id":"default","name":"Populated profile","default":true},{"route":"/","id":"empty-services","name":"Empty connected services"},{"route":"/","id":"loading","name":"Loading skeleton state"},{"route":"/","id":"save-error","name":"Save error alert"},{"route":"/","id":"dark-mode","name":"Dark mode active"},{"route":"/","id":"unverified-email","name":"Unverified email"}]};</script>
+<link rel="stylesheet" href="uxd-prototype-bar/prototype-bar.css" data-uxd-prototype-bar="install" />
+<script src="uxd-prototype-bar/serialize-page.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/export-pf-spec.browser.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/uxd-scenario-runtime.js" data-uxd-prototype-bar="install"></script>
+<script src="uxd-prototype-bar/prototype-bar-standalone.js" data-uxd-prototype-bar="install"></script>
+</body>
+</html>

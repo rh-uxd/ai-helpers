@@ -1,0 +1,45 @@
+{
+  "prototype_id": "128",
+  "title": "User profile settings page",
+  "user_stories": [
+    {
+      "id": "US-1",
+      "title": "Update personal profile information",
+      "role": "platform-engineer",
+      "story": "As a platform user, I want to edit my display name, email, job title, and avatar so that my account information is accurate.",
+      "acceptance_criteria": [
+        "AC-1: Personal info form validates email format before allowing save",
+        "AC-2: Avatar upload shows a preview before confirming",
+        "AC-7: Error state: inline alert if profile save fails with retry option"
+      ]
+    },
+    {
+      "id": "US-2",
+      "title": "Manage console preferences",
+      "role": "platform-engineer",
+      "story": "As a platform user, I want to configure display preferences like dark mode, compact table view, and auto-refresh dashboards so that the console fits my workflow.",
+      "acceptance_criteria": [
+        "AC-3: Preferences save automatically on toggle/dropdown change with a subtle toast confirmation"
+      ]
+    },
+    {
+      "id": "US-3",
+      "title": "Manage connected OAuth services",
+      "role": "platform-engineer",
+      "story": "As a platform user, I want to connect and disconnect external OAuth integrations (GitHub, GitLab, Google) and view their sync status so that external tools integrate seamlessly.",
+      "acceptance_criteria": [
+        "AC-4: Connected services show real-time status with username and sync time",
+        "AC-5: Empty state: new user with no connected services sees guidance to connect first service"
+      ]
+    },
+    {
+      "id": "US-4",
+      "title": "Profile data loading state",
+      "role": "platform-engineer",
+      "story": "As a platform user, I want to see loading placeholder feedback while profile settings are fetched so that I understand system progress.",
+      "acceptance_criteria": [
+        "AC-6: Loading state: skeleton cards while profile data loads"
+      ]
+    }
+  ]
+}

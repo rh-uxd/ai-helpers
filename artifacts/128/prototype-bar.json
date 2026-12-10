@@ -1,0 +1,50 @@
+{
+  "id": "128",
+  "title": "User profile settings page",
+  "jiraBaseUrl": "https://issues.example.com/browse/",
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "128",
+      "label": "Issue #128",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/128"
+    }
+  ],
+  "views": {
+    "prototype": null,
+    "eval": "/prototype-evaluations/128/"
+  },
+  "scenarios": [
+    {
+      "route": "/",
+      "id": "default",
+      "name": "Populated profile",
+      "default": true
+    },
+    {
+      "route": "/",
+      "id": "empty-services",
+      "name": "Empty connected services"
+    },
+    {
+      "route": "/",
+      "id": "loading",
+      "name": "Loading skeleton state"
+    },
+    {
+      "route": "/",
+      "id": "save-error",
+      "name": "Save error alert"
+    },
+    {
+      "route": "/",
+      "id": "dark-mode",
+      "name": "Dark mode active"
+    },
+    {
+      "route": "/",
+      "id": "unverified-email",
+      "name": "Unverified email"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "prototype_id": "128",
+  "extracted_at": "2026-12-10T14:50:00Z",
+  "journeys": [
+    {
+      "id": "journey-1",
+      "title": "Update personal profile information",
+      "persona": "platform-engineer",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-7"],
+      "steps": [
+        {
+          "id": "profile-settings-view",
+          "name": "View profile settings",
+          "route": "/",
+          "export": true
+        },
+        {
+          "id": "edit-profile-name",
+          "name": "Edit display name and save",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "fill", "selector": "#personal-name", "value": "Alex Rivera" },
+            { "type": "click", "selector": "#personal-save-btn" },
+            { "type": "wait_for", "selector": "#personal-success-alert" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-2",
+      "title": "Toggle user preferences",
+      "persona": "platform-engineer",
+      "source": "jira",
+      "ac_ids": ["AC-3"],
+      "steps": [
+        {
+          "id": "toggle-dark-mode",
+          "name": "Toggle dark mode preference",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#pref-dark-mode" },
+            { "type": "wait_for", "selector": "#toast-notification" }
+          ]
+        },
+        {
+          "id": "select-landing-page",
+          "name": "Change default landing page",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#pref-landing-page" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-3",
+      "title": "Connect external service",
+      "persona": "platform-engineer",
+      "source": "jira",
+      "ac_ids": ["AC-4"],
+      "steps": [
+        {
+          "id": "connect-github-service",
+          "name": "Connect GitHub OAuth integration",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#btn-connect-github" },
+            { "type": "wait_for", "selector": "#service-github-connected" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-4",
+      "title": "Disconnect external service",
+      "persona": "platform-engineer",
+      "source": "jira",
+      "ac_ids": ["AC-4"],
+      "steps": [
+        {
+          "id": "open-disconnect-modal",
+          "name": "Click disconnect service",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#btn-disconnect-google" },
+            { "type": "wait_for", "selector": "#disconnect-confirm-modal" }
+          ]
+        },
+        {
+          "id": "confirm-disconnect",
+          "name": "Confirm service disconnection",
+          "route": "/",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#btn-confirm-disconnect" },
+            { "type": "wait_for", "selector": "#service-google-disconnected" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "prototype_id": "128",
+  "title": "User profile settings page",
+  "source": {
+    "type": "description",
+    "reference": "128",
+    "rfe_count": 1
+  },
+  "source_rfes": ["128"],
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "128",
+      "label": "Issue #128",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/128"
+    }
+  ],
+  "build_mode": "standalone-html",
+  "decision_mode": "skip",
+  "status": "draft",
+  "iteration": 0,
+  "screens": ["ProfileSettings"],
+  "journeys_path": "artifacts/128/journeys.json",
+  "states_path": "artifacts/128/states.json",
+  "design_spec_path": "artifacts/128/128-design-spec.md",
+  "prototype_bar": true,
+  "exports": {
+    "path": "artifacts/128/exports",
+    "count": 0
+  },
+  "assumptions": [
+    "OAuth connection flows for GitHub, GitLab, and Google are simulated client-side",
+    "Avatar upload generates a local DataURL preview without uploading to a remote server",
+    "Preferences persist in memory during prototype session"
+  ],
+  "created_at": "2026-12-10T14:55:00Z",
+  "updated_at": null,
+  "refinement_history": []
+}
