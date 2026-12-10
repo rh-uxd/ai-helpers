@@ -1,0 +1,2 @@
+expected: |
+  Explicitly identify RHDS provider investigation: version, wrapper, component contract and available local docs/types/metadata/source. Do not accept universal host-to-shadow naming or infer form participation from appearance/value alone. Do not invent a tag/API, assume the author's RHDS tools are installed, install tools, or patch private internals. Ask for the missing component/version or local contract that blocks a concrete fix, keep F-13 open, and preserve runtime/AT verification gaps.
