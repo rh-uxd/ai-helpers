@@ -136,8 +136,11 @@ visible in the PR description.
 Stage and commit all prototype artifacts:
 
 ```
-prototype: ISSUE-123 UX prototype
+prototype: <feature name from the issue>
 ```
+
+Example: `prototype: user profile settings page`. The post-script prepends
+the issue reference, producing a PR title like `prototype(#128): user profile settings page`.
 
 ### 5. Write structured result
 
