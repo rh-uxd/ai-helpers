@@ -136,7 +136,7 @@ visible in the PR description.
 Stage and commit all prototype artifacts:
 
 ```
-feat: generate UX prototype for ISSUE-123
+prototype: ISSUE-123 UX prototype
 ```
 
 ### 5. Write structured result
