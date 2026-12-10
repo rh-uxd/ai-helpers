@@ -125,7 +125,7 @@ jobs:
         # Branch ref — plugin install does not support SHA pinning
         run: claude plugin install agent-eval-harness@agent-eval-harness-dev
 
-      - name: Run eval without LLM judges for ${{ matrix.skill }}
+      - name: Run eval for ${{ matrix.skill }}
         if: steps.creds.outputs.available == 'true'
         env:
           CLAUDE_CODE_USE_VERTEX: "1"
@@ -141,12 +141,19 @@ jobs:
             echo "Error: No eval.yaml found for ${SKILL_NAME}" >&2
             exit 1
           fi
-          echo "LLM judges are disabled. Accessibility answer correctness is ungraded; this run does not satisfy J1." >> "$GITHUB_STEP_SUMMARY"
-          claude -p "/agent-eval-harness:eval-run --config ${EVAL_CONFIG} --no-llm-judges" \
+          claude -p "/agent-eval-harness:eval-run --config ${EVAL_CONFIG}" \
             --model claude-haiku-4-5 \
             --allowedTools "Bash,Read,Write,Edit,Skill" \
             --permission-mode dontAsk \
             --max-turns 200
+
+      - name: Sanitize eval output paths
+        if: always()
+        run: |
+          find . -path '*/eval/runs/*' -type d -name '*:*' | while read -r dir; do
+            sanitized="${dir//:/-}"
+            mv "$dir" "$sanitized"
+          done
 
       - name: Upload eval results
         if: always()
@@ -187,7 +194,7 @@ jobs:
             echo "" >> /tmp/eval-comment.md
             echo "PR eval execution is disabled to protect credentials. Run evals manually on the default branch after merge and environment approval; correctness is unverified." >> /tmp/eval-comment.md
           else
-            EVAL_LLM_JUDGES_SKIPPED=true bash scripts/parse-eval-results.sh "${DIRS[@]}" > /tmp/eval-comment.md
+            bash scripts/parse-eval-results.sh "${DIRS[@]}" > /tmp/eval-comment.md
           fi
 
       - name: Post or update PR comment
