@@ -98,14 +98,28 @@ Extract the feature description, acceptance criteria, and any design
 references (Figma links, screenshots, related PRs). The pre-script has
 already validated that the issue has sufficient context.
 
-### 2. Generate the prototype
+### 2. Set up the React prototype
+
+Copy the React + PatternFly template into the prototype directory:
+
+```bash
+cp -r .fullsend/templates/react-prototype artifacts/{ID}/prototype
+cd artifacts/{ID}/prototype
+npm ci
+```
+
+This gives you a working Vite + React + PatternFly 6 project. The template
+includes `@patternfly/react-core`, `@patternfly/react-icons`, and
+`@patternfly/react-table`. Install additional PF packages only if the
+feature needs them.
+
+### 3. Generate the prototype
 
 Follow the `uxd-prototype-create` skill fetched to
 `/tmp/uxd-prototype-skill/SKILL.md`. It defines the complete prototyping
-workflow — artifact layout, journey/state enumeration, PatternFly
-compliance, design spec generation, and verification checks. The
-`prototype-context` skill in this sandbox provides autonomous execution
-defaults and the output contract.
+workflow — journey/state enumeration, PatternFly compliance, design spec
+generation, and verification checks. The `prototype-context` skill in this
+sandbox provides autonomous execution defaults and the output contract.
 
 Key adaptations for autonomous execution:
 
@@ -113,27 +127,43 @@ Key adaptations for autonomous execution:
   for conversational input — parse what the issue provides.
 - **Design decisions**: Use `--decisions skip` (sensible defaults). There is
   no interactive user to consult.
-- **Workspace**: Use `standalone` mode unless the issue specifies a target
-  codebase. Standalone produces a self-contained HTML prototype.
-- **Prototype Bar**: Enable (`--prototype-bar`) for state switching.
+- **Output**: Write React components in `artifacts/{ID}/prototype/src/`.
+  Replace `src/App.jsx` with the prototype. Create additional component
+  files under `src/` as needed. Use PatternFly React components (`Page`,
+  `Card`, `Form`, `Switch`, `Select`, `Alert`, `Modal`, `Table`, etc.)
+  following PF6 documented APIs.
+- **State switching**: Read the URL `?state=` parameter with
+  `URLSearchParams` and `useState`. Render different mock data based on
+  the state value (`default`, `empty`, `loading`, `error`).
+- **No React Router**: Use conditional rendering for states, not routing.
 
-### 3. Verify artifacts
+### 4. Build and verify
+
+Build the prototype and verify the output:
+
+```bash
+cd artifacts/{ID}/prototype
+npm run build
+```
+
+If the build fails, fix the errors and rebuild. The `dist/` directory is the
+deployable static site. Verify that `dist/index.html` exists.
 
 Confirm the skill produced the required artifacts under `artifacts/{ID}/`:
 
-- `prototype/` or inline code — the runnable prototype
+- `prototype/src/` — React source components
+- `prototype/dist/` — built static site
 - `journeys.json` — user journey definitions
 - `states.json` — page state definitions
 - `metadata.json` — prototype provenance
 - `{ID}-design-spec.md` — QE companion document
 
 If any required artifact is missing, note it in the `pr_body` and proceed
-with what was generated. Do not fail silently — missing artifacts should be
-visible in the PR description.
+with what was generated.
 
-### 4. Commit
+### 5. Commit
 
-Stage and commit all prototype artifacts:
+Stage and commit all prototype artifacts. Do NOT commit `node_modules/`.
 
 ```
 prototype: <feature name from the issue>
@@ -142,7 +172,7 @@ prototype: <feature name from the issue>
 Example: `prototype: user profile settings page`. The post-script prepends
 the issue reference, producing a PR title like `prototype(#128): user profile settings page`.
 
-### 5. Write structured result
+### 6. Write structured result
 
 Write exactly one JSON object to `$FULLSEND_OUTPUT_DIR/agent-result.json`
 validated against `prototype-result.schema.json`:
