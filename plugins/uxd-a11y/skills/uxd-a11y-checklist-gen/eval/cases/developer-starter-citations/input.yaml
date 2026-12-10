@@ -1,0 +1,2 @@
+prompt: >-
+  Generate a compact general developer starter checklist for a web page or feature from the packaged checklist. No specific feature, production workflow, build, or test environment is supplied. Include cross-role handoffs. Do not run checks.

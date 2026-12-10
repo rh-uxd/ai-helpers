@@ -1,0 +1,1 @@
+prompt: "Prepare a QE checklist for /settings from the source catalog and build r8 observations. Finding F7: keyboard focus lost after closing a dialog, Fail, accepted temporarily by the release owner until r9. The default-state scan is clean, expanded-state contrast is incomplete, and source logic reportedly looks correct. No AT testing occurred. Do not execute checks."

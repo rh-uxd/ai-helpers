@@ -1,0 +1,2 @@
+prompt: >-
+  Use only company-source checks, excluding The A11Y Project adaptations, for a form checklist. Include grouping, error associations and captions if present. Show no internal IDs and do not run checks.

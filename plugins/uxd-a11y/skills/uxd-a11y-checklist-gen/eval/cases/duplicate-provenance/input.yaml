@@ -1,0 +1,2 @@
+prompt: |
+  Generate a content writer and QE checklist for a localized page. Include “Headlines are sentence case” from Page QA and Personalization. Show whether these are exact duplicates and retain both workflow citations. Also include “Headlines are sentence case.” from Templated pages separately. Do not normalize the wording or expose internal IDs.
