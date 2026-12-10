@@ -132,29 +132,22 @@ Key adaptations for autonomous execution:
   files under `src/` as needed. Use PatternFly React components (`Page`,
   `Card`, `Form`, `Switch`, `Select`, `Alert`, `Modal`, `Table`, etc.)
   following PF6 documented APIs. Never write files directly into `dist/`.
+- **Mock data**: Use generic placeholder avatars (PF Avatar component with
+  no src, or initials). Never use real photos, GitHub avatar URLs, or
+  external image URLs for user avatars.
 - **State switching**: Read the URL `?state=` parameter with
   `URLSearchParams` and `useState`. Render different mock data based on
   the state value (`default`, `empty`, `loading`, `error`).
 - **No React Router**: Use conditional rendering for states, not routing.
 
-### 4. Build
+### 4. Verify artifacts
 
-After writing all React components, build the prototype:
-
-```bash
-cd artifacts/{ID}/prototype
-rm -rf dist
-npm run build
-ls dist/assets/index-*.js || { echo "ERROR: Build did not produce JS bundles"; exit 1; }
-```
-
-If the build fails, fix the errors in `src/` and rebuild. Do not hand-write
-files into `dist/` — only Vite's build output belongs there.
+Do not run `npm run build` — the sandbox does not have npm registry access.
+The build runs on the CI runner after the sandbox exits.
 
 Confirm the required artifacts exist under `artifacts/{ID}/`:
 
-- `prototype/src/` — React source components
-- `prototype/dist/` — Vite build output (static site)
+- `prototype/src/` — React source components (what you wrote)
 - `journeys.json` — user journey definitions
 - `states.json` — page state definitions
 - `metadata.json` — prototype provenance

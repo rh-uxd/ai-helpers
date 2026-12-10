@@ -22,7 +22,7 @@ providers:
   - vertex-ai
 
 pre_script: scripts/pre-prototype.sh
-post_script: scripts/post-prototype.sh
+post_script: scripts/post-prototype-wrapper.sh
 
 # Vertex AI credentials for the sandbox (local copies of upstream agent env files).
 host_files:
