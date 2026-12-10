@@ -1,0 +1,33 @@
+{
+  "prototype_id": "130",
+  "extracted_at": "2026-12-10T18:35:00Z",
+  "pages": [
+    {
+      "route": "/settings/profile",
+      "screen": "ProfileSettingsPage",
+      "states": [
+        {
+          "id": "default",
+          "name": "Populated profile",
+          "description": "Standard loaded profile with personal info, saved preferences, and active connected services",
+          "default": true
+        },
+        {
+          "id": "empty",
+          "name": "New user with no connected services",
+          "description": "Profile settings with no OAuth services connected, showing guidance to connect first service"
+        },
+        {
+          "id": "loading",
+          "name": "Loading skeleton state",
+          "description": "Skeleton placeholder cards displayed while profile data is loading"
+        },
+        {
+          "id": "error",
+          "name": "Load error state",
+          "description": "Error banner indicating failure to load user profile with retry option"
+        }
+      ]
+    }
+  ]
+}

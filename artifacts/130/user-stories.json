@@ -1,0 +1,35 @@
+{
+  "prototype_id": "130",
+  "user_stories": [
+    {
+      "id": "US-1",
+      "title": "Manage account personal information",
+      "as_a": "platform user",
+      "i_want": "to view and edit my personal details including display name, email, job title, and avatar",
+      "so_that": "my account reflects my current identity across the platform"
+    },
+    {
+      "id": "US-2",
+      "title": "Configure interface preferences",
+      "as_a": "platform user",
+      "i_want": "to customize dark mode, table density, auto-refresh, and default landing page",
+      "so_that": "the platform interface adapts to my daily workflow"
+    },
+    {
+      "id": "US-3",
+      "title": "Manage third-party connected services",
+      "as_a": "platform user",
+      "i_want": "to connect and disconnect OAuth providers like GitHub, GitLab, and Google",
+      "so_that": "I can control integrations and data synchronization"
+    }
+  ],
+  "acceptance_criteria": [
+    { "id": "AC-1", "description": "Personal info form validates email format before allowing save" },
+    { "id": "AC-2", "description": "Avatar upload shows a preview before confirming" },
+    { "id": "AC-3", "description": "Preferences save automatically on toggle/dropdown change" },
+    { "id": "AC-4", "description": "Connected services show real-time status with username and last synced timestamp" },
+    { "id": "AC-5", "description": "Empty state: new user with no connected services sees guidance to connect first service" },
+    { "id": "AC-6", "description": "Loading state: skeleton cards while profile data loads" },
+    { "id": "AC-7", "description": "Error state: inline alert if profile save fails with retry option" }
+  ]
+}

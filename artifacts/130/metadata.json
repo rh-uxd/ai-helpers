@@ -1,0 +1,40 @@
+{
+  "prototype_id": "130",
+  "title": "User profile settings page",
+  "source": {
+    "type": "jira",
+    "reference": "130",
+    "rfe_count": 1
+  },
+  "source_rfes": ["130"],
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "130",
+      "label": "Issue #130",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/130"
+    }
+  ],
+  "build_mode": "standalone-html",
+  "decision_mode": "skip",
+  "status": "draft",
+  "iteration": 0,
+  "workspace_path": null,
+  "prototype_path": "artifacts/130/prototype",
+  "screens": ["ProfileSettingsPage"],
+  "journeys_path": "artifacts/130/journeys.json",
+  "states_path": "artifacts/130/states.json",
+  "design_spec_path": "artifacts/130/130-design-spec.md",
+  "prototype_bar": true,
+  "exports": {
+    "path": "artifacts/130/exports",
+    "count": 0
+  },
+  "assumptions": [
+    "Profile save failure simulation can be triggered via error state or manual retry test",
+    "Avatar upload operates client-side with FileReader data URL preview"
+  ],
+  "created_at": "2026-12-10T18:35:00Z",
+  "updated_at": null,
+  "refinement_history": []
+}
