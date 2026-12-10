@@ -1,0 +1,7 @@
+prompt: >-
+  Using the uxd-critique skill in review mode: critique this GitLab Pages
+  prototype https://example.gitlab.io/storage-wizard/. Problem: first-time
+  users abandon the storage claim wizard before selecting a volume mode.
+  Observed screens: step 1 intro, step 2 volume mode with unclear defaults,
+  step 3 review with no back affordance labeled. Please give structured
+  feedback. Do not call network or MCP.
