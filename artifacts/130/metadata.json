@@ -1,0 +1,36 @@
+{
+  "prototype_id": "130",
+  "title": "User Profile Settings Page",
+  "source": {
+    "type": "github",
+    "reference": "130",
+    "rfe_count": 1
+  },
+  "source_rfes": ["130"],
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "130",
+      "label": "Issue #130",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/130"
+    }
+  ],
+  "build_mode": "standalone",
+  "decision_mode": "skip",
+  "status": "draft",
+  "iteration": 0,
+  "workspace_path": "artifacts/130/prototype",
+  "screens": ["UserProfileSettings"],
+  "journeys_path": "artifacts/130/journeys.json",
+  "states_path": "artifacts/130/states.json",
+  "design_spec_path": "artifacts/130/130-design-spec.md",
+  "prototype_bar": true,
+  "exports": {
+    "path": "artifacts/130/exports",
+    "count": 0
+  },
+  "assumptions": [],
+  "created_at": "2026-12-10T16:20:00Z",
+  "updated_at": null,
+  "refinement_history": []
+}

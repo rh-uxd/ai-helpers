@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile Settings — Prototype</title>
+    <script>
+      if (window.location.protocol === 'file:') {
+        window.location.replace('dist/index.html' + window.location.search);
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <noscript>
+      <p>JavaScript is required. If opening locally as a file, open <a href="dist/index.html">dist/index.html</a>.</p>
+    </noscript>
+  </body>
+</html>

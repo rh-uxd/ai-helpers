@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile Settings — PatternFly Prototype</title>
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/@patternfly/patternfly@6/patternfly-addons.min.css">
+  <style>
+    :root {
+      --pf-t--global--font--family--sans-serif: "Red Hat Text", "RedHatText", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--pf-t--global--font--family--sans-serif);
+      background-color: var(--pf-t--global--background--color--primary--default, #f0f0f0);
+    }
+    .prototype-bar {
+      background: #151515;
+      color: #fff;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+    }
+    .prototype-bar-title {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #3880ff;
+    }
+    .state-pills {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .state-pill {
+      background: #2b2d30;
+      color: #d1d5db;
+      border: 1px solid #4b5563;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      transition: all 0.15s ease-in-out;
+    }
+    .state-pill:hover {
+      background: #374151;
+      color: #fff;
+    }
+    .state-pill.active {
+      background: #0066cc;
+      color: #fff;
+      border-color: #0066cc;
+    }
+    .toast-container {
+      position: fixed;
+      top: 50px;
+      right: 24px;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: #ffffff;
+      border-left: 4px solid #3e8635;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      padding: 12px 16px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 280px;
+      animation: slideIn 0.25s ease-out;
+      font-size: 14px;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .avatar-preview-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #d2d2d2;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 480px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Prototype Bar for rapid state switching -->
+  <div class="prototype-bar">
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <span class="prototype-bar-title">PROTOTYPE: ISSUE #130</span>
+      <span>State:</span>
+      <div class="state-pills">
+        <button type="button" class="state-pill active" data-state="default" onclick="selectState('default')">Default</button>
+        <button type="button" class="state-pill" data-state="empty" onclick="selectState('empty')">Empty (No Services)</button>
+        <button type="button" class="state-pill" data-state="loading" onclick="selectState('loading')">Loading (Skeleton)</button>
+        <button type="button" class="state-pill" data-state="error" onclick="selectState('error')">Error (Save Failure)</button>
+      </div>
+    </div>
+    <div>
+      <span style="color: #9ca3af;">Query: </span><code id="query-indicator">?state=default</code>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- PatternFly Page Layout -->
+  <div class="pf-v6-c-page" id="page-root">
+    
+    <!-- Masthead -->
+    <header class="pf-v6-c-masthead">
+      <div class="pf-v6-c-masthead__main">
+        <span class="pf-v6-c-masthead__brand">
+          <strong style="font-size: 18px; color: #151515;">Platform Console</strong>
+        </span>
+      </div>
+      <div class="pf-v6-c-masthead__content" style="margin-left: auto; display: flex; align-items: center; gap: 12px;">
+        <span id="masthead-user-name" style="font-size: 14px; font-weight: 500;">Alex Morgan</span>
+        <img id="masthead-avatar-img" class="avatar-preview-img" style="width: 36px; height: 36px;" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><circle cx='48' cy='48' r='48' fill='%230066cc'/><circle cx='48' cy='38' r='18' fill='%23ffffff'/><path d='M20,80 C20,64 32,56 48,56 C64,56 76,64 76,80 Z' fill='%23ffffff'/></svg>" alt="User avatar">
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="pf-v6-c-page__sidebar" id="page-sidebar">
+      <div class="pf-v6-c-page__sidebar-body">
+        <nav class="pf-v6-c-nav" aria-label="Global navigation">
+          <ul class="pf-v6-c-nav__list">
+            <li class="pf-v6-c-nav__item"><a href="#dashboard" class="pf-v6-c-nav__link">Dashboard</a></li>
+            <li class="pf-v6-c-nav__item"><a href="#projects" class="pf-v6-c-nav__link">Projects</a></li>
+            <li class="pf-v6-c-nav__item"><a href="#pipelines" class="pf-v6-c-nav__link">Pipelines</a></li>
+            <li class="pf-v6-c-nav__item"><a href="#settings" class="pf-v6-c-nav__link pf-m-current">Settings</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="pf-v6-c-page__main" tabindex="-1">
+      
+      <!-- Page Header Section -->
+      <section class="pf-v6-c-page__main-section pf-m-light" style="padding: 24px 32px; border-bottom: 1px solid #d2d2d2;">
+        <div id="header-loaded-view">
+          <h1 class="pf-v6-c-title pf-m-2xl" style="margin: 0;">Profile Settings</h1>
+          <p style="margin: 6px 0 0; color: #6a6e73;">Manage your personal account details, application preferences, and connected third-party integrations.</p>
+        </div>
+        <div id="header-loading-view" style="display: none;">
+          <div class="pf-v6-c-skeleton" style="width: 260px; height: 32px;"></div>
+          <div class="pf-v6-c-skeleton" style="width: 480px; height: 18px; margin-top: 8px;"></div>
+        </div>
+      </section>
+
+      <!-- Main Section: Skeleton Loading View -->
+      <section class="pf-v6-c-page__main-section" id="loading-view" style="display: none; padding: 24px 32px;">
+        <div style="display: flex; flex-direction: column; gap: 24px; max-width: 960px;">
+          <div class="pf-v6-c-card">
+            <div class="pf-v6-c-card__title"><div class="pf-v6-c-skeleton" style="width: 200px; height: 24px;"></div></div>
+            <div class="pf-v6-c-card__body">
+              <div class="pf-v6-c-skeleton" style="width: 100%; height: 38px; margin-bottom: 16px;"></div>
+              <div class="pf-v6-c-skeleton" style="width: 100%; height: 38px; margin-bottom: 16px;"></div>
+              <div class="pf-v6-c-skeleton" style="width: 100%; height: 38px; margin-bottom: 16px;"></div>
+              <div class="pf-v6-c-skeleton" style="width: 140px; height: 38px;"></div>
+            </div>
+          </div>
+          <div class="pf-v6-c-card">
+            <div class="pf-v6-c-card__title"><div class="pf-v6-c-skeleton" style="width: 160px; height: 24px;"></div></div>
+            <div class="pf-v6-c-card__body">
+              <div class="pf-v6-c-skeleton" style="width: 60%; height: 28px; margin-bottom: 16px;"></div>
+              <div class="pf-v6-c-skeleton" style="width: 60%; height: 28px; margin-bottom: 16px;"></div>
+              <div class="pf-v6-c-skeleton" style="width: 60%; height: 28px; margin-bottom: 16px;"></div>
+              <div class="pf-v6-c-skeleton" style="width: 40%; height: 38px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Section: Form & Content View -->
+      <section class="pf-v6-c-page__main-section" id="content-view" style="padding: 24px 32px;">
+        <div style="display: flex; flex-direction: column; gap: 24px; max-width: 960px;">
+
+          <!-- Card 1: Personal Information -->
+          <div class="pf-v6-c-card" id="card-personal-info">
+            <div class="pf-v6-c-card__title">
+              <h2 class="pf-v6-c-title pf-m-xl">Personal information</h2>
+            </div>
+            <div class="pf-v6-c-card__body">
+
+              <!-- Inline Success Alert -->
+              <div class="pf-v6-c-alert pf-m-success pf-m-inline" id="save-success-alert" style="display: none; margin-bottom: 20px;">
+                <div class="pf-v6-c-alert__title"><span class="pf-v6-screen-reader">Success:</span>Profile updated successfully</div>
+                <div class="pf-v6-c-alert__description">Your personal information has been saved to your account.</div>
+                <div class="pf-v6-c-alert__action">
+                  <button class="pf-v6-c-button pf-m-plain" type="button" onclick="document.getElementById('save-success-alert').style.display='none'">✕</button>
+                </div>
+              </div>
+
+              <!-- Inline Error Alert with Retry -->
+              <div class="pf-v6-c-alert pf-m-danger pf-m-inline" id="save-error-alert" style="display: none; margin-bottom: 20px;">
+                <div class="pf-v6-c-alert__title"><span class="pf-v6-screen-reader">Danger:</span>Failed to save profile changes</div>
+                <div class="pf-v6-c-alert__description">A network error occurred while persisting your profile updates. Please check your connection and retry.</div>
+                <div class="pf-v6-c-alert__action-group" style="margin-top: 8px;">
+                  <button class="pf-v6-c-button pf-m-link pf-m-inline" type="button" id="retry-save-btn" onclick="saveProfile(true)">Retry</button>
+                  <button class="pf-v6-c-button pf-m-link pf-m-inline" type="button" style="margin-left: 12px;" onclick="document.getElementById('save-error-alert').style.display='none'">Dismiss</button>
+                </div>
+              </div>
+
+              <form class="pf-v6-c-form" id="profile-form" onsubmit="event.preventDefault(); saveProfile();">
+                
+                <!-- Display Name -->
+                <div class="pf-v6-c-form__group">
+                  <div class="pf-v6-c-form__group-label">
+                    <label class="pf-v6-c-form__label" for="input-display-name">
+                      <span class="pf-v6-c-form__label-text">Display name</span>
+                      <span class="pf-v6-c-form__label-required" aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  <div class="pf-v6-c-form__group-control">
+                    <input class="pf-v6-c-form-control" type="text" id="input-display-name" value="Alex Morgan" required oninput="validateForm()">
+                  </div>
+                </div>
+
+                <!-- Email address with Verified badge -->
+                <div class="pf-v6-c-form__group">
+                  <div class="pf-v6-c-form__group-label">
+                    <label class="pf-v6-c-form__label" for="input-email">
+                      <span class="pf-v6-c-form__label-text">Email address</span>
+                      <span class="pf-v6-c-form__label-required" aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  <div class="pf-v6-c-form__group-control">
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                      <input class="pf-v6-c-form-control" type="email" id="input-email" value="alex.morgan@example.com" required oninput="validateEmail()" style="flex: 1;">
+                      <span class="pf-v6-c-badge pf-m-read" id="badge-email-status" style="background: #3e8635; color: #fff; padding: 6px 12px; font-weight: 600;">Verified</span>
+                    </div>
+                    <div id="email-error-helper" style="display: none; color: #c9190b; font-size: 13px; margin-top: 4px;">
+                      Please enter a valid email format (e.g., name@domain.com)
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Job title -->
+                <div class="pf-v6-c-form__group">
+                  <div class="pf-v6-c-form__group-label">
+                    <label class="pf-v6-c-form__label" for="input-job-title">
+                      <span class="pf-v6-c-form__label-text">Job title</span>
+                    </label>
+                  </div>
+                  <div class="pf-v6-c-form__group-control">
+                    <input class="pf-v6-c-form-control" type="text" id="input-job-title" value="Senior Platform Engineer">
+                  </div>
+                </div>
+
+                <!-- Avatar Upload with Preview -->
+                <div class="pf-v6-c-form__group">
+                  <div class="pf-v6-c-form__group-label">
+                    <label class="pf-v6-c-form__label">
+                      <span class="pf-v6-c-form__label-text">Avatar</span>
+                    </label>
+                  </div>
+                  <div class="pf-v6-c-form__group-control">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                      <img id="avatar-preview-element" class="avatar-preview-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><circle cx='48' cy='48' r='48' fill='%230066cc'/><circle cx='48' cy='38' r='18' fill='%23ffffff'/><path d='M20,80 C20,64 32,56 48,56 C64,56 76,64 76,80 Z' fill='%23ffffff'/></svg>" alt="Current avatar preview">
+                      <div>
+                        <input type="file" id="avatar-file-input" accept="image/*" onchange="previewAvatar(event)">
+                        <div style="font-size: 12px; color: #6a6e73; margin-top: 4px;">Preview updates immediately. Supported formats: JPG, PNG, GIF.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action buttons -->
+                <div class="pf-v6-c-form__group pf-m-action" style="margin-top: 24px;">
+                  <button class="pf-v6-c-button pf-m-primary" type="button" id="save-profile-btn" onclick="saveProfile()">Save changes</button>
+                  <button class="pf-v6-c-button pf-m-link" type="button" onclick="resetForm()">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Card 2: Preferences -->
+          <div class="pf-v6-c-card" id="card-preferences">
+            <div class="pf-v6-c-card__title">
+              <h2 class="pf-v6-c-title pf-m-xl">Preferences</h2>
+            </div>
+            <div class="pf-v6-c-card__body">
+              <div style="display: flex; flex-direction: column; gap: 20px;">
+                
+                <!-- Toggle: Dark Mode -->
+                <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+                  <div>
+                    <label style="font-weight: 600; cursor: pointer; display: block;" for="switch-dark-mode">Dark mode</label>
+                    <div style="font-size: 13px; color: #6a6e73; margin-top: 2px;">Switch interface between light and dark theme appearance</div>
+                  </div>
+                  <input type="checkbox" id="switch-dark-mode" onchange="toggleDarkMode(this.checked)" style="width: 20px; height: 20px; cursor: pointer;">
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #e0e0e0; margin: 0;">
+
+                <!-- Toggle: Compact Table View -->
+                <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+                  <div>
+                    <label style="font-weight: 600; cursor: pointer; display: block;" for="switch-compact-table">Compact table view</label>
+                    <div style="font-size: 13px; color: #6a6e73; margin-top: 2px;">Reduce vertical row padding to view more records per page</div>
+                  </div>
+                  <input type="checkbox" id="switch-compact-table" onchange="toggleCompactTable(this.checked)" style="width: 20px; height: 20px; cursor: pointer;">
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #e0e0e0; margin: 0;">
+
+                <!-- Toggle: Auto-refresh Dashboards -->
+                <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+                  <div>
+                    <label style="font-weight: 600; cursor: pointer; display: block;" for="switch-auto-refresh">Auto-refresh dashboards</label>
+                    <div style="font-size: 13px; color: #6a6e73; margin-top: 2px;">Automatically fetch metric telemetry every 30 seconds</div>
+                  </div>
+                  <input type="checkbox" id="switch-auto-refresh" checked onchange="toggleAutoRefresh(this.checked)" style="width: 20px; height: 20px; cursor: pointer;">
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #e0e0e0; margin: 0;">
+
+                <!-- Dropdown: Default Landing Page -->
+                <div>
+                  <label style="font-weight: 600; display: block; margin-bottom: 6px;" for="select-landing-page">Default landing page</label>
+                  <select class="pf-v6-c-form-control" id="select-landing-page" style="max-width: 320px;" onchange="changeDefaultLandingPage(this.value)">
+                    <option value="Dashboard" selected>Dashboard</option>
+                    <option value="Projects">Projects</option>
+                    <option value="Pipelines">Pipelines</option>
+                  </select>
+                  <div style="font-size: 13px; color: #6a6e73; margin-top: 4px;">Initial workspace loaded after successful authentication</div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Connected Services -->
+          <div class="pf-v6-c-card" id="card-connected-services">
+            <div class="pf-v6-c-card__title">
+              <h2 class="pf-v6-c-title pf-m-xl">Connected services</h2>
+            </div>
+            <div class="pf-v6-c-card__body">
+
+              <!-- Empty State Container -->
+              <div id="services-empty-state" style="display: none; text-align: center; padding: 32px 16px;">
+                <div style="font-size: 40px; margin-bottom: 12px; color: #6a6e73;">🔌</div>
+                <h3 class="pf-v6-c-title pf-m-lg">No connected services yet</h3>
+                <p style="color: #6a6e73; max-width: 480px; margin: 8px auto 20px;">
+                  Connect your developer accounts to synchronize repositories, trigger automated pipelines, and manage access tokens seamlessly.
+                </p>
+                <button class="pf-v6-c-button pf-m-primary" type="button" onclick="connectService('github')">Connect GitHub</button>
+              </div>
+
+              <!-- Services List Container -->
+              <div id="services-list-container" style="display: flex; flex-direction: column; gap: 16px;">
+                
+                <!-- GitHub Service Row -->
+                <div class="service-row" id="row-github" style="display: flex; align-items: center; justify-content: space-between; padding: 16px; border: 1px solid #e0e0e0; border-radius: 6px; background: #fafafa;">
+                  <div style="display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background: #24292e; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;">GH</div>
+                    <div>
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <strong style="font-size: 16px;">GitHub</strong>
+                        <span class="pf-v6-c-badge" id="badge-github" style="background: #3e8635; color: #fff; font-size: 11px;">Connected</span>
+                      </div>
+                      <div id="meta-github" style="font-size: 13px; color: #6a6e73; margin-top: 2px;">
+                        Linked account: <strong>@alexmorgan-dev</strong> &bull; Last synced: Today at 10:42 AM
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <button class="pf-v6-c-button pf-m-secondary pf-m-danger" type="button" id="btn-github" onclick="openDisconnectModal('GitHub', 'github')">Disconnect</button>
+                  </div>
+                </div>
+
+                <!-- GitLab Service Row -->
+                <div class="service-row" id="row-gitlab" style="display: flex; align-items: center; justify-content: space-between; padding: 16px; border: 1px solid #e0e0e0; border-radius: 6px; background: #fafafa;">
+                  <div style="display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background: #fc6d26; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;">GL</div>
+                    <div>
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <strong style="font-size: 16px;">GitLab</strong>
+                        <span class="pf-v6-c-badge" id="badge-gitlab" style="background: #3e8635; color: #fff; font-size: 11px;">Connected</span>
+                      </div>
+                      <div id="meta-gitlab" style="font-size: 13px; color: #6a6e73; margin-top: 2px;">
+                        Linked account: <strong>@alex.morgan</strong> &bull; Last synced: Yesterday at 3:15 PM
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <button class="pf-v6-c-button pf-m-secondary pf-m-danger" type="button" id="btn-gitlab" onclick="openDisconnectModal('GitLab', 'gitlab')">Disconnect</button>
+                  </div>
+                </div>
+
+                <!-- Google Service Row -->
+                <div class="service-row" id="row-google" style="display: flex; align-items: center; justify-content: space-between; padding: 16px; border: 1px solid #e0e0e0; border-radius: 6px; background: #fafafa;">
+                  <div style="display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background: #4285f4; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;">G</div>
+                    <div>
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <strong style="font-size: 16px;">Google</strong>
+                        <span class="pf-v6-c-badge" id="badge-google" style="background: #737679; color: #fff; font-size: 11px;">Disconnected</span>
+                      </div>
+                      <div id="meta-google" style="font-size: 13px; color: #6a6e73; margin-top: 2px;">
+                        Not linked to any account
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <button class="pf-v6-c-button pf-m-secondary" type="button" id="btn-google" onclick="connectService('google')">Connect</button>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Disconnect Confirmation Modal -->
+  <div class="modal-overlay" id="disconnect-modal-overlay">
+    <div class="modal-box">
+      <h3 class="pf-v6-c-title pf-m-lg" id="modal-service-title" style="margin-top: 0;">Disconnect Service?</h3>
+      <p style="color: #6a6e73; font-size: 14px; margin: 12px 0 24px;">
+        Are you sure you want to disconnect your <strong id="modal-service-name">GitHub</strong> account?
+        Automated repository synchronization and OAuth sign-in features will be disabled until you reconnect.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <button class="pf-v6-c-button pf-m-link" type="button" onclick="closeDisconnectModal()">Cancel</button>
+        <button class="pf-v6-c-button pf-m-danger" type="button" id="modal-confirm-btn" onclick="confirmDisconnect()">Disconnect</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State management
+    let activeState = 'default';
+    let serviceToDisconnect = null;
+
+    // Toast Notification helper
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<span><strong>Preference saved:</strong> ${message}</span><button type="button" style="background:none;border:none;cursor:pointer;color:#6a6e73;">✕</button>`;
+      toast.querySelector('button').onclick = () => toast.remove();
+      container.appendChild(toast);
+      setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3500);
+    }
+
+    // Email validation
+    function validateEmail() {
+      const email = document.getElementById('input-email').value;
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const valid = regex.test(email);
+      const errorMsg = document.getElementById('email-error-helper');
+      const saveBtn = document.getElementById('save-profile-btn');
+      const badge = document.getElementById('badge-email-status');
+
+      if (!valid) {
+        errorMsg.style.display = 'block';
+        saveBtn.disabled = true;
+        badge.style.background = '#c58c00';
+        badge.textContent = 'Unverified';
+      } else {
+        errorMsg.style.display = 'none';
+        saveBtn.disabled = false;
+        badge.style.background = '#3e8635';
+        badge.textContent = 'Verified';
+      }
+    }
+
+    // Avatar preview
+    function previewAvatar(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('avatar-preview-element').src = e.target.result;
+          document.getElementById('masthead-avatar-img').src = e.target.result;
+          showToast('Avatar preview updated');
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Save profile flow
+    function saveProfile(isRetry = false) {
+      const successAlert = document.getElementById('save-success-alert');
+      const errorAlert = document.getElementById('save-error-alert');
+
+      if (activeState === 'error' && !isRetry) {
+        errorAlert.style.display = 'block';
+        successAlert.style.display = 'none';
+        return;
+      }
+
+      errorAlert.style.display = 'none';
+      successAlert.style.display = 'block';
+      const name = document.getElementById('input-display-name').value;
+      document.getElementById('masthead-user-name').textContent = name;
+    }
+
+    function resetForm() {
+      document.getElementById('input-display-name').value = 'Alex Morgan';
+      document.getElementById('input-email').value = 'alex.morgan@example.com';
+      document.getElementById('input-job-title').value = 'Senior Platform Engineer';
+      validateEmail();
+      document.getElementById('save-success-alert').style.display = 'none';
+      document.getElementById('save-error-alert').style.display = 'none';
+    }
+
+    // Preference toggles
+    function toggleDarkMode(enabled) {
+      if (enabled) {
+        document.documentElement.classList.add('pf-v6-theme-dark');
+        document.body.style.backgroundColor = '#151515';
+      } else {
+        document.documentElement.classList.remove('pf-v6-theme-dark');
+        document.body.style.backgroundColor = '#f0f0f0';
+      }
+      showToast(enabled ? 'Dark mode turned on' : 'Dark mode turned off');
+    }
+
+    function toggleCompactTable(enabled) {
+      showToast(enabled ? 'Compact table view enabled' : 'Compact table view disabled');
+    }
+
+    function toggleAutoRefresh(enabled) {
+      showToast(enabled ? 'Auto-refresh dashboards enabled' : 'Auto-refresh dashboards disabled');
+    }
+
+    function changeDefaultLandingPage(page) {
+      showToast('Default landing page set to ' + page);
+    }
+
+    // Connect service flow
+    function connectService(serviceId) {
+      const badge = document.getElementById('badge-' + serviceId);
+      const meta = document.getElementById('meta-' + serviceId);
+      const btn = document.getElementById('btn-' + serviceId);
+
+      badge.style.background = '#3e8635';
+      badge.textContent = 'Connected';
+      meta.innerHTML = `Linked account: <strong>@alex.morgan</strong> &bull; Last synced: Just now`;
+      btn.className = 'pf-v6-c-button pf-m-secondary pf-m-danger';
+      btn.textContent = 'Disconnect';
+      btn.onclick = () => openDisconnectModal(serviceId.charAt(0).toUpperCase() + serviceId.slice(1), serviceId);
+
+      // If in empty state, restore list
+      document.getElementById('services-empty-state').style.display = 'none';
+      document.getElementById('services-list-container').style.display = 'flex';
+
+      showToast(serviceId.charAt(0).toUpperCase() + serviceId.slice(1) + ' account connected');
+    }
+
+    // Disconnect service flow with Modal
+    function openDisconnectModal(serviceName, serviceId) {
+      serviceToDisconnect = serviceId;
+      document.getElementById('modal-service-title').textContent = `Disconnect ${serviceName}?`;
+      document.getElementById('modal-service-name').textContent = serviceName;
+      document.getElementById('disconnect-modal-overlay').classList.add('open');
+    }
+
+    function closeDisconnectModal() {
+      document.getElementById('disconnect-modal-overlay').classList.remove('open');
+      serviceToDisconnect = null;
+    }
+
+    function confirmDisconnect() {
+      if (serviceToDisconnect) {
+        const sid = serviceToDisconnect;
+        const badge = document.getElementById('badge-' + sid);
+        const meta = document.getElementById('meta-' + sid);
+        const btn = document.getElementById('btn-' + sid);
+
+        badge.style.background = '#737679';
+        badge.textContent = 'Disconnected';
+        meta.textContent = 'Not linked to any account';
+        btn.className = 'pf-v6-c-button pf-m-secondary';
+        btn.textContent = 'Connect';
+        btn.onclick = () => connectService(sid);
+
+        const sname = sid.charAt(0).toUpperCase() + sid.slice(1);
+        showToast(`${sname} disconnected`);
+        closeDisconnectModal();
+      }
+    }
+
+    // State switcher
+    function selectState(stateName) {
+      activeState = stateName;
+      document.querySelectorAll('.state-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.state === stateName);
+      });
+      document.getElementById('query-indicator').textContent = '?state=' + stateName;
+
+      // Update URL search param without reload
+      const url = new URL(window.location);
+      url.searchParams.set('state', stateName);
+      window.history.pushState({}, '', url);
+
+      applyState(stateName);
+    }
+
+    function applyState(stateName) {
+      const headerLoaded = document.getElementById('header-loaded-view');
+      const headerLoading = document.getElementById('header-loading-view');
+      const loadingView = document.getElementById('loading-view');
+      const contentView = document.getElementById('content-view');
+      const successAlert = document.getElementById('save-success-alert');
+      const errorAlert = document.getElementById('save-error-alert');
+      const emptyState = document.getElementById('services-empty-state');
+      const listContainer = document.getElementById('services-list-container');
+
+      if (stateName === 'loading') {
+        headerLoaded.style.display = 'none';
+        headerLoading.style.display = 'block';
+        contentView.style.display = 'none';
+        loadingView.style.display = 'block';
+      } else {
+        headerLoaded.style.display = 'block';
+        headerLoading.style.display = 'none';
+        contentView.style.display = 'block';
+        loadingView.style.display = 'none';
+
+        if (stateName === 'empty') {
+          emptyState.style.display = 'block';
+          listContainer.style.display = 'none';
+          errorAlert.style.display = 'none';
+          successAlert.style.display = 'none';
+        } else if (stateName === 'error') {
+          emptyState.style.display = 'none';
+          listContainer.style.display = 'flex';
+          errorAlert.style.display = 'block';
+          successAlert.style.display = 'none';
+        } else {
+          emptyState.style.display = 'none';
+          listContainer.style.display = 'flex';
+          errorAlert.style.display = 'none';
+          successAlert.style.display = 'none';
+        }
+      }
+    }
+
+    // Initial on-load query parameter handling
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const stateParam = urlParams.get('state') || 'default';
+      selectState(stateParam);
+    });
+  </script>
+</body>
+</html>

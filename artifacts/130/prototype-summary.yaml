@@ -1,0 +1,22 @@
+prototype_summary:
+  prototype_id: "130"
+  title: "User Profile Settings Page"
+  source:
+    type: github
+    reference: "130"
+    rfe_count: 1
+  build_mode: standalone-html
+  decision_mode: skip
+  files_created: 8
+  files_modified: 0
+  screens:
+    - UserProfileSettings
+  journeys_path: artifacts/130/journeys.json
+  states_path: artifacts/130/states.json
+  design_spec_path: artifacts/130/130-design-spec.md
+  prototype_bar: true
+  prototype_path: artifacts/130/prototype
+  iteration: 0
+  status: draft
+  created_at: "2026-12-10T16:20:00Z"
+  updated_at: null

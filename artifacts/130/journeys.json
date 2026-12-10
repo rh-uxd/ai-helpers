@@ -1,0 +1,116 @@
+{
+  "prototype_id": "130",
+  "extracted_at": "2026-12-10T16:20:00Z",
+  "journeys": [
+    {
+      "id": "journey-1",
+      "title": "Update profile",
+      "persona": "platform-user",
+      "source": "user",
+      "ac_ids": ["AC-1", "AC-2", "AC-7"],
+      "steps": [
+        {
+          "id": "view-profile",
+          "name": "Navigate to Profile Settings",
+          "route": "/settings/profile",
+          "export": true
+        },
+        {
+          "id": "edit-profile-info",
+          "name": "Edit display name and details",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            { "type": "fill", "selector": "#profile-display-name", "value": "Alex Morgan" }
+          ]
+        },
+        {
+          "id": "save-profile-success",
+          "name": "Save profile and view inline success alert",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#save-profile-btn" },
+            { "type": "wait_for", "selector": "#save-success-alert" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-2",
+      "title": "Toggle preference",
+      "persona": "platform-user",
+      "source": "user",
+      "ac_ids": ["AC-3"],
+      "steps": [
+        {
+          "id": "view-preferences",
+          "name": "View Preferences card",
+          "route": "/settings/profile",
+          "export": true
+        },
+        {
+          "id": "toggle-dark-mode",
+          "name": "Switch on dark mode",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#pref-dark-mode" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-3",
+      "title": "Connect service",
+      "persona": "platform-user",
+      "source": "user",
+      "ac_ids": ["AC-4", "AC-5"],
+      "steps": [
+        {
+          "id": "view-connected-services",
+          "name": "View Connected Services card",
+          "route": "/settings/profile",
+          "export": true
+        },
+        {
+          "id": "connect-github",
+          "name": "Connect GitHub OAuth integration",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#connect-btn-github" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-4",
+      "title": "Disconnect service",
+      "persona": "platform-user",
+      "source": "user",
+      "ac_ids": ["AC-4"],
+      "steps": [
+        {
+          "id": "click-disconnect",
+          "name": "Click Disconnect on connected service",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#disconnect-btn-github" },
+            { "type": "wait_for", "selector": "#disconnect-confirm-modal" }
+          ]
+        },
+        {
+          "id": "confirm-disconnect",
+          "name": "Confirm service disconnection",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#modal-confirm-disconnect-btn" }
+          ]
+        }
+      ]
+    }
+  ]
+}

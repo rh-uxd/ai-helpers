@@ -1,0 +1,33 @@
+{
+  "prototype_id": "130",
+  "extracted_at": "2026-12-10T16:20:00Z",
+  "pages": [
+    {
+      "route": "/settings/profile",
+      "screen": "UserProfileSettings",
+      "states": [
+        {
+          "id": "default",
+          "name": "Populated profile",
+          "description": "User profile with personal details, saved preferences, and connected services",
+          "default": true
+        },
+        {
+          "id": "empty",
+          "name": "Empty state",
+          "description": "New user with no connected services seeing setup guidance and connect action"
+        },
+        {
+          "id": "loading",
+          "name": "Loading state",
+          "description": "Skeleton cards displaying while profile data is loaded from the backend"
+        },
+        {
+          "id": "error",
+          "name": "Error state",
+          "description": "Inline alert indicating profile save failed with retry option"
+        }
+      ]
+    }
+  ]
+}
