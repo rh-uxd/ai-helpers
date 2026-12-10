@@ -127,32 +127,34 @@ Key adaptations for autonomous execution:
   for conversational input — parse what the issue provides.
 - **Design decisions**: Use `--decisions skip` (sensible defaults). There is
   no interactive user to consult.
-- **Output**: Write React components in `artifacts/{ID}/prototype/src/`.
+- **Output**: Write React components ONLY in `artifacts/{ID}/prototype/src/`.
   Replace `src/App.jsx` with the prototype. Create additional component
   files under `src/` as needed. Use PatternFly React components (`Page`,
   `Card`, `Form`, `Switch`, `Select`, `Alert`, `Modal`, `Table`, etc.)
-  following PF6 documented APIs.
+  following PF6 documented APIs. Never write files directly into `dist/`.
 - **State switching**: Read the URL `?state=` parameter with
   `URLSearchParams` and `useState`. Render different mock data based on
   the state value (`default`, `empty`, `loading`, `error`).
 - **No React Router**: Use conditional rendering for states, not routing.
 
-### 4. Build and verify
+### 4. Build
 
-Build the prototype and verify the output:
+After writing all React components, build the prototype:
 
 ```bash
 cd artifacts/{ID}/prototype
+rm -rf dist
 npm run build
+ls dist/assets/index-*.js || { echo "ERROR: Build did not produce JS bundles"; exit 1; }
 ```
 
-If the build fails, fix the errors and rebuild. The `dist/` directory is the
-deployable static site. Verify that `dist/index.html` exists.
+If the build fails, fix the errors in `src/` and rebuild. Do not hand-write
+files into `dist/` — only Vite's build output belongs there.
 
-Confirm the skill produced the required artifacts under `artifacts/{ID}/`:
+Confirm the required artifacts exist under `artifacts/{ID}/`:
 
 - `prototype/src/` — React source components
-- `prototype/dist/` — built static site
+- `prototype/dist/` — Vite build output (static site)
 - `journeys.json` — user journey definitions
 - `states.json` — page state definitions
 - `metadata.json` — prototype provenance
