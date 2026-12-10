@@ -1,25 +1,41 @@
 # Fullsend configuration
 
-This repository configures Fullsend's Jira-to-GitHub path with explicit
-`triage`, `code`, and `review` roles. Jira triage is the first decision gate;
-code work requires a separate human-approved handoff.
+This repository configures Fullsend's built-in agents (`triage`, `code`,
+`review`) and a custom `prototype` agent for UX prototype generation.
 
 ## What is configured
 
-- `config.yaml` enables the `triage`, `coder`, and `review` hosted roles and
-  selects the built-in `triage`, `code`, and `review` agents on the Pi runtime.
-- `harness/triage.yaml` limits Jira dispatch to exactly one
-  `repo:rh-uxd/ai-helpers` label plus `ready-to-triage` or `/fs-triage`.
+### Built-in agents (configured defaults)
+
+- `harness/triage.yaml` limits Jira dispatch to `repo:rh-uxd/ai-helpers` label
+  plus `ready-to-triage` or `/fs-triage`.
 - `harness/code.yaml` limits Jira code dispatch to the same repository label
   plus `ready-to-code` or `/fs-code`.
-- `triage` automatic code handoff is disabled for the initial rollout.
-- `.github/workflows/fullsend-poll-jira.yml` polls bounded `UXDOPS` issues and
-  supports manual validation before scheduled polling is enabled.
-- `harness/review.yaml` uses the review harness tagged for the pinned Fullsend
-  release; the runtime and harness are updated together.
-- `skills/ai-helpers-review/` adds ai-helpers-specific contribution and
-  architecture context without replacing the upstream review.
-- `lock.yaml` pins the harness dependencies used by the workflow.
+- `harness/review.yaml` uses the review harness tagged for the pinned release.
+- `skills/ai-helpers-review/` adds repo-specific contribution and architecture
+  context to the review agent.
+
+### Custom prototype agent
+
+- `agents/prototype.md` - agent prompt that generates PatternFly prototypes
+  from feature descriptions. Fetches the `uxd-prototype-create` skill at
+  runtime from a pinned tag.
+- `harness/prototype.yaml` - custom harness (no `base:` chain). Gemini Flash
+  on Vertex AI, coder role, `/fs-prototype` slash command trigger.
+- `scripts/pre-prototype.sh` - preflight gate that validates issue context
+  (3-signal check) and handles close-and-replace for re-runs.
+- `scripts/post-prototype.sh` - generated from upstream `post-code.src.sh`.
+- `scripts/validate-prototype-output.sh` - validation loop script.
+- `schemas/prototype-result.schema.json` - structured output validation.
+- `skills/prototype-context/SKILL.md` - sandbox adapter for autonomous mode.
+- `eval/prototype/cases/` - 3 eval cases.
+- `docs/prototype.md` - user-facing documentation.
+
+### Shared
+
+- `config.yaml` enables hosted roles and selects agents on the Pi runtime.
+- `lock.yaml` pins harness dependencies.
+- `env/` - Vertex AI and SSL credential references for the sandbox.
 
 The local review skill uses `AGENTS.md`, `CONTRIBUTING.md`,
 `CONTRIBUTING-SKILLS.md`, and other repository source-of-truth documents when
@@ -49,8 +65,7 @@ issue-creation targets.
 - Keep the local review skill aligned with changes to contribution and
   governance documents.
 - The Fullsend runtime, upstream harnesses, and lockfile are pinned as a
-  compatible set at v0.54.0. Upgrade them together only when intentionally
-  adopting a newer Fullsend release, using Fullsend's setup or scaffold-sync
+  compatible set at v0.59.0. Upgrade them together using Fullsend's setup
   command.
 - Regenerate the lockfile with
   `fullsend lock --all --update --fullsend-dir .fullsend` as part of that
