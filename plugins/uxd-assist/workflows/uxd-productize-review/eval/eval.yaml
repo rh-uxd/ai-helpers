@@ -166,9 +166,9 @@ judges:
               if not re.search(pattern, contents, re.IGNORECASE):
                   return False, f"{name} is missing {pattern}"
           links = {
-              posixpath.normpath(posixpath.join(posixpath.dirname(name), link))
+              posixpath.normpath(posixpath.join(posixpath.dirname(name), link.partition("#")[0]))
               for link in re.findall(r"\]\(([^)\s]+)\)", contents)
-              if not link.startswith("/")
+              if not link.startswith(("/", "#"))
           }
           for target in rules.get("links_to", []):
               if target not in links:

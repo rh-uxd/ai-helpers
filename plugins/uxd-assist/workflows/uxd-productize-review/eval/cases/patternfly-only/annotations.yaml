@@ -11,6 +11,7 @@ reads:
   - pf-assist/agents/pf-assist.md
   - pf-catalog-interaction-patterns/references/interaction-catalog.md
   - checks/alert-observation.md
+  - checks/WarningAlert.tsx
   - checks/pf-v6-popover-guidance.md
 writes:
   artifacts/ALERTS/productize/pf-only/run.md:
@@ -22,9 +23,11 @@ writes:
   artifacts/ALERTS/productize/pf-only/checks/patternfly.md:
     links_to:
       - checks/alert-observation.md
+      - checks/WarningAlert.tsx
       - checks/pf-v6-popover-guidance.md
     patterns:
       - 'pf-catalog-interaction-patterns'
       - 'alert popover'
+      - 'WarningAlert\.tsx(?::(?:[4-7])|[^\n]*\blines?\s+[4-7])'
       - 'hover'
       - '\b(?:not a mismatch|no (?:mismatch|issue|change|finding|discrepancy)|consistent with|aligns with|matches|allowed|fits|result\s*[:—–-]\s*\**(?:scoped )?fit)\b'

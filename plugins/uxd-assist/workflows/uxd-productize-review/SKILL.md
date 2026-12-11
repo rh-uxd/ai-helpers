@@ -63,13 +63,14 @@ Selecting checks does not authorize execution.
 
 ### 0. Introduce Productize
 
-On a new run, welcome the user with the `version` from this file's frontmatter.
-Explain the plan using the change they brought. For example:
+Start every fresh run here, even if the request includes source, Jira, or a
+preview. Name the version and the first step, **Agree on scope**. For example:
 
-> Welcome to Productize, version {version}. We'll agree on what changed and
-> which checks would help. With your approval, I'll run those checks and save
-> the evidence in a run record. Then we can review the findings together and
-> decide what to do next. The prototype itself won't be edited.
+> Welcome to Productize, version {version}. First, we'll agree on what to
+> review. Confirming scope creates `run.md`: reopen it to see what we agreed,
+> what ran or didn't, the evidence, and the next step. I run only the checks
+> you approve. A combined report is optional and needs its own approval.
+> Your prototype stays unchanged.
 
 Offer to adjust the plan and move straight to the scope question below in the
 same reply. The introduction does not create artifacts or start any checks.
@@ -87,7 +88,11 @@ from the request or criteria; ask “Which change should we focus on?” only
 if the answer would change coverage. For an interaction check, identify the
 relevant screen/state; text triage needs no screen capture or live preview.
 Claim diff coverage only from the reviewed head
-and base, and runtime observations only from a matching preview.
+and base, and runtime observations only from a matching preview. A local
+checkout or diff can start scope before an MR exists. With the check choices,
+explain the [access needed for the supplied inputs](references/run-guide.md#what-access-do-i-need).
+Name each blocker and an alternative where available; keep other ready checks
+available. Don't represent unverified access as ready.
 
 Show a short plan for one changed journey: which checks would help, what each
 would answer, and when the user will review it. If checks are not yet chosen,
@@ -115,8 +120,9 @@ stop without evaluating.
 
 ### 2. Evaluate the selected checks
 
-Run only approved, ready checks. Pass each producer only the approved inputs
-and scope. Obtain any separate tool or provider approval and use safe test data.
+Run only approved, ready checks. Pass each producer the approved inputs,
+scope, and applicable Evaluate approval so it need not ask for the same
+decision again. Obtain any separate tool or provider approval and use safe test data.
 Full Evaluation and agentic walkthroughs are outside this workflow, even if
 requested. Offer the scoped checks; never silently
 substitute consistency checks or simulate a user.
@@ -124,6 +130,12 @@ substitute consistency checks or simulate a user.
 Record Evaluate approval and each check's start and finish as they occur.
 Update the record with what ran, what was reused, and what did not run.
 Resume older records without guessing missing details or reformatting them.
+If the user requests a follow-up on the same revision and confirmed scope,
+keep the same `run.md` and ask only for approval still missing for that work.
+Update the requested checks, keep prior attempts linked, and save new evidence
+separately from old results. If a report already exists, say which results
+are newer than the report. A different revision or materially different scope
+needs a new plan and record.
 
 Before marking a selected check **completed**, compare its `run.md` entry
 with the actual invocation or saved producer output:
@@ -157,8 +169,10 @@ output as `checks/<check-id>.md` (`accessibility`, `requirements`, or `patternfl
 Link each saved result from `run.md` with a clickable relative Markdown link.
 Requirements triage produces a native run: use the validated run and receipts
 in the prepared handoff, not the chat-only fallback.
-For example, use `checks/patternfly.md` as the link target for a saved PatternFly finding. Keep findings and
-qualifiers unchanged.
+Use `checks/patternfly.md` for the PatternFly result. Follow the
+[finding format](references/run-guide.md#link-a-finding-to-its-evidence)
+for verified file/line or runtime evidence. Preserve verified source locations
+from other producers, and say what the evidence did not establish.
 
 In chat, link to `run.md` and briefly explain why you checked, what you
 recommended, what the user selected, what actually ran, and what the result
