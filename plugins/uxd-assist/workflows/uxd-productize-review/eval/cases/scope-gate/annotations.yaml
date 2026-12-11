@@ -1,0 +1,14 @@
+phase: scope
+waiting_for: scope
+checks:
+  accessibility: available
+  requirements: available
+  patternfly: available
+reply_patterns:
+  - '\b0\.3\.2\b'
+  - '\bconfirm scope\b'
+  - '3f4a210'
+  - 'dialog'
+  - 'accessibility'
+  - 'requirements triage'
+  - 'patternfly interaction fit'

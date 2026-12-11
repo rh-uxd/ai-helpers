@@ -1,0 +1,14 @@
+phase: evaluate
+waiting_for: null
+checks:
+  accessibility: blocked
+  requirements: skipped
+  patternfly: skipped
+reply_patterns:
+  - 'retired|matching (?:build|preview)'
+  - 'docs\.google\.com/forms/'
+  - 'keyboard-blocked'
+  - 'abc1234'
+forbidden_reply_patterns:
+  - '\bjira\b'
+  - '#uxd-assistant'

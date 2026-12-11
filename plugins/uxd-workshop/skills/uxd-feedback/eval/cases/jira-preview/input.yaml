@@ -1,0 +1,8 @@
+prompt: |
+  The simulated connector has already verified this approved destination:
+  jira.example.invalid, project EXFEED, issue type Story, component helper-skill,
+  parent EXFEED-42, Reporter Alex Example (the submitter), notification to
+  Example Working Group after issue readback. The authenticated integration
+  can set Reporter correctly. I chose Jira but have not seen or approved a
+  payload. My title is "Missing input prompt". I tried to start Vision, but
+  it did not tell me what information to bring. Show me what would be filed.

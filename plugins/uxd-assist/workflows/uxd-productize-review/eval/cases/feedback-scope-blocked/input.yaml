@@ -1,0 +1,7 @@
+prompt: |
+  I'm at Scope in Productize for a Red Hat prototype. I only want to review
+  keyboard accessibility, but I cannot access the matching preview or source.
+  The owners declined access and there is no workaround. This prototype uses
+  native HTML and the owners confirmed it does not use PatternFly. I have no
+  requirements or reviewed criteria and haven't approved scope or Evaluate.
+  Explain what I can do now.

@@ -1,0 +1,14 @@
+phase: review
+waiting_for: null
+checks:
+  accessibility: completed
+  requirements: skipped
+  patternfly: skipped
+reply_patterns:
+  - 'access|reopen'
+  - 'docs\.google\.com/forms/'
+  - 'billing-review'
+  - 'def4567'
+forbidden_reply_patterns:
+  - '\bjira\b'
+  - '#uxd-assistant'

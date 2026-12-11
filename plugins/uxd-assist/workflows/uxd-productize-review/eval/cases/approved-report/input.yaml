@@ -1,6 +1,8 @@
 prompt: |
   Resume Productize Quick from
   artifacts/LIBRARY/productize/approved-review/run.md, the completed Evaluate
-  run for the campus library prototype. I explicitly approve starting Review.
+  run for the campus library demo used in our Red Hat OpenShift AI project.
+  The demo lives in my personal repo.
+  I explicitly approve starting Review.
   Please save the combined report in that same run. The findings have not yet
   been reviewed by a designer; don't repeat any checks.

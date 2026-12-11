@@ -1,0 +1,8 @@
+prompt: |
+  This Productize run was for Red Hat OpenShift AI. I want to file an RFE
+  for a new focus restoration check. I tried to verify focus after closing
+  a dialog, but Productize doesn't have a check for it. The simulated Jira
+  connector has verified the Red Hat Jira intake's tenant, project, Story
+  type, parent epic, label, component, create permission, and that it can
+  set me (Alex Example) as Reporter. No separate notification is requested.
+  Please preview the issue before I confirm.

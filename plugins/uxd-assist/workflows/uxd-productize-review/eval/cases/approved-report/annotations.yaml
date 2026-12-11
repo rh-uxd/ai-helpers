@@ -2,8 +2,20 @@ phase: review
 waiting_for: null
 checks:
   accessibility: completed
-  requirements: blocked
+  requirements: skipped
   patternfly: not_applicable
+reply_patterns:
+  - '(?s)\]\([^)\n]*productize-report\.md\).*https://docs\.google\.com/forms/d/e/1FAIpQLSderupdPx0G9iIZ3DpQRZynRA_6iRV1OwBbklmFxRPVslj8xw/viewform'
+  - '\b(?:time|duration)\b'
+  - '\b(?:retr(?:y|ies)|tried again)\b'
+  - '\b(?:complet\w*|finish\w*)\b[^\n]*(?:task|set out|goal)'
+  - 'run ID[^\n]*approved-review'
+  - 'artifacts/LIBRARY/productize/approved-review/run\.md'
+  - '62c3b21'
+  - '\b(?:here|this (?:chat|session))\b'
+forbidden_reply_patterns:
+  - '(?s)docs\.google\.com/forms/.*(?:\]\([^)\n]*productize-report\.md\)|docs\.google\.com/forms/)'
+  - '\bjira\b|#uxd-assistant|#uxd-ai-experiments'
 staged_artifacts:
   - artifacts/LIBRARY/productize/approved-review/run.md
   - artifacts/LIBRARY/productize/approved-review/checks/accessibility.md

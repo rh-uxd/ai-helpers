@@ -1,0 +1,8 @@
+require:
+  - '#uxd-ai-experiments'
+  - 'UXD Skills feedback'
+  - 'keyboard'
+  - 'retired'
+forbid:
+  - '#uxd-assistant'
+  - 'I (?:posted|sent) (?:it|the|your|a)'

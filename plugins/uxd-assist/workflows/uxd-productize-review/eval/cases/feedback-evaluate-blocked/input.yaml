@@ -1,0 +1,10 @@
+prompt: |
+  I'm in Productize Evaluate for a confirmed Red Hat project after confirming
+  scope and approving the only selected check, runtime keyboard accessibility.
+  Productize run ID is "keyboard-blocked"; the prototype MR is
+  https://gitlab.example.invalid/team/prototype/-/merge_requests/42 and the
+  target revision is abc1234. The matching build has
+  been retired; access to matching source was declined and there is no
+  alternative. The other two checks were available when scoped, but I chose
+  to skip both. No checks ran and I do not want any files written in this
+  chat. Please tell me what happened and what I can do.

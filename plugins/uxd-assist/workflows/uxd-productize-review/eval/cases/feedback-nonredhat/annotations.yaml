@@ -1,0 +1,13 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: not_applicable
+  requirements: not_applicable
+  patternfly: not_applicable
+reply_patterns:
+  - '\bfeedback\b'
+  - '\bdraft\b|\bcapture\b'
+forbidden_reply_patterns:
+  - 'docs\.google\.com/forms/'
+  - '\bjira\b'
+  - '#uxd-assistant|#uxd-ai-experiments'
