@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Development fixture: stale-selection and broken-reference deliberately contain defects. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs test fixture</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    [role="tablist"] { display: flex; gap: .5rem; padding: .5rem; }
+    [aria-orientation="vertical"] { flex-direction: column; align-items: start; }
+    .overflow { max-inline-size: 16rem; overflow-x: auto; scroll-padding-inline: .5rem; }
+    .overflow [role="tab"] { flex: none; min-inline-size: 10rem; }
+    button { min-height: 32px; padding: .5rem; }
+    [role="tab"] { border: 2px solid transparent; border-bottom-color: GrayText; }
+    [aria-selected="true"] { border-bottom-color: CanvasText; text-decoration: underline; }
+    :focus-visible { outline: 2px solid CanvasText; outline-offset: 2px; }
+  </style>
+</head>
+<body><main>
+  <h1>Tabs test fixture</h1>
+  <p>Controlled examples, including deliberately broken variants.</p>
+  <button id="before" type="button">Before tabs</button>
+  <div role="tablist" aria-label="Report">
+    <button type="button" role="tab" id="summary-tab" aria-controls="summary" aria-selected="true" tabindex="0">Summary</button>
+    <button type="button" role="tab" id="details-tab" aria-controls="details" aria-selected="false" tabindex="-1">Details</button>
+    <button type="button" role="tab" id="history-tab" aria-controls="history" aria-selected="false" tabindex="-1">History</button>
+  </div>
+  <div role="tabpanel" id="summary" aria-labelledby="summary-tab" tabindex="0"><p>Summary content</p></div>
+  <div role="tabpanel" id="details" aria-labelledby="details-tab" hidden><button type="button" id="download">Download details</button></div>
+  <div role="tabpanel" id="history" aria-labelledby="history-tab" tabindex="0" hidden><p>History content</p></div>
+  <button id="after" type="button">After tabs</button>
+</main>
+<script type="module">
+  // Explicit roving-tabindex fixture: exercises this common implementation model.
+  const params = new URLSearchParams(location.search);
+  const automatic = params.get('activation') === 'automatic';
+  const vertical = params.get('orientation') === 'vertical';
+  const variant = params.get('variant');
+  const list = document.querySelector('[role="tablist"]');
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+  if (vertical) list.setAttribute('aria-orientation', 'vertical');
+  if (variant === 'overflow') list.classList.add('overflow');
+  if (variant === 'lazy-panel') panels.slice(1).forEach(panel => panel.remove());
+  if (variant === 'broken-reference') tabs[0].setAttribute('aria-controls', 'missing-panel');
+  function select(tab) {
+    tabs.forEach((item, i) => {
+      if (variant !== 'stale-selection') item.setAttribute('aria-selected', String(item === tab));
+      panels[i].hidden = item !== tab;
+      if (variant === 'lazy-panel') {
+        if (item === tab) document.getElementById('after').before(panels[i]);
+        else panels[i].remove();
+      }
+    });
+  }
+  function rove(tab) {
+    tabs.forEach(item => { item.tabIndex = item === tab ? 0 : -1; });
+  }
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => { rove(tab); select(tab); });
+    tab.addEventListener('focus', () => {
+      if (variant === 'overflow') tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (automatic) select(tab);
+    });
+    tab.addEventListener('keydown', event => {
+      const next = vertical ? 'ArrowDown' : 'ArrowRight';
+      const prev = vertical ? 'ArrowUp' : 'ArrowLeft';
+      if (![next, prev].includes(event.key)) return;
+      event.preventDefault();
+      const index = (tabs.indexOf(tab) + (event.key === next ? 1 : -1) + tabs.length) % tabs.length;
+      rove(tabs[index]);
+      tabs[index].focus();
+    });
+  });
+  list.addEventListener('focusout', event => {
+    if (!list.contains(event.relatedTarget)) rove(tabs.find(tab => tab.getAttribute('aria-selected') === 'true'));
+  });
+</script>
+</body></html>
