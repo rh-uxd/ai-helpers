@@ -12,7 +12,7 @@ fail() {
 
 # 1. Marketplace-level manifest validation
 echo "=== Marketplace manifests ==="
-for mp in .claude-plugin/marketplace.json .cursor-plugin/marketplace.json; do
+for mp in .claude-plugin/marketplace.json .cursor-plugin/marketplace.json .agents/plugins/marketplace.json; do
   if [ -f "$mp" ]; then
     if ! python3 -m json.tool "$mp" > /dev/null 2>&1; then
       fail "${mp}: invalid JSON"
@@ -22,7 +22,12 @@ for mp in .claude-plugin/marketplace.json .cursor-plugin/marketplace.json; do
     CHECKED=$((CHECKED + 1))
   fi
 done
-# Cursor marketplace is a subset of Claude (no meta-plugin), so parity is not required
+# Codex groups PatternFly skills; Cursor exposes individual plugins.
+echo ""
+echo "=== Codex marketplace consistency ==="
+if ! python3 scripts/tests/test_codex_marketplace.py; then
+  fail "Codex marketplace consistency checks failed"
+fi
 
 # 2. Plugin-level manifest parity (handles both flat and nested plugins)
 #
