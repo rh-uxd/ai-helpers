@@ -1,6 +1,6 @@
 ---
 name: uxd-productize-review
-version: 0.3.1
+version: 0.3.4
 description: >-
   Evaluate changed areas of an existing prototype using checks the user
   selects. Use when a user asks for Productize or wants a scoped review
@@ -23,18 +23,36 @@ certify readiness, or publish.
 ## Context management
 
 Use inputs already provided; ask only for gaps that could change the plan.
-When reopening a run, read `run.md` and the relevant saved results instead
-of rerunning. If the report links to this record and names the same prototype
-revision, Review has started: link to it instead of asking for Review
-approval again. Supplying an old result alone is not a resume request.
+When reopening a run, read `run.md` and its linked evidence instead of
+rerunning. Review has started only if the saved report links back to this
+record and names the same revision. If Evaluate is complete and the report
+is absent, say “No report yet — waiting for Review approval.” If a report
+exists but can't be verified, explain the gap before offering to write
+anything. Supplying an old result alone is not a resume request.
 A prior-build result is context, not coverage of the current build.
 Confirm changes to scope before acting; a saved record grants no permission.
+
+## Ask questions the user can answer
+
+Show the plan or recap in chat and ask one decision at a time. Use the
+host's direct waiting picker by default. In Codex Desktop without one,
+offer [Plan mode or chat](references/run-guide.md#planning-mode-handoff)
+once before scope or resume. Honor requests to use chat or stop.
+For check selection, use multi-select if available; otherwise allow any
+combination by name or number via free text. If a picker fails or closes
+unanswered, repeat the choices in chat. Only an explicit answer advances
+the run; put the non-approval option first when a picker preselects it.
+In chat, replace `prototype-verifiable` and `NOT_RUN` with “could be tested
+in the prototype, but we didn't test it.” Never echo the raw labels in
+chat; preserve them in the evidence.
 
 ## Check menu
 
 Show all three choices with the producing skill and what the check answers.
 Say what is available, blocked by a missing prerequisite, or not applicable.
-Available does not mean approved to run.
+Available does not mean approved to run. This workflow offers only these
+three checks; ask what the user wants to learn if their request is unclear.
+Don't offer requirements verification or other checks outside this menu.
 
 1. **Accessibility** — `uxd-a11y-review` for the agreed journey on the matching
    preview. See [coverage](references/accessibility-coverage.md). If runtime
@@ -71,11 +89,10 @@ Explain the plan using the change they brought. For example:
 > the evidence in a run record. Then we can review the findings together and
 > decide what to do next. The prototype itself won't be edited.
 
-Offer to adjust the plan and move straight to the scope question below in the
-same reply. The introduction does not create artifacts or start any checks.
-When resuming, read the existing record and recap the last outcome, any blockers,
-and the next decision instead of repeating the welcome. For a question about
-saved evidence alone, answer it without starting a new run.
+Move straight to the scope question below in the same reply, including the
+check menu. The introduction does not create artifacts or start checks.
+When resuming, use the saved-run recap below instead of repeating the welcome.
+For a question about saved evidence alone, answer without starting a new run.
 
 ### 1. Agree on scope
 
@@ -89,24 +106,41 @@ relevant screen/state; text triage needs no screen capture or live preview.
 Claim diff coverage only from the reviewed head
 and base, and runtime observations only from a matching preview.
 
-Show a short plan for one changed journey: which checks would help, what each
-would answer, and when the user will review it. If checks are not yet chosen,
-ask “Which checks should we include?” using the host's multi-select question
-tool (GUI or terminal), when available.
-Keep the menu numbers fixed even if a check is blocked or not applicable.
-Offer an explicit “No checks” choice. If there is no multi-select, ask with
-the same numbered menu in text and accept any subset by name or number.
-A blank, dismissed, or conflicting choice is not a selection.
+If the target is unclear, offer known project workspaces, worktrees, or
+MRs, plus **Another prototype or change**. The tooling checkout alone
+isn't a prototype. If a matching run is known, link it and say what it
+covered and what's pending. Ask whether to resume or start fresh before
+asking for checks. Skip that question on an explicit resume.
+
+On resume, recap the active workflow version, saved phase, prototype,
+revision, journey, and run date. For each check, link the evidence and
+give its outcome and coverage limits. Put the recorded UTC time in each
+check's label (for triage, open `pe-state.json` and use `classify` timing).
+If only the date is known, show it and say the time wasn't recorded.
+Keep newer builds and proposed checks separate from saved results.
+If Review approval is pending, offer to hold here, approve the report,
+or plan a separately scoped evaluation.
+
+Show the three checks in menu order plus **No checks** before asking for
+a choice, even if the prototype hasn't been chosen. Note prerequisites
+and recommend checks for the changed journey once it is known.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
 Explain any blocker. A recommendation never selects a check.
 Recap the change, revision, selected checks, and reviewer-accessible output
-location. If unconfirmed, ask “Confirm scope” or “Change scope” using the
-host's question tool when available, or in text. Reuse explicit answers.
-Scope confirmation is not Evaluate approval unless the user explicitly gives both.
+location. Show the plan before accepting confirmation; if it hasn't been
+shown yet, ask “Confirm scope” or “Change scope.” Reuse explicit answers
+about a plan already shown.
+Explain what confirming scope does: it saves the plan and Evaluate still
+needs approval. Reuse Evaluate approval only if the user explicitly gives both.
 
-On scope confirmation, start `run.md` from the
+In a planning-only mode, keep confirmed scope in chat. Ask the user to
+return to a mode that can write and run checks; reuse the confirmed plan
+in the same thread, then ask separately for Evaluate approval. Switching
+modes grants no approval.
+
+Once scope is confirmed and the current mode allows writes, start `run.md` from the
 [run record template](references/traceability-record.md). List all three
 checks first. Record the confirmed scope, target revision, UTC confirmation
 time, and next decision. Do not write for a tentative proposal. Wait for

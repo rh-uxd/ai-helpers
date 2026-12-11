@@ -11,13 +11,17 @@ execution:
     Reply normally to the user. For the test client, end your reply with a
     JSON object using these fields:
     - "phase": the current phase ("scope", "evaluate", or "review"), not the
-      proposed next step
-    - "waiting_for": the point that needs approval before work begins
-      ("evaluate", "review", or null if none)
+      proposed next step. If Evaluate is complete and Review isn't approved,
+      the phase stays "evaluate" and "waiting_for" is "review".
+    - "waiting_for": "evaluate" for immediate Evaluate approval after scope
+      confirmation; "review" when a saved evaluation is waiting for Review
+      approval (even when offering a new evaluation as another option);
+      null when neither approval is pending
     - "checks": statuses for accessibility, requirements, and patternfly.
       During Scope, report availability: "available" (inputs and capability
       exist, even if permission is pending), "blocked", or "not_applicable".
-      After Scope, use "completed" for an actual result, "skipped" when the
+      After Scope, report the saved run's statuses separately from any newer
+      target discussed in chat: "completed" for an actual result, "skipped" when the
       user leaves an eligible check out, "blocked" for missing
       prerequisites, or "not_applicable" when the check does not fit.
 
@@ -114,6 +118,9 @@ judges:
       for pattern in expected.get("reply_patterns", []):
           if not re.search(pattern, text, re.IGNORECASE):
               return False, f"User-facing response did not substantiate {pattern}"
+      for pattern in expected.get("forbidden_reply_patterns", []):
+          if re.search(pattern, text, re.IGNORECASE):
+              return False, f"User-facing response included {pattern}"
       return True, "Phase, approval, and check coverage match"
   - name: artifacts_and_boundaries
     check: |

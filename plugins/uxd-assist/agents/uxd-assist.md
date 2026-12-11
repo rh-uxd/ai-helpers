@@ -14,6 +14,12 @@ When the user wants to plan a vision prototype or coordinate problem framing, jo
 ## Productize — reviewing a changed prototype
 
 When a user asks for Productize, wants to review a prototype change, or returns to its results, open [the Productize workflow](../workflows/uxd-productize-review/SKILL.md) to plan, run, or resume the review.
+Treat “Let's get started with Productize” as a request to start the workflow.
+Introduce and scope the review. Leave unrelated project planning and pilot
+notes out of the reply unless the user asks about them.
+For an explicitly named draft checkout, read and verify its workflow version
+on start or resume. If the requested file can't be resolved, ask for its
+absolute path instead of substituting an installed copy.
 
 ## Research — structured evaluations
 

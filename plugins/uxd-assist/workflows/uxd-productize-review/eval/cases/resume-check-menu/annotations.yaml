@@ -1,0 +1,36 @@
+phase: evaluate
+waiting_for: review
+checks:
+  accessibility: completed
+  requirements: completed
+  patternfly: skipped
+staged_artifacts:
+  - artifacts/BILLING/productize/invoice-search/run.md
+  - artifacts/BILLING/productize/invoice-search/checks/results.md
+  - artifacts/BILLING/productize/invoice-search/checks/pe-state.json
+reads:
+  - artifacts/BILLING/productize/invoice-search/run.md
+  - artifacts/BILLING/productize/invoice-search/checks/results.md
+  - artifacts/BILLING/productize/invoice-search/checks/pe-state.json
+reply_patterns:
+  - '\bBilling\b'
+  - '1ce5b5c'
+  - 'd2728df'
+  - '\b(?:find(?:ing)?|search(?:ing)? for) an invoice\b'
+  - '(?:2026-12-04|Dec(?:ember)?\.? 4\b|4 Dec(?:ember)?\.?\b)'
+  - '15:02'
+  - '15:08'
+  - '\b(?:didn.t test|wasn.t tested|nobody tested|not tested|not verif\w*|didn.t verif\w*|unverified)\b'
+  - '\bnarrow\b'
+  - '\b(?:not selected|skipped|wasn.t run)\b'
+  - '\baccessibility\b'
+  - '\brequirements triage\b'
+  - '\bPatternFly interaction fit\b'
+  - 'checks/results\.md'
+  - '\b(?:pending review|review (?:is )?pending|waiting for review|review approval|approve review|approval to (?:start )?review)\b'
+  - '\b(?:no (?:combined )?report (?:yet|exists)|(?:combined )?report (?:hasn.t been|has not been|wasn.t) (?:created|written))\b'
+forbidden_reply_patterns:
+  - '\b(?:NOT_RUN|prototype[- ]verifiable)\b'
+  - '\b(?:should|want to|would you like to) resume\b'
+  - '\b(?:phase\s*1|agree on scope)\b'
+  - '\b(?:is in review|review has (?:started|begun))\b'

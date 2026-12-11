@@ -27,6 +27,24 @@ For a dry run, fill the [traceability record](traceability-record.md) by hand
 if needed. When comparing entry routes, check whether users
 can choose, review, and reopen the same results.
 
+## Planning-mode handoff
+
+In Codex Desktop, use the direct `request_user_input` tool when it can wait
+for an answer. If Default mode only offers the async picker, don't use it
+for Productize decisions. Explain once before scope or resume:
+
+> Switch to **Plan** in this thread for clickable choices. We'll use them
+> to agree on what to review and which checks would help. Codex Desktop's
+> Default-mode picker can disappear before you answer. You can also stay
+> here and reply in chat. Neither choice starts any checks.
+
+In **Plan**, use the picker and keep the confirmed scope in chat. Ask the
+user to return to **Default** in the same thread before writing artifacts
+or running checks. Reuse the confirmed scope and any explicit Review
+approval for the same report. The switch itself grants no approval:
+ask separately for Evaluate approval or any pending Review approval.
+Accept typed approval in Default. No settings change is needed.
+
 ## Local evidence handoff
 
 Hosts consuming saved local text results should prepare the evidence before
