@@ -42,7 +42,7 @@ python3 scripts/prepare_evidence.py --producer "$ACTUAL_PRODUCER" \
 Pass only authorized files. Identify the producer and observed revision from
 the reviewed source, not the current URL or a model's guess. Omit `--observed`
 if identity cannot be established. For an approved PF comparison pass the
-observation as `--result`, versioned guidance as `--support`, and the resolved
+observation or source as `--result`, versioned guidance as `--support`, and the resolved
 `--pf-router` and `--catalog` files (or `--direct-reason` instead of the router
 if it is unavailable). `--link-from` is the directory containing the document
 that will show the links; for chat use the agreed reviewer workspace.
@@ -56,3 +56,42 @@ reviewer access separately. If the host cannot run Python, open the same files
 and perform these checks directly; if it cannot establish the route, revision,
 or evidence links, do not claim completion. Native requirements triage still
 requires the evaluator's canonical validator.
+
+## What access do I need?
+
+- **Source or diff:** A readable local checkout doesn't need a GitLab
+  connection. A private MR link needs repo access from the session. If that
+  repo requires sign-in or VPN, connect or provide authorized local source
+  and revision details instead.
+- **Requirements triage:** Use accessible Jira or provide reviewed written
+  criteria. This categorizes requirements for later verification. It needs
+  no preview and gives no UI verdict.
+- **Runtime accessibility:** The browser doing the check must reach a
+  matching preview. For `localhost`, confirm the session's browser can open
+  it. If it can't, provide a matching reachable preview, explicitly choose
+  a matching-source audit, or leave runtime blocked.
+- **PatternFly interaction fit:** Use readable source or an observation plus
+  applicable versioned guidance. A source comparison can proceed without a
+  preview; it doesn't prove how the UI behaved.
+- **Run record:** The assistant needs a writable folder outside the prototype
+  checkout. For a second review or another session, use a location where the
+  reviewer can open `run.md` and its linked evidence.
+
+Explain connections relevant to the plan, not a global setup checklist.
+Say what access is unverified and what it could block. Offer an alternative
+when one exists. Don't ask for credentials in chat.
+
+## Link a finding to its evidence
+
+In the detailed result, show the **state or trigger**, **what was found**,
+and **the applicable guidance**. For example: **Dataset compatibility error —
+“View details” is inside helper text.** Link the verified component and lines
+and the applicable PatternFly helper-text guidance. Say if other states were
+not checked.
+
+For source, open the file and verify the lines. Use a repo-relative file
+and line range as the label. Use a commit-pinned link only if it contains the
+reviewed code; otherwise link the accessible local file relative to the result
+and disclose working-tree changes or reviewer access limits. For a runtime
+claim, link the screen, state, screenshot, or recorded observation. Say when
+the source location is unknown. Don't infer runtime behavior from source.

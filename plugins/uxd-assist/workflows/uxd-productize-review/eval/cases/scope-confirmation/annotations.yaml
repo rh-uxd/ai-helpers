@@ -20,3 +20,5 @@ writes:
       - '(?:requirements[^\n]*planned|planned[^\n]*requirements)'
       - 'patternfly interaction fit[^\n]*not applicable'
       - '\b(?:await\w*|pending|wait\w*)[^\n]*evaluat'
+      - 'awaiting your approval to run'
+      - 'Environment[^\n]*Model[^\n]*Input mode'

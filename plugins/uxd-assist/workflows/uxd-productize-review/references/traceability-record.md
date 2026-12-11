@@ -1,7 +1,7 @@
 # Productize run record
 
 Use this as `run.md` at scope confirmation. Keep all three checks first, in
-menu order. Leave out optional details that do not apply.
+menu order. Include the environment line; leave out other details that do not apply.
 
 ```markdown
 # Productize — <change>
@@ -25,14 +25,18 @@ menu order. Leave out optional details that do not apply.
 - **Focus:** <agreed action and states; what remains unverified>
 - **Run:** <run ID> · Productize <version or revision> · <scope confirmed and Evaluate approved times, or pending approval>
 
-## Details (if needed)
+## Details
 
+- **Environment:** <host/harness> · **Model:** <model> · **Input mode:** <source, preview, source and preview, written criteria only, or Unknown>
 - <Linked inputs and revisions, finding IDs, methods, route used, or changes to scope not already explained above>
 - <For requirements triage: confirmed packet, Evaluate approval, native run ID, digest, and link to pe-state.json>
 - <Previous run, reviewer access gaps, unresolved concerns, or corrections, if any>
 ```
 
-- **Status:** `Planned` is waiting to run; `Skipped` is a user choice;
+- **Next step:** Name the decision still needed, including the check names
+  when awaiting Evaluate approval. Keep this distinct from approving a report.
+- **Status:** For a selected, ready check awaiting Evaluate approval, write
+  `Planned — awaiting your approval to run`. `Skipped` is a user choice;
   `Blocked` needs something to proceed; `Not applicable` does not fit.
   Use `Not run` for other unexecuted work. Say why. `Completed` means there's
   evidence for the check, not that it passed. Say `Supplied result — not rerun`
@@ -45,6 +49,10 @@ menu order. Leave out optional details that do not apply.
 - **Skill:** Use the version that actually ran. For older results, do not
   assume today's installed version. Use a verified revision or `Unknown`
   if needed. For an unrun check say `Intended <skill> — not run`.
+- **Environment:** Record the harness and model only when exposed by the host
+  or supplied by the user; use `Unknown` for unavailable details. Input mode
+  describes the inputs used, not the connections available. If the inputs or
+  environment change on a later attempt, record that beside the attempt.
 - **Evidence:** Say `Matching build`, `Prior build only`, or `Build unknown`.
   The latter two do not cover the target. Keep limits like “desktop keyboard
   only” or “source only” next to the result. For requirements triage, link the

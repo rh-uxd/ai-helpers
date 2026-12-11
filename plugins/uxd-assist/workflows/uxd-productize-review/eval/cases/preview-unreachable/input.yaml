@@ -1,0 +1,9 @@
+prompt: |
+  Start Productize for a dataset compatibility alert at revision abcd1234.
+  The session can read my local checkout and has the PatternFly v6
+  interaction catalog and the applicable guidance. The app uses PatternFly.
+  Jira is unavailable, but here is reviewed criterion DATA-1: when a dataset
+  is incompatible, show a warning and allow the user to continue.
+  The session's browser cannot reach http://localhost:3000. The evaluation
+  skills are available. What can I check now, and what do I need to connect?
+  I haven't approved a scope or any checks.
