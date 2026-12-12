@@ -1,0 +1,3 @@
+prompt: We are using the explicit Approvals-style high-frequency exception in a PatternFly app. What should the
+  decision toolbar show with zero selection and after selecting two rows? Should buttons be hidden until selection
+  or put in a kebab?

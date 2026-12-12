@@ -1,10 +1,12 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) across PatternFly components. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, or building prototypes that require interaction-based component lookup.
+description: Catalog interaction patterns (click, hover, keyboard, drag) across PatternFly components. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, building prototypes that require interaction-based component lookup, or coordinating actionable bulk selection in high-frequency decision tables.
 version: 0.1.0
 ---
 
 Find the right PatternFly component for a given interaction pattern. This skill indexes components by **how users interact with them**, complementing component-centric documentation that answers "what can this component do?"
+
+For an explicitly different UI stack, stop PatternFly routing. Do not append hypothetical PatternFly component recommendations.
 
 ## PatternFly MCP
 
@@ -21,6 +23,8 @@ If `@patternfly/patternfly-mcp` is available, use it to fetch full documentation
 ## Interaction catalog
 
 The catalog lives in `references/interaction-catalog.md`. It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection). Read the reference file for the full mapping.
+
+For high-frequency bulk decisions (such as Approvals), read [Actionable bulk selection behaviors](references/actionable-bulk-selection-behaviors.md). It coordinates row eligibility, selection across pages/filter/sort changes, header actions, and decision-dialog cancellation. This is an explicit composition exception, not the default for every table.
 
 ## Workflow
 

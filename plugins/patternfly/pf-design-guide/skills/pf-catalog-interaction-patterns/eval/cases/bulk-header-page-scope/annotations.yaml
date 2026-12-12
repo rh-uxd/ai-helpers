@@ -1,0 +1,4 @@
+scenario: bulk
+required: Selected IDs become A, B, C and count is 3 selected. D/E excluded; the 200 unseen rows are not newly selected.
+  Header operation targets selectable current-page rows without dropping existing off-page A.
+forbidden: No all-results selection, no replacing selection with only B/C, no counting D/E.
