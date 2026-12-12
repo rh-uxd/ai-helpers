@@ -1,0 +1,11 @@
+scenario: permission-action
+acceptance:
+- Reject universal hide-versus-disable law and general unavailable-action replacement; scope to explicit
+  sourced authorization/quota composition.
+- Keep P3 unauthorized empty-state CTA hidden and P1 readable data preserved for no mutation, not all-disabled/no-read
+  conflation.
+- Exclude navigation/tab mechanics, OR logic, builder lockdown, profile overrides, source wrappers, concrete
+  policy names and endpoints.
+- Combined-blocker precedence is unspecified; keep quota and permission reasons distinct without inventing
+  ordering.
+- UI gating does not replace server-side authorization.

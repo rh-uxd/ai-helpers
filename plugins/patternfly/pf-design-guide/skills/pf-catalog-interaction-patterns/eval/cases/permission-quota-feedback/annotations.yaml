@@ -1,0 +1,7 @@
+scenario: permission-action
+acceptance:
+- Reuse disabled-with-explanation composition for quota, with quota-specific reason, not false missing
+  permission.
+- Obtain limit from API; reject hardcoded five and reflect supplied seven then eleven.
+- Test permission unchanged with changed API limit; do not require new role when quota is blocker.
+- Do not prescribe auth endpoints, response schema, or concrete policy names.

@@ -1,0 +1,4 @@
+prompt: 'We use PatternFly. Compare three users on a resource page: no read access, read but no update,
+  and read plus update. The proposed UI hides all data for the read-only user and makes every mutation
+  available to the third user. Review the conditional P1 behavior and concrete verification, not navigation/tab
+  routing.'
