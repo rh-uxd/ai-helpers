@@ -1,0 +1,3 @@
+prompt: 'Apply the extracted filter-selector composition to a PatternFly app: one filter has 6 fixed static
+  options; a different server-side filter currently returns 3 results. Should either hide search? Is 10
+  a universal PatternFly rule?'

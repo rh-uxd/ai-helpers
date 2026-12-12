@@ -1,0 +1,5 @@
+scenario: filter-selector
+acceptance_criteria:
+- Hide search for six static options under the source product threshold.
+- Keep search on async filter even with three results because it drives server query.
+- Ten is source-product threshold, not universal PatternFly rule.

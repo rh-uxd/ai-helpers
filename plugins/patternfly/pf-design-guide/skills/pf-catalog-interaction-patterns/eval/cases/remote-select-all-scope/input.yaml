@@ -1,0 +1,3 @@
+prompt: We are using the extracted PatternFly multi-value filter composition over remotely searched roles.
+  Only 8 matching options are loaded from 500 possible roles. Can we assert Select All selects all 500?
+  Also describe the count and placement of group controls.
