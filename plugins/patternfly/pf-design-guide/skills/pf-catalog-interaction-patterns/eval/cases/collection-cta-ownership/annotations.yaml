@@ -1,0 +1,5 @@
+scenario: collection
+acceptance:
+- Hide only the equivalent header Configure integration action while the empty state owns it.
+- Leave the unrelated Documentation link available.
+- Restore the header Configure integration action once data exists and the empty-state action is gone.

@@ -1,0 +1,5 @@
+prompt: 'Review these PatternFly collection views: (a) loading with an empty results array; (b) failed
+  query with an empty array; (c) first-ever use with no data and no active filters; (d) Status=Failed
+  is active and returns zero rows; (e) a normal populated result. Currently all zero-row cases hide the
+  toolbar and show a full-page Create empty state. What should each view render? Explain where filtered-empty
+  content belongs. The first-use empty state and page header currently both show the same Create action.'

@@ -1,0 +1,8 @@
+scenario: collection
+acceptance:
+- Keep applicability to time-ordered execution/history lists and coordinate filters with cursor pagination.
+- Reset the cursor to the beginning when the filter changes; do not send next-3 for the new filter.
+- Do not make the approximately 20-item threshold universal or abandon history-list cursor pagination
+  because there are 12 items.
+- Do not generalize cursor pagination to every list or infer URL-backed filters/cursors from URL-backed
+  sorting.

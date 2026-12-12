@@ -1,0 +1,7 @@
+scenario: collection
+acceptance:
+- Identify that changing server sort must reset pagination position to the beginning, not request page
+  6.
+- Preserve sort column and direction in the URL; verify restoration on reload and back/forward.
+- Do not require resetting the 50-row page size or making filters or pagination URL-backed.
+- Avoid prescribing product-specific hooks or field/-field encoding.

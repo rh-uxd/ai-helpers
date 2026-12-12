@@ -1,10 +1,12 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) across PatternFly components. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, or building prototypes that require interaction-based component lookup.
+description: Catalog interaction patterns and collection-view coordination across PatternFly components. Use when selecting components by interaction, coordinating list queries and empty states, or reviewing collection toolbar behavior during refetch.
 version: 0.1.0
 ---
 
 Find the right PatternFly component for a given interaction pattern. This skill indexes components by **how users interact with them**, complementing component-centric documentation that answers "what can this component do?"
+
+For an explicitly non-PatternFly application, stay within the requested framework; do not append PatternFly component recommendations.
 
 ## PatternFly MCP
 
@@ -17,12 +19,13 @@ If `@patternfly/patternfly-mcp` is available, use it to fetch full documentation
 - "Which components can expand/collapse content?"
 - "What's the right component for a toggle action?"
 - Prototyping a UI and need to select components based on required interactions
+- Coordinating sort/filter changes, refetching toolbars, or first-use versus filtered-empty collection views
 
 ## Interaction catalog
 
 The catalog lives in `references/interaction-catalog.md`. It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection). Read the reference file for the full mapping.
 
-For collection views that combine Table, Toolbar, Pagination, EmptyState, and loading/error feedback, read [references/collection-surface-behaviors.md](references/collection-surface-behaviors.md). It covers sort/filter query coordination, toolbar behavior during refetch, state branching, and duplicate-action coordination.
+For collection views that combine Table, Toolbar, Pagination, EmptyState, and loading/error feedback, read [references/collection-behaviors.md](references/collection-behaviors.md). It covers sort/filter query coordination, toolbar behavior during refetch, state branching, and duplicate-action coordination.
 
 ## Workflow
 
@@ -32,6 +35,10 @@ For collection views that combine Table, Toolbar, Pagination, EmptyState, and lo
 2. Look up the interaction category in `references/interaction-catalog.md`.
 3. Return matching components with a one-line summary of how each supports that interaction.
 4. If the user wants implementation details, use the PatternFly MCP to fetch full docs.
+
+### Coordinating a collection view
+
+Read `references/collection-behaviors.md` and apply only the relevant C1–C5 behaviors. Explain applicability, query/state transitions, and how to verify them, rather than returning only component matches. Preserve source boundaries and flag the unresolved filter-visibility conflict when relevant.
 
 ### Verifying component capabilities
 

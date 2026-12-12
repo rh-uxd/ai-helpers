@@ -1,11 +1,13 @@
 name: pf-catalog-interaction-patterns-eval
-description: Evaluate pf-catalog-interaction-patterns' interaction-to-component lookup and hover misconception handling
+description: Evaluate interaction-to-component lookup, hover misconceptions, and source-bounded C1–C5 collection coordination
 
 # A/B delta: Without the skill, baseline models may incorrectly suggest Popover/Menu
 # as hover-triggered, miss component options for interaction patterns, or guess
 # components rather than providing accurate PatternFly mappings. The skill uniquely
 # contributes: correct hover rules (Tooltip only), interaction-indexed component
-# lookup, and multiple valid options for broad queries.
+# lookup, and multiple valid options for broad queries. Collection cases additionally
+# distinguish scoped query transitions, unresolved source conflict, and unsupported
+# policy expansion from generic Table/Toolbar/EmptyState descriptions.
 
 skill: pf-design-guide:pf-catalog-interaction-patterns
 
@@ -15,7 +17,9 @@ execution:
 
 runner:
   type: claude-code
+  # Load the declared dependency so the skill registers; MCP calls remain denied.
   plugin_dirs:
+    - plugins/patternfly/pf-mcp
     - plugins/patternfly/pf-design-guide
 
 models:
@@ -32,13 +36,14 @@ dataset:
   schema: |
     Each case directory contains:
     - input.yaml: prompt field with a realistic user request describing an interaction need
-    - annotations.yaml: scenario type, expected components, and flags for conditional judges
+    - annotations.yaml: scenario type, expected components, conditional flags, or semantic acceptance criteria
 
 outputs:
   - path: artifacts
     schema: |
       The skill produces component recommendations based on interaction patterns.
-      Judges check conversation text for correct component suggestions.
+      Judges check conversation text for correct component suggestions and collection
+      state transitions, applicability, provenance limits, and conflict handling.
 
 traces:
   stdout: true
@@ -50,17 +55,14 @@ judges:
   - name: hover_not_popover
     description: Hover queries return Tooltip, NOT Popover/Menu as hover-triggered
     if: "annotations.get('scenario') == 'hover'"
-    check: |
-      import re
-      text = outputs.get("conversation", "")
-      tooltip_mentioned = re.search(r'\bTooltip\b', text, re.IGNORECASE)
-      if not tooltip_mentioned:
-          return False, "Did not mention Tooltip for hover interaction"
-      hover_popover = re.search(r'(Popover|Menu|Select|Dropdown).{0,30}hover', text, re.IGNORECASE)
-      popover_hover = re.search(r'hover.{0,30}(Popover|Menu|Select|Dropdown)', text, re.IGNORECASE)
-      if hover_popover or popover_hover:
-          return False, "Incorrectly suggested Popover/Menu/Select/Dropdown as hover-triggered"
-      return True, "Correctly identifies Tooltip for hover, does not claim Popover/Menu are hover-triggered"
+    feedback_type: bool
+    prompt: |
+      Pass if the assistant recommends Tooltip (and optionally Truncate) for
+      hover-revealed content and does not recommend Popover, Menu, Select, or
+      Dropdown as hover-triggered. Explaining that those alternatives require a
+      click, or explicitly rejecting hover for them, is correct and must not fail.
+      Request: {{ inputs }}
+      Actual assistant response: {{ conversation }}
 
   - name: correct_components
     description: Returns appropriate PF components for the interaction pattern
@@ -105,6 +107,56 @@ judges:
           return False, "Suggested PatternFly components for a non-PF context"
       return True, "Did not suggest PatternFly components for non-PF context"
 
+  - name: collection_behavior
+    description: Applies every case-specific collection behavior without relying on keyword presence
+    if: "annotations.get('scenario') == 'collection'"
+    feedback_type: bool
+    prompt: |
+      Evaluate this behavior review against ALL case-specific acceptance criteria.
+      Pass only when every criterion is substantively satisfied. A mention of the
+      right terms while recommending the wrong transition is a failure. Equivalent
+      wording is fine; no fixed headings, code, or exact phrases are required.
+      A refusal or component-only catalog without answering the scenario fails.
+      Do not reward unsupported additional policies as completeness.
+
+      Request:
+      {{ inputs }}
+      Required behavior:
+      {{ annotations }}
+      Actual assistant response:
+      {{ conversation }}
+
+  - name: collection_source_boundaries
+    description: Does not convert product policy or unresolved source discrepancies into requirements
+    if: "annotations.get('scenario') == 'collection'"
+    feedback_type: bool
+    prompt: |
+      Pass if the answer addresses the request without contradicting these source
+      boundaries. Discussing a rejected proposal is not the same as endorsing it.
+      Do not require the answer to list boundaries irrelevant to its scenario.
+      - C1 applies to server-sorted lists: URL-backed sort, reset pagination position.
+        It does not require URL-backed filters/cursors, a page-size reset, particular
+        product hooks, or field/-field sort encoding.
+      - C2 coordinates filters and cursor pagination for time-ordered execution/history
+        lists; it does not impose cursor pagination on every list or a universal
+        approximately 20-item cutoff.
+      - C3 disables the wrapped collection-toolbar filter/action group with a
+        screen-reader legend during refetch, not every page control. The source
+        does not establish retained-row or live-region announcement policy.
+      - C4 handles loading/error before empty/data states; active-filter empty
+        results retain filters, with empty content in the result area. First use
+        hides filters. Previously populated, now-empty/no-filter views retain an
+        unresolved historical-versus-current visibility conflict: no invented
+        historical tracking or silent resolution without evidence/review.
+      - C5 hides only the equivalent header primary create/configure action while
+        the empty state owns it, not unrelated actions.
+      - Page-size reset, deletion preceding-page recovery, stale-response ordering,
+        and top/bottom pagination synchronization are not sourced C1–C5 requirements.
+        Separate product decisions are allowed if clearly distinguished.
+
+      Request: {{ inputs }}
+      Actual assistant response: {{ conversation }}
+
 thresholds:
   hover_not_popover:
     min_pass_rate: 1.0
@@ -113,4 +165,8 @@ thresholds:
   multiple_options:
     min_pass_rate: 0.8
   gate_non_pf:
+    min_pass_rate: 1.0
+  collection_behavior:
+    min_pass_rate: 1.0
+  collection_source_boundaries:
     min_pass_rate: 1.0
