@@ -1,0 +1,2 @@
+prompt: Our PatternFly Nav has Administration with Users and Roles, and a separate permitted Inventory item. Both
+  Administration children are denied after checks resolve. What remains? What if Roles is later granted?

@@ -58,6 +58,19 @@ Components indexed by the user interactions they support. Use this catalog to fi
 
 ---
 
+## Permission-aware routed navigation
+
+For URL-owned detail tabs and permission coordination, use [permission-navigation-behaviors.md](permission-navigation-behaviors.md) (N1–N5). These are composition rules, not built-in authorization or routing guarantees of the components.
+
+| Component | Composition responsibility |
+|-----------|----------------------------|
+| Tabs | Render permitted peer views; application router owns the active routed tab and context-specific fallback |
+| Nav | Filter inaccessible destinations and omit groups with no permitted children; explicitly warn that hiding navigation does not block direct-URL access, which needs application authorization |
+| Breadcrumb | Keep the resource current across peer detail tabs; never link an inaccessible parent |
+| EmptyState | Present access-denied content when access is denied; no invented forbidden-default or zero-tab fallback |
+
+---
+
 ## Hover — Hover-triggered behaviors
 
 **PatternFly hover behaviors are limited by design.** Interactive content should be click-accessible.

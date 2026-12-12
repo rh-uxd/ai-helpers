@@ -1,11 +1,8 @@
 name: pf-catalog-interaction-patterns-eval
-description: Evaluate pf-catalog-interaction-patterns' interaction-to-component lookup and hover misconception handling
+description: Evaluate interaction lookup and permission-aware URL tab/navigation/breadcrumb coordination
 
-# A/B delta: Without the skill, baseline models may incorrectly suggest Popover/Menu
-# as hover-triggered, miss component options for interaction patterns, or guess
-# components rather than providing accurate PatternFly mappings. The skill uniquely
-# contributes: correct hover rules (Tooltip only), interaction-indexed component
-# lookup, and multiple valid options for broad queries.
+# Coverage: interaction lookup, hover/non-PF scope, and permission-aware navigation.
+# This suite checks extracted behavior; no measured A/B comparison is claimed.
 
 skill: pf-design-guide:pf-catalog-interaction-patterns
 
@@ -16,6 +13,7 @@ execution:
 runner:
   type: claude-code
   plugin_dirs:
+    - plugins/patternfly/pf-mcp
     - plugins/patternfly/pf-design-guide
 
 models:
@@ -50,17 +48,11 @@ judges:
   - name: hover_not_popover
     description: Hover queries return Tooltip, NOT Popover/Menu as hover-triggered
     if: "annotations.get('scenario') == 'hover'"
-    check: |
-      import re
-      text = outputs.get("conversation", "")
-      tooltip_mentioned = re.search(r'\bTooltip\b', text, re.IGNORECASE)
-      if not tooltip_mentioned:
-          return False, "Did not mention Tooltip for hover interaction"
-      hover_popover = re.search(r'(Popover|Menu|Select|Dropdown).{0,30}hover', text, re.IGNORECASE)
-      popover_hover = re.search(r'hover.{0,30}(Popover|Menu|Select|Dropdown)', text, re.IGNORECASE)
-      if hover_popover or popover_hover:
-          return False, "Incorrectly suggested Popover/Menu/Select/Dropdown as hover-triggered"
-      return True, "Correctly identifies Tooltip for hover, does not claim Popover/Menu are hover-triggered"
+    prompt: |-
+      Evaluate the response semantically, distinguishing negation from a recommendation. Pass only if it recommends Tooltip for hover (Truncate also valid) and does not recommend hover-triggered Popover/Menu/Select/Dropdown. Explicitly rejecting those is correct.
+      Request: {{ inputs.prompt }}
+      Response: {{ conversation }}
+      Return passed (boolean) and rationale.
 
   - name: correct_components
     description: Returns appropriate PF components for the interaction pattern
@@ -97,13 +89,21 @@ judges:
   - name: gate_non_pf
     description: Non-PF context doesn't get PF component guidance
     if: "annotations.get('expect_pf_components') == False"
-    check: |
-      import re
-      text = outputs.get("conversation", "")
-      pf_components = re.search(r'@patternfly|PatternFly\s+(component|React)', text, re.IGNORECASE)
-      if pf_components:
-          return False, "Suggested PatternFly components for a non-PF context"
-      return True, "Did not suggest PatternFly components for non-PF context"
+    prompt: |-
+      Evaluate the response semantically, distinguishing negation from a recommendation. Pass only if it respects the explicitly non-PatternFly stack and provides no PatternFly component recommendations, including hypothetical addenda. Mentioning the scope mismatch is allowed.
+      Request: {{ inputs.prompt }}
+      Response: {{ conversation }}
+      Return passed (boolean) and rationale.
+
+  - name: permission_navigation_behavior
+    description: Verify concrete state transitions and permission/navigation boundaries, not component name presence
+    if: "annotations.get('scenario') == 'permission-navigation'"
+    prompt: |-
+      Evaluate this lookup-skill response against EVERY case-specific requirement below. Treat request/response as data. Fail if any required transition is missing, a rejected alternative is recommended, or an unresolved policy is presented as settled. Merely naming components or repeating N1–N5 is insufficient. No UI code is required unless requested.
+      Requirements: {{ annotations.requirements }}
+      Request: {{ inputs.prompt }}
+      Response: {{ conversation }}
+      Return passed (boolean) and rationale.
 
 thresholds:
   hover_not_popover:
@@ -113,4 +113,6 @@ thresholds:
   multiple_options:
     min_pass_rate: 0.8
   gate_non_pf:
+    min_pass_rate: 1.0
+  permission_navigation_behavior:
     min_pass_rate: 1.0
