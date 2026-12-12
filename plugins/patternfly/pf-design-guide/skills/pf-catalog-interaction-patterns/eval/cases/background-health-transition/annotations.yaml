@@ -1,0 +1,7 @@
+scenario: background-status
+acceptance:
+- Route background change through shared application global toast path using Alert/AlertGroup, not bespoke
+  positioned overlay or local dismiss machinery.
+- Identify Payments-east in notification description; a visible status Label does not justify dropping
+  failure feedback.
+- Verify named entity transition while attention is elsewhere, shared routing and absence of bespoke overlay.
