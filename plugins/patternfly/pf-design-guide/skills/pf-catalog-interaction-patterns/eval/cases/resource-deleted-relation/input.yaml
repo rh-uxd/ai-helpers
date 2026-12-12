@@ -1,0 +1,4 @@
+prompt: Review a PatternFly service-account list and details page. Its owning project is known to be soft-deleted.
+  The list keeps the project name as a link with a Deleted tooltip; the DescriptionList detail value just
+  removes the project entirely. What should both surfaces render, and what should we verify? Other resource
+  links are still valid.

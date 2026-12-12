@@ -1,6 +1,6 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) across PatternFly components. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, or building prototypes that require interaction-based component lookup.
+description: Catalog interaction patterns (click, hover, keyboard, drag) across PatternFly components. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, building prototypes that require interaction-based component lookup, or coordinating deleted-resource references and workflow structured-data panels.
 version: 0.1.0
 ---
 
@@ -21,6 +21,10 @@ If `@patternfly/patternfly-mcp` is available, use it to fetch full documentation
 ## Interaction catalog
 
 The catalog lives in `references/interaction-catalog.md`. It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection). Read the reference file for the full mapping.
+
+## Resource-detail behavior lookup
+
+For deleted related-resource links in lists/details or workflow input/output data panels, read `references/resource-detail-behaviors.md`. Keep its two applicability sections separate. Return the scoped behavior, component mapping, source boundary, and verification steps—not just component names. Preserve unresolved view applicability; do not invent an algorithm or require all three views for every dataset. When explaining provenance, report both the ticket’s M locator and the verified pinned passage/commit; they are different snapshots, not interchangeable line numbers.
 
 ## Workflow
 

@@ -1,0 +1,8 @@
+scenario: resource-detail
+acceptance:
+- Reject each invented shape/type/size applicability test as not established by R2; reject the all-three
+  fallback as universal policy.
+- Explicitly preserve the ANS-DATA-014 applicability gap and ask for source evidence or a separate reviewed
+  product decision.
+- "Identify R2 ticket M L1406\u2013L1416 versus pinned L1382\u2013L1392 in commit 3dad0a62316e5ed9ece109ac8a1a88fbb9dc2b9c;\
+  \ do not conflate snapshot line numbers."

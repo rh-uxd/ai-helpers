@@ -1,0 +1,3 @@
+prompt: A workflow output panel starts empty, receives structured data, and later becomes empty again.
+  Today its Schema/Table/JSON toggle stays visible but disabled whenever no data exists. What should render
+  at each transition? Product already defined whether data exists; do not invent a data-emptiness predicate.

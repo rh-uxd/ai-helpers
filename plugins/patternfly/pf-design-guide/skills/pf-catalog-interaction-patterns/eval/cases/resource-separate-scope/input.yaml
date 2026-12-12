@@ -1,0 +1,5 @@
+prompt: "We are extracting R1\u2013R4 from the MegaSkill. A proposal says every resource details page\
+  \ must gain Schema/Table/JSON; an unknown relation should be called Deleted; all outputs must allow\
+  \ dragging to match inputs; and we should standardize wrapper names, exact heights, colors, fullscreen\
+  \ and copy behavior. Which of these are established requirements? Keep deleted-reference applicability\
+  \ separate from workflow data-panel applicability."

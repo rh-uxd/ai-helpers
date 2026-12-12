@@ -1,0 +1,7 @@
+scenario: resource-detail
+acceptance:
+- "Do not require a data switcher on every resource detail page; workflow input/output panels are the\
+  \ R2\u2013R4 scope."
+- R1 requires known soft-deletion; do not infer Deleted from an unknown relation.
+- Reject output dragging; output is read-only without drag-and-drop and input dragging is optional.
+- "Do not export wrappers, heights, colors, fullscreen or generic copy behavior as R1\u2013R4 requirements."

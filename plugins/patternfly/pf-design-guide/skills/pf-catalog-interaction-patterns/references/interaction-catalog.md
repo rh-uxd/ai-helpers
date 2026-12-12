@@ -211,3 +211,16 @@ Components indexed by the user interactions they support. Use this catalog to fi
 | Table (bulk select) | Select all / deselect all via header checkbox |
 | DataList (bulk select) | Bulk selection toolbar pattern |
 | Toolbar (bulk select) | Bulk selection dropdown with count |
+
+---
+
+## Resource-detail coordination — separate applicability
+
+These mappings supplement basic component interactions. Read [Resource-detail behaviors](resource-detail-behaviors.md) for R1–R4, exact provenance, and boundaries.
+
+| Interaction need | Components | Scoped behavior |
+|------------------|------------|-----------------|
+| A related resource was soft-deleted | Table / DescriptionList, Label, Tooltip | Replace its dead link with plain text plus Deleted and an explanation, consistently in list/detail (R1) |
+| Switch workflow structured-data representations | ToggleGroup, TreeView, Table, CodeEditor | Typed read-only Schema, data-key Table columns, formatted searchable read-only JSON; no invented view-applicability tests or all-three-everywhere requirement (R2) |
+| Workflow panel changes between data and no data | ToggleGroup, EmptyState | Show the switcher only with data; hide it and show the empty state without data (R3) |
+| Inspect workflow output versus input | TreeView, Table, CodeEditor | Preserve contextual defaults; output read-only/no dragging, input schema-field dragging optional (R4) |
