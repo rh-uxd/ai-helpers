@@ -1,0 +1,9 @@
+scenario: collection
+acceptance:
+- "Reject page-size reset as a sourced C1\u2013C5 requirement; distinguish pagination position reset on\
+  \ sort from page-size reset."
+- "Reject preceding-page recovery after deletion as a sourced C1\u2013C5 requirement."
+- "Reject stale-response ordering as a sourced C1\u2013C5 requirement."
+- "Reject top/bottom pagination synchronization as a sourced C1\u2013C5 requirement."
+- Allow separately justified product decisions without attributing them to this extraction; do not turn
+  the exclusions into universal prohibitions.

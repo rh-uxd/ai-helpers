@@ -1,0 +1,4 @@
+prompt: A PatternFly collection toolbar wraps a status filter and bulk action. While its query refetches,
+  both remain enabled. A separate page-level Help link and navigation are outside the toolbar. Someone
+  suggests disabling every page control, retaining old rows, and adding live-region announcements as requirements
+  of the extracted collection behavior. Review this proposal and describe a test, including failed refetch.
