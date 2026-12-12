@@ -1,0 +1,4 @@
+prompt: A file originally uploaded as local.txt is now successfully attached. Its download response supplies
+  the filename approved-report.csv. Our UI offers only Remove, and a proposed download button saves it
+  as local.txt or a generated attachment.bin. What should the download behavior and verification be? Use
+  PatternFly mappings, not a transport implementation.
