@@ -1,0 +1,3 @@
+prompt: A PatternFly project selector has never fetched any options yet. A teammate says data persistence
+  means never show loading and applies that rule to every resource picker plus all failed refreshes. Review
+  the proposal against the extracted behaviors.

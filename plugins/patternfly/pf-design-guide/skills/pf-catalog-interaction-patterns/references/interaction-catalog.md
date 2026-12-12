@@ -211,3 +211,19 @@ Components indexed by the user interactions they support. Use this catalog to fi
 | Table (bulk select) | Select all / deselect all via header checkbox |
 | DataList (bulk select) | Bulk selection toolbar pattern |
 | Toolbar (bulk select) | Bulk selection dropdown with count |
+
+
+---
+
+## Filter composition and populated-selector filtering
+
+Read [Filter and selector behaviors](filter-selector-behaviors.md) for F1–F4, exact source mappings, verification, and limits. These are application-level compositions, not intrinsic component guarantees.
+
+| Interaction need | Components | Coordinated behavior |
+|------------------|------------|----------------------|
+| Choose several bounded status/type/role values | Toolbar, Select, Checkbox | One IN filter with a string-array value; single-value only when appropriate (F1) |
+| Count selections and act on the option group | Select, Badge, option-group actions | Count on toggle; Select All / Clear All above options; remote/searched scope unresolved (F2) |
+| Search static versus server-side filter values | SearchInput, Select | Source product hides search below 10 static options; async always shows search (F3) |
+| Filter an already-populated project-style selector | Select, SearchInput | Retain existing data during filtering; reserve loading for initial fetch in this composition (F4) |
+
+Collection visibility/reset is separate; no debounce, selected-value retention, or all-results policy is established here.

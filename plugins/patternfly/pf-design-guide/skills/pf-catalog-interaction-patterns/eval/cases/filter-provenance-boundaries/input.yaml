@@ -1,0 +1,3 @@
+prompt: For FELT-6317, give the pinned-source provenance for enumerable IN filters, static-versus-async
+  search, and populated selector continuity. Can we also require a 300ms debounce, Enter-to-apply, retained
+  selected values on option replacement, and filled filter chips from these passages?
