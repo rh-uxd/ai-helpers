@@ -1,0 +1,7 @@
+scenario: permission-action
+acceptance:
+- Use the same underlying create permission decision across alternate entry points, not divergent checks.
+- Hide unauthorized empty-state CTA, while denied toolbar/row actions use explanatory focusable gating
+  in this composition.
+- Test populated-to-empty transitions and grant/deny; the authorized CTA may be shown when granted.
+- Do not remove readable context or treat UI gating as server authorization.

@@ -1,0 +1,3 @@
+prompt: Our PatternFly toolbar Edit button and row Dropdown Edit item look disabled when update is denied,
+  but keep their onClick handlers. The explanation appears only on mouse hover and says Unavailable. Give
+  the P2 interaction and tests for keyboard and mouse. Do not prescribe our auth endpoint or wrapper API.

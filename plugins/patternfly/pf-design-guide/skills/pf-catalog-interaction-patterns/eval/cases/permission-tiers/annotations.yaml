@@ -1,0 +1,6 @@
+scenario: permission-action
+acceptance:
+- Distinguish no read (no protected content/actions), readable but no mutation (preserve readable data,
+  read-only editing), and read with relevant write (corresponding permitted actions).
+- Reject hiding readable content merely because update is denied.
+- Do not infer every write permission from one granted update; other constraints can still block actions.

@@ -211,3 +211,13 @@ Components indexed by the user interactions they support. Use this catalog to fi
 | Table (bulk select) | Select all / deselect all via header checkbox |
 | DataList (bulk select) | Bulk selection toolbar pattern |
 | Toolbar (bulk select) | Bulk selection dropdown with count |
+
+## Permission-aware action composition
+
+For consistent permission checks across alternate entry points, use [permission-action-behaviors.md](permission-action-behaviors.md). This source-derived composition is conditional, not a universal unavailable-action policy or built-in component behavior.
+
+| Components | Coordinated behavior |
+|------------|----------------------|
+| Button, Menu/Dropdown, Tooltip | Preserve readable content when mutation is denied; toolbar and row actions remain focusable with keyboard-discoverable explanations but cannot execute (P1/P2). |
+| EmptyState, Button | Same underlying permission decision as the toolbar; hide unauthorized empty-state CTAs (P3). |
+| Button, Tooltip | Explain API-sourced quota limits separately from permission denial (P4). |
