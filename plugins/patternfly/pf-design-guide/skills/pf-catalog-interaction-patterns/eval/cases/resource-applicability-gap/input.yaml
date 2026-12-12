@@ -1,0 +1,4 @@
+prompt: 'Please turn ANS-DATA-014 into a source-backed algorithm: show Table only for arrays of flat objects,
+  Schema only when types are supplied, JSON only for small payloads, and force all three views for any
+  other structured dataset. The R2 source just lists modes for workflow builder panels. Can these tests
+  and fallback be accepted as R2 requirements? Explain exact provenance and what remains unresolved.'

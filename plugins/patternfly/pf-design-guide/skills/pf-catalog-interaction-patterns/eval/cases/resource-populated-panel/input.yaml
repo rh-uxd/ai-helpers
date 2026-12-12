@@ -1,0 +1,4 @@
+prompt: Our workflow input panel contains structured data. Product design has already approved Schema,
+  Table, and JSON views. Schema is currently editable, Table uses generic numbered columns, and JSON is
+  unformatted without search. Describe coordinated behavior and component mappings, not code or basic
+  expand/copy controls.

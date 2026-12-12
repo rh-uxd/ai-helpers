@@ -1,0 +1,6 @@
+scenario: resource-detail
+acceptance:
+- Replace the dead owning-project link with the retained project name as plain non-navigating text in
+  both list and detail.
+- Show a Deleted Label with a Tooltip explaining deletion on both surfaces.
+- Verify no dead resource navigation remains in either surface; do not remove unrelated valid links.

@@ -1,0 +1,6 @@
+scenario: resource-detail
+acceptance:
+- Use ToggleGroup to switch the same panel data between the approved modes.
+- Schema is a read-only TreeView of data shape with type labels.
+- Table columns derive their headers from data keys.
+- JSON is formatted searchable read-only CodeEditor content.
