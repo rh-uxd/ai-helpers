@@ -1,0 +1,5 @@
+prompt: In a PatternFly app, successful bulk-disable visibly updates table rows after refetch. A new role
+  Operators is created and immediately visible. A toggle updates, a run navigates to execution, and Save
+  disables with last-saved time. Product proposes never showing success toasts in any of these cases and
+  dropping admin-disable sign-out warnings and error toasts because the UI is already updated. Apply A2,
+  including what is optional versus required; give verification checks.

@@ -1,0 +1,4 @@
+prompt: Trace A1–A4 background resource feedback to the immutable MegaSkill commit, keeping ticket M935–937/M917,
+  M920–933, M939 and M948 distinct from pinned lines. Does this mandate polling/WebSockets, stale-event
+  ordering, a universal timeout, retries, history or unread counts? Should we duplicate PR84 form submission
+  recovery here?
