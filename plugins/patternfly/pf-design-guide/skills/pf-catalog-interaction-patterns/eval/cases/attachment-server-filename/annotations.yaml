@@ -1,0 +1,6 @@
+scenario: attachment-download
+acceptance:
+- Provide a per-item download icon Button after successful upload; fetch and trigger browser download.
+- Preserve approved-report.csv, the server-provided filename, rather than local.txt or attachment.bin.
+- Verify an actual differing server versus local filename; do not require an unspecified download transport
+  or server API.

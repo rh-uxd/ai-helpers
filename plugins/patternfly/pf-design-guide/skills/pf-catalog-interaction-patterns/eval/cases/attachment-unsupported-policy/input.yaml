@@ -1,0 +1,5 @@
+prompt: "Can we claim U1\u2013U4 require MIME validation, duplicate rejection, upload Cancel, retries,\
+  \ per-file partial-failure reconciliation, virus-processing stages, navigation blocking, a vertical\
+  \ dropzone, opacity tokens, and replacing MultipleFileUploadStatus? We need to extract only the attachment\
+  \ lifecycle delta, not build a generic uploader. Distinguish unsupported policy from separately reviewed\
+  \ decisions."

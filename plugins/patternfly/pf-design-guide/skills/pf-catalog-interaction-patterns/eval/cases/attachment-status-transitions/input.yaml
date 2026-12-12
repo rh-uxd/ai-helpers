@@ -1,0 +1,4 @@
+prompt: 'Review the status on a PatternFly attached-file list: while 2 of 3 uploads have succeeded and
+  one is active, it says 2 files attached; after the third fails it still says 2 files attached; after
+  all succeed it says 3/3 files uploaded. What state transitions should we test? Include a single successful
+  attachment. Focus on status intent, not a copywriting redesign or recovery policy.'
