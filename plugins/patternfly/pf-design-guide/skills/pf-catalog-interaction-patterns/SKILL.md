@@ -6,6 +6,10 @@ version: 0.1.0
 
 Find the right PatternFly component for a given interaction pattern. This skill indexes components by **how users interact with them**, complementing component-centric documentation that answers "what can this component do?"
 
+## Scope
+
+If the request explicitly uses a different UI stack, state that this catalog is PatternFly-specific and stop. Do not append hypothetical PatternFly recommendations.
+
 ## PatternFly MCP
 
 If `@patternfly/patternfly-mcp` is available, use it to fetch full documentation, props, and examples **after** identifying the right component from this catalog.
@@ -16,11 +20,14 @@ If `@patternfly/patternfly-mcp` is available, use it to fetch full documentation
 - "What supports keyboard shortcuts?"
 - "Which components can expand/collapse content?"
 - "What's the right component for a toggle action?"
+- Coordinating URL-addressable detail tabs, permission-gated navigation, or resource breadcrumbs
 - Prototyping a UI and need to select components based on required interactions
 
 ## Interaction catalog
 
 The catalog lives in `references/interaction-catalog.md`. It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection). Read the reference file for the full mapping.
+
+For routed tabs and permission-aware navigation, read [permission-navigation-behaviors.md](references/permission-navigation-behaviors.md) before recommending behavior. It distinguishes hub/detail fallbacks, permission loading, breadcrumb destinations, and unresolved edge cases. Do not generalize it to all local tab sets.
 
 ## Workflow
 

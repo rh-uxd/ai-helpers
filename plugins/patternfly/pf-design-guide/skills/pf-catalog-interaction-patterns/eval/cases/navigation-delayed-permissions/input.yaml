@@ -1,0 +1,3 @@
+prompt: A PatternFly detail page loads permissions asynchronously. Details is always permitted, Workflows needs
+  permission. Describe pending -> allowed and pending -> denied, and whether we should render all tabs then remove
+  forbidden ones or redirect based on the temporary empty gated set.

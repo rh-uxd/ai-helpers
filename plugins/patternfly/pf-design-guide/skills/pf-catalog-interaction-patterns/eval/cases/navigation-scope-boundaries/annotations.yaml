@@ -1,0 +1,4 @@
+scenario: permission-navigation
+requirements: Reject all four universal/out-of-scope claims. URL rule scoped to URL-addressable detail tabs; hide-unauthorized
+  is this composition not a universal disabled-tabs ban. Exclude protected form routes, general tree/accordion keys,
+  self-profile exceptions, styling and microcopy.

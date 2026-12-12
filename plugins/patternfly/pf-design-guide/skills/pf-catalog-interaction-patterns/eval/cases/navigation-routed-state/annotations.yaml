@@ -1,0 +1,4 @@
+scenario: permission-navigation
+requirements: Select activity for the valid segment; missing segment uses details; invalid segment redirects to
+  configured details; URL is sole active-tab state, no competing local state. Map to Tabs with application routing,
+  not automatic PF routing.
