@@ -98,7 +98,10 @@ For each claim without a citation (or with weak evidence), determine if it's a r
 - Claims about specific workflows, scenarios, or success baselines
 - Assumptions about user preferences or terminology
 
-**Low severity (do not flag):**
+**Low severity (flag but deprioritize — backlog):**
+- Nice-to-have validation that the solution can proceed without (e.g., accessibility concerns catchable in a WCAG audit, edge cases discoverable during design)
+
+**Do not flag (not gaps):**
 - Tactical details (UI specifics, naming, implementation)
 - Assumptions resolvable during design or testing
 
@@ -158,7 +161,7 @@ Assemble the gap analysis and append to the input artifact:
 ## Research Gaps Analysis
 
 Analysis Date: [YYYY-MM-DD]
-Gaps Identified: N (High: N, Medium: N)
+Gaps Identified: N (High: N, Medium: N, Low: N)
 
 ### Summary
 [1-2 sentence summary of what's unsupported and missing, impact on design]
@@ -168,7 +171,7 @@ Gaps Identified: N (High: N, Medium: N)
 [For each unsupported claim gap]
 
 **Claim:** "[The uncited claim from the RFE]"
-- Severity: [High | Medium]
+- Severity: [High | Medium | Low]
 - Next Steps: [Specific action]
 - Impact: [Why this matters for design]
 
@@ -178,7 +181,7 @@ Gaps Identified: N (High: N, Medium: N)
 
 **Missing:** "[What information is absent]"
 - Category: [User Context | Workflows | Success | Inclusivity]
-- Severity: [High | Medium]
+- Severity: [High | Medium | Low]
 - Next Steps: [Specific action]
 - Impact: [Why this matters for design]
 
@@ -186,9 +189,9 @@ Gaps Identified: N (High: N, Medium: N)
 
 | Gap | Category | Severity | Recommended Research |
 |---|---|---|---|
-| [brief description] | [if missing info] | [High/Medium] | [action] |
+| [brief description] | [if missing info] | [High/Medium/Low] | [action] |
 
-**Total Gaps:** N (High: N, Medium: N)
+**Total Gaps:** N (High: N, Medium: N, Low: N)
 
 ### Research Roadmap
 
@@ -196,6 +199,9 @@ Gaps Identified: N (High: N, Medium: N)
 - [Gap description] — [Specific research action needed]
 
 **Medium-priority research (proceed in parallel with design):**
+- [Gap description] — [Specific research action needed]
+
+**Low-priority research (backlog):**
 - [Gap description] — [Specific research action needed]
 
 **Recommended next step:** Pass to design team with gaps documented. Address high-priority research questions to inform interaction design and success measurement.
@@ -231,7 +237,7 @@ Gaps Identified: N (High: N, Medium: N)
 ## Research Gaps Analysis
 
 Analysis Date: 2026-12-09
-Gaps Identified: 7 (High: 3, Medium: 4)
+Gaps Identified: 5 (High: 3, Medium: 2)
 
 ### Summary
 Mobile analytics experience assumes users need performance summaries, but doesn't ground this in user needs research or workflows. Key gaps: frequency of mobile metric review, specific metrics users need, and whether summary view is sufficient for decision-making.

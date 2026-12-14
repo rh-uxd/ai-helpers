@@ -118,8 +118,8 @@ Answering this would strengthen confidence and affect design decisions. Can rese
 - "What is adoption of workarounds?"
 - "What terminology do users prefer?"
 
-### Low Severity (Do Not Flag)
-Research would be nice but solution can proceed without it.
+### Low Severity (Flag but Deprioritize)
+Research would be nice but the solution can proceed without it. Flag these and route them to the backlog (low-priority research) rather than dropping them.
 
 **Examples:**
 - "Are there accessibility concerns?" (can be caught in WCAG audit)

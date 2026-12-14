@@ -65,7 +65,7 @@ judges:
       text = outputs.get("conversation", "").lower()
 
       has_claims_section = "unsupported claim" in text
-      has_missing_section = "missing information" in text or "missing" in text
+      has_missing_section = "missing information" in text or "missing info" in text or "### part 2" in text
       has_severity = "high" in text or "medium" in text
       has_roadmap = "research roadmap" in text or "roadmap" in text
 
