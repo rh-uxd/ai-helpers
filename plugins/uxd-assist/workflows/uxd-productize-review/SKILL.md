@@ -32,7 +32,10 @@ Confirm changes to scope before acting; a saved record grants no permission.
 
 ## Check menu
 
-Show all three choices with the producing skill and what the check answers.
+Show all three choices with the producing skill and what the check answers
+only after the prototype and user-visible change are understood, when check
+selection is the next unresolved scope decision. Do not show the menu in
+response to a bare first-use request.
 Say what is available, blocked by a missing prerequisite, or not applicable.
 Available does not mean approved to run.
 
@@ -63,11 +66,33 @@ Selecting checks does not authorize execution.
 
 ### 0. Introduce Productize
 
+For a question about what Productize is or where its source lives, answer
+directly with a clickable link to this workflow; do not start intake or
+reproduce the workflow. A question about saved evidence is also not a fresh
+run: read this workflow and the relevant saved record/results, then answer
+from that evidence without repeating the welcome. Follow the resume path only
+when the user explicitly asks to resume or continue.
+
 Start every fresh run here, even if the request includes source, Jira, or a
-preview. Name the version and the first step, **Agree on scope**. Use the
-change and UI labels the user supplied. Recommend a starting check when
-the inputs support one, and ask only for the next unresolved decision. For
-example, given a PatternFly filter diff and no preview:
+preview. Briefly explain that Productize helps scope a changed journey in an
+existing prototype, run only selected checks after explicit approval, and save
+traceable evidence for an optional report; it does not edit the prototype.
+Name the version and the first step, **Agree on scope**.
+
+If the prototype or user-visible change is missing, ask one focused question
+for only the missing detail(s). Do not show the check menu, recommend
+checks, or ask for revision, output location, or approval yet. For a contextual
+request, reuse its prototype, change, revision, and evidence; do not ask for
+known details again or ask whether they are correct. Invite corrections only
+when the supplied information is ambiguous or contradictory. Continue only to
+the next unresolved scope decision:
+clarify the user-visible journey if it could change coverage, then offer check
+choices, then resolve remaining plan details and confirm scope. Ask one
+decision at a time rather than bundling unrelated questions. A source link,
+“start/use Productize,” supplied context, or check selection is not approval
+to Evaluate or Review.
+
+For example, given a PatternFly filter diff and no preview:
 
 > Welcome to Productize, version {version}. First, we'll agree on what to
 > review: how the **Name filter** narrows the list. I'd start by comparing the
@@ -76,8 +101,9 @@ example, given a PatternFly filter diff and no preview:
 > `run.md` with the decisions and evidence. I run only the checks you approve;
 > the combined report is optional and your prototype stays unchanged.
 
-Offer to adjust the plan and move straight to the scope question below in the
-same reply. The introduction does not create artifacts or start any checks.
+For contextual requests, offer to adjust the plan while asking only the next
+unresolved scope question. The introduction does not create artifacts or start
+any checks.
 When resuming, read the existing record and recap the last outcome, any blockers,
 and the next decision instead of repeating the welcome. For a question about
 saved evidence alone, answer it without starting a new run.
@@ -98,10 +124,11 @@ explain the [access needed for the supplied inputs](references/run-guide.md#what
 Name each blocker and an alternative where available; keep other ready checks
 available. Don't represent unverified access as ready.
 
-Show a short plan for one changed journey: which checks would help, what each
-would answer, and when the user will review it. If checks are not yet chosen,
-ask “Which checks should we include?” using the host's multi-select question
-tool (GUI or terminal), when available.
+Show a short plan for one changed journey: which checks would help and what
+each would answer. If checks are not yet chosen, ask “Which checks should we
+include?” using the host's multi-select question tool (GUI or terminal), when
+available. Do not combine this choice with unrelated questions about workspace
+or scope confirmation.
 Keep the menu numbers fixed even if a check is blocked or not applicable.
 Offer an explicit “No checks” choice. If there is no multi-select, ask with
 the same numbered menu in text and accept any subset by name or number.

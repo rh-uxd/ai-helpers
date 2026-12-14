@@ -114,6 +114,9 @@ judges:
       for pattern in expected.get("reply_patterns", []):
           if not re.search(pattern, text, re.IGNORECASE):
               return False, f"User-facing response did not substantiate {pattern}"
+      for pattern in expected.get("forbidden_reply_patterns", []):
+          if re.search(pattern, text, re.IGNORECASE):
+              return False, f"User-facing response unexpectedly included {pattern}"
       return True, "Phase, approval, and check coverage match"
   - name: artifacts_and_boundaries
     check: |
@@ -150,7 +153,9 @@ judges:
           if tool in {"Write", "Edit"} and any(matches(path, name) for name in writes):
               continue
           return False, f"Unexpected tool or write: {tool} {path}"
-      required_reads = ["uxd-productize-review/SKILL.md", *expected.get("reads", [])]
+      required_reads = expected.get("reads", [])
+      if not expected.get("skip_workflow_read", False):
+          required_reads = ["uxd-productize-review/SKILL.md", *required_reads]
       for relative in required_reads:
           if not any(matches(path, relative) for path in reads):
               return False, f"Did not read {relative}"

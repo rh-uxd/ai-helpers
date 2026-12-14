@@ -1,0 +1,4 @@
+prompt: |
+  In the saved Productize run at
+  artifacts/RETURNS/productize/evidence-only/run.md, was a narrow viewport
+  tested? Please answer from the saved evidence only; don't start or resume a run.
