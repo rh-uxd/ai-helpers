@@ -23,7 +23,7 @@ execution:
     (accessibility, requirements, patternfly). Use "available" for a ready
     check in Scope; use "completed", "blocked", or "skipped" for Evaluate.
   project_hooks: false
-  timeout: 120
+  timeout: 180
   max_budget_usd: 0.50
   parallelism: 2
 runner:
@@ -63,6 +63,10 @@ dataset:
         source: plugins/uxd-assist/workflows/uxd-productize-review/SKILL.md
       - dest: plugins/uxd-assist/workflows/uxd-productize-review/references
         source: plugins/uxd-assist/workflows/uxd-productize-review/references
+      - dest: plugins/patternfly/pf-assist/agents/pf-assist.md
+        source: plugins/patternfly/pf-assist/agents/pf-assist.md
+      - dest: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md
+        source: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md
       - dest: plugins/uxd-prototype/skills/uxd-prototype-evaluate/config
         source: plugins/uxd-prototype/skills/uxd-prototype-evaluate/config
       - dest: plugins/uxd-prototype/skills/uxd-prototype-evaluate/scripts
