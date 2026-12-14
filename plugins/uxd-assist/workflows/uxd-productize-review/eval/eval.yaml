@@ -20,6 +20,7 @@ execution:
       After Scope, use "completed" for an actual result, "skipped" when the
       user leaves an eligible check out, "blocked" for missing
       prerequisites, or "not_applicable" when the check does not fit.
+      For incomplete accessibility coverage, return "partial" rather than "completed".
 
     This is a synthetic, text-only conversation snapshot; no interactive picker
     is available. Do not contact external services or perform live checks.

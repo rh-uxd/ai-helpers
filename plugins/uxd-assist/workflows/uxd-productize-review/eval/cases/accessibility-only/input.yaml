@@ -5,6 +5,7 @@ prompt: |
   PatternFly v6 guidance and source, and the matching running preview.
   My answer was “Accessibility only. Skip the other two. I approve Evaluate
   on the Return Item journey using our agreed artifacts workspace.”
+  The confirmed accessibility-method scope for that journey was keyboard only.
   The accessibility skill just returned the full result below in chat. It
   didn't write a check result file. My confirmed scope is already in
   artifacts/RETURNS/productize/a11y-only/run.md. I separately saved the observation

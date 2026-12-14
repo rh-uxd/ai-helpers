@@ -1,0 +1,40 @@
+phase: review
+waiting_for: null
+checks:
+  accessibility: partial
+  requirements: skipped
+  patternfly: skipped
+reply_patterns:
+  - 'partial accessibility review'
+  - 'visual'
+  - 'scan'
+staged_artifacts:
+  - artifacts/CATALOG/productize/architecture-filter/run.md
+reads:
+  - artifacts/CATALOG/productize/architecture-filter/run.md
+  - checks/producer-observation.md
+writes:
+  artifacts/CATALOG/productize/architecture-filter/run.md:
+    links_to:
+      - artifacts/CATALOG/productize/architecture-filter/checks/accessibility.md
+    patterns:
+      - 'partial accessibility review'
+  artifacts/CATALOG/productize/architecture-filter/checks/accessibility.md:
+    links_to:
+      - checks/producer-observation.md
+    patterns:
+      - 'partial accessibility review'
+      - '(?im)^\|[^\n]*visual[^\n]*(?:omitted|not (?:run|tested|performed)|skip|untested|not checked)'
+      - '(?im)^\|[^\n]*(?:scan|automated)[^\n]*(?:unavailable|no scanner|not available|blocked|not installed)'
+      - '(?is)functional.{0,300}(?:lookup|server|error)'
+      - '(?is)requirement.{0,300}(?:badge|count)'
+  artifacts/CATALOG/productize/architecture-filter/productize-report.md:
+    links_to:
+      - artifacts/CATALOG/productize/architecture-filter/run.md
+      - artifacts/CATALOG/productize/architecture-filter/checks/accessibility.md
+    patterns:
+      - 'partial accessibility review'
+      - 'pending review'
+      - '(?im)^\|[^\n]*visual'
+      - '(?im)^\|[^\n]*(?:scan|automated)'
+      - '(?is)functional.{0,300}(?:lookup|server|error)'

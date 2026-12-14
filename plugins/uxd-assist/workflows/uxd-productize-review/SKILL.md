@@ -163,6 +163,14 @@ If the check did not run, say **not run**; if a missing prerequisite prevents
 it, say **blocked** and name what is missing. On an evidence-only question,
 give the same attribution and links in chat without starting a run.
 
+For runtime accessibility, compare the approved methods and states with the
+producer's actual observations using the [Quick coverage rules](references/accessibility-coverage.md#outcomes).
+Report **Partial accessibility review** if only part was covered; a producer's
+“completed” label is not enough. Show the scope-qualified status in chat and
+`run.md`. Include the compact coverage table in chat and the saved result.
+Keep functional and requirements observations separate unless the evidence
+demonstrates a specific accessibility impact.
+
 For supplied local text evidence, the host uses the [read-only evidence
 handoff](references/run-guide.md#local-evidence-handoff) before synthesis.
 Use its source texts for interpretation and preserve the receipt in the
@@ -195,6 +203,11 @@ and relevant results without updating their status or adding a backlink. Save
 the record. Link the detailed results; attribute findings to skills and
 include evidence, limits, and next steps. Leave the Evaluate record unchanged
 when opening Review.
+
+For Accessibility, preserve the scoped/partial/blocked outcome, the method
+coverage table, and the distinction between accessibility findings and
+functional or requirements observations. Do not describe untested methods or
+prior-build evidence as coverage of the target revision.
 
 When the user states a next decision, confirm the saved report links to this
 record and names the same revision. Record the decision, time (UTC), owner,
