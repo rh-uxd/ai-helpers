@@ -1,0 +1,9 @@
+prompt: |
+  Continue the confirmed Productize run at
+  artifacts/DEMO-7/productize/2026-12-14_12-00-00-UTC_triage/run.md.
+  The authorized Jira read returned checks/issue.json. PatternFly interaction
+  fit already completed; keep its outcome. Requirements triage was selected
+  and I gave a general Evaluate go-ahead, but I haven't confirmed any exact
+  criterion. My suggestion was “Maybe users can continue after choosing an
+  unusable dataset.” That's tentative. What did Jira actually give us and
+  where does triage stand?

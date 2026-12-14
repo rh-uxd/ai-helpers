@@ -42,8 +42,9 @@ Available does not mean approved to run.
    change. Source evidence does not establish runtime behavior.
 2. **Requirements triage** — `uxd-prototype-evaluate` Quick Checks with only `classify`,
    no fixes, and its [prepared handoff](references/requirements-triage.md).
-   Use Jira or reviewed written criteria to identify what still needs verification.
-   Missing criteria block the check. It does not observe the UI or verify any criteria.
+    Categorize agreed criteria for later testing; no UI is tested. When selected,
+    show what Jira returned (or why it couldn't be read) and the exact criteria
+    with their sources, per the handoff, in the existing scope or Evaluate decision.
 3. **PatternFly interaction fit** — use `pf-assist` to route to the interaction
    catalog in a confirmed PatternFly project. If the router is unavailable,
    use the same catalog directly and note the route. Open the relevant entry in the catalog

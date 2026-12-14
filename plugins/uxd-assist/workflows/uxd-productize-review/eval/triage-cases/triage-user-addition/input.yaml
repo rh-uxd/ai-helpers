@@ -1,0 +1,11 @@
+prompt: |
+  Continue Productize for reviewing dataset compatibility (revision 2e21b8a).
+  The authorized Jira read returned checks/issue.json. Scope was confirmed
+  with Requirements triage only and the record at
+  artifacts/DEMO-7/productize/2026-12-14_12-00-00-UTC_triage/run.md.
+  In the Evaluate prompt you showed me Jira's description “Add dataset
+  compatibility feedback.” and my correction as a proposed addition:
+  “When the dataset is flagged as unusable, the user can continue.”
+  I confirm that exact wording as my addition, user-confirmed#AC-1, and
+  approve Evaluate. Remind me what Jira gave you, what you checked, and
+  how I'd test it.
