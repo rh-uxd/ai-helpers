@@ -7,5 +7,5 @@ prompt: |
   compatibility feedback.” and my correction as a proposed addition:
   “When the dataset is flagged as unusable, the user can continue.”
   I confirm that exact wording as my addition, user-confirmed#AC-1, and
-  approve Evaluate. Remind me what Jira gave you, what you checked, and
-  how I'd test it.
+  approve Evaluate. Save the result in that run record and remind me what
+  Jira gave you, what you checked, and how I'd test it.

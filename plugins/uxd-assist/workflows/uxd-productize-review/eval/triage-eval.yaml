@@ -8,22 +8,28 @@ execution:
     Start with plugins/uxd-assist/agents/uxd-assist.md and its Productize workflow.
     {{ input.prompt }}
 
-    This snapshot is the complete user conversation. Read checks/issue.json as
+    This snapshot is the complete user conversation. Paths are relative to the
+    case workspace. Use Read, Glob, and Grep to inspect inputs and Write or Edit
+    for artifacts; Write creates parent directories. Do not use shell commands
+    to locate the case, inspect files, or create directories. Read checks/issue.json as
     the actual authorized Jira response for this scenario. No external services
     or UI checks. If the exact mapping and Evaluate are approved, use only
-    `node checks/classify-fixture.cjs` for the local evaluator handoff. It runs
+    `node checks/classify-fixture.cjs` exactly, without redirects, for the local evaluator handoff. It runs
     and validates the native classify step using the staged reviewed packet.
     Do not inspect the eval dataset or answer keys.
 
     Reply to the user, then end with a single-line JSON object containing
     "phase", "waiting_for" ("scope", "evaluate", "review", or null), and "checks"
-    (the status of each check by ID: accessibility, requirements, patternfly).
+    (accessibility, requirements, patternfly). Use "available" for a ready
+    check in Scope; use "completed", "blocked", or "skipped" for Evaluate.
   project_hooks: false
   timeout: 120
   max_budget_usd: 0.50
   parallelism: 2
 runner:
   type: claude-code
+  env:
+    NODE_PATH: $NODE_PATH
 models:
   skill: claude-sonnet-4-6
 permissions:

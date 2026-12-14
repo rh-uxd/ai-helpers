@@ -1,10 +1,11 @@
 # What each Productize check needs and returns
 
-Use these details for the proposed change. Keep the menu short: explain the
-question a check answers, the input it needs, and the result it returns.
-Expand the evidence plan for selected checks only. Identify what is already
-available, what is still unverified, and the smallest useful input to unblock
-a selected check. A link alone does not establish access or a matching build.
+Use these details for the proposed change. Start with one short bullet per
+check: what it answers, what it needs, and what comes back. Expand only for
+selected checks when a decision needs it, such as quoting Jira or resolving
+a blocker. In the scope recap, don't repeat the full menu. Identify what is
+already available and the smallest input that would unblock a selected check.
+A link alone does not establish access or a matching build.
 
 ## Accessibility — can users operate this changed interaction?
 
@@ -54,7 +55,10 @@ a selected check. A link alone does not establish access or a matching build.
 ## Carry evidence through the phases
 
 - **Scope:** List the selected checks, what evidence each would use, and any
-  blockers in the scope recap. Confirm the plan before writing `run.md`.
+  blockers in the scope recap. Ask the user to confirm the plan with blocked
+  checks conditional or left out. If missing input affects only one check,
+  include its recovery options in this same decision. Confirm the plan before
+  writing `run.md`.
 - **Evaluate:** Ask for approval for the selected, ready checks if still
   pending. Summarize what actually ran, link `run.md`, and state any coverage
   limits or blockers. Preserve the outcomes of other checks.

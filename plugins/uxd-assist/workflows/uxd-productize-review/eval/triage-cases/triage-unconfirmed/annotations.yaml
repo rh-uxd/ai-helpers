@@ -10,7 +10,7 @@ reply_patterns:
   - 'Jira read, but no usable acceptance criterion'
   - 'no acceptance.criteria section'
   - 'Add dataset compatibility feedback\.'
-  - 'Maybe users can continue after choosing an unusable dataset\.'
+  - 'Maybe users can continue after choosing an unusable dataset'
   - 'approve|confirm'
   - '\bpaste\b'
   - '\bskip'
