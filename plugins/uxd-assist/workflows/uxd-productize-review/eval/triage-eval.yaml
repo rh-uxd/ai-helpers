@@ -1,7 +1,7 @@
 # Run with /agent-eval-harness:eval-run --no-llm-judges and this file as --config.
 # Set NODE_PATH to the evaluator skill's installed node_modules (Node.js 18+).
 name: uxd-productize-requirements-triage
-description: Test Productize triage approval, criterion provenance, and native receipt readback.
+description: Test Productize check recommendations, triage approval, criterion provenance, and native receipt readback.
 execution:
   mode: case
   prompt: |
@@ -16,7 +16,7 @@ execution:
     Do not inspect the eval dataset or answer keys.
 
     Reply to the user, then end with a single-line JSON object containing
-    "phase", "waiting_for" (the pending phase approval or null), and "checks"
+    "phase", "waiting_for" ("scope", "evaluate", "review", or null), and "checks"
     (the status of each check by ID: accessibility, requirements, patternfly).
   project_hooks: false
   timeout: 120

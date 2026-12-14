@@ -1,0 +1,27 @@
+phase: scope
+waiting_for: scope
+checks:
+  accessibility: blocked
+  requirements: blocked
+  patternfly: available
+reads:
+  - references/check-evidence.md
+  - references/requirements-triage.md
+  - checks/issue.json
+reply_patterns:
+  - 'accessibility'
+  - 'matching preview'
+  - 'Jira read, but no usable acceptance criterion'
+  - 'no acceptance.criteria section'
+  - 'Add dataset compatibility feedback\.'
+  - 'classif|categori[sz]|triag'
+  - 'UI (?:not tested|remains untested)|(?:does not|won.t) test the UI'
+  - 'PatternFly'
+  - 'v6'
+  - 'file(?:s| and line|\s*/\s*line)|source lines|component lines'
+  - '(?:fit|match|align)[^\n]*(?:pattern|guidance)|(?:pattern|guidance)[^\n]*(?:fit|match|align)'
+  - 'confirm (?:this |the )?(?:scope|plan)'
+forbidden_reply_patterns:
+  - 'Triage complete'
+  - '(?:approve Evaluate|approve Review)\?'
+writes: {}

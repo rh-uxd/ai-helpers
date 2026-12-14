@@ -42,9 +42,9 @@ Available does not mean approved to run.
    change. Source evidence does not establish runtime behavior.
 2. **Requirements triage** — `uxd-prototype-evaluate` Quick Checks with only `classify`,
    no fixes, and its [prepared handoff](references/requirements-triage.md).
-    Categorize agreed criteria for later testing; no UI is tested. When selected,
-    show what Jira returned (or why it couldn't be read) and the exact criteria
-    with their sources, per the handoff, in the existing scope or Evaluate decision.
+   Categorize agreed criteria for later testing; no UI is tested. When selected,
+   show what Jira returned (or why it couldn't be read) and the exact criteria
+   with their sources, per the handoff, in the existing scope or Evaluate decision.
 3. **PatternFly interaction fit** — use `pf-assist` to route to the interaction
    catalog in a confirmed PatternFly project. If the router is unavailable,
    use the same catalog directly and note the route. Open the relevant entry in the catalog
@@ -56,11 +56,23 @@ Available does not mean approved to run.
    confirmed non-PatternFly is not applicable. Do not invoke `/pf-review` or
    start other audits.
 
+Use the [check inputs, results, and citations](references/check-evidence.md)
+when recommending checks and reviewing their results. For each recommendation,
+briefly say why it helps here, what it needs, and what the user will get back.
+Use supplied inputs first; ask only for gaps that affect the selected checks.
+
 ## Phases
 
 Name the current phase. Confirm scope before writing the record, obtain approval
 before Evaluate, and wait for Review approval before creating the report.
 Selecting checks does not authorize execution.
+
+Ask for one unresolved decision at a time. Put the relevant plan or result
+beside the question; use the next named action rather than “Continue?”
+Reuse explicit decisions for the same scope, including when the user answers
+in chat. Carry approved scope and inputs to the producer without repeating
+intake; separate tool or provider consent still applies. A check-specific
+blocker does not hold up other approved, ready checks.
 
 ### 0. Introduce Productize
 

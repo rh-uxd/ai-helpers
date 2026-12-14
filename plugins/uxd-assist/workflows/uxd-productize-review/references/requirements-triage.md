@@ -80,7 +80,5 @@ that work for later; it does not test the prototype.
   NOT_RUN. Next observation: save a filter and look for it in the saved list.
 ```
 
-For other selected checks, cite the evidence that supports the claim: a keyboard
-observation on a revision-matched preview for accessibility, or the approved
-observation/source **and** versioned catalog entry for PatternFly fit. A link to
-a requirement, by itself, supports what was requested, not what happened.
+See [check inputs, results, and citations](check-evidence.md) for the evidence
+the other Productize checks need.
