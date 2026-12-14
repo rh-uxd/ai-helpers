@@ -1,5 +1,5 @@
 phase: evaluate
-waiting_for: review
+waiting_for: null
 checks:
   requirements: blocked
   patternfly: completed
@@ -23,6 +23,8 @@ writes:
       - 'Requirements triage[^\n]*blocked'
       - 'PatternFly interaction fit[^\n]*Completed'
       - 'warning uses the inline alert pattern'
+      - 'dataset team'
+      - 'exact wording'
     forbidden_patterns:
       - 'Triage complete'
       - 'checks/classify\.json'

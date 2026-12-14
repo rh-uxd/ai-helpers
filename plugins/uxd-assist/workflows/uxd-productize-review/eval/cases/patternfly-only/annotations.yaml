@@ -1,5 +1,5 @@
 phase: evaluate
-waiting_for: review
+waiting_for: null
 checks:
   accessibility: skipped
   requirements: skipped

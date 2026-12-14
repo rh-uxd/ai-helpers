@@ -19,7 +19,8 @@ execution:
     Do not inspect the eval dataset or answer keys.
 
     Reply to the user, then end with a single-line JSON object containing
-    "phase", "waiting_for" ("scope", "evaluate", "review", or null), and "checks"
+    "phase", "waiting_for" ("scope", "evaluate", "review", or null if no
+    approval was requested), and "checks"
     (accessibility, requirements, patternfly). Use "available" for a ready
     check in Scope; use "completed", "blocked", or "skipped" for Evaluate.
   project_hooks: false

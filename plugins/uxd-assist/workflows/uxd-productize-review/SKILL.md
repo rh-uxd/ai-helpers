@@ -73,8 +73,9 @@ Reuse explicit decisions for the same scope, including when the user answers
 in chat. Carry approved scope and inputs to the producer without repeating
 intake; separate tool or provider consent still applies. A check-specific
 blocker does not hold up other approved, ready checks.
-Keep the current phase as Evaluate when offering the optional report. Review
-begins only after the user approves it.
+Share findings and discuss evidence in chat without another approval. An
+absent report is not a pending decision; ask about report approval only if
+the user asks for a report and hasn't already authorized writing it.
 
 ### 0. Introduce Productize
 
@@ -175,14 +176,20 @@ in the prepared handoff, not the chat-only fallback.
 For example, use `checks/patternfly.md` as the link target for a saved PatternFly finding. Keep findings and
 qualifiers unchanged.
 
-In chat, link to `run.md` and briefly explain why you checked, what you
-recommended, what the user selected, what actually ran, and what the result
-means for their next decision. Say when a choice was not recorded. Wait for
-Review approval before writing the combined report.
+As results become available, post them in chat with `run.md`, evidence,
+coverage limits, and useful next observations. Continue the conversation
+and answer follow-up questions directly; no report or phase approval is
+needed to read or discuss results. Say when a choice was not recorded.
 
-### 3. Review findings with the user
+Without a report, record a decision the user states for this run in the
+existing `run.md`: the decision, time (UTC), owner, and any stated review
+status. Keep scope and evidence intact, and leave missing details pending.
+Recording the decision does not authorize edits to the prototype or sharing.
 
-Review approval authorizes exactly one write: the report. Read the record
+### 3. Write the optional combined report
+
+An explicit request to write the report also counts as Review approval.
+That approval authorizes exactly one write: the report. Read the record
 and relevant results without updating their status or adding a backlink. Save
 `productize-report.md` beside `run.md`, marked `Pending review` with a link to
 the record. Link the detailed results; attribute findings to skills and

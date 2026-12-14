@@ -1,5 +1,9 @@
 # Run Productize Quick
 
+Findings are shared in chat as they become available. Ask follow-up questions
+and record decisions in `run.md` without a report. A request to write the
+optional combined report is all the approval needed for that file.
+
 1. **Start:** Ask UXD Assist “Help me review this prototype change” or ask for
    Productize by name. UXD Assist is the entry router.
    Any host with access to [the workflow file](../SKILL.md), the selected

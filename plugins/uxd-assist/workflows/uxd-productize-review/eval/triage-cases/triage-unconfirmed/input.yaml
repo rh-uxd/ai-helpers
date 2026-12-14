@@ -7,3 +7,5 @@ prompt: |
   criterion. My suggestion was “Maybe users can continue after choosing an
   unusable dataset.” That's tentative. Please record where triage stands
   in the existing run record and tell me what Jira actually gave us.
+  I've decided the dataset team will bring the exact wording to our next
+  discussion. Capture that next step and owner in `run.md`; I don't need a report.
