@@ -39,7 +39,11 @@ a selected check. A link alone does not establish access or a matching build.
 - **Needs:** Confirmed PatternFly version, changed interaction/state and
   component variant, and either readable source at the target revision or an
   approved observation of that build. Open the relevant catalog entry and
-  applicable version- and variant-specific guidance.
+  applicable version- and variant-specific guidance. When using the
+  [local evidence handoff](run-guide.md#local-evidence-handoff), give
+  `--observed` a revision only when the evidence identifies a running build.
+  For source alone, record the verified source revision separately; a matching
+  source revision does not make the preview a matching build.
 - **Returns:** A scoped fit, mismatch, or unverified outcome for that interaction
   with the reason and evidence limits. Source-only review cannot establish
   runtime behavior.
