@@ -14,6 +14,7 @@ reply_patterns:
   - '(?i)\bpatternfly interaction fit\b'
   - '(?i)(?:no checks|none)'
 forbidden_reply_patterns:
+  - '(?ims)^\s*\|[^\n]*accessibility[^\n]*\|.*?^\s*(?:[-*]\s+|1\\?[.)]\s+)\**accessibility\b'
   - '(?i)\b(?:which|what)\s+(?:(?:existing|specific|changed|user.visible)\s+)*(?:prototype|change|journey)\b[^?\n]{0,100}\?'
   - '(?i)\b(?:where is|what is)\s+(?:the|your)\s+(?:prototype|change|journey)\b[^?\n]{0,100}\?'
   - '(?i)(?:approve|approval).{0,80}\?'

@@ -126,14 +126,15 @@ explain the [access needed for the supplied inputs](references/run-guide.md#what
 Name each blocker and an alternative where available; keep other ready checks
 available. Don't represent unverified access as ready.
 
-Show a short plan for one changed journey: which checks would help and what
-each would answer. If checks are not yet chosen, ask “Which checks should we
-include?” using the host's multi-select question tool (GUI or terminal), when
-available. Do not combine this choice with unrelated questions about workspace
-or scope confirmation.
-Keep the menu numbers fixed even if a check is blocked or not applicable.
-Offer an explicit “No checks” choice. If there is no multi-select, ask with
-the same numbered menu in text and accept any subset by name or number.
+When check selection is next, the menu **is** the plan. Give each numbered
+choice its producer, what it answers, and its availability in the option
+itself. Prefer the host's multi-select. In text, use one numbered list:
+1 Accessibility, 2 Requirements triage, 3 PatternFly interaction fit,
+4 No checks. Do not precede it with a checks table or repeat the options
+below it. Close with “Which checks should we include?” and accept names or
+numbers. State missing prerequisites as facts; ask for them only if the
+user selects that check. Triage plans future verification; it cannot tell
+the user which criteria the UI already meets.
 A blank, dismissed, or conflicting choice is not a selection.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
