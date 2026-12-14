@@ -101,8 +101,9 @@ For example, given a PatternFly filter diff and no preview:
 > `run.md` with the decisions and evidence. I run only the checks you approve;
 > the combined report is optional and your prototype stays unchanged.
 
-For contextual requests, fold the introduction into the plan: “Productize
-reviews the change you brought and saves evidence from checks you approve.”
+For contextual requests, fold the versioned introduction into the plan:
+“Welcome to Productize, version {version}. I'll review **{user's change}**
+and save evidence from the checks you approve.”
 Show the choices once. If runtime accessibility is blocked, keep it labeled
 as such; a source audit is an alternative scope, not the default selection.
 The introduction does not create artifacts or start any checks.

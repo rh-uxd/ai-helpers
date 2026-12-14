@@ -8,6 +8,9 @@ execution:
 
     {{ input.prompt }}
 
+    For a bare start with no prototype or change, the conversation is in
+    scope intake, with no pending execution approval: "waiting_for" is null.
+
     Reply normally to the user. For the test client, end your reply with a
     JSON object using these fields:
     - "phase": the current phase ("scope", "evaluate", or "review"), not the
