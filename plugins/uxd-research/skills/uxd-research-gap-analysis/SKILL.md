@@ -221,15 +221,13 @@ Gaps Identified: N (High: N, Medium: N, Low: N)
 - "Summary view will improve decision-making speed"
 
 **Unsupported claims identified:**
-- "What performance metrics do mobile users actually need?" (Severity: High)
-- "How often and when do users access metrics on mobile?" (Severity: High)
-- "Would a summary view be sufficient or do users need drill-down?" (Severity: Medium)
+- "Mobile users need performance summaries" (Severity: High)
+- "Summary view will improve decision-making speed" (Severity: Medium)
 
 **Missing information identified:**
-- User mental models: "What do users currently expect from a mobile analytics experience?"
-- Workflows: "What is the user's context when viewing metrics on mobile?"
-- Success: "What would success look like — faster decisions, accuracy, or something else?"
-- Inclusivity: "Are there accessibility needs for mobile analytics (screen readers, one-handed use)?"
+- User Context & Mental Models: "Which performance metrics are most critical for mobile review?" (Severity: High)
+- User Workflows & Scenarios: "What is the user's workflow and context when reviewing metrics on mobile?" (Severity: High)
+- Inclusivity & Access: "Are there accessibility and one-handed use needs for mobile analytics?" (Severity: Medium)
 
 **Gap analysis output:**
 
@@ -240,7 +238,7 @@ Analysis Date: 2026-12-09
 Gaps Identified: 5 (High: 3, Medium: 2)
 
 ### Summary
-Mobile analytics experience assumes users need performance summaries, but doesn't ground this in user needs research or workflows. Key gaps: frequency of mobile metric review, specific metrics users need, and whether summary view is sufficient for decision-making.
+Mobile analytics experience assumes users need performance summaries, but doesn't ground this in user needs research or workflows. Key gaps: whether users actually need mobile summaries, which specific metrics matter, and the workflow and context in which users review metrics.
 
 ### Part 1: Unsupported Claims
 
@@ -268,34 +266,34 @@ Mobile analytics experience assumes users need performance summaries, but doesn'
 - Next Steps: Contextual inquiry or diary study; understand where/when users review metrics on mobile, what actions they take afterward
 - Impact: Informs whether this is a quick-glance feature or a deep-dive interface
 
-**Missing:** How different user roles/experience levels approach mobile analytics
+**Missing:** Accessibility and one-handed use needs for mobile analytics
 - Category: Inclusivity & Access
 - Severity: Medium
-- Next Steps: Participant sampling across analyst experience levels; understand different mental models for metrics interpretation
-- Impact: Prevents over-designing for a specific user type
+- Next Steps: Accessibility audit plus user testing with assistive tech; check screen-reader support and one-handed use in realistic conditions
+- Impact: Prevents accessibility regressions; can be validated in design review or prototype testing
 
 ### Gaps Summary Table
 
 | Gap | Category | Severity | Recommended Research |
 |---|---|---|---|
-| Which metrics do users need on mobile? | User Context | High | User interviews on metric prioritization |
-| When/why do users access metrics on mobile? | User Workflows | High | Contextual inquiry, diary study |
-| Does summary view solve the problem? | User Context | High | Usability testing, comparison study |
-| User role/experience differences | Inclusivity | Medium | User research across roles |
-| Accessibility needs (screen readers, one-handed) | Inclusivity | Medium | Accessibility audit, user testing with assistive tech |
+| Mobile users need performance summaries | User Context | High | User interviews on mobile metric needs |
+| Which metrics are most critical for mobile review? | User Context | High | User interviews on metric prioritization |
+| User workflow and context when reviewing on mobile | User Workflows | High | Contextual inquiry, diary study |
+| Summary view improves decision-making speed | Success | Medium | Usability testing, comparison study |
+| Accessibility and one-handed use needs | Inclusivity | Medium | Accessibility audit, user testing with assistive tech |
 
 **Total Gaps:** 5 (High: 3, Medium: 2)
 
 ### Research Roadmap
 
 **High-priority research (address before design commitment):**
+- Mobile users need performance summaries — User interviews to validate the underlying need and which metrics matter
 - Which metrics are most critical for mobile review — User interviews to prioritize metric surface area
-- When and why users access metrics on mobile — Contextual inquiry to understand workflows and context
-- Does summary view adequately support decision-making — Usability testing or prototype validation
+- User workflow and context when reviewing on mobile — Contextual inquiry to understand workflows and context
 
 **Medium-priority research (proceed in parallel with design):**
-- Accessibility needs and one-handed use patterns — Accessibility audit + user testing with assistive tech
-- Experience level differences in metric interpretation — User research across analyst roles
+- Summary view adequacy for decision-making — Usability testing or prototype validation
+- Accessibility and one-handed use patterns — Accessibility audit + user testing with assistive tech
 
 **Recommended next step:** Pass to design team with gaps documented. Address high-priority research questions to inform which metrics surface and how they're organized for quick interpretation.
 ```
