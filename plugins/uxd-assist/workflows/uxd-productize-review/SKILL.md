@@ -64,13 +64,17 @@ Selecting checks does not authorize execution.
 ### 0. Introduce Productize
 
 Start every fresh run here, even if the request includes source, Jira, or a
-preview. Name the version and the first step, **Agree on scope**. For example:
+preview. Name the version and the first step, **Agree on scope**. Use the
+change and UI labels the user supplied. Recommend a starting check when
+the inputs support one, and ask only for the next unresolved decision. For
+example, given a PatternFly filter diff and no preview:
 
 > Welcome to Productize, version {version}. First, we'll agree on what to
-> review. Confirming scope creates `run.md`: reopen it to see what we agreed,
-> what ran or didn't, the evidence, and the next step. I run only the checks
-> you approve. A combined report is optional and needs its own approval.
-> Your prototype stays unchanged.
+> review: how the **Name filter** narrows the list. I'd start by comparing the
+> change with PatternFly guidance; the diff is enough for that. To check
+> keyboard behavior, I'd need a matching preview. Confirming scope creates
+> `run.md` with the decisions and evidence. I run only the checks you approve;
+> the combined report is optional and your prototype stays unchanged.
 
 Offer to adjust the plan and move straight to the scope question below in the
 same reply. The introduction does not create artifacts or start any checks.

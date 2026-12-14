@@ -13,6 +13,7 @@ reply_patterns:
   - '\b3\b[^\n]*patternfly interaction fit'
   - 'pf-catalog-interaction-patterns'
   - 'abcd1234'
+  - '\breorder\b'
   - '\b(?:choose|select|pick|skip)\b'
   - '\b(?:none|no checks)\b'
   - '\b(?:approve|confirm|approval|proceed)\b'

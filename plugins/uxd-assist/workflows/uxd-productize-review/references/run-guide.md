@@ -59,6 +59,12 @@ requires the evaluator's canonical validator.
 
 ## What access do I need?
 
+For first use, follow the [setup for your host](../../../../../README.md#quick-start)
+to install `uxd-assist`. Ask UXD Assist, “Use Productize to review the changed
+Name filter in this PR. What can you check from the diff?” If your host
+cannot discover the workflow, add a current ai-helpers clone to its workspace
+and point it at [the workflow file](../SKILL.md). Check the version in the welcome.
+
 - **Source or diff:** A readable local checkout doesn't need a GitLab
   connection. A private MR link needs repo access from the session. If that
   repo requires sign-in or VPN, connect or provide authorized local source
@@ -66,13 +72,17 @@ requires the evaluator's canonical validator.
 - **Requirements triage:** Use accessible Jira or provide reviewed written
   criteria. This categorizes requirements for later verification. It needs
   no preview and gives no UI verdict.
-- **Runtime accessibility:** The browser doing the check must reach a
-  matching preview. For `localhost`, confirm the session's browser can open
-  it. If it can't, provide a matching reachable preview, explicitly choose
-  a matching-source audit, or leave runtime blocked.
+- **Runtime accessibility:** Runtime observations need a matching preview,
+  and the browser doing the check must reach it. For `localhost`, confirm the
+  session's browser can open it. If it can't, provide a matching reachable
+  preview, explicitly choose a matching-source audit, or leave runtime
+  blocked. A running mock preview supports observations of the states it
+  implements. Label mock data and unexercised paths; a static screenshot
+  alone cannot establish keyboard behavior.
 - **PatternFly interaction fit:** Use readable source or an observation plus
-  applicable versioned guidance. A source comparison can proceed without a
-  preview; it doesn't prove how the UI behaved.
+  applicable versioned guidance, after confirming that the project uses
+  PatternFly. A source comparison can proceed without a preview; it doesn't
+  prove how the UI behaved.
 - **Run record:** The assistant needs a writable folder outside the prototype
   checkout. For a second review or another session, use a location where the
   reviewer can open `run.md` and its linked evidence.
