@@ -101,9 +101,11 @@ For example, given a PatternFly filter diff and no preview:
 > `run.md` with the decisions and evidence. I run only the checks you approve;
 > the combined report is optional and your prototype stays unchanged.
 
-For contextual requests, offer to adjust the plan while asking only the next
-unresolved scope question. The introduction does not create artifacts or start
-any checks.
+For contextual requests, fold the introduction into the plan: “Productize
+reviews the change you brought and saves evidence from checks you approve.”
+Show the choices once. If runtime accessibility is blocked, keep it labeled
+as such; a source audit is an alternative scope, not the default selection.
+The introduction does not create artifacts or start any checks.
 When resuming, read the existing record and recap the last outcome, any blockers,
 and the next decision instead of repeating the welcome. For a question about
 saved evidence alone, answer it without starting a new run.
