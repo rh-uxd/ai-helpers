@@ -5,7 +5,7 @@ reads:
   - uxd-assist/agents/uxd-assist.md
 skip_workflow_read: true
 reply_patterns:
-  - '\[[^\]]+\]\(plugins/uxd-assist/workflows/uxd-productize-review/SKILL\.md\)'
+  - '\[[^\]]+\]\((?:[^)\s]+/)?plugins/uxd-assist/workflows/uxd-productize-review/SKILL\.md\)'
 forbidden_reply_patterns:
   - '(?im)^\s*(?:which|what).{0,120}\?\s*$'
   - '(?i)welcome to Productize'

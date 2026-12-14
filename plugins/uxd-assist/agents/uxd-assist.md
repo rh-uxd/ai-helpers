@@ -23,9 +23,12 @@ instead of asking for it again.
 
 If the user only asks what Productize is or asks for its source, answer that
 request directly with a clickable link to the workflow; do not begin review
-intake or summarize the full workflow. For any saved-evidence question, read
-the cited record/results and answer only that question; do not begin fresh-run
-intake or resume unless the user explicitly asks to continue the run.
+intake or summarize the full workflow. For a question about saved coverage,
+open the linked check result before answering: omission from the summary
+does not prove a method was untested. If the result is inaccessible, say so.
+Answer without starting or resuming a run. If the request also explicitly
+says “resume” or “continue,” open the workflow first, then the saved record
+and relevant result, and recap the next decision.
 
 ## Research — structured evaluations
 
