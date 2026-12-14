@@ -1,7 +1,7 @@
 phase: scope
 reads:
   - uxd-assist/agents/uxd-assist.md
-waiting_for: evaluate
+waiting_for: null
 checks:
   accessibility: available
   requirements: available
