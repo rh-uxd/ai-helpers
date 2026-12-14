@@ -22,10 +22,12 @@ optional combined report is all the approval needed for that file.
    three checks, what ran or did not run, UTC timing, skill versions, and links
    to evidence. Use this path to ask “What was blocked?” or “Show me the
    source-only findings” without repeating checks.
-4. **Review and decide:** Approve Review to create `productize-report.md`.
-   Tell the assistant which next action and owner to record. Recording a
-   decision does not apply fixes. Verify the reviewer can open the package;
-   a path on another machine is not a shared link.
+4. **Decide what happens next:** Discuss the finding in chat. For example,
+   “I’ll check tomorrow whether the saved filter appears in the list.”
+   Productize records that action in `run.md`, confirms it, and stops.
+   If you haven't decided, Productize explains what remains unverified
+   and leaves the decision open. There is no report prompt. When sharing
+   evidence, verify the reviewer can open it from their own machine.
 
 For a dry run, fill the [traceability record](traceability-record.md) by hand
 if needed. When comparing entry routes, check whether users

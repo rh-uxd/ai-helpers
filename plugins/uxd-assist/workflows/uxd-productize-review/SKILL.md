@@ -73,9 +73,9 @@ Reuse explicit decisions for the same scope, including when the user answers
 in chat. Carry approved scope and inputs to the producer without repeating
 intake; separate tool or provider consent still applies. A check-specific
 blocker does not hold up other approved, ready checks.
-Share findings and discuss evidence in chat without another approval. An
-absent report is not a pending decision; ask about report approval only if
-the user asks for a report and hasn't already authorized writing it.
+Share findings in chat. Stay in Evaluate when discussing them or recording a
+next action. Do not offer a report or mark the run as waiting for Review.
+Enter Review when the user requests or explicitly approves a combined report.
 
 ### 0. Introduce Productize
 
@@ -189,10 +189,14 @@ coverage limits, and useful next observations. Continue the conversation
 and answer follow-up questions directly; no report or phase approval is
 needed to read or discuss results. Say when a choice was not recorded.
 
-Without a report, record a decision the user states for this run in the
-existing `run.md`: the decision, time (UTC), owner, and any stated review
-status. Keep scope and evidence intact, and leave missing details pending.
-Recording the decision does not authorize edits to the prototype or sharing.
+If the user states a next action, record it in the existing `run.md` with
+the UTC time and any stated owner or review status. Preserve the evidence.
+Briefly confirm what you recorded, answer any question they also asked, and
+stop. “I'll test that tomorrow” is the user's plan, not permission to run
+another check. If no action is stated, leave it open. Answer with the
+specific gap, for example: “We haven’t observed whether the filter appears
+in the saved list.” Ask at most one question about that gap if useful.
+End there; do not append a menu of other checks, phases or reports.
 
 ### 3. Write the optional combined report
 
