@@ -73,6 +73,8 @@ Reuse explicit decisions for the same scope, including when the user answers
 in chat. Carry approved scope and inputs to the producer without repeating
 intake; separate tool or provider consent still applies. A check-specific
 blocker does not hold up other approved, ready checks.
+Keep the current phase as Evaluate when offering the optional report. Review
+begins only after the user approves it.
 
 ### 0. Introduce Productize
 

@@ -58,8 +58,9 @@ that work for later; it does not test the prototype.
 4. **Read back what ran.** In chat and `run.md`, repeat each classified
    criterion verbatim with its stable source ID and actual origin (Jira field
    quote or user-confirmed addition). Link the validated `checks/classify.json`
-   beside the criterion and name the next concrete observation that would test
-   it. Say **“Triage complete — UI not tested”** only after validation; keep all
+   beside the criterion in both places. A workflow receipt or digest alone
+   does not show the classification. Name the next concrete observation that
+   would test it. Say **“Triage complete — UI not tested”** only after validation; keep all
    UI verdicts `NOT_RUN`. In `run.md`, also link the source snapshot and
    `pe-state.json` using reviewer-openable relative links, record the native run
    ID and digest, and use the `classify` phase's `started_at` and `ended_at` for

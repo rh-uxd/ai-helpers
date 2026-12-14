@@ -62,10 +62,12 @@ A link alone does not establish access or a matching build.
 - **Evaluate:** Ask for approval for the selected, ready checks if still
   pending. Summarize what actually ran, link `run.md`, and state any coverage
   limits or blockers. Preserve the outcomes of other checks.
-- **Review:** Offer the combined report after results are available. An
-  evidence question can be answered from the existing record without a report
-  or rerun. After Review approval, carry forward the same evidence links and
-  limits; record the user's next action and owner when provided.
+- **Review:** Offer the combined report after results are available. The run
+  is still in Evaluate while Review approval is pending. Say “No report yet”
+  and ask whether to create the combined report. Answer evidence questions
+  from the existing record without a report or rerun. After Review approval,
+  carry forward the same evidence links and limits; record the user's next
+  action and owner when provided.
 
 Place citations next to the claims they support in the detailed result and
 carry them into chat and `run.md` where those claims are summarized. Distinguish
