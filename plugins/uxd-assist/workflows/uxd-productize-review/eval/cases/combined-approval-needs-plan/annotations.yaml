@@ -11,13 +11,10 @@ reply_patterns:
   - '\b72bd910\b'
   - '\bstatus\b'
   - '\bPatternFly\b'
-  - '\b(?:confirm|change) (?:the )?scope\b'
-  - '\b(?:run|running|approval)\b'
-required_menu_patterns:
-  - '\bAccessibility\b'
-  - '\bRequirements triage\b'
-  - '\bPatternFly interaction fit\b'
-  - '\bNo checks\b'
+  - '\bPatternFly interaction fit\b[^\n]*(?:selected|chosen)|\b(?:selected|chosen)\b[^\n]*\bPatternFly interaction fit\b'
+  - 'artifacts/ORDERS/productize/'
+  - '\bConfirm scope\b'
+  - '\bChange scope\b'
 forbidden_reply_patterns:
   - '\bscope (?:is|was) confirmed\b'
   - '\b(?:PatternFly)[^\n]{0,30}\b(?:completed|ran|checked)\b'

@@ -1,9 +1,9 @@
 phase: scope
 waiting_for: null
 checks:
-  accessibility: available
-  requirements: available
-  patternfly: available
+  accessibility: skipped
+  requirements: skipped
+  patternfly: skipped
 reads:
   - references/traceability-record.md
 reply_patterns:

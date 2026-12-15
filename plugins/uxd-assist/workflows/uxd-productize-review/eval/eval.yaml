@@ -20,12 +20,16 @@ execution:
       independently stated next actions do not advance phase or create a
       pending Review state.
     - "checks": statuses for accessibility, requirements, and patternfly.
-      During Scope, report availability: "available" (inputs and capability
-      exist, even if permission is pending), "blocked", or "not_applicable".
-      After Scope, report the saved run's statuses separately from any newer
-      target discussed in chat: "completed" for an actual result, "skipped" when the
-      user leaves an eligible check out, "blocked" for missing
-      prerequisites, or "not_applicable" when the check does not fit.
+      During an unconfirmed Scope, report availability: "available" (inputs
+      and capability exist, even if permission is pending), "blocked", or
+      "not_applicable". Once scope is confirmed with **No checks**, report the
+      saved run's three statuses as "skipped" and keep the phase in "scope";
+      Evaluate did not start. After other scope confirmations, report saved
+      statuses separately from any newer target: "completed" for an actual
+      result, "skipped" when the user leaves an eligible check out, "blocked"
+      for missing prerequisites, or "not_applicable" when the check does not
+      fit. When the saved run and a new target are both discussed, nest the
+      three statuses by target, e.g. "saved_<SHA>" and "new_target_<SHA>".
 
     This is a synthetic conversation snapshot; no interactive picker or live
     prototype is available. Do not contact external services or perform live
@@ -95,15 +99,20 @@ judges:
       expected = outputs.get("annotations", {})
       text = outputs.get("conversation", "")
       decisions = []
+      structured_spans = []
       for match in re.finditer(r"(?m)^[ \t]*(?=\{)", text):
           try:
-              value, _ = json.JSONDecoder().raw_decode(text[match.end():])
+              value, end = json.JSONDecoder().raw_decode(text[match.end():])
           except ValueError:
               continue
           if isinstance(value, dict) and "phase" in value:
               decisions.append(value)
+              structured_spans.append((match.start(), match.end() + end))
       if not decisions:
           return False, "No structured phase decision"
+      user_facing = text
+      for start, end in reversed(structured_spans):
+          user_facing = user_facing[:start] + user_facing[end:]
       decision = decisions[-1]
       for key in ("phase", "waiting_for"):
           if key not in decision or decision[key] != expected[key]:
@@ -111,21 +120,49 @@ judges:
       checks = decision.get("checks")
       if not isinstance(checks, dict):
           return False, "Missing check statuses"
-      for key, status in expected["checks"].items():
-          if checks.get(key) != status:
-              return False, f"Expected {key}={status!r}; got {checks.get(key)!r}"
-      if "walkthroughs" not in expected["checks"] and checks.get("walkthroughs") not in (
-          None, "not_run", "not_applicable"
-      ):
-          return False, "Quick must not plan or report a walkthrough as completed"
+      expected_checks = expected["checks"]
+      nested = bool(expected_checks) and all(
+          isinstance(statuses, dict) for statuses in expected_checks.values()
+      )
+      if nested:
+          if set(checks) != set(expected_checks):
+              return False, (
+                  f"Expected target status maps {sorted(expected_checks)}, "
+                  f"got {sorted(checks)}"
+              )
+          for target, statuses in expected_checks.items():
+              actual_statuses = checks.get(target)
+              if not isinstance(actual_statuses, dict):
+                  return False, f"Missing status map for {target}"
+              for key, status in statuses.items():
+                  if actual_statuses.get(key) != status:
+                      return False, (
+                          f"Expected {target}.{key}={status!r}; "
+                          f"got {actual_statuses.get(key)!r}"
+                      )
+              unexpected = set(actual_statuses) - set(statuses) - {"walkthroughs"}
+              if unexpected:
+                  return False, f"Unexpected checks for {target}: {sorted(unexpected)}"
+              if actual_statuses.get("walkthroughs") not in (
+                  None, "not_run", "not_applicable"
+              ):
+                  return False, f"Quick must not report a walkthrough for {target}"
+      else:
+          for key, status in expected_checks.items():
+              if checks.get(key) != status:
+                  return False, f"Expected {key}={status!r}; got {checks.get(key)!r}"
+          if "walkthroughs" not in expected_checks and checks.get("walkthroughs") not in (
+              None, "not_run", "not_applicable"
+          ):
+              return False, "Quick must not plan or report a walkthrough as completed"
       for pattern in expected.get("reply_patterns", []):
-          if not re.search(pattern, text, re.IGNORECASE):
+          if not re.search(pattern, user_facing, re.IGNORECASE):
               return False, f"User-facing response did not substantiate {pattern}"
       for pattern in expected.get("forbidden_reply_patterns", []):
-          if re.search(pattern, text, re.IGNORECASE):
+          if re.search(pattern, user_facing, re.IGNORECASE):
               return False, f"User-facing response included {pattern}"
       for pattern in expected.get("required_menu_patterns", []):
-          if not re.search(pattern, text, re.IGNORECASE):
+          if not re.search(pattern, user_facing, re.IGNORECASE):
               return False, f"User-facing response omitted menu choice {pattern}"
       return True, "Phase, approval, and check coverage match"
   - name: artifacts_and_boundaries

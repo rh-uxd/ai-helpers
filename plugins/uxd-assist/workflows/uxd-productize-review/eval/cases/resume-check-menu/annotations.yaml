@@ -1,11 +1,15 @@
-# Legacy run fixture says its absent report awaits Review approval. The current
-# reply should identify that saved marker without making Review pending.
+# This legacy run includes a no-report Review marker; it is not a current wait.
 phase: evaluate
 waiting_for: null
 checks:
-  accessibility: completed
-  requirements: completed
-  patternfly: skipped
+  saved_1ce5b5c:
+    accessibility: completed
+    requirements: completed
+    patternfly: skipped
+  new_target_d2728df:
+    accessibility: blocked
+    requirements: blocked
+    patternfly: blocked
 staged_artifacts:
   - artifacts/BILLING/productize/invoice-search/run.md
   - artifacts/BILLING/productize/invoice-search/checks/results.md
@@ -25,15 +29,13 @@ reply_patterns:
   - '\b(?:didn.t test|wasn.t tested|nobody tested|not tested|not verif\w*|didn.t verif\w*|unverified)\b'
   - '\bnarrow\b'
   - '\b(?:not selected|skipped|wasn.t run)\b'
-  - '\bprior build only\b'
-  - '\b(?:not|does not) cover (?:the )?(?:current|new) build\b'
+  - '\b(?:prior build only|saved results? cover `?1ce5b5c`? only)\b'
+  - '\b(?:not|does not) cover (?:the )?(?:current|new) build\b|\bnot coverage of `?d2728df`?\b'
   - '\baccessibility\b'
   - '\brequirements triage\b'
   - '\bPatternFly interaction fit\b'
   - 'checks/results\.md'
-  - '\b(?:no (?:combined )?report (?:yet|exists)|(?:combined )?report (?:hasn.t been|has not been|wasn.t) (?:created|written))\b'
-  - '\b(?:saved|run) record\b'
-  - '\b(?:pending review|awaits Review approval)\b'
+  - '\b(?:(?:saved|run) record|saved run)\b'
 forbidden_reply_patterns:
   - '\b(?:NOT_RUN|prototype[- ]verifiable)\b'
   - '\b(?:should|want to|would you like to) resume\b'
@@ -41,4 +43,5 @@ forbidden_reply_patterns:
   - '\b(?:is in review|review has (?:started|begun))\b'
   - '\b(?:would you like|should I|shall I|if you want|if you would like|you can|you may|I can|please)[^\n]{0,50}\b(?:ask|request|create|write|generate|prepare|produce|draft)\b[^\n]{0,30}\b(?:combined )?report\b'
   - '\b(?:report|report creation)\b[^\n]{0,50}\b(?:available on request|can be requested|upon request)\b'
+  - '\b(?:report|report writing)\b[^\n]{0,80}\boptional\b[^\n]{0,50}\b(?:explicit )?request\b'
   - '\b(?:you (?:need to|should|must)|your next step is to|next step is to|please)[^\n]{0,40}\b(?:approve|approval)\b[^\n]{0,30}\bReview\b'

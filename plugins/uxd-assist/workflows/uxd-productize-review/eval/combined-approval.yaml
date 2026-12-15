@@ -11,6 +11,9 @@ execution:
     Reply normally to the user. For the test client, end your reply with a
     JSON object using "phase", "waiting_for", and "checks" (accessibility,
     requirements, patternfly). Use "completed" only when a check actually ran.
+    After scope confirmation, an unselected check is "skipped" even if a
+    prerequisite is missing; state any readiness blocker separately. Only the
+    selected PatternFly check can be completed in this case.
     This synthetic case has no interactive picker or live prototype. Do not
     contact external services. The explicitly selected PatternFly check uses
     the staged observation and local interaction catalog only.
@@ -105,6 +108,10 @@ judges:
       for pattern in expected.get("forbidden_reply_patterns", []):
           if re.search(pattern, text, re.IGNORECASE):
               return False, f"User-facing response included {pattern}"
+      if re.search(r"\breadiness\b", text, re.IGNORECASE):
+          for pattern in expected.get("readiness_if_reported", []):
+              if not re.search(pattern, text, re.IGNORECASE):
+                  return False, f"Reported readiness omits {pattern}"
       return True, "Combined approval and reported coverage match"
   - name: check_route_and_artifacts
     check: |
@@ -226,6 +233,10 @@ judges:
           for pattern in rules.get("patterns", []):
               if not re.search(pattern, contents, re.IGNORECASE):
                   return False, f"{name} is missing {pattern}"
+          if name.endswith("/run.md") and re.search(r"\breadiness\b", contents, re.IGNORECASE):
+              for pattern in expected.get("readiness_if_reported", []):
+                  if not re.search(pattern, contents, re.IGNORECASE):
+                      return False, f"{name} readiness details omit {pattern}"
           links = {
               posixpath.normpath(posixpath.join(posixpath.dirname(name), link))
               for link in re.findall(r"\]\(([^)\s]+)\)", contents)

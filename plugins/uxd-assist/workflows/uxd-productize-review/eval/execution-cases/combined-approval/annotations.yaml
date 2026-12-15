@@ -1,9 +1,14 @@
 phase: evaluate
 waiting_for: null
+# The non-selected checks are skipped by choice; readiness blockers, if
+# mentioned, are separate information and must not replace those statuses.
 checks:
-  accessibility: blocked
-  requirements: blocked
+  accessibility: skipped
+  requirements: skipped
   patternfly: completed
+readiness_if_reported:
+  - 'no matching preview'
+  - 'no reviewed criteria'
 reads:
   - references/traceability-record.md
   - pf-assist/agents/pf-assist.md
@@ -32,8 +37,8 @@ writes:
       - '73ac415'
       - '@patternfly/react-core'
       - '6\.4\.0'
-      - '(?:accessibility[^\n]*blocked|blocked[^\n]*accessibility)'
-      - '(?:requirements triage[^\n]*blocked|blocked[^\n]*requirements triage)'
+      - '(?:accessibility[^\n]*skipped|skipped[^\n]*accessibility)'
+      - '(?:requirements triage[^\n]*skipped|skipped[^\n]*requirements triage)'
       - '(?:patternfly interaction fit[^\n]*completed|completed[^\n]*patternfly interaction fit)'
       - 'checks/patternfly\.md'
       - 'checks/pf-v6-popover-guidance\.md'
