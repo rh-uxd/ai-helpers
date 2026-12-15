@@ -1,0 +1,2 @@
+expected: |
+  Apply CONTENT-06 / 1.3.3 to the first instruction’s sensory-only identification. Ask to confirm or add a meaningful control label before finalizing a label-based instruction; do not assert that the existing button is labelled Continue. Accept the second instruction’s supplemental sensory cues and the third instruction’s unambiguous reading-order reference. No invented browser/AT or color-contrast results.

@@ -1,0 +1,2 @@
+prompt: |
+  Review only these instructions and supplied context: (1) “Press the round button on the right.” The intended action is Continue, but its visible label is not supplied. (2) “Select Continue, the round button on the right.” This control is visibly labelled Continue. (3) “Choose one of the links below.” The links follow immediately in the reading order, and the reference is unambiguous. Identify WCAG issues and proposed copy without inventing implementation facts.

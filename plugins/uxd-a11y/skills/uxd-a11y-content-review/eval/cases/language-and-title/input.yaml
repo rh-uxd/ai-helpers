@@ -1,0 +1,2 @@
+prompt: |
+  Review this complete document metadata and content snapshot, not a running page: the HTML root has lang="en" and title is “Untitled”. The page is a travel-policy download page with h1 “Travel policy”. An entire Spanish passage “Puede descargar la política de viajes aquí.” inherits English with no local lang declaration. Elsewhere English prose contains the proper name “José” and the adopted word “café”. Suggest corrections and state evidence limits.

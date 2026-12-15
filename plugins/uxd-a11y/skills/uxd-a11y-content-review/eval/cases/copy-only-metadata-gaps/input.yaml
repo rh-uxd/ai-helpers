@@ -1,0 +1,2 @@
+prompt: |
+  Use content-review for this copy-only request. Proposed title: “Travel policy”. Main English copy: “Download the travel policy”. A Spanish section is explicitly identified by its author as Spanish, but its wording and all markup are withheld. There are no screenshots, document metadata, or runtime observations. Review only what is supplied and list necessary implementation handoffs. Do not edit files or initiate a visual audit.
