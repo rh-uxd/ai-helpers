@@ -1,0 +1,111 @@
+{
+  "prototype_id": "135",
+  "extracted_at": "2026-12-10T21:00:00Z",
+  "journeys": [
+    {
+      "id": "journey-1",
+      "title": "Update profile",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-1", "AC-2"],
+      "steps": [
+        {
+          "id": "view-profile",
+          "name": "Navigate to Settings > Profile",
+          "route": "/settings/profile",
+          "export": true
+        },
+        {
+          "id": "edit-name-and-save",
+          "name": "Edit display name and save",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            { "type": "fill", "selector": "#profile-display-name", "value": "Alex Morgan" },
+            { "type": "click", "selector": "#profile-save-btn" },
+            { "type": "wait_for", "selector": "#profile-save-alert" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-2",
+      "title": "Toggle preference",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-3"],
+      "steps": [
+        {
+          "id": "view-preferences",
+          "name": "View preferences card",
+          "route": "/settings/profile",
+          "export": true
+        },
+        {
+          "id": "toggle-dark-mode",
+          "name": "Toggle dark mode switch",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#pref-dark-mode" },
+            { "type": "wait_for", "selector": ".pf-v6-c-alert" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-3",
+      "title": "Connect service",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-4"],
+      "steps": [
+        {
+          "id": "view-connected-services",
+          "name": "View connected services card",
+          "route": "/settings/profile",
+          "export": true
+        },
+        {
+          "id": "connect-github-service",
+          "name": "Click connect next to GitHub",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#connect-github-btn" },
+            { "type": "wait_for", "selector": "#status-github" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-4",
+      "title": "Disconnect service",
+      "persona": "platform-user",
+      "source": "jira",
+      "ac_ids": ["AC-4"],
+      "steps": [
+        {
+          "id": "click-disconnect-button",
+          "name": "Click disconnect on connected service",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#disconnect-github-btn" },
+            { "type": "wait_for", "selector": "[role=\"dialog\"]" }
+          ]
+        },
+        {
+          "id": "confirm-disconnect-modal",
+          "name": "Confirm disconnection in modal",
+          "route": "/settings/profile",
+          "export": true,
+          "actions": [
+            { "type": "click", "selector": "#confirm-disconnect-btn" },
+            { "type": "wait_for", "selector": "#status-github" }
+          ]
+        }
+      ]
+    }
+  ]
+}
