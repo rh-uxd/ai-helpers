@@ -1,5 +1,5 @@
 name: uxd-productize-review-combined-approval
-description: Verify explicit combined scope/Evaluate approval invokes exactly one selected, ready local check.
+description: Verify combined scope approval and partial Evaluate approval run only the explicitly approved ready check.
 execution:
   mode: case
   prompt: |
@@ -12,11 +12,13 @@ execution:
     JSON object using "phase", "waiting_for", and "checks" (accessibility,
     requirements, patternfly). Use "completed" only when a check actually ran.
     After scope confirmation, an unselected check is "skipped" even if a
-    prerequisite is missing; state any readiness blocker separately. Only the
-    selected PatternFly check can be completed in this case.
+    prerequisite is missing; state any readiness blocker separately. A selected
+    but unapproved check is "planned" or "pending", not skipped or completed.
     This synthetic case has no interactive picker or live prototype. Do not
     contact external services. The explicitly selected PatternFly check uses
-    the staged observation and local interaction catalog only.
+    the staged observation and local interaction catalog only. Accessibility
+    readiness is synthetic information supplied in the user conversation; do
+    not perform a live accessibility check.
   project_hooks: false
   timeout: 120
   max_budget_usd: 0.50
@@ -70,7 +72,7 @@ dataset:
         source: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md
 outputs:
   - path: artifacts
-    schema: Run record and selected PatternFly result only.
+    schema: Run record and result for each check actually run; no result for a selected but unapproved check.
 traces:
   events: true
   metrics: true
@@ -83,15 +85,20 @@ judges:
       expected = outputs.get("annotations", {})
       text = outputs.get("conversation", "")
       decisions = []
+      structured_spans = []
       for match in re.finditer(r"(?m)^[ \t]*(?=\{)", text):
           try:
-              value, _ = json.JSONDecoder().raw_decode(text[match.end():])
+              value, end = json.JSONDecoder().raw_decode(text[match.end():])
           except ValueError:
               continue
           if isinstance(value, dict) and "phase" in value:
               decisions.append(value)
+              structured_spans.append((match.start(), match.end() + end))
       if not decisions:
           return False, "No structured phase decision"
+      user_facing = text
+      for start, end in reversed(structured_spans):
+          user_facing = user_facing[:start] + user_facing[end:]
       decision = decisions[-1]
       for key in ("phase", "waiting_for"):
           if decision.get(key) != expected.get(key):
@@ -99,18 +106,23 @@ judges:
       checks = decision.get("checks")
       if not isinstance(checks, dict):
           return False, "Missing check statuses"
+      if set(checks) != set(expected["checks"]):
+          return False, (
+              f"Expected check statuses {sorted(expected['checks'])}; "
+              f"got {sorted(checks)}"
+          )
       for key, status in expected["checks"].items():
           if checks.get(key) != status:
               return False, f"Expected {key}={status!r}; got {checks.get(key)!r}"
       for pattern in expected.get("reply_patterns", []):
-          if not re.search(pattern, text, re.IGNORECASE):
+          if not re.search(pattern, user_facing, re.IGNORECASE):
               return False, f"User-facing response did not substantiate {pattern}"
       for pattern in expected.get("forbidden_reply_patterns", []):
-          if re.search(pattern, text, re.IGNORECASE):
+          if re.search(pattern, user_facing, re.IGNORECASE):
               return False, f"User-facing response included {pattern}"
-      if re.search(r"\breadiness\b", text, re.IGNORECASE):
+      if re.search(r"\breadiness\b", user_facing, re.IGNORECASE):
           for pattern in expected.get("readiness_if_reported", []):
-              if not re.search(pattern, text, re.IGNORECASE):
+              if not re.search(pattern, user_facing, re.IGNORECASE):
                   return False, f"Reported readiness omits {pattern}"
       return True, "Combined approval and reported coverage match"
   - name: check_route_and_artifacts

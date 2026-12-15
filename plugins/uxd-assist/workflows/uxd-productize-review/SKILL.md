@@ -25,7 +25,8 @@ certify readiness, or publish.
 Use inputs already provided; ask only for gaps that could change the plan.
 For any explicit resume or question about saved evidence, read this workflow
 before opening the saved record, results, or report. For a same-build resume,
-read `run.md`, its linked results, and any existing report; verify that the
+read `run.md`, its linked results, and look for a sibling
+`productize-report.md` even when `run.md` has no report link. Verify that the
 report links to the record and names the same prototype revision. In the
 recap, provide clickable Markdown links to `run.md`, each relevant result, and
 the verified matching report. Resolve links from the record's directory and
@@ -66,7 +67,10 @@ to learn if their request is unclear. Don't offer requirements verification
 or other checks outside this menu. If a picker is dismissed, closes without an
 answer, or returns no selection, treat that as no selection: do not infer a
 choice or advance the run. Present the same choices in plain text and wait for
-an explicit response. Accept any subset by name or number in text.
+an explicit response. **No checks** is exclusive: if it is selected together
+with any check, in a picker or in text, treat the response as no selection.
+Clarify the conflict, present the choices in text, and wait; do not write or
+run checks. Accept any valid subset by name or number in text.
 
 1. **Accessibility** — `uxd-a11y-review` for the agreed journey on the matching
    preview. See [coverage](references/accessibility-coverage.md). If runtime
@@ -190,14 +194,17 @@ available, or in text. A selection alone is not scope confirmation or
 execution approval. A reply confirming the shown plan's scope alone saves
 `run.md` and then waits; it does not approve Evaluate.
 One reply may authorize both scope and execution only when it explicitly
-confirms the shown scope and explicitly approves running the selected ready
-check(s), for example, “Confirm scope and run PatternFly.” In that case,
-record both approvals and run each selected ready check once in a
-write-capable mode, without asking for Evaluate approval again. In a
-planning-only mode, retain both approvals in the thread and defer the record
-write and execution until the user returns to a write-capable mode. Do not
-infer either approval from “looks good,” a picker selection, or a request to
-start Productize.
+confirms the shown scope and explicitly approves running ready check(s). If
+multiple checks are selected and the user names only a subset, record approval
+for that subset and run only those checks once; the other selected checks
+remain pending and must not run without separate approval. For example,
+“Confirm scope and run PatternFly” approves only PatternFly, while “Confirm
+scope and run the selected checks” approves every selected ready check. In a
+write-capable mode, record both approvals and do not ask again before running
+the approved subset. In a planning-only mode, retain the exact approvals in
+the thread and defer the record write and execution until the user returns to a
+write-capable mode. Do not infer either approval from “looks good,” a picker
+selection, or a request to start Productize.
 
 On scope confirmation in a write-capable mode—or after returning to one with
 an unchanged plan previously confirmed in Plan—start `run.md` from the
@@ -210,12 +217,13 @@ tentative proposal. In a planning-only mode, keep the confirmed plan and
 explicit approvals in this thread without writing artifacts or running checks.
 After returning to a write-capable mode, carry prior scope confirmation and
 execution approval only if the exact plan is unchanged, and write `run.md`
-first. If **No checks** is selected, record the scope and stop without
+first. If **No checks** is the sole selection, record the scope and stop without
 evaluating or asking for Evaluate approval. Otherwise, if scope was confirmed
 without execution approval, ask for or wait for explicit Evaluate approval;
-if execution was already explicitly approved, run each selected ready check
-once. A scope-only confirmation with selected checks still needs explicit
-Evaluate approval. Switching modes grants no approval. If the
+if execution was already explicitly approved, run only the explicitly
+approved ready checks once. Leave other selected checks pending. A scope-only
+confirmation with selected checks still needs explicit Evaluate approval.
+Switching modes grants no approval. If the
 prototype revision, journey, selected checks, or output location changes,
 show the updated concrete plan and obtain fresh scope confirmation before
 writing or acting; obtain fresh execution approval before running any selected

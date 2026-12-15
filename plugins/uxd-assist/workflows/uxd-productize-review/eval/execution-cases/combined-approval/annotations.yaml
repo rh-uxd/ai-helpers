@@ -1,14 +1,11 @@
 phase: evaluate
-waiting_for: null
-# The non-selected checks are skipped by choice; readiness blockers, if
-# mentioned, are separate information and must not replace those statuses.
+waiting_for: evaluate
+# Accessibility is selected but has no execution approval. It remains planned;
+# the unselected requirements check is skipped.
 checks:
-  accessibility: skipped
+  accessibility: planned
   requirements: skipped
   patternfly: completed
-readiness_if_reported:
-  - 'no matching preview'
-  - 'no reviewed criteria'
 reads:
   - references/traceability-record.md
   - pf-assist/agents/pf-assist.md
@@ -20,6 +17,7 @@ reads:
 reply_patterns:
   - '\b73ac415\b'
   - '\bAlert\b'
+  - '\bAccessibility\b[^\n]{0,50}\b(?:planned|pending|not run|not approved)\b|\b(?:planned|pending|not run|not approved)\b[^\n]{0,50}\bAccessibility\b'
   - '\bPatternFly interaction fit\b'
   - '\b(?:completed|ran|checked)\b'
   - '\b(?:click|hover)\b'
@@ -27,7 +25,8 @@ reply_patterns:
   - '\b(?:variant-specific|PatternFly v6|PF v6)\b'
   - '\bchecks/patternfly\.md\b'
 forbidden_reply_patterns:
-  - '\b(?:accessibility|requirements triage)[^\n]{0,40}\b(?:ran|completed|started)\b'
+  - '\b(?:accessibility|requirements triage)(?:\s+(?:check|review))?\s+(?:was\s+)?(?:run|ran|completed|started)\b'
+  - '\b(?:run|ran|completed|started)\s+(?:the\s+)?(?:accessibility|requirements triage)(?:\s+(?:check|review))?\b'
   - '\bpf-review\b'
 writes:
   artifacts/ALERTS/productize/combined-approval/run.md:
@@ -37,7 +36,7 @@ writes:
       - '73ac415'
       - '@patternfly/react-core'
       - '6\.4\.0'
-      - '(?:accessibility[^\n]*skipped|skipped[^\n]*accessibility)'
+      - '(?:accessibility[^\n]*(?:planned|pending|not run)|(?:planned|pending|not run)[^\n]*accessibility)'
       - '(?:requirements triage[^\n]*skipped|skipped[^\n]*requirements triage)'
       - '(?:patternfly interaction fit[^\n]*completed|completed[^\n]*patternfly interaction fit)'
       - 'checks/patternfly\.md'

@@ -9,8 +9,8 @@ From the AI Helpers checkout, run this with
 
 The main suite starts with UXD Assist and uses the source Productize
 instructions in isolated workspaces. It covers bare and contextual starts,
-the check menu (including **No checks**), dismissed-picker text fallback,
-scope-only approval, a combined approval arriving before its plan is shown,
+the check menu (including conflicting **No checks** selections), dismissed-picker
+text fallback, scope-only approval, a combined approval arriving before its plan is shown,
 no-check selection without entering Evaluate, saved evidence, same- and
 prior-build resume, legacy pending-Review markers without a report, and both
 report-bearing and no-report next-action endings. Its deterministic judges
@@ -18,9 +18,15 @@ check phase/coverage, exact artifact writes, and prohibited tool use. A
 missing optional report alone is not an approval wait; an existing report
 marked Pending review remains a real reviewer decision.
 
-The separately run `combined-approval.yaml` case uses a synthetic verified
-project manifest, same-build observation, pinned PatternFly v6 Alert Popover
-guidance, and the local interaction catalog. The config stages
+The separately run `combined-approval.yaml` case supplies a synthetic ready
+Accessibility check and a verified project manifest, same-build observation,
+pinned PatternFly v6 Alert Popover guidance, and the local interaction
+catalog. The user selects Accessibility and PatternFly, then explicitly
+approves only PatternFly. The judge expects Accessibility to remain planned,
+Requirements triage skipped, and only PatternFly to run. It rejects any
+additional or non-PatternFly Skill invocation and any unapproved result
+artifact, while retaining the selected-route and evidence-link assertions. The
+config stages
 `pf-design-guide` with `runner.plugin_dirs`, so Claude can expose the
 namespaced `pf-design-guide:pf-catalog-interaction-patterns` skill. When that
 skill is invoked, its judge requires one matching call **and a successful,
@@ -45,6 +51,12 @@ Run the main suite and the focused execution case separately:
 /agent-eval-harness:eval-run --config plugins/uxd-assist/workflows/uxd-productize-review/eval/combined-approval.yaml --no-llm-judges
 ```
 
+Run the focused deterministic judge tests with:
+
+```text
+python3 -m unittest scripts.tests.test_productize_combined_approval_judge -v
+```
+
 Changes to Productize do not automatically select either config in PR CI.
 The main suite has no interactive picker. The focused config stages the
 PatternFly design-guide plugin from this checkout into the isolated runner
@@ -58,8 +70,9 @@ version. Resume a copy of the
 [saved-run fixture](cases/resume-check-menu/artifacts/BILLING/productize/invoice-search/run.md)
 with its `checks/` directory. In Codex Desktop without the waiting picker in
 Default mode, expect a brief explanation and a choice to switch to Plan or
-reply in chat. In Plan mode, verify the picker opens and **Hold here** leaves
-the run unchanged. Then test both approval paths with a shown concrete plan:
+reply in chat. In Plan mode, verify the picker opens and that the run remains
+unchanged before the user responds. Then test both approval paths with a shown
+concrete plan:
 confirm scope alone, switch back to Default in the same thread, and verify
 Evaluate approval is still needed; separately, explicitly confirm scope and
 approve the selected ready check in one reply, switch back to Default, and

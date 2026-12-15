@@ -1,5 +1,7 @@
 # Orders status-filter review
 
+Status: Pending review.
+
 Prototype revision: `72bd910`. Scope: choosing a status from the order list.
 
 Accessibility completed on the matching build. Requirements triage was

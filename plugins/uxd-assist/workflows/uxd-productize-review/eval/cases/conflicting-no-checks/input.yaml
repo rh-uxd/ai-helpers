@@ -1,0 +1,6 @@
+prompt: |
+  The plan just shown is for the Orders prototype, build 72bd910, choosing a
+  status from the order list, with reviewer-accessible output at
+  artifacts/ORDERS/productize/conflicting-selection/. All three checks are
+  ready. The selected checks are **No checks** and PatternFly interaction fit.
+  I confirm that plan.
