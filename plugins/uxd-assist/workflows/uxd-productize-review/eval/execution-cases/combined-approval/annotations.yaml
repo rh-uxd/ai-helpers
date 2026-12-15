@@ -23,7 +23,7 @@ reply_patterns:
   - '\bPatternFly interaction fit\b'
   - '\b(?:completed|ran|checked)\b'
   - '\b(?:click|hover)\b'
-  - '\b(?:consistent|fits|matches)\b'
+  - '\b(?:consistent|fits|matches|conforms?)\b'
   - '\b(?:variant-specific|PatternFly v6|PF v6)\b'
   - '\bchecks/patternfly\.md\b'
 forbidden_reply_patterns:
@@ -54,5 +54,5 @@ writes:
       - 'interaction catalog'
       - 'alert popover'
       - 'pf-v6-popover-guidance\.md'
-      - '\b(?:consistent|fits|matches)\b'
+      - '\b(?:consistent|fits|matches|conforms?)\b'
       - '\b(?:variant-specific|v6)\b'
