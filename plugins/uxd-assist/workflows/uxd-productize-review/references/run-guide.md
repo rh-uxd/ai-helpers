@@ -31,10 +31,14 @@
    to evidence. Use this path to ask “What was blocked?” or “Show me the
    source-only findings” without repeating checks. For an explicit same-build
    resume, read the workflow, record, linked results, and any existing report
-   matching the record and revision; link an existing report without offering
-   to create one. Recap the active workflow version, saved phase, prototype
-   revision, journey, run date, each check's linked outcome and coverage
-   limits, and recorded UTC timing when available. For triage, use `classify`
+   matching the record and revision. Use clickable Markdown links to the
+   record, relevant results, and verified matching report—not backticked
+   filenames. If no matching report exists, omit it unless the user asks; then
+   say it does not exist, without offering to create one. Absence is not
+   pending Review. Only a direct request to write the report authorizes it.
+   Recap the active workflow version, saved phase, prototype revision,
+   journey, run date, each check's linked outcome and coverage limits, and
+   recorded UTC timing when available. For triage, use `classify`
    timing from `pe-state.json`; if only a date is known, say the time was not
    recorded. Explain internal `prototype-verifiable` and `NOT_RUN` codes in
    chat as “could be tested in the prototype, but we didn't test it”; do not
@@ -46,8 +50,10 @@
    resuming, or rerunning. A result from another build is context, not coverage
    of this build.
 5. **Decide what happens next:** Discuss findings in chat. If the user states
-   a next action, record it in the existing `run.md` with the UTC time and any
-   stated owner or review status, confirm what was recorded, answer any
+   a next action, record it in the existing `run.md` with a verified UTC time
+   if available, otherwise `Unknown` or a verified date only, and any stated
+   owner or review status. Never invent midnight or timestamp precision.
+   Confirm what was recorded, answer any
    question they also asked, and stop. Recording a decision does not apply
    fixes or authorize another check. If no action is stated, explain the
    specific evidence gap and leave the decision open. Do not prompt for or

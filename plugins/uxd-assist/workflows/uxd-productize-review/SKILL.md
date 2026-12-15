@@ -23,11 +23,19 @@ certify readiness, or publish.
 ## Context management
 
 Use inputs already provided; ask only for gaps that could change the plan.
-For an explicit same-build resume, read `run.md`, its linked results, and any
-existing report that links to the record and names the same prototype
-revision. Link to a matching report rather than asking to create it again.
-Do not write a report unless the user explicitly requests one. If a report
-exists but cannot be verified, explain the gap. A saved-evidence question
+For any explicit resume or question about saved evidence, read this workflow
+before opening the saved record, results, or report. For a same-build resume,
+read `run.md`, its linked results, and any existing report; verify that the
+report links to the record and names the same prototype revision. In the
+recap, provide clickable Markdown links to `run.md`, each relevant result, and
+the verified matching report. Resolve links from the record's directory and
+verify their targets; a backticked filename is not a link. Do not offer to
+create or write a report as part of resuming. If no matching report exists,
+omit its absence from the recap unless the user asks; then state accurately
+that none exists, without offering to create it or implying Review is pending.
+An explicit request to write a report is handled under Phase 3 and itself
+authorizes that write. If a report exists but cannot be verified, explain the
+gap. A saved-evidence question
 alone is not a resume: answer from the workflow, record, and relevant result
 without advancing the phase or changing artifacts. If the same message also
 independently states a next action, record that action as described in the
@@ -68,11 +76,22 @@ an explicit response. Accept any subset by name or number in text.
    no fixes, and its [prepared handoff](references/requirements-triage.md).
    Use Jira or reviewed written criteria to identify what still needs verification.
    Missing criteria block the check. It does not observe the UI or verify any criteria.
-3. **PatternFly interaction fit** — use `pf-assist` to route to the interaction
-   catalog in a confirmed PatternFly project. If the router is unavailable,
-   use the same catalog directly and note the route. Open the relevant entry in the catalog
-   shipped by `pf-catalog-interaction-patterns` in `pf-design-guide`
-   ([source checkout](../../../patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md)).
+3. **PatternFly interaction fit** — verify the target's PatternFly dependency
+   and version from the resolved target manifest when supplied and readable,
+   or from equivalent authorized, verified project evidence. Do not require a
+   local manifest or ignore a supplied manifest in favor of a summary. Record
+   the evidence source and verified version. Resolve and read the active or
+   staged `pf-assist` router from the target/workspace/plugin paths; do not
+   assume it lives at the current checkout root. If the host can invoke the
+   router, invoke it once and record the actual route. If the source is absent
+   after checking resolved paths, or is present but this host has no callable
+   route, state that precise limitation. Only then use the permitted direct
+   fallback: open the relevant entry in the catalog shipped by
+   `pf-catalog-interaction-patterns` in `pf-design-guide`
+   ([source checkout](../../../patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md))
+   and note the direct route and reason. A present-but-uncallable router is
+   not an absent router; never claim an invocation or routed handoff that did
+   not occur.
    Compare approved observation or readable source with version- and
    variant-specific guidance, which takes precedence. Link both and report
    only that interaction's fit. Missing catalog, evidence, or guidance blocks the check;
@@ -121,8 +140,11 @@ journey, and run date. For each check, link its evidence and state the outcome,
 coverage limits, and recorded UTC time; for requirements triage, read
 `pe-state.json` and use `classify` timing. If only a date is available, say
 the time was not recorded. Keep different-build results and proposed checks
-separate from saved results. Link an existing matching report if present, but
-do not offer to create one or imply Review is pending. For a question about
+separate from saved results. Link an existing matching report if present and
+state its saved status accurately, without prompting for approval or offering
+to create another report. If no matching report exists, do not introduce its
+absence unless the user asks; then answer that none exists, without offering
+to create it or implying Review is pending. For a question about
 saved evidence alone, first read this workflow, the record, and relevant
 result, then answer read-only without advancing a phase or changing artifacts.
 If the same message also independently states a next action, follow the
@@ -180,8 +202,10 @@ start Productize.
 On scope confirmation in a write-capable mode—or after returning to one with
 an unchanged plan previously confirmed in Plan—start `run.md` from the
 [run record template](references/traceability-record.md). List all three
-checks first. Record the confirmed scope, target revision, UTC confirmation
-time, selected checks, approval state, and next decision. Do not write for a
+checks first. Record the confirmed scope, target revision, verified UTC
+confirmation time when available (otherwise `Unknown` or a verified date only),
+selected checks, approval state, and next decision. Never invent midnight or
+timestamp precision. Do not write for a
 tentative proposal. In a planning-only mode, keep the confirmed plan and
 explicit approvals in this thread without writing artifacts or running checks.
 After returning to a write-capable mode, carry prior scope confirmation and
@@ -214,8 +238,12 @@ with the actual invocation or saved producer output:
 
 - **Who did what?** Name the producer and verified version or revision (or
   `Unknown`), the route used, and whether the result is new or supplied.
-  For PF fit, open the router when available and the relevant catalog entry;
-  if using the allowed direct fallback, record why. A guess is not a result.
+  For PF fit, inspect the supplied/readable manifest or equivalent authorized,
+  verified project evidence and the resolved router source; record whether the
+  router was actually invoked or a direct fallback was used and why. Do
+  not infer an invocation or an exactly-once count from selection, reasoning,
+  or artifact writes. If the host cannot expose whether it was invoked, say
+  the invocation is unverified. A guess is not a result.
 - **Which revision?** Compare the target revision with the revision identified
   by the evidence. If different, say **prior build only**; if unidentified, say
   **build unknown**. Keep the current target unverified in both the summary and
@@ -227,9 +255,17 @@ with the actual invocation or saved producer output:
   links from the saved document. Never report a check as completed from a
   filename, pasted summary, or a skill that was only recommended.
 
-If the check did not run, say **not run**; if a missing prerequisite prevents
-it, say **blocked** and name what is missing. On a saved-evidence question
-alone, first read the workflow, record, and relevant result, then answer with
+Determine choice and applicability before readiness. **No checks** or an
+explicit choice not to run a check remains **Skipped**; a confirmed non-fit
+remains **Not applicable**. Report readiness separately for those checks and
+do not overwrite either status with **Blocked**. Put readiness blockers in
+separate prose or Details (for example,
+`Readiness: blocked — no matching preview`). Use **Blocked** (`blocked`) in
+narrative and machine-readable status only when an applicable, selected check
+cannot proceed because a required prerequisite is missing; name that
+prerequisite. Use **Not run** only when an unattempted check has no known
+blocker and was not explicitly skipped. On a saved-evidence question alone,
+first read the workflow, record, and relevant result, then answer with
 the same attribution and links without advancing a phase or changing
 artifacts. If that message also independently states a next action, record
 the action in `run.md`, answer the evidence question, and stop; do not resume
@@ -252,10 +288,13 @@ In chat, link to `run.md` and briefly explain why you checked, what you
 recommended, what the user selected, what actually ran, and what the result
 means for their next decision. Say when a choice was not recorded. An
 evidence question alone is read-only and does not advance the run. If the user
-states a next action, always record it in the existing `run.md` with the UTC
-time and any stated owner or review status; preserve the evidence and confirm
-what you recorded. If the user also asked a question, answer it. Then stop
-without advancing phase. A stated future action is not permission to run
+states a next action, always record it in the existing `run.md` with a verified
+UTC timestamp when an authorized clock source is available, plus any stated
+owner or review status; preserve the evidence and confirm what you recorded.
+If no verified time is available, record `Unknown` or a date-only value when
+the date is verified. Never invent a time or encode a date-only value as
+midnight. If the user also asked a question, answer it. Then stop without
+advancing phase. A stated future action is not permission to run
 another check. If no action is stated, leave the decision open and explain the
 specific evidence gap; ask at most one question about that gap if useful. Do
 not prompt for a report, create a report, or leave the run in a pending Review
@@ -272,8 +311,9 @@ status or add a report backlink as part of report creation.
 
 Recording a user's stated next action is independent of Review and does not
 require an existing report. Follow the Evaluate ending: record the action,
-UTC time, and any stated owner or review status in `run.md`, confirm it, and
-stop. Do not require, offer, or create a report as a condition for recording
+verified UTC time when available (otherwise `Unknown` or a verified date only),
+and any stated owner or review status in `run.md`; never invent midnight or
+timestamp precision. Confirm it, and stop. Do not require, offer, or create a report as a condition for recording
 that action. If the user explicitly requests both a report and a next-action
 record, perform both authorized writes and confirm them; preserve scope,
 check outcomes, and evidence. A report request does not authorize edits to

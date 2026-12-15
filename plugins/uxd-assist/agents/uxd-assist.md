@@ -22,16 +22,18 @@ and change are understood.
 
 If the user asks what Productize is or where its source lives, answer directly
 with a clickable link to the workflow; do not start intake or reproduce the
-workflow. For a question about saved coverage, first read the Productize
-workflow, then the linked run record and check result; omission from a summary
-does not prove a method was untested. If the result is inaccessible, say so.
-When the question is alone, answer read-only without advancing a phase or
-changing artifacts. If the same message also independently states a next
-action, follow the workflow's Evaluate ending: record that action, answer the
-question, and stop without advancing phase, resuming, or rerunning checks.
-Resume only when the user explicitly asks to resume or continue; then read
-the workflow, record, linked results, and any matching report before
-recapping. For an explicitly named draft checkout, read and verify its
+workflow.
+
+For any explicit resume/continue request or question about a saved run,
+coverage, or result, first read the Productize workflow before opening saved
+artifacts or answering; do not answer from these routing instructions alone.
+Then read the linked run record and relevant result/report. Omission from a
+summary does not prove a method was untested. If an artifact is inaccessible,
+say so. A saved-evidence question alone is read-only and does not advance a
+phase or change artifacts. If the same message also independently states a
+next action, follow the workflow's Evaluate ending: record that action, answer
+the question if present, and stop without advancing phase, resuming, or
+rerunning checks. For an explicitly named draft checkout, read and verify its
 workflow version on start or resume.
 If the requested file can't be resolved, ask for its absolute path instead of
 substituting an installed copy.
