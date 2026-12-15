@@ -13,13 +13,28 @@ When the user wants to plan a vision prototype or coordinate problem framing, jo
 
 ## Productize — reviewing a changed prototype
 
-When a user asks for Productize, wants to review a prototype change, or returns to its results, open [the Productize workflow](../workflows/uxd-productize-review/SKILL.md) to plan, run, or resume the review.
-Treat “Let's get started with Productize” as a request to start the workflow.
-Introduce and scope the review. Leave unrelated project planning and pilot
-notes out of the reply unless the user asks about them.
-For an explicitly named draft checkout, read and verify its workflow version
-on start or resume. If the requested file can't be resolved, ask for its
-absolute path instead of substituting an installed copy.
+When a user asks to start Productize, review a prototype change, or explicitly resume a run, open [the Productize workflow](../workflows/uxd-productize-review/SKILL.md) and follow its entry routing.
+Treat “Let's get started with Productize” as a fresh start, not scope or
+execution approval. Follow Phase 0: introduce Productize and ask only for a
+missing prototype or user-visible change; reuse supplied context and ask only
+the next unresolved question. Do not show check choices until the prototype
+and change are understood.
+
+If the user asks what Productize is or where its source lives, answer directly
+with a clickable link to the workflow; do not start intake or reproduce the
+workflow. For a question about saved coverage, first read the Productize
+workflow, then the linked run record and check result; omission from a summary
+does not prove a method was untested. If the result is inaccessible, say so.
+When the question is alone, answer read-only without advancing a phase or
+changing artifacts. If the same message also independently states a next
+action, follow the workflow's Evaluate ending: record that action, answer the
+question, and stop without advancing phase, resuming, or rerunning checks.
+Resume only when the user explicitly asks to resume or continue; then read
+the workflow, record, linked results, and any matching report before
+recapping. For an explicitly named draft checkout, read and verify its
+workflow version on start or resume.
+If the requested file can't be resolved, ask for its absolute path instead of
+substituting an installed copy.
 
 ## Research — structured evaluations
 

@@ -6,22 +6,54 @@
    inputs, and a writable output workspace can follow the same instructions.
    A new run starts with the workflow version and a short plan. To resume,
    provide the existing `run.md` for a recap of outcomes and the next decision.
-2. **Confirm scope:** Say what changed for the user (for example, “Save a
-   filter and see it in the saved list”). No journey map is required. Pick
-   checks in the picker or reply with names or numbers. For “what still needs
-   verification?”, choose requirements triage and confirm the cited criteria.
-   Give the revision and inputs the chosen checks need. Agree on an output
-   workspace the reviewer can open, outside the prototype checkout. Confirm
-   scope to start `run.md`; approve Evaluate when ready to run.
-3. **Open the results:** Start at
+2. **Select checks and confirm scope:** Once the prototype and changed user
+   action are understood, choose from the three checks plus **No checks**.
+   Use a synchronous waiting picker; never use an async picker that can
+   disappear before the user answers. A dismissed picker means no selection:
+   offer the same choices in plain text and wait for an explicit response. No
+   journey map is required. For “what still needs verification?”, requirements
+   triage needs reviewed criteria and does not verify the UI or acceptance
+   criteria. Give the target revision, selected checks and inputs, known
+   blockers, and an output workspace the reviewer can open outside the
+   prototype checkout. Show this concrete plan and ask for scope confirmation
+   before writing `run.md`.
+3. **Approve execution:** In a write-capable mode, scope confirmation alone
+   writes the plan and waits; it does not approve Evaluate. Explicitly approve
+   execution of the selected ready checks. A single reply that clearly
+   confirms the shown scope and explicitly says to run the selected check(s)
+   is both approvals; run each selected ready check once. Selection or an
+   ambiguous “looks good” is not approval to execute.
+4. **Open or resume results:** Start at
    `artifacts/<KEY>/productize/<run-name>/run.md`. The first section shows all
    three checks, what ran or did not run, UTC timing, skill versions, and links
    to evidence. Use this path to ask “What was blocked?” or “Show me the
-   source-only findings” without repeating checks.
-4. **Review and decide:** Approve Review to create `productize-report.md`.
-   Tell the assistant which next action and owner to record. Recording a
-   decision does not apply fixes. Verify the reviewer can open the package;
-   a path on another machine is not a shared link.
+   source-only findings” without repeating checks. For an explicit same-build
+   resume, read the workflow, record, linked results, and any existing report
+   matching the record and revision; link an existing report without offering
+   to create one. Recap the active workflow version, saved phase, prototype
+   revision, journey, run date, each check's linked outcome and coverage
+   limits, and recorded UTC timing when available. For triage, use `classify`
+   timing from `pe-state.json`; if only a date is known, say the time was not
+   recorded. Explain internal `prototype-verifiable` and `NOT_RUN` codes in
+   chat as “could be tested in the prototype, but we didn't test it”; do not
+   echo the raw codes to the user, and preserve them in evidence.
+   A saved-evidence question alone is read-only: read the workflow, record,
+   and relevant result, then answer without advancing a phase or changing
+   artifacts. If the same message also independently states a next action,
+   record that action, answer the question, and stop without advancing phase,
+   resuming, or rerunning. A result from another build is context, not coverage
+   of this build.
+5. **Decide what happens next:** Discuss findings in chat. If the user states
+   a next action, record it in the existing `run.md` with the UTC time and any
+   stated owner or review status, confirm what was recorded, answer any
+   question they also asked, and stop. Recording a decision does not apply
+   fixes or authorize another check. If no action is stated, explain the
+   specific evidence gap and leave the decision open. Do not prompt for or
+   create a report unless the user explicitly requests it; that direct request
+   is approval and does not need a separate Review confirmation. Recording a
+   stated next action never depends on a report existing.
+   Verify the reviewer can open the evidence package; a path on another
+   machine is not a shared link.
 
 For a dry run, fill the [traceability record](traceability-record.md) by hand
 if needed. When comparing entry routes, check whether users
@@ -29,21 +61,30 @@ can choose, review, and reopen the same results.
 
 ## Planning-mode handoff
 
-In Codex Desktop, use the direct `request_user_input` tool when it can wait
-for an answer. If Default mode only offers the async picker, don't use it
-for Productize decisions. Explain once before scope or resume:
+In Codex Desktop, use a direct waiting question tool when available. If
+Default mode offers only an async picker, do not use it for Productize
+decisions. Do not introduce a mode choice during bare Phase 0. Once the
+prototype and user-visible change are known (or an explicit resume has been
+recapped), explain once:
 
-> Switch to **Plan** in this thread for clickable choices. We'll use them
-> to agree on what to review and which checks would help. Codex Desktop's
-> Default-mode picker can disappear before you answer. You can also stay
-> here and reply in chat. Neither choice starts any checks.
+> Switch to **Plan** in this thread for clickable choices, or stay here and
+> answer in chat. The Default-mode picker can disappear before you answer.
+> Neither choice starts checks or creates artifacts.
 
-In **Plan**, use the picker and keep the confirmed scope in chat. Ask the
-user to return to **Default** in the same thread before writing artifacts
-or running checks. Reuse the confirmed scope and any explicit Review
-approval for the same report. The switch itself grants no approval:
-ask separately for Evaluate approval or any pending Review approval.
-Accept typed approval in Default. No settings change is needed.
+In **Plan**, show the concrete plan before asking for scope confirmation.
+Keep the confirmed plan and explicit approvals in the same thread; if a picker
+is dismissed, fall back to the same choices in text. Plan mode cannot write
+artifacts or run checks, so ask the user to return to **Default** before those
+actions. If the user explicitly confirmed scope **and** approved execution
+for the shown plan in Plan, carry both approvals into Default and execute the
+selected ready checks once, provided the plan is unchanged. If they confirmed
+scope only, ask separately for Evaluate approval in Default. Returning to
+Default or switching modes never grants approval. If the prototype revision,
+journey, selected checks, or output location changes, show the updated
+concrete plan and obtain fresh scope confirmation before writing or acting;
+obtain fresh execution approval before running any selected ready checks.
+Saved approvals do not carry to changed scope. A
+saved-evidence question does not invoke this handoff or advance the run.
 
 ## Local evidence handoff
 

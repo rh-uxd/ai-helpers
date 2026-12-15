@@ -17,7 +17,7 @@ menu order. Leave out optional details that do not apply.
 
 ## Next step
 
-<One next decision. After Evaluate, say “No report yet — waiting for Review approval” until a report exists. After Review, link the report and record the decision, time, next action, and owner.>
+<One next decision or stated action, with UTC time and any stated owner or review status. Record a stated action here without requiring a report. If no action is stated, name the evidence gap and leave the decision open. Link an optional report only if one exists.>
 
 ## Scope
 
@@ -49,3 +49,6 @@ menu order. Leave out optional details that do not apply.
   The latter two do not cover the target. Keep limits like “desktop keyboard
   only” or “source only” next to the result. Keep internal verdict codes in
   Details and evidence. Keep local links relative to `run.md`.
+- **Report and next step:** A report is optional. A direct request to write it
+  is Review approval; do not ask for a separate approval. Recording a stated
+  next action is independent and does not require a report to exist.

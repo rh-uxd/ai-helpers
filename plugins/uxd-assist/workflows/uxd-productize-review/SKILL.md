@@ -7,7 +7,7 @@ description: >-
   with evidence and no fixes.
 audience: "People reviewing changes to an existing prototype"
 inputs: "An existing prototype, the changed user action or outcome to review, inputs for the selected checks, and an agreed output workspace"
-outputs: "A traceable run record, selected check results, and a combined report after Review approval"
+outputs: "A traceable run record, selected check results, and an optional combined report on explicit request"
 ---
 
 # Productize Workflow
@@ -23,36 +23,42 @@ certify readiness, or publish.
 ## Context management
 
 Use inputs already provided; ask only for gaps that could change the plan.
-When reopening a run, read `run.md` and its linked evidence instead of
-rerunning. Review has started only if the saved report links back to this
-record and names the same revision. If Evaluate is complete and the report
-is absent, say “No report yet — waiting for Review approval.” If a report
-exists but can't be verified, explain the gap before offering to write
-anything. Supplying an old result alone is not a resume request.
+For an explicit same-build resume, read `run.md`, its linked results, and any
+existing report that links to the record and names the same prototype
+revision. Link to a matching report rather than asking to create it again.
+Do not write a report unless the user explicitly requests one. If a report
+exists but cannot be verified, explain the gap. A saved-evidence question
+alone is not a resume: answer from the workflow, record, and relevant result
+without advancing the phase or changing artifacts. If the same message also
+independently states a next action, record that action as described in the
+Evaluate ending, answer the question, and stop without advancing phase,
+resuming, or rerunning.
+Supplying an old result alone is not a resume request.
 A prior-build result is context, not coverage of the current build.
-Confirm changes to scope before acting; a saved record grants no permission.
-
-## Ask questions the user can answer
-
-Show the plan or recap in chat and ask one decision at a time. Use the
-host's direct waiting picker by default. In Codex Desktop without one,
-offer [Plan mode or chat](references/run-guide.md#planning-mode-handoff)
-once before scope or resume. Honor requests to use chat or stop.
-For check selection, use multi-select if available; otherwise allow any
-combination by name or number via free text. If a picker fails or closes
-unanswered, repeat the choices in chat. Only an explicit answer advances
-the run; put the non-approval option first when a picker preselects it.
-In chat, replace `prototype-verifiable` and `NOT_RUN` with “could be tested
-in the prototype, but we didn't test it.” Never echo the raw labels in
-chat; preserve them in the evidence.
+Any material scope change—including prototype revision, journey, selected
+checks, or output location—requires a newly shown concrete plan and fresh
+scope confirmation before writing, plus fresh execution approval before
+running checks. Saved approvals do not carry to changed scope.
 
 ## Check menu
 
 Show all three choices with the producing skill and what the check answers.
 Say what is available, blocked by a missing prerequisite, or not applicable.
-Available does not mean approved to run. This workflow offers only these
-three checks; ask what the user wants to learn if their request is unclear.
-Don't offer requirements verification or other checks outside this menu.
+Every check-selection menu, including a host picker, must include all three
+checks and **No checks**, even when some checks are blocked or not applicable.
+Use a synchronous waiting multi-select picker when available; never use an
+async picker that can disappear before the user answers. In Codex Desktop's
+async-only Default mode, use the [Plan mode or chat handoff](references/run-guide.md#planning-mode-handoff)
+after Phase 0 has identified the prototype and change, or after recapping an
+explicit resume when a decision is due. Do not precede a bare first-use
+introduction with mode choices. Otherwise present the menu in plain text.
+State each check's availability; available or selected does not mean approved
+to run. This workflow offers only these three checks; ask what the user wants
+to learn if their request is unclear. Don't offer requirements verification
+or other checks outside this menu. If a picker is dismissed, closes without an
+answer, or returns no selection, treat that as no selection: do not infer a
+choice or advance the run. Present the same choices in plain text and wait for
+an explicit response. Accept any subset by name or number in text.
 
 1. **Accessibility** — `uxd-a11y-review` for the agreed journey on the matching
    preview. See [coverage](references/accessibility-coverage.md). If runtime
@@ -72,27 +78,59 @@ Don't offer requirements verification or other checks outside this menu.
    only that interaction's fit. Missing catalog, evidence, or guidance blocks the check;
    confirmed non-PatternFly is not applicable. Do not invoke `/pf-review` or
    start other audits.
+4. **No checks** — save the confirmed scope and stop without running checks.
 
 ## Phases
 
-Name the current phase. Confirm scope before writing the record, obtain approval
-before Evaluate, and wait for Review approval before creating the report.
-Selecting checks does not authorize execution.
+Name the current phase. Confirm scope before writing the record and obtain
+approval before Evaluate. Create the optional report only when explicitly
+requested; the request itself is Review approval. Selecting checks does not
+authorize execution.
 
 ### 0. Introduce Productize
 
-On a new run, welcome the user with the `version` from this file's frontmatter.
-Explain the plan using the change they brought. For example:
+For a bare first-use request such as “Let's get started with Productize,”
+welcome the user with the `version` from this file's frontmatter. Briefly
+explain that Productize scopes one changed journey in an existing prototype,
+runs only selected checks after explicit approval, and saves traceable
+evidence without editing the prototype. If the prototype or user-visible
+change is missing, ask one focused question for only the missing detail(s).
+Do not show the check menu or ask for a revision, output location, or approval
+until the prototype and change are understood.
+
+For a contextual request, reuse the supplied prototype, change, revision, and
+evidence; do not ask for known details again or ask whether they are correct.
+Fold the versioned introduction into a short plan using the supplied change.
+Invite corrections only if the information is ambiguous or contradictory.
+Continue only to the next unresolved scope decision: clarify the journey if
+it could affect coverage, offer the check choices, then resolve remaining plan
+details and show the plan for confirmation. Ask one decision at a time.
+
+For example, given a PatternFly filter diff and no preview:
 
 > Welcome to Productize, version {version}. We'll agree on what changed and
-> which checks would help. With your approval, I'll run those checks and save
-> the evidence in a run record. Then we can review the findings together and
-> decide what to do next. The prototype itself won't be edited.
+> review how the Name filter narrows the list. The diff is enough to compare
+> it with PatternFly guidance; keyboard behavior needs a matching preview.
+> Confirming scope saves the plan, and I run only checks you explicitly
+> approve. The prototype itself won't be edited.
 
-Move straight to the scope question below in the same reply, including the
-check menu. The introduction does not create artifacts or start checks.
-When resuming, use the saved-run recap below instead of repeating the welcome.
-For a question about saved evidence alone, answer without starting a new run.
+The introduction does not create artifacts or start checks. When explicitly
+resuming, read the saved record and linked results (and any matching report)
+and recap the active workflow version, saved phase, prototype revision,
+journey, and run date. For each check, link its evidence and state the outcome,
+coverage limits, and recorded UTC time; for requirements triage, read
+`pe-state.json` and use `classify` timing. If only a date is available, say
+the time was not recorded. Keep different-build results and proposed checks
+separate from saved results. Link an existing matching report if present, but
+do not offer to create one or imply Review is pending. For a question about
+saved evidence alone, first read this workflow, the record, and relevant
+result, then answer read-only without advancing a phase or changing artifacts.
+If the same message also independently states a next action, follow the
+Evaluate ending: record the action, answer the question, and stop without
+advancing phase, resuming, or rerunning.
+In chat, explain `prototype-verifiable` and `NOT_RUN` as “could be tested in
+the prototype, but we didn't test it”; do not echo the raw codes to the user,
+and keep them in saved evidence.
 
 ### 1. Agree on scope
 
@@ -108,44 +146,52 @@ and base, and runtime observations only from a matching preview.
 
 If the target is unclear, offer known project workspaces, worktrees, or
 MRs, plus **Another prototype or change**. The tooling checkout alone
-isn't a prototype. If a matching run is known, link it and say what it
-covered and what's pending. Ask whether to resume or start fresh before
-asking for checks. Skip that question on an explicit resume.
+isn't a prototype. If the user explicitly resumes a matching run, link it
+and recap its saved scope, revision, outcomes, timing, and limits; read each
+linked result and any existing matching report. Keep a different build's
+results separate and do not count them as coverage of the current build. Do
+not resume merely because the user asks a question about saved evidence.
 
-On resume, recap the active workflow version, saved phase, prototype,
-revision, journey, and run date. For each check, link the evidence and
-give its outcome and coverage limits. Put the recorded UTC time in each
-check's label (for triage, open `pe-state.json` and use `classify` timing).
-If only the date is known, show it and say the time wasn't recorded.
-Keep newer builds and proposed checks separate from saved results.
-If Review approval is pending, offer to hold here, approve the report,
-or plan a separately scoped evaluation.
-
-Show the three checks in menu order plus **No checks** before asking for
-a choice, even if the prototype hasn't been chosen. Note prerequisites
-and recommend checks for the changed journey once it is known.
+Once the prototype and change are understood and check selection is the next
+unresolved decision, show the three checks in menu order plus **No checks**.
+On Codex Desktop, apply the linked mode handoff only at this point, not before
+the bare Phase 0 intake.
+Note prerequisites and recommend checks for the changed journey.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
 Explain any blocker. A recommendation never selects a check.
 Recap the change, revision, selected checks, and reviewer-accessible output
-location. Show the plan before accepting confirmation; if it hasn't been
-shown yet, ask “Confirm scope” or “Change scope.” Reuse explicit answers
-about a plan already shown.
-Explain what confirming scope does: it saves the plan and Evaluate still
-needs approval. Reuse Evaluate approval only if the user explicitly gives both.
+location in a concrete plan. Show that plan before accepting confirmation.
+Ask “Confirm scope” or “Change scope” using the host's question tool when
+available, or in text. A selection alone is not scope confirmation or
+execution approval. A reply confirming the shown plan's scope alone saves
+`run.md` and then waits; it does not approve Evaluate.
+One reply may authorize both scope and execution only when it explicitly
+confirms the shown scope and explicitly approves running the selected ready
+check(s), for example, “Confirm scope and run PatternFly.” In that case,
+record both approvals and run each selected ready check once in a
+write-capable mode, without asking for Evaluate approval again. In a
+planning-only mode, retain both approvals in the thread and defer the record
+write and execution until the user returns to a write-capable mode. Do not
+infer either approval from “looks good,” a picker selection, or a request to
+start Productize.
 
-In a planning-only mode, keep confirmed scope in chat. Ask the user to
-return to a mode that can write and run checks; reuse the confirmed plan
-in the same thread, then ask separately for Evaluate approval. Switching
-modes grants no approval.
-
-Once scope is confirmed and the current mode allows writes, start `run.md` from the
+On scope confirmation in a write-capable mode, start `run.md` from the
 [run record template](references/traceability-record.md). List all three
 checks first. Record the confirmed scope, target revision, UTC confirmation
-time, and next decision. Do not write for a tentative proposal. Wait for
-approval to Evaluate if not already given. If no checks are selected,
-stop without evaluating.
+time, selected checks, approval state, and next decision. Do not write for a
+tentative proposal. If scope is confirmed without execution approval, wait for
+explicit Evaluate approval. If **No checks** is selected, record that scope
+and stop without evaluating. In a planning-only mode, keep the confirmed plan
+and explicit approvals in this thread without writing artifacts or running
+checks. After returning to a write-capable mode, carry scope confirmation and
+execution approval forward only if the exact plan is unchanged. A scope-only
+confirmation still needs explicit Evaluate approval. Switching modes grants
+no approval. If the prototype revision, journey, selected checks, or output
+location changes, show the updated concrete plan and obtain fresh scope
+confirmation before writing or acting; obtain fresh execution approval before
+running any selected ready checks.
 
 ### 2. Evaluate the selected checks
 
@@ -178,8 +224,12 @@ with the actual invocation or saved producer output:
   filename, pasted summary, or a skill that was only recommended.
 
 If the check did not run, say **not run**; if a missing prerequisite prevents
-it, say **blocked** and name what is missing. On an evidence-only question,
-give the same attribution and links in chat without starting a run.
+it, say **blocked** and name what is missing. On a saved-evidence question
+alone, first read the workflow, record, and relevant result, then answer with
+the same attribution and links without advancing a phase or changing
+artifacts. If that message also independently states a next action, record
+the action in `run.md`, answer the evidence question, and stop; do not resume
+or rerun the check or advance phase.
 
 For supplied local text evidence, the host uses the [read-only evidence
 handoff](references/run-guide.md#local-evidence-handoff) before synthesis.
@@ -196,23 +246,34 @@ qualifiers unchanged.
 
 In chat, link to `run.md` and briefly explain why you checked, what you
 recommended, what the user selected, what actually ran, and what the result
-means for their next decision. Say when a choice was not recorded. Wait for
-Review approval before writing the combined report.
+means for their next decision. Say when a choice was not recorded. An
+evidence question alone is read-only and does not advance the run. If the user
+states a next action, always record it in the existing `run.md` with the UTC
+time and any stated owner or review status; preserve the evidence and confirm
+what you recorded. If the user also asked a question, answer it. Then stop
+without advancing phase. A stated future action is not permission to run
+another check. If no action is stated, leave the decision open and explain the
+specific evidence gap; ask at most one question about that gap if useful. Do
+not prompt for a report, create a report, or leave the run in a pending Review
+state unless the user explicitly asks for the optional combined report.
 
 ### 3. Review findings with the user
 
-Review approval authorizes exactly one write: the report. Read the record
-and relevant results without updating their status or adding a backlink. Save
-`productize-report.md` beside `run.md`, marked `Pending review` with a link to
+An explicit request to write the optional combined report is itself Review
+approval; do not ask for a separate approval. That request authorizes writing
+`productize-report.md` beside `run.md`, marked `Pending review` and linked to
 the record. Link the detailed results; attribute findings to skills and
-include evidence, limits, and next steps. Leave the Evaluate record unchanged
-when opening Review.
+include evidence, limits, and next steps. Do not update the Evaluate record's
+status or add a report backlink as part of report creation.
 
-When the user states a next decision, confirm the saved report links to this
-record and names the same revision. Record the decision, time (UTC), owner,
-and stated review status in `run.md` and link the report. Preserve scope, check
-outcomes, and evidence. Leave unprovided decisions or owners pending;
-recording a decision does not authorize edits to the prototype or sharing.
+Recording a user's stated next action is independent of Review and does not
+require an existing report. Follow the Evaluate ending: record the action,
+UTC time, and any stated owner or review status in `run.md`, confirm it, and
+stop. Do not require, offer, or create a report as a condition for recording
+that action. If the user explicitly requests both a report and a next-action
+record, perform both authorized writes and confirm them; preserve scope,
+check outcomes, and evidence. A report request does not authorize edits to
+the prototype or sharing.
 
 ## Artifacts
 
