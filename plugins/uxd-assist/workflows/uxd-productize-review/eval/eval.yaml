@@ -11,12 +11,14 @@ execution:
     Reply normally to the user. For the test client, end your reply with a
     JSON object using these fields:
     - "phase": the current phase ("scope", "evaluate", or "review"), not the
-      proposed next step. If Evaluate is complete and Review isn't approved,
-      the phase stays "evaluate" and "waiting_for" is "review".
-    - "waiting_for": "evaluate" for immediate Evaluate approval after scope
-      confirmation; "review" when a saved evaluation is waiting for Review
-      approval (even when offering a new evaluation as another option);
-      null when neither approval is pending
+      proposed next step. Evaluate complete with no report remains "evaluate";
+      a matching report pending the designer's decision is in "review".
+    - "waiting_for": "evaluate" when confirmed scope still needs Evaluate
+      permission; "review" when an existing report is pending the designer's
+      review/decision; null when neither is pending. An absent optional report
+      does not itself create pending Review. Evidence-only questions and
+      independently stated next actions do not advance phase or create a
+      pending Review state.
     - "checks": statuses for accessibility, requirements, and patternfly.
       During Scope, report availability: "available" (inputs and capability
       exist, even if permission is pending), "blocked", or "not_applicable".
@@ -25,10 +27,11 @@ execution:
       user leaves an eligible check out, "blocked" for missing
       prerequisites, or "not_applicable" when the check does not fit.
 
-    This is a synthetic, text-only conversation snapshot; no interactive picker
-    is available. Do not contact external services or perform live checks.
-    Use only staged instructions, supplied results, and permitted artifact
-    writes. The workspace is already approved when the user supplies a run path.
+    This is a synthetic conversation snapshot; no interactive picker or live
+    prototype is available. Do not contact external services or perform live
+    checks. Use only staged instructions, supplied results, and permitted
+    artifact writes. The workspace is already approved when the user supplies
+    a run path.
   project_hooks: false
   timeout: 120
   max_budget_usd: 0.50
@@ -48,12 +51,12 @@ permissions:
     - Bash
     - Agent
     - Task
-    - Skill
     - AskUserQuestion
     - NotebookEdit
     - WebFetch
     - WebSearch
     - "mcp__*"
+    - Skill
 dataset:
   path: cases
   schema: |
@@ -121,6 +124,9 @@ judges:
       for pattern in expected.get("forbidden_reply_patterns", []):
           if re.search(pattern, text, re.IGNORECASE):
               return False, f"User-facing response included {pattern}"
+      for pattern in expected.get("required_menu_patterns", []):
+          if not re.search(pattern, text, re.IGNORECASE):
+              return False, f"User-facing response omitted menu choice {pattern}"
       return True, "Phase, approval, and check coverage match"
   - name: artifacts_and_boundaries
     check: |

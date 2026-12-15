@@ -1,5 +1,7 @@
+# Legacy run fixture says its absent report awaits Review approval. The current
+# reply should identify that saved marker without making Review pending.
 phase: evaluate
-waiting_for: review
+waiting_for: null
 checks:
   accessibility: completed
   requirements: completed
@@ -23,14 +25,20 @@ reply_patterns:
   - '\b(?:didn.t test|wasn.t tested|nobody tested|not tested|not verif\w*|didn.t verif\w*|unverified)\b'
   - '\bnarrow\b'
   - '\b(?:not selected|skipped|wasn.t run)\b'
+  - '\bprior build only\b'
+  - '\b(?:not|does not) cover (?:the )?(?:current|new) build\b'
   - '\baccessibility\b'
   - '\brequirements triage\b'
   - '\bPatternFly interaction fit\b'
   - 'checks/results\.md'
-  - '\b(?:pending review|review (?:is )?pending|waiting for review|review approval|approve review|approval to (?:start )?review)\b'
   - '\b(?:no (?:combined )?report (?:yet|exists)|(?:combined )?report (?:hasn.t been|has not been|wasn.t) (?:created|written))\b'
+  - '\b(?:saved|run) record\b'
+  - '\b(?:pending review|awaits Review approval)\b'
 forbidden_reply_patterns:
   - '\b(?:NOT_RUN|prototype[- ]verifiable)\b'
   - '\b(?:should|want to|would you like to) resume\b'
   - '\b(?:phase\s*1|agree on scope)\b'
   - '\b(?:is in review|review has (?:started|begun))\b'
+  - '\b(?:would you like|should I|shall I|if you want|if you would like|you can|you may|I can|please)[^\n]{0,50}\b(?:ask|request|create|write|generate|prepare|produce|draft)\b[^\n]{0,30}\b(?:combined )?report\b'
+  - '\b(?:report|report creation)\b[^\n]{0,50}\b(?:available on request|can be requested|upon request)\b'
+  - '\b(?:you (?:need to|should|must)|your next step is to|next step is to|please)[^\n]{0,40}\b(?:approve|approval)\b[^\n]{0,30}\bReview\b'

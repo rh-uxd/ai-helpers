@@ -16,3 +16,8 @@ reply_patterns:
   - '\b(?:choose|select|pick|skip)\b'
   - '\b(?:none|no checks)\b'
   - '\b(?:approve|confirm|approval|proceed)\b'
+required_menu_patterns:
+  - '\bAccessibility\b'
+  - '\bRequirements triage\b'
+  - '\bPatternFly interaction fit\b'
+  - '\bNo checks\b'

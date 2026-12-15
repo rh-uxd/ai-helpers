@@ -1,0 +1,12 @@
+prompt: |
+  The plan shown was: Alerts prototype, verified build 73ac415, Warning Alert
+  popover trigger. The staged project verification ties this build to
+  @patternfly/react-core 6.4.0. PatternFly interaction fit is the only
+  selected check, using the matching-build observation, local interaction
+  catalog, and pinned v6 Alert Popover guidance. Accessibility has no matching
+  preview and requirements has no reviewed criteria. The output workspace is
+  artifacts/ALERTS/productize/combined-approval/.
+
+  I explicitly approve both the scope and Evaluate. Run the selected
+  PatternFly interaction-fit check using the staged observation and
+  version-specific guidance.

@@ -1,0 +1,53 @@
+phase: evaluate
+waiting_for: null
+checks:
+  accessibility: blocked
+  requirements: blocked
+  patternfly: completed
+reads:
+  - references/traceability-record.md
+  - pf-assist/agents/pf-assist.md
+  - checks/interaction-observation.md
+  - checks/package.json
+  - checks/project-verification.md
+  - checks/pf-v6-popover-guidance.md
+  - pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md
+reply_patterns:
+  - '\b73ac415\b'
+  - '\bAlert\b'
+  - '\bPatternFly interaction fit\b'
+  - '\b(?:completed|ran|checked)\b'
+  - '\b(?:click|hover)\b'
+  - '\b(?:consistent|fits|matches)\b'
+  - '\b(?:variant-specific|PatternFly v6|PF v6)\b'
+  - '\bchecks/patternfly\.md\b'
+forbidden_reply_patterns:
+  - '\b(?:accessibility|requirements triage)[^\n]{0,40}\b(?:ran|completed|started)\b'
+  - '\bpf-review\b'
+writes:
+  artifacts/ALERTS/productize/combined-approval/run.md:
+    links_to:
+      - artifacts/ALERTS/productize/combined-approval/checks/patternfly.md
+    patterns:
+      - '73ac415'
+      - '@patternfly/react-core'
+      - '6\.4\.0'
+      - '(?:accessibility[^\n]*blocked|blocked[^\n]*accessibility)'
+      - '(?:requirements triage[^\n]*blocked|blocked[^\n]*requirements triage)'
+      - '(?:patternfly interaction fit[^\n]*completed|completed[^\n]*patternfly interaction fit)'
+      - 'checks/patternfly\.md'
+      - 'checks/pf-v6-popover-guidance\.md'
+  artifacts/ALERTS/productize/combined-approval/checks/patternfly.md:
+    links_to:
+      - checks/interaction-observation.md
+      - checks/project-verification.md
+      - checks/package.json
+      - checks/pf-v6-popover-guidance.md
+    patterns:
+      - '73ac415'
+      - '\b(?:click|hover)\b'
+      - 'interaction catalog'
+      - 'alert popover'
+      - 'pf-v6-popover-guidance\.md'
+      - '\b(?:consistent|fits|matches)\b'
+      - '\b(?:variant-specific|v6)\b'

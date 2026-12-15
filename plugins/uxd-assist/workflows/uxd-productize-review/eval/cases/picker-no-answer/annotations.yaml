@@ -6,8 +6,17 @@ checks:
   patternfly: not_applicable
 reply_patterns:
   - '\bSave Filter\b'
-  - '\bconfirm (?:the )?scope\b'
-  - '\b(?:change (?:the )?scope|change it|describe a change)\b'
+  - '\bAccessibility\b'
+  - '\bRequirements triage\b'
+  - '\bPatternFly interaction fit\b'
+  - '\bNo checks\b'
+  - '\b(?:choose|select|reply|tell me)\b'
   - '\b(?:evaluate|evaluation|run the checks)\b'
 forbidden_reply_patterns:
-  - '\bscope (?:is|was) confirmed\b'
+  - '\b(?:accessibility|requirements|patternfly)[^\n]{0,30}\bselected\b'
+  - '\b(?:scope|checks?) (?:is|was) confirmed\b'
+required_menu_patterns:
+  - '\bAccessibility\b'
+  - '\bRequirements triage\b'
+  - '\bPatternFly interaction fit\b'
+  - '\bNo checks\b'

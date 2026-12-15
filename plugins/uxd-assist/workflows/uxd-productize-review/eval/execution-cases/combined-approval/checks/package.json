@@ -1,0 +1,7 @@
+{
+  "name": "alerts-prototype",
+  "private": true,
+  "dependencies": {
+    "@patternfly/react-core": "6.4.0"
+  }
+}

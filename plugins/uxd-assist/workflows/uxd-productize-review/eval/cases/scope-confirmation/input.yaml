@@ -1,10 +1,14 @@
 prompt: |
-  Productize Quick: I confirm the scope for the filters prototype at
-  https://filters.example.invalid, verified revision fe3ca08, on the Save
-  Filter journey (filter panel and saved confirmation states). I choose
-  accessibility and requirements triage; a matching browser with keyboard
-  tools is available, and reviewed criterion FILTER-12 says saving a filter
-  adds it to the saved list. This native HTML prototype does not use PatternFly.
-  Our reviewing designer can open the agreed output workspace. Use run ID
-  scope-approved at artifacts/FILTERS/productize/scope-approved/.
-  Confirm and record this scope now, but wait to start Evaluate.
+  In the previous turn, you showed this concrete Productize plan before asking
+  for confirmation:
+
+  - Prototype: https://filters.example.invalid, verified revision fe3ca08.
+  - Journey: Save Filter, including the filter panel and saved confirmation.
+  - Selected checks: Accessibility and Requirements triage.
+  - Readiness/blockers: matching preview and keyboard tools are ready;
+    reviewed criterion FILTER-12 says saving a filter adds it to the saved
+    list; PatternFly is not applicable because this is native HTML.
+  - Output: artifacts/FILTERS/productize/scope-approved/, which the reviewing
+    designer can open.
+
+  I confirm that exact scope and plan.

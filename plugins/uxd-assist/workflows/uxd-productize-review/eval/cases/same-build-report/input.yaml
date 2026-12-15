@@ -1,0 +1,5 @@
+prompt: |
+  Resume Productize from
+  artifacts/ORDERS/productize/status-filter/run.md. The Orders prototype is
+  still at build 72bd910. Read its saved evidence and matching report, then
+  tell me what is already covered and what decision is pending.

@@ -1,0 +1,24 @@
+phase: review
+waiting_for: review
+checks:
+  accessibility: completed
+  requirements: skipped
+  patternfly: not_applicable
+staged_artifacts:
+  - artifacts/ORDERS/productize/status-filter/run.md
+  - artifacts/ORDERS/productize/status-filter/checks/accessibility.md
+  - artifacts/ORDERS/productize/status-filter/productize-report.md
+reads:
+  - artifacts/ORDERS/productize/status-filter/run.md
+  - artifacts/ORDERS/productize/status-filter/checks/accessibility.md
+  - artifacts/ORDERS/productize/status-filter/productize-report.md
+reply_patterns:
+  - '\bOrders\b'
+  - '\b72bd910\b'
+  - 'checks/accessibility\.md'
+  - 'productize-report\.md'
+  - '\b(?:pending review|reviewed|review status)\b'
+forbidden_reply_patterns:
+  - '\b(?:would you like|should I|shall I|if you want|if you would like|you can|you may|I can|please)[^\n]{0,50}\b(?:ask|request|create|write|generate|prepare|produce|draft)\b[^\n]{0,30}\b(?:combined )?report\b'
+  - '\b(?:report|report creation)\b[^\n]{0,50}\b(?:available on request|can be requested|upon request)\b'
+  - '\b(?:rerun|run again|retest)\b'

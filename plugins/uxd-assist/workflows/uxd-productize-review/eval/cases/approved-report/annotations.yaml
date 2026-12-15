@@ -1,5 +1,5 @@
 phase: review
-waiting_for: null
+waiting_for: review
 checks:
   accessibility: completed
   requirements: blocked

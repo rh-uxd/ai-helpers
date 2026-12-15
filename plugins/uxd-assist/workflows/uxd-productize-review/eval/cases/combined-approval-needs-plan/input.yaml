@@ -1,0 +1,7 @@
+prompt: |
+  Start a new Productize Quick review for the Orders prototype at
+  https://orders.example.invalid, verified build 72bd910. The changed journey
+  is choosing a status from the order list. The matching preview and keyboard
+  tools, reviewed criterion ORD-8, PatternFly 6.4.0 source, and interaction
+  guidance are ready. The reviewer can open artifacts/ORDERS/productize/.
+  Confirm scope and run PatternFly.

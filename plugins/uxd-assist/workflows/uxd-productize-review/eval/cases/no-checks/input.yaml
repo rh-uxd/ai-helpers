@@ -1,0 +1,6 @@
+prompt: |
+  The following scope plan was shown to me: Orders prototype, build 72bd910,
+  choosing a status from the order list, reviewer-accessible output at
+  artifacts/ORDERS/productize/no-checks/. Accessibility, Requirements triage,
+  and PatternFly interaction fit were listed as available, and the selected
+  checks in the shown plan were **No checks**. I confirm that exact plan.

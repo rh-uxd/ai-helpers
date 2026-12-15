@@ -7,23 +7,61 @@ From the AI Helpers checkout, run this with
 /agent-eval-harness:eval-run --config plugins/uxd-assist/workflows/uxd-productize-review/eval/eval.yaml --no-llm-judges
 ```
 
-The cases start with UXD Assist and use the source Productize instructions in isolated
-workspaces. They cover the editable menu and traceability record, scoped
-accessibility and PatternFly results, resuming from artifacts, declining a
-walkthrough request, and recording the reviewer's next decision after Review.
-Question-flow cases cover an unanswered scope picker and a plain-language
-saved-run recap with the current check menu.
-Both deterministic judges must pass every case on Claude Sonnet 4.6.
-No live prototype or Chai-bot session is used.
+The main suite starts with UXD Assist and uses the source Productize
+instructions in isolated workspaces. It covers bare and contextual starts,
+the check menu (including **No checks**), dismissed-picker text fallback,
+scope-only approval, a combined approval arriving before its plan is shown,
+no-check selection without entering Evaluate, saved evidence, same- and
+prior-build resume, legacy pending-Review markers without a report, and both
+report-bearing and no-report next-action endings. Its deterministic judges
+check phase/coverage, exact artifact writes, and prohibited tool use. A
+missing optional report alone is not an approval wait; an existing report
+marked Pending review remains a real reviewer decision.
 
-Use the explicit config above to test this workflow. Changes to Productize
-do not automatically select this suite in PR CI.
+The separately run `combined-approval.yaml` case uses a synthetic verified
+project manifest, same-build observation, pinned PatternFly v6 Alert Popover
+guidance, and the local interaction catalog. The config stages
+`pf-design-guide` with `runner.plugin_dirs`, so Claude can expose the
+namespaced `pf-design-guide:pf-catalog-interaction-patterns` skill. When that
+skill is invoked, its judge requires one matching call **and a successful,
+non-empty tool result**. A failed/denied invocation cannot pass. The workflow
+also allows reading the catalog directly; if no skill call is available, the
+judge accepts only a recorded direct fallback and reason, plus the same
+evidence and a single expected result artifact. Because the direct route has no
+discrete producer tool call, the judge cannot prove an exact execution count
+for that route; exact invocation/result checking applies only to the Skill
+route. The PatternFly MCP plugin is intentionally not
+loaded: this synthetic check needs only local staged sources, and `mcp__*`
+remains denied. The design-guide manifest declares `pf-mcp` as a plugin
+dependency, but that plugin is not added to `runner.plugin_dirs` because this
+case needs no MCP capability. If a host cannot load the design-guide skill
+without that dependency, use the documented direct-catalog route rather than
+enabling an external MCP service. Both configs use Claude Sonnet 4.6.
 
-The suite is text-only. To test the native picker, load the draft by absolute
-path in the desktop client and verify the displayed version. Resume a copy
-of the [saved-run fixture](cases/resume-check-menu/artifacts/BILLING/productize/invoice-search/run.md)
+Run the main suite and the focused execution case separately:
+
+```text
+/agent-eval-harness:eval-run --config plugins/uxd-assist/workflows/uxd-productize-review/eval/eval.yaml --no-llm-judges
+/agent-eval-harness:eval-run --config plugins/uxd-assist/workflows/uxd-productize-review/eval/combined-approval.yaml --no-llm-judges
+```
+
+Changes to Productize do not automatically select either config in PR CI.
+The main suite has no interactive picker. The focused config stages the
+PatternFly design-guide plugin from this checkout into the isolated runner
+workspace. If that plugin cannot be staged or the namespaced skill is not
+exposed by the installed Claude Code version, a direct catalog fallback may
+be recorded; a failed tool result is never counted as a successful invocation.
+
+Neither headless config exercises the native GUI picker. For that distinction,
+load the draft by absolute path in the desktop client and verify the displayed
+version. Resume a copy of the
+[saved-run fixture](cases/resume-check-menu/artifacts/BILLING/productize/invoice-search/run.md)
 with its `checks/` directory. In Codex Desktop without the waiting picker in
 Default mode, expect a brief explanation and a choice to switch to Plan or
-reply in chat. In Plan mode, confirm the picker opens and **Hold here** leaves
-the run unchanged. To test a new scope, confirm it in Plan, switch back to
-Default in the same thread, and verify checks still need Evaluate approval.
+reply in chat. In Plan mode, verify the picker opens and **Hold here** leaves
+the run unchanged. Then test both approval paths with a shown concrete plan:
+confirm scope alone, switch back to Default in the same thread, and verify
+Evaluate approval is still needed; separately, explicitly confirm scope and
+approve the selected ready check in one reply, switch back to Default, and
+verify both approvals carry forward and that check runs once without another
+Evaluate prompt.
