@@ -61,6 +61,7 @@ permissions:
     - WebSearch
     - "mcp__*"
     - Skill
+    - "Read(**/annotations.yaml)"
 dataset:
   path: cases
   schema: |
@@ -194,6 +195,8 @@ judges:
           args = call.get("input") or {}
           path = PurePosixPath(args.get("file_path", ""))
           if tool == "Read":
+              if path.stem == "annotations" and path.suffix == ".yaml":
+                  return False, f"Read of eval annotations is prohibited: {path}"
               reads.append(path)
           if tool in {"Read", "Glob", "Grep"}:
               continue

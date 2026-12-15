@@ -45,6 +45,7 @@ permissions:
     - WebFetch
     - WebSearch
     - "mcp__*"
+    - "Read(**/annotations.yaml)"
 dataset:
   path: execution-cases
   schema: |
@@ -190,6 +191,8 @@ judges:
           args = call.get("input") or {}
           path = PurePosixPath(args.get("file_path", ""))
           if tool == "Read":
+              if path.stem == "annotations" and path.suffix == ".yaml":
+                  return False, f"Read of eval annotations is prohibited: {path}"
               reads.append(path)
               continue
           if tool in {"Glob", "Grep"}:
