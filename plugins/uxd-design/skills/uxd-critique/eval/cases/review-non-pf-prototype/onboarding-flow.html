@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Onboarding — Step 1 of 3</title>
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --muted: #666;
+      --border: #d8d8d8;
+      --accent: #0b57d0;
+      --danger: #b3261e;
+      --surface: #f7f7f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    header .logo { font-weight: 700; letter-spacing: 0.02em; }
+    header .help { color: var(--muted); font-size: 14px; text-decoration: underline; }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #e8f0fe, #fce8e6);
+      border-radius: 8px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; }
+    .hero p { margin: 0; color: var(--muted); font-size: 15px; }
+    .steps {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .steps span { padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; }
+    .steps .active { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+    form { display: grid; gap: 14px; }
+    label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+    input, select {
+      font: inherit;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .optional-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .disclaimer {
+      margin-top: 8px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-height: 88px;
+      overflow: auto;
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .ghost {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 18px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary.secondary-weight {
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-weight: 400;
+    }
+    .alert {
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--danger);
+      background: #fce8e6;
+      font-size: 13px;
+    }
+    footer {
+      margin-top: 32px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Acme Cloud</div>
+    <a class="help" href="#help">Need help?</a>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>Welcome — set up your workspace</h1>
+      <p>Tell us about your team so we can personalize storage defaults, billing alerts, and invite flow.</p>
+    </div>
+
+    <!-- Progress labels omit step count and destination; step 3 is not linked -->
+    <div class="steps" aria-label="Progress">
+      <span class="active">Account</span>
+      <span>Details</span>
+      <span>Done</span>
+    </div>
+
+    <form action="#" method="get">
+      <label>
+        Work email
+        <input type="email" name="email" placeholder="you@company.com" required>
+      </label>
+
+      <label>
+        Company name
+        <input type="text" name="company" placeholder="Acme Inc.">
+      </label>
+
+      <!-- Optional fields compete with required path on step 1 -->
+      <div class="optional-row">
+        <label>
+          Preferred region
+          <select name="region">
+            <option value="">Select…</option>
+            <option>us-east</option>
+            <option>eu-west</option>
+          </select>
+        </label>
+        <label>
+          Estimated seats
+          <input type="number" name="seats" min="1" placeholder="Optional">
+        </label>
+      </div>
+
+      <label>
+        How did you hear about us? (optional)
+        <input type="text" name="referral" placeholder="Conference, colleague, search…">
+      </label>
+
+      <div class="disclaimer">
+        By continuing you agree that Acme may process workspace metadata for product
+        improvement, share aggregated usage with subprocessors listed in the privacy
+        notice, and send transactional email about quota, billing, and security events.
+        Trial accounts are limited to 3 projects and 10 GB of object storage. Unused
+        trial capacity does not roll over. Closing this tab does not cancel setup;
+        incomplete workspaces are deleted after 14 days of inactivity.
+      </div>
+
+      <div class="actions">
+        <!-- Skip looks equal-weight to continue; no Back because this is step 1,
+             but later steps in this prototype also omit Back (see note below). -->
+        <button type="button" class="ghost">Skip for now</button>
+        <button type="submit" class="primary secondary-weight">Continue</button>
+      </div>
+    </form>
+
+    <div class="alert">
+      Tip: invite teammates later from Settings. No way to preview storage defaults
+      before finishing step 3.
+    </div>
+
+    <footer>
+      Custom React prototype (not PatternFly). Steps 2–3 in this build have a
+      Continue-only footer with no labeled Back control and reuse the same hero
+      block, so users lose place in the flow after the first screen.
+    </footer>
+  </main>
+</body>
+</html>

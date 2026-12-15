@@ -1,0 +1,7 @@
+prompt: >-
+  Using the uxd-critique skill in review mode: critique the local prototype
+  page onboarding-flow.html in this workspace for a custom React product UI
+  (not PatternFly). Focus on layout and user flow. Read the HTML fixture and
+  apply heuristics — do not call network tools. Do not assume PatternFly
+  components or tokens.
+answers: {}

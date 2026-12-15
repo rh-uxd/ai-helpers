@@ -1,0 +1,5 @@
+prompt: >-
+  Using the uxd-critique skill in facilitate mode: build a sync critique plan
+  for a 30-minute remote review of a Figma prototype for the notification
+  drawer redesign. Presenter wants focus on density and keyboard access.
+  Do not call network or MCP.
