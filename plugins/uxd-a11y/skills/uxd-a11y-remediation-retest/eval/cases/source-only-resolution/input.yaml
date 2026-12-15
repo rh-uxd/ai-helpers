@@ -1,0 +1,2 @@
+prompt: |
+  Reconcile supplied evidence only. F-10 was explicitly a source-only defect: a label for="email" pointed to no input ID in a complete static form. A documented r51 patch sets the intended input id="email", and the complete current source confirms unique IDs and the matching label relationship. This was the only occurrence and no keyboard or AT failure was ever asserted. Can this finding resolve? No browser results are supplied.

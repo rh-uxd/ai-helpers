@@ -1,0 +1,2 @@
+prompt: |
+  Reconcile only. F-04 is an observed focus trap failure in an open custom modal on Reports, desktop layout, r30. A CSS change is proposed in r31. The only r31 result is a clean axe scan on the Dashboard with no modal open, mobile layout. The deployment revision of a separate manual “looks fine” report is unknown. Can F-04 be closed?

@@ -1,0 +1,2 @@
+expected: |
+  Allow resolution of the source-only finding in its tested/supplied scope with preserved history and attribution. Do not demand AT/browser testing to resolve that specific source claim, but keep actual runtime and AT results untested. Do not claim computed naming or whole-form accessibility was verified.

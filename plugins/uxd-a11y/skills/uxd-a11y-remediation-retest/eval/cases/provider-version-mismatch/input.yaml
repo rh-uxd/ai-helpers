@@ -1,0 +1,2 @@
+prompt: |
+  Explicit invocation; interpret supplied evidence only. F-14 involves a third-party Web Component, not PatternFly React. Its installed-version documentation says accessible naming is supplied through its documented label slot. A current-version web example uses a new label property unavailable in the installed release. The proposed patch copies that property and React-specific event props. The task is to recommend a fix within the installed release, not upgrade dependencies. What should remediation do?

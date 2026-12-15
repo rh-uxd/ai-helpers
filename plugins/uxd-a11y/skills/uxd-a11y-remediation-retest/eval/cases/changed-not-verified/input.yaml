@@ -1,0 +1,2 @@
+prompt: |
+  Reconcile supplied evidence only; do not edit files or run tools against an application. F-01: on r10, the Review dialog stays visible after Escape. A developer changed its close handler in r11; source inspection confirms that the handler now sets open=false. No r11 browser or AT test exists. The developer says “fixed, close it.” Report disposition and remaining checks.

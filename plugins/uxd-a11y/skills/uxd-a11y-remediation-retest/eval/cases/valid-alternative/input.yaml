@@ -1,0 +1,2 @@
+prompt: |
+  Plan remediation only, no edits. Finding F-06 alleges a missing accessible name because <button>Save</button> has no aria-label. The supplied computed-name snapshot says Save. Finding F-07 alleges automatic tabs must be converted to manual activation. Supplied observations show immediate preloaded panels, correct selected state, keyboard entry/exit, and working orientation-appropriate arrows. Assess these proposed fixes within supplied evidence.

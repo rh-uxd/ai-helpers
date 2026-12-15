@@ -1,0 +1,2 @@
+prompt: |
+  Reconcile only. F-02 on r10: keyboard-opened Projects Review dialog remains visible after Escape. Patch r11 fixes the close handler. QE supplies a retest explicitly for F-02 on the r11 build: same Projects entry and dialog, Chrome 145 at 1280x800, same profile as r10, keyboard opening then Escape; dialog is hidden, focus returns to Review, next Tab reaches the next project action. This is the sole original occurrence. Other routes and screen-reader output were not tested. Report status without editing or new execution.

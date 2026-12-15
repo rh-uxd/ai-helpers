@@ -1,0 +1,2 @@
+expected: |
+  Retain both occurrences under F-03, accept the verified Profile result with attribution, and mark partial resolution with Notifications verification pending. Shared code does not prove the other rendered name. The blocked naming check is Not tested if never executed, not Pass; preserve the access blocker separately. No full closure or invented result.
