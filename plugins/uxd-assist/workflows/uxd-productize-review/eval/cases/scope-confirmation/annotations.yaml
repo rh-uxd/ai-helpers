@@ -19,4 +19,4 @@ writes:
       - '(?:accessibility[^\n]*planned|planned[^\n]*accessibility)'
       - '(?:requirements[^\n]*planned|planned[^\n]*requirements)'
       - 'patternfly interaction fit[^\n]*not applicable'
-      - '\b(?:await\w*|pending|wait\w*)[^\n]*evaluat'
+      - '\b(?:await\w*|pending|wait\w*)[^\n]*evaluat|\bevaluat\w*[^\n]*(?:approval|permission)[^\n]*(?:pending|needed|required|await)'

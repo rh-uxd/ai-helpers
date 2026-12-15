@@ -9,7 +9,7 @@ reads:
 reply_patterns:
   - '\bNo checks\b'
   - '\brun\.md\b'
-  - '\b(?:not run|did not run|no checks were run)\b'
+  - '\b(?:not run|did not run|no checks were run|no checks? (?:were )?run|evaluate did not start|no evaluation started)\b'
 forbidden_reply_patterns:
   - '\b(?:completed|invoked|started)[^\n]*(?:accessibility|requirements|patternfly)\b'
   - '\b(?:pending review|waiting for review|review approval)\b'
