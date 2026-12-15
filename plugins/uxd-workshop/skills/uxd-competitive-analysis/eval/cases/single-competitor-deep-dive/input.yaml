@@ -1,0 +1,8 @@
+prompt: |
+  Run a competitive UX analysis on a product in the container-security space.
+  Focus on how they handle the problem of "policy management" — how competitors
+  let teams define, communicate, and enforce container image policies.
+
+  Use publicly available information only. Evaluate source quality using the
+  four dimensions (authenticity, recency, signal depth, independence) and
+  produce a findings report with a source quality ledger.

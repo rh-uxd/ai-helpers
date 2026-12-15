@@ -1,0 +1,11 @@
+case_type: multi-competitor
+expected_scope: multi-competitor-landscape
+minimum_findings: 3
+audience: "mixed"
+expected_sections:
+  - scope_summary
+  - per_competitor_findings
+  - cross_cutting_patterns
+  - source_quality_ledger
+  - triage_guidance
+  - recommendation
