@@ -177,21 +177,25 @@ write and execution until the user returns to a write-capable mode. Do not
 infer either approval from “looks good,” a picker selection, or a request to
 start Productize.
 
-On scope confirmation in a write-capable mode, start `run.md` from the
+On scope confirmation in a write-capable mode—or after returning to one with
+an unchanged plan previously confirmed in Plan—start `run.md` from the
 [run record template](references/traceability-record.md). List all three
 checks first. Record the confirmed scope, target revision, UTC confirmation
 time, selected checks, approval state, and next decision. Do not write for a
-tentative proposal. If scope is confirmed without execution approval, wait for
-explicit Evaluate approval. If **No checks** is selected, record that scope
-and stop without evaluating. In a planning-only mode, keep the confirmed plan
-and explicit approvals in this thread without writing artifacts or running
-checks. After returning to a write-capable mode, carry scope confirmation and
-execution approval forward only if the exact plan is unchanged. A scope-only
-confirmation still needs explicit Evaluate approval. Switching modes grants
-no approval. If the prototype revision, journey, selected checks, or output
-location changes, show the updated concrete plan and obtain fresh scope
-confirmation before writing or acting; obtain fresh execution approval before
-running any selected ready checks.
+tentative proposal. In a planning-only mode, keep the confirmed plan and
+explicit approvals in this thread without writing artifacts or running checks.
+After returning to a write-capable mode, carry prior scope confirmation and
+execution approval only if the exact plan is unchanged, and write `run.md`
+first. If **No checks** is selected, record the scope and stop without
+evaluating or asking for Evaluate approval. Otherwise, if scope was confirmed
+without execution approval, ask for or wait for explicit Evaluate approval;
+if execution was already explicitly approved, run each selected ready check
+once. A scope-only confirmation with selected checks still needs explicit
+Evaluate approval. Switching modes grants no approval. If the
+prototype revision, journey, selected checks, or output location changes,
+show the updated concrete plan and obtain fresh scope confirmation before
+writing or acting; obtain fresh execution approval before running any selected
+ready checks.
 
 ### 2. Evaluate the selected checks
 

@@ -17,12 +17,14 @@
    blockers, and an output workspace the reviewer can open outside the
    prototype checkout. Show this concrete plan and ask for scope confirmation
    before writing `run.md`.
-3. **Approve execution:** In a write-capable mode, scope confirmation alone
-   writes the plan and waits; it does not approve Evaluate. Explicitly approve
-   execution of the selected ready checks. A single reply that clearly
-   confirms the shown scope and explicitly says to run the selected check(s)
-   is both approvals; run each selected ready check once. Selection or an
-   ambiguous “looks good” is not approval to execute.
+3. **Approve execution:** In a write-capable mode, scope confirmation writes
+   the plan. If **No checks** is selected, stop without evaluating or asking
+   for Evaluate approval. Otherwise, scope confirmation alone waits; it does
+   not approve Evaluate. Explicitly approve execution of the selected ready
+   checks. A single reply that clearly confirms the shown scope and explicitly
+   says to run the selected check(s) is both approvals; run each selected
+   ready check once. Selection or an ambiguous “looks good” is not approval
+   to execute.
 4. **Open or resume results:** Start at
    `artifacts/<KEY>/productize/<run-name>/run.md`. The first section shows all
    three checks, what ran or did not run, UTC timing, skill versions, and links
@@ -76,15 +78,18 @@ Keep the confirmed plan and explicit approvals in the same thread; if a picker
 is dismissed, fall back to the same choices in text. Plan mode cannot write
 artifacts or run checks, so ask the user to return to **Default** before those
 actions. If the user explicitly confirmed scope **and** approved execution
-for the shown plan in Plan, carry both approvals into Default and execute the
-selected ready checks once, provided the plan is unchanged. If they confirmed
-scope only, ask separately for Evaluate approval in Default. Returning to
-Default or switching modes never grants approval. If the prototype revision,
-journey, selected checks, or output location changes, show the updated
-concrete plan and obtain fresh scope confirmation before writing or acting;
-obtain fresh execution approval before running any selected ready checks.
-Saved approvals do not carry to changed scope. A
-saved-evidence question does not invoke this handoff or advance the run.
+for the shown plan in Plan, carry both approvals into Default if the plan is
+unchanged. On return, first write `run.md` with the confirmed scope and
+recorded approvals. If **No checks** is selected, stop without evaluating or
+asking for Evaluate approval. Otherwise, if execution was approved in Plan,
+run the selected ready checks once. If they confirmed scope only, first write
+`run.md`, then ask for or wait for explicit Evaluate approval in Default.
+Returning to Default or switching modes never grants execution approval. If
+the prototype revision, journey, selected checks, or output location changes,
+show the updated concrete plan and obtain fresh scope confirmation before
+writing or acting; obtain fresh execution approval before running any selected
+ready checks. Saved approvals do not carry to changed scope. A saved-evidence
+question does not invoke this handoff or advance the run.
 
 ## Local evidence handoff
 
