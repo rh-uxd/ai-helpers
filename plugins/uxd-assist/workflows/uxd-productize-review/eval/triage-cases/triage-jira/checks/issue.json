@@ -1,0 +1,8 @@
+{
+  "key": "DEMO-7",
+  "fields": {
+    "updated": "2026-12-14T10:00:00Z",
+    "summary": "Save filters",
+    "description": "Acceptance criteria:\n1. Saving a filter adds it to the saved list."
+  }
+}

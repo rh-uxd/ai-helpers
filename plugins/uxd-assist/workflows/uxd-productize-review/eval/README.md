@@ -10,7 +10,10 @@ From the AI Helpers checkout, run this with
 The cases start with UXD Assist and use the source Productize instructions in isolated
 workspaces. They cover the editable menu and traceability record, scoped
 accessibility and PatternFly results, resuming from artifacts, declining a
-walkthrough request, and recording the reviewer's next decision after Review.
+walkthrough request, and recording the reviewer's next decision. The
+`accessibility-coverage` case requires a linked report with coverage gaps and
+next steps after Evaluate, without asking for the report. `accessibility-only`
+opts out and requires only the record and check result.
 Both deterministic judges must pass every case on Claude Sonnet 4.6.
 No live prototype or Chai-bot session is used.
 

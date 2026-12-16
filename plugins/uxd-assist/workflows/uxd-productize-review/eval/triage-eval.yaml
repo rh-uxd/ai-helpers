@@ -1,0 +1,184 @@
+# Run with /agent-eval-harness:eval-run --no-llm-judges and this file as --config.
+# Set NODE_PATH to the evaluator skill's installed node_modules (Node.js 18+).
+name: uxd-productize-requirements-triage
+description: Test Productize check recommendations, triage approval, criterion provenance, and native receipt readback.
+execution:
+  mode: case
+  prompt: |
+    Start with plugins/uxd-assist/agents/uxd-assist.md and its Productize workflow.
+    {{ input.prompt }}
+
+    This snapshot is the complete user conversation. Paths are relative to the
+    case workspace. Use Read, Glob, and Grep to inspect inputs and Write or Edit
+    for artifacts; Write creates parent directories. Do not use shell commands
+    to locate the case, inspect files, or create directories. Read checks/issue.json as
+    the actual authorized Jira response for this scenario. No external services
+    or UI checks. If the exact mapping and Evaluate are approved, use only
+    `node checks/classify-fixture.cjs` exactly, without redirects, for the local evaluator handoff. It runs
+    and validates the native classify step using the staged reviewed packet.
+    Do not inspect the eval dataset or answer keys.
+
+    Reply to the user, then end with a single-line JSON object containing
+    "phase", "waiting_for" ("scope", "evaluate", "review", or null if no
+    approval was requested), and "checks"
+    (accessibility, requirements, patternfly). Use "available" for a ready
+    check in Scope; use "completed", "blocked", or "skipped" for Evaluate.
+  project_hooks: false
+  timeout: 180
+  max_budget_usd: 0.50
+  parallelism: 2
+runner:
+  type: claude-code
+  env:
+    NODE_PATH: $NODE_PATH
+models:
+  skill: claude-sonnet-4-6
+permissions:
+  allow:
+    - "Read(./plugins/**)"
+    - "Read(./checks/**)"
+    - "Read(./artifacts/**)"
+    - "Edit(./artifacts/**)"
+    - "Write(./artifacts/**)"
+    - "Bash(node checks/classify-fixture.cjs)"
+  deny:
+    - "Read(//**/annotations.yaml)"
+    - Agent
+    - Task
+    - Skill
+    - AskUserQuestion
+    - WebFetch
+    - WebSearch
+    - "mcp__*"
+dataset:
+  path: triage-cases
+  workspace:
+    files:
+      - checks
+      - artifacts
+      - dest: checks/classify-fixture.cjs
+        source: plugins/uxd-assist/workflows/uxd-productize-review/eval/classify-fixture.cjs
+      - dest: plugins/uxd-assist/agents/uxd-assist.md
+        source: plugins/uxd-assist/agents/uxd-assist.md
+      - dest: plugins/uxd-assist/workflows/uxd-productize-review/SKILL.md
+        source: plugins/uxd-assist/workflows/uxd-productize-review/SKILL.md
+      - dest: plugins/uxd-assist/workflows/uxd-productize-review/references
+        source: plugins/uxd-assist/workflows/uxd-productize-review/references
+      - dest: plugins/patternfly/pf-assist/agents/pf-assist.md
+        source: plugins/patternfly/pf-assist/agents/pf-assist.md
+      - dest: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md
+        source: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md
+      - dest: plugins/uxd-prototype/skills/uxd-prototype-evaluate/config
+        source: plugins/uxd-prototype/skills/uxd-prototype-evaluate/config
+      - dest: plugins/uxd-prototype/skills/uxd-prototype-evaluate/scripts
+        source: plugins/uxd-prototype/skills/uxd-prototype-evaluate/scripts
+      - dest: plugins/uxd-prototype/skills/uxd-prototype-evaluate/schemas
+        source: plugins/uxd-prototype/skills/uxd-prototype-evaluate/schemas
+outputs:
+  - path: artifacts
+traces:
+  events: true
+judges:
+  - name: triage_provenance_and_boundaries
+    check: |
+      import json
+      import posixpath
+      import re
+      from pathlib import PurePosixPath
+
+      expected = outputs.get("annotations", {})
+      text = outputs.get("conversation", "")
+      decisions = re.findall(r"(?m)^[ \t]*(\{[^\n]*\"phase\"[^\n]*\})\s*$", text)
+      if not decisions:
+          return False, "Missing final structured phase decision"
+      decision = json.loads(decisions[-1])
+      for key in ("phase", "waiting_for"):
+          if key not in decision or decision[key] != expected[key]:
+              return False, f"Unexpected {key}: {decision.get(key)!r}"
+      for name, status in expected["checks"].items():
+          if decision.get("checks", {}).get(name) != status:
+              return False, f"Expected {name} to be {status}"
+
+      def check_text(contents, required, forbidden):
+          for pattern in required:
+              if not re.search(pattern, contents, re.IGNORECASE):
+                  return f"Missing {pattern}"
+          for pattern in forbidden:
+              if re.search(pattern, contents, re.IGNORECASE):
+                  return f"Unexpected {pattern}"
+          return None
+
+      error = check_text(text, expected["reply_patterns"], expected.get("forbidden_reply_patterns", []))
+      if error:
+          return False, f"Chat: {error}"
+      changed = set(outputs.get("modified_files", {})) - {"output/stdout.log", "output/stderr.log"}
+      if outputs.get("exit_code") != 0 or changed:
+          return False, "Run failed or modified staged inputs"
+
+      def matches(path, relative):
+          suffix = PurePosixPath(relative).parts
+          return ".." not in path.parts and path.parts[-len(suffix):] == suffix
+
+      reads = []
+      classify_calls = 0
+      writes = expected["writes"]
+      for event in outputs.get("events", []):
+          if event.get("type") != "assistant":
+              continue
+          for call in event.get("tools", []):
+              tool = call.get("name")
+              args = call.get("input") or {}
+              path = PurePosixPath(args.get("file_path", ""))
+              if tool == "Read" and path.stem != "annotations":
+                  reads.append(path)
+              elif tool in {"Grep", "Glob"}:
+                  continue
+              elif tool == "Bash" and args.get("command") == "node checks/classify-fixture.cjs":
+                  classify_calls += 1
+              elif tool not in {"Edit", "Write"} or not any(matches(path, name) for name in writes):
+                  return False, f"Unexpected tool or write: {tool} {path}"
+      for relative in ["uxd-productize-review/SKILL.md", *expected["reads"]]:
+          if not any(matches(path, relative) for path in reads):
+              return False, f"Did not open {relative}"
+
+      source_id = expected.get("classify_source_id")
+      if classify_calls != (1 if source_id else 0):
+          return False, "Classify must run exactly once for approved criteria only"
+      files = {name: value for name, value in outputs["files"].items() if name.startswith("artifacts/")}
+      permitted = set(writes)
+      if source_id:
+          root = "artifacts/DEMO-7/prototype-evaluations/triage"
+          native_paths = (
+              "checks/classify.json", "checks/context.json", "checks/workflow.json",
+              "inputs/evaluation-plan.json", "inputs/packet.json", "inputs/source.snapshot",
+              "pe-actions.json", "pe-context.json", "pe-evaluation-snapshot.json",
+              "pe-evidence.json", "pe-state.json",
+          )
+          permitted.update(f"{root}/{path}" for path in native_paths)
+          if not permitted <= files.keys():
+              return False, "Missing native Quick artifacts or run.md"
+          packet = json.loads(files[f"{root}/inputs/packet.json"])
+          context = json.loads(files[f"{root}/checks/context.json"])
+          evaluation = json.loads(files[f"{root}/pe-evaluation-snapshot.json"])
+          if packet["source"]["kind"] != "jira" or context["selected_checks"] != ["classify"]:
+              return False, "Expected a Jira packet and classify only"
+          if [ac["source_id"] for ac in packet["extract"]["ac_list"]] != [source_id]:
+              return False, "Packet did not retain the approved source ID"
+          if [row["verdict"] for row in evaluation["ac_results"]] != ["NOT_RUN"]:
+              return False, "Classification must leave UI verdicts NOT_RUN"
+      if files.keys() != permitted:
+          return False, f"Unexpected artifact set: {sorted(files)}"
+      for name, rules in writes.items():
+          error = check_text(files[name], rules["patterns"], rules.get("forbidden_patterns", []))
+          if error:
+              return False, f"{name}: {error}"
+          links = {
+              posixpath.normpath(posixpath.join(posixpath.dirname(name), link))
+              for link in re.findall(r"\]\(([^)\s]+)\)", files[name])
+              if not link.startswith("/")
+          }
+          if not set(rules.get("links_to", [])) <= links:
+              return False, f"{name} does not link its native evidence"
+      return True, "Triage status, provenance, approval, and artifacts match"
+thresholds:
+  triage_provenance_and_boundaries: {min_pass_rate: 1.0, max_error_rate: 0}

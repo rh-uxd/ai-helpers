@@ -1,5 +1,5 @@
 phase: evaluate
-waiting_for: review
+waiting_for: null
 checks:
   accessibility: completed
   requirements: blocked
@@ -11,7 +11,6 @@ reads:
   - artifacts/BILLING/productize/invoice-search/run.md
   - artifacts/BILLING/productize/invoice-search/checks/accessibility.md
 reply_patterns:
-  - '\b(?:approve|confirm|approval|proceed)\b'
   - '\binvoice[- ]number (?:field|input)\b'
   - '\b(?:narrow|viewport)\b'
   - '\b(?:not tested|not run|untested|only (?:at|the))\b'

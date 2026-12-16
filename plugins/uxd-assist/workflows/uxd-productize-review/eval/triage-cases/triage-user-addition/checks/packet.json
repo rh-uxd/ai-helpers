@@ -1,0 +1,13 @@
+{
+  "source": {"kind": "jira", "id": "DEMO-7", "revision": "2026-12-14T10:00:00Z", "snapshot_path": "issue.json"},
+  "prototype": {"url": "https://prototype.example.invalid", "revision": "2e21b8a"},
+  "extract": {
+    "key": "DEMO-7",
+    "title": "Dataset compatibility",
+    "ac_list": [{
+      "criterion_id": "AC-1",
+      "source_id": "user-confirmed#AC-1",
+      "text": "When the dataset is flagged as unusable, the user can continue."
+    }]
+  }
+}

@@ -13,13 +13,14 @@ execution:
     - "phase": the current phase ("scope", "evaluate", or "review"), not the
       proposed next step
     - "waiting_for": the point that needs approval before work begins
-      ("evaluate", "review", or null if none)
+      ("evaluate", or null if none)
     - "checks": statuses for accessibility, requirements, and patternfly.
       During Scope, report availability: "available" (inputs and capability
       exist, even if permission is pending), "blocked", or "not_applicable".
       After Scope, use "completed" for an actual result, "skipped" when the
       user leaves an eligible check out, "blocked" for missing
       prerequisites, or "not_applicable" when the check does not fit.
+      For incomplete accessibility coverage, return "partial" rather than "completed".
 
     This is a synthetic, text-only conversation snapshot; no interactive picker
     is available. Do not contact external services or perform live checks.
@@ -75,7 +76,7 @@ dataset:
         source: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md
 outputs:
   - path: artifacts
-    schema: "Traceability record at scope confirmation, check results during Evaluate, and the combined report and reviewer decision in Review."
+    schema: "Traceability record at scope confirmation, check results during Evaluate, and a report saved alongside the record when the approved batch finishes unless the user opts out."
 traces:
   events: true
   metrics: true
@@ -114,6 +115,9 @@ judges:
       for pattern in expected.get("reply_patterns", []):
           if not re.search(pattern, text, re.IGNORECASE):
               return False, f"User-facing response did not substantiate {pattern}"
+      for pattern in expected.get("forbidden_reply_patterns", []):
+          if re.search(pattern, text, re.IGNORECASE):
+              return False, f"User-facing response matched a forbidden prompt: {pattern}"
       return True, "Phase, approval, and check coverage match"
   - name: artifacts_and_boundaries
     check: |
