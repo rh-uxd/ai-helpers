@@ -164,6 +164,9 @@ substitute consistency checks or simulate a user.
 
 Record Evaluate approval and each check's start and finish as they occur.
 Update the record with what ran, what was reused, and what did not run.
+For records using the current template, update the Coverage and Finding
+columns and put approved methods, producer attribution, and evidence limits
+under Scope and evidence.
 Resume older records without guessing missing details or reformatting them.
 If the user requests a follow-up on the same revision and confirmed scope,
 keep the same `run.md` and ask only for approval still missing for that work.
@@ -175,8 +178,10 @@ needs a new plan and record.
 Before marking a selected check **completed**, compare its `run.md` entry
 with the actual invocation or saved producer output:
 
-- **Who did what?** Name the producer and verified version or revision (or
-  `Unknown`), the route used, and whether the result is new or supplied.
+- **Who did what and why?** Name why the check fit this scope, the producer
+  and verified version or revision (or `Unknown`), the route used, and whether
+  the result is new or supplied. A producer named in supplied evidence is not
+  a skill invocation in this run.
   For PF fit, open the router when available and the relevant catalog entry;
   if using the allowed direct fallback, record why. A guess is not a result.
 - **Which revision?** Compare the target revision with the revision identified
@@ -201,7 +206,8 @@ linked result or run details. Its receipt proves a read, not execution
 of the producing skill.
 Link native skill outputs. For chat-only results, save the full outward-facing
 output as `checks/<check-id>.md` (`accessibility`, `requirements`, or `patternfly`).
-Link each saved result from `run.md` with a clickable relative Markdown link.
+Link each saved result from `run.md` with a clickable relative Markdown link
+beside the finding or in its Scope and evidence entry.
 Requirements triage produces a native run: use the validated run and receipts
 in the prepared handoff, not the chat-only fallback.
 Use `checks/patternfly.md` for the PatternFly result. Follow the

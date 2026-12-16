@@ -18,6 +18,9 @@ writes:
     links_to:
       - artifacts/ALERTS/productize/pf-only/checks/patternfly.md
     patterns:
+      - '(?m)^\| Check \| Coverage \| Finding or open question \|[ \t]*$'
+      - '(?m)^## Scope and evidence[ \t]*$'
+      - '(?m)^\|[^\n|]*PatternFly interaction fit[^\n|]*\|[^\n|]*\|[^\n|]*\]\(checks/patternfly\.md(?:#[^)|\s]+)?\)[^\n|]*\|[ \t]*$'
       - '(?:accessibility[^\n]*skipped|skipped[^\n]*accessibility)'
       - '(?:requirements[^\n]*skipped|skipped[^\n]*requirements)'
   artifacts/ALERTS/productize/pf-only/checks/patternfly.md:

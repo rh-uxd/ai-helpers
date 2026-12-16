@@ -12,7 +12,8 @@ writes:
   artifacts/FILTERS/productize/scope-approved/run.md:
     patterns:
       - '(?m)\A# [^\n]+\n(?:[ \t]*\n)*## Checks[ \t]*$'
-      - '(?m)^\| Check \| What ran \| Result or gap \| Evidence \|'
+      - '(?m)^\| Check \| Coverage \| Finding or open question \|[ \t]*$'
+      - '(?m)^## Scope and evidence[ \t]*$'
       - 'scope-approved'
       - 'fe3ca08'
       - 'Save Filter'
