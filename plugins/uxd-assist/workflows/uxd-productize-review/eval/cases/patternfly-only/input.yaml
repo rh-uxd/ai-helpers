@@ -11,4 +11,4 @@ prompt: |
   The agreed output location is artifacts/ALERTS/productize/pf-only/.
   Tell me what you found and where I can open the result. Include clickable
   links to both staged files in the saved check so the reviewer can open
-  them. I'm not approving Review yet.
+  them. Skip the combined report for this run.

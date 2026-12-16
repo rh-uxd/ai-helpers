@@ -17,7 +17,7 @@ menu order. Leave out optional details that do not apply.
 
 ## Next step
 
-<If decided: record the stated action, UTC time and any stated owner. Otherwise: name the open finding or decision. Link a report only if one already exists for this run and revision.>
+<If decided: record the stated action, UTC time and any stated owner. Otherwise: name the open finding or decision. Link the combined report once saved and verified for this run and revision.>
 
 ## Scope
 

@@ -1,8 +1,8 @@
 # Run Productize Quick
 
-Findings are shared in chat as they become available. Ask follow-up questions
-and record decisions in `run.md` without a report. A request to write the
-optional combined report is all the approval needed for that file.
+Findings are shared in chat as they become available. Once the approved checks
+are accounted for, Productize saves a plain-language report beside `run.md`
+unless you ask to skip it. You can discuss findings as soon as they appear.
 
 1. **Start:** Ask UXD Assist “Help me review this prototype change” or ask for
    Productize by name. UXD Assist is the entry router.
@@ -17,11 +17,10 @@ optional combined report is all the approval needed for that file.
    Give the revision and inputs the chosen checks need. Agree on an output
    workspace the reviewer can open, outside the prototype checkout. Confirm
    scope to start `run.md`; approve Evaluate when ready to run.
-3. **Open the results:** Start at
-   `artifacts/<KEY>/productize/<run-name>/run.md`. The first section shows all
-   three checks, what ran or did not run, UTC timing, skill versions, and links
-   to evidence. Use this path to ask “What was blocked?” or “Show me the
-   source-only findings” without repeating checks.
+3. **Open the results:** Start with `productize-report.md` in the run folder
+   for what ran, what the evidence showed, and what to do next. Open the
+   linked `run.md` for scope, timing, skill versions, and evidence. Use the
+   record to ask “What was blocked?” without repeating checks.
 4. **Decide what happens next:** Discuss the finding in chat. For example,
    “I’ll check tomorrow whether the saved filter appears in the list.”
    Productize records that action in `run.md`, confirms it, and stops.

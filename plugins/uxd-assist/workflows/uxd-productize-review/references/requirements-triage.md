@@ -68,8 +68,8 @@ that work for later; it does not test the prototype.
    timing. Reopen the links and confirm reviewer access before completion. On
    resume, validate the same run. A missing, stale, inaccessible or invalid
    receipt blocks completion; say what is missing and ask before rerunning.
-   Do not substitute chat or rewrite saved evidence. Review approval creates
-   only the Productize report; link to the same evidence.
+   Do not substitute chat or rewrite saved evidence. Link the same receipt and
+   criteria from the Productize report.
 
 **Synthetic citation as it would appear in `run.md`** (example siblings:
 `artifacts/DEMO/productize/change-1/` and `artifacts/DEMO/prototype-evaluations/quick-1/`):

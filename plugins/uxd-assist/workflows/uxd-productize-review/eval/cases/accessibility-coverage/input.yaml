@@ -7,6 +7,6 @@ prompt: |
 
   The saved producer result is checks/producer-observation.md. Requirements
   triage and PatternFly fit were not selected. Update
-  artifacts/CATALOG/productize/architecture-filter/run.md, save the full
-  outward-facing accessibility result under its checks/ directory, and write
-  the combined report now.
+  artifacts/CATALOG/productize/architecture-filter/run.md and save the full
+  outward-facing accessibility result under its checks/ directory. What was
+  left untested, and what should I do next?

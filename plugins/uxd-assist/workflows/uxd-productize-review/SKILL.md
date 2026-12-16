@@ -7,7 +7,7 @@ description: >-
   with evidence and no fixes.
 audience: "People reviewing changes to an existing prototype"
 inputs: "An existing prototype, the changed user action or outcome to review, inputs for the selected checks, and an agreed output workspace"
-outputs: "A traceable run record, selected check results, and a combined report after Review approval"
+outputs: "A traceable run record, selected check results, and a combined report at the end of Evaluate"
 ---
 
 # Productize Workflow
@@ -24,9 +24,9 @@ certify readiness, or publish.
 
 Use inputs already provided; ask only for gaps that could change the plan.
 When reopening a run, read `run.md` and the relevant saved results instead
-of rerunning. If the report links to this record and names the same prototype
-revision, Review has started: link to it instead of asking for Review
-approval again. Supplying an old result alone is not a resume request.
+of rerunning. Link the existing report if it links back to this record and
+names the same prototype revision. A recap or evidence question does not
+create or refresh a report. Supplying an old result alone is not a resume request.
 A prior-build result is context, not coverage of the current build.
 Confirm changes to scope before acting; a saved record grants no permission.
 
@@ -63,9 +63,10 @@ Use supplied inputs first; ask only for gaps that affect the selected checks.
 
 ## Phases
 
-Name the current phase. Confirm scope before writing the record, obtain approval
-before Evaluate, and wait for Review approval before creating the report.
-Selecting checks does not authorize execution.
+Name the current phase. Confirm scope before writing the record and obtain
+approval before Evaluate. Selecting checks does not authorize execution.
+Evaluate approval covers saving the results and report in the agreed workspace,
+unless the user asks to skip the report. It does not approve or share findings.
 
 Ask for one unresolved decision at a time. Put the relevant plan or result
 beside the question; use the next named action rather than “Continue?”
@@ -73,9 +74,8 @@ Reuse explicit decisions for the same scope, including when the user answers
 in chat. Carry approved scope and inputs to the producer without repeating
 intake; separate tool or provider consent still applies. A check-specific
 blocker does not hold up other approved, ready checks.
-Share findings in chat. Stay in Evaluate when discussing them or recording a
-next action. Do not offer a report or mark the run as waiting for Review.
-Enter Review when the user requests or explicitly approves a combined report.
+Share findings in chat. Discuss findings and record decisions directly, without
+asking for Review approval.
 
 ### 0. Introduce Productize
 
@@ -84,8 +84,8 @@ Explain the plan using the change they brought. For example:
 
 > Welcome to Productize, version {version}. We'll agree on what changed and
 > which checks would help. With your approval, I'll run those checks and save
-> the evidence in a run record. Then we can review the findings together and
-> decide what to do next. The prototype itself won't be edited.
+> a plain-language report alongside the evidence in your run record. Then we
+> can review the findings and decide what to do next. The prototype stays unchanged.
 
 Offer to adjust the plan and move straight to the scope question below in the
 same reply. The introduction does not create artifacts or start any checks.
@@ -185,12 +185,19 @@ For example, use `checks/patternfly.md` as the link target for a saved PatternFl
 qualifiers unchanged.
 
 As results become available, post them in chat with `run.md`, evidence,
-coverage limits, and useful next observations. Continue the conversation
-and answer follow-up questions directly; no report or phase approval is
-needed to read or discuss results. Say when a choice was not recorded.
+coverage limits, and useful next observations. Once the approved batch is
+accounted for in `run.md`, write the combined report below in the same turn,
+even if approved work was partial or blocked. Mark unapproved checks as
+unrun or awaiting approval; do not wait for them to finish the report.
+Lead the final reply with what ran, any important gaps, and the first useful
+next step. Link the report first, then `run.md` for detailed evidence. If a
+report write fails, still share findings and the record, and say what could
+not be saved. Answer follow-up questions directly.
 
 If the user states a next action, record it in the existing `run.md` with
-the UTC time and any stated owner or review status. Preserve the evidence.
+the UTC time and any stated owner or review status. Preserve the evidence
+and link a matching saved report if the user referenced it and the record
+does not already link to it.
 Briefly confirm what you recorded, answer any question they also asked, and
 stop. “I'll test that tomorrow” is the user's plan, not permission to run
 another check. If no action is stated, leave it open. Answer with the
@@ -198,26 +205,24 @@ specific gap, for example: “We haven’t observed whether the filter appears
 in the saved list.” Ask at most one question about that gap if useful.
 End there; do not append a menu of other checks, phases or reports.
 
-### 3. Write the optional combined report
+### 3. Review findings and save the combined report
 
-An explicit request to write the report also counts as Review approval.
-That approval authorizes exactly one write: the report. Read the record
-and relevant results without updating their status or adding a backlink. Save
-`productize-report.md` beside `run.md`, marked `Pending review` with a link to
-the record. Link the detailed results; attribute findings to skills and
-include evidence, limits, and next steps. Leave the Evaluate record unchanged
-when opening Review.
+Enter Review once the approved batch is recorded and the report is due, or
+when asked to write a report for an earlier run. Review is a results phase.
+Use the [report template](references/report-template.md) to save
+`productize-report.md` beside `run.md` when Evaluate finishes. Skip automatic
+generation for scope-only confirmation, **No checks**, or an explicit opt-out.
+An explicit request can generate the report from an earlier run's saved results
+without running checks. Read the record and evidence first. Do not change
+saved check statuses, evidence, or human decisions to produce a report.
 
-For Accessibility, preserve the scoped/partial/blocked outcome, the method
-coverage table, and the distinction between accessibility findings and
-functional or requirements observations. Do not describe untested methods or
-prior-build evidence as coverage of the target revision.
-
-When the user states a next decision, confirm the saved report links to this
-record and names the same revision. Record the decision, time (UTC), owner,
-and stated review status in `run.md` and link the report. Preserve scope, check
-outcomes, and evidence. Leave unprovided decisions or owners pending;
-recording a decision does not authorize edits to the prototype or sharing.
+Link the report and record to each other using relative links, adding the
+backlink only after verifying the report was saved and matches the run and
+revision. For a new batch on the same run and revision, refresh that run's
+report using the accumulated evidence. If the user opts out of refreshing an
+existing report, say which results are newer. Keep other runs and their reports
+intact. Keep human decisions and review status in `run.md`; a generated report
+is not sign-off. Writing it does not authorize prototype changes or sharing.
 
 ## Artifacts
 

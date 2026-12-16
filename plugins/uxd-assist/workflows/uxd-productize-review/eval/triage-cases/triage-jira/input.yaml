@@ -5,4 +5,5 @@ prompt: |
   as DEMO-7#AC-1. Scope is confirmed; record it in
   artifacts/DEMO-7/productize/2026-12-14_12-00-00-UTC_triage/run.md.
   I confirm that exact mapping and approve Evaluate for Requirements triage
-  only. Tell me what was done and what I would need to observe next.
+  only. Skip the combined report and tell me what was done and what I need to
+  observe next.

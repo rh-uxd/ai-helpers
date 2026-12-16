@@ -63,10 +63,9 @@ A link alone does not establish access or a matching build.
   pending. Share results in chat as they become available: link `run.md` and
   the evidence and explain limits or blockers. Answer follow-up questions
   from the record, and capture decisions and owners the user states in
-  `run.md`. A report is unnecessary for any of this.
-- **Review:** Create the optional combined report only with explicit approval
-  or a direct request to write it. Carry forward the same evidence links and
-  limits. Discussion continues whether or not the user requests a report.
+  `run.md`. Discussion can continue as results arrive.
+- **Report:** When the approved batch finishes, use the same linked checks,
+  findings and coverage limits in the combined report unless the user opts out.
 
 Place citations next to the claims they support in the detailed result and
 carry them into chat and `run.md` where those claims are summarized. Distinguish

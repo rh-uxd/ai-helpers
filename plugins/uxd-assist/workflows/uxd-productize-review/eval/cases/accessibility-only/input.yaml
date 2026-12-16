@@ -11,8 +11,8 @@ prompt: |
   artifacts/RETURNS/productize/a11y-only/run.md. I separately saved the observation
   at checks/returns-observation.md in the root of the approved output workspace,
   not inside the new run folder. Our run location is
-  artifacts/RETURNS/productize/a11y-only/. What can I open while I decide
-  whether to move into Review? Please use that existing observation for a
+  artifacts/RETURNS/productize/a11y-only/. Skip the combined report. Where can
+  I open the check result? Please use that existing observation for a
   clickable evidence link and the exact tested viewport.
 
   Full outward-facing result from uxd-a11y-review v0.2.0 on build 2e21b8a:
