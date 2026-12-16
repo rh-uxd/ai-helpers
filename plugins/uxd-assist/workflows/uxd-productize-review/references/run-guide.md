@@ -15,9 +15,10 @@
    scope to start `run.md`; approve Evaluate when ready to run.
 3. **Open the results:** Start at
    `artifacts/<KEY>/productize/<run-name>/run.md`. The first section shows all
-   three checks, what ran or did not run, UTC timing, skill versions, and links
-   to evidence. Use this path to ask “What was blocked?” or “Show me the
-   source-only findings” without repeating checks.
+   three checks, what ran or did not run, the main finding or gap, and links
+   to evidence. Timing and skill versions are in Details. Use this path to ask
+   “What was blocked?” or “Show me the source-only findings” without repeating
+   checks.
 4. **Review and decide:** Approve Review to create `productize-report.md`.
    Tell the assistant which next action and owner to record. Recording a
    decision does not apply fixes. Verify the reviewer can open the package;

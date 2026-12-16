@@ -8,12 +8,11 @@ menu order. Include the environment line; leave out other details that do not ap
 
 ## Checks
 
-- **Accessibility — <status>.** <what happened or why not; link to the result and evidence>
-  - <UTC timing> · <skill and version>
-- **Requirements triage — <status>.** <what happened or why not; link to the result and criteria>
-  - <UTC timing> · <skill and version>
-- **PatternFly interaction fit — <status>.** <what happened or why not; link to the result, observation, and guidance>
-  - <UTC timing> · <skill and version>
+| Check | What ran | Result or gap | Evidence |
+| --- | --- | --- | --- |
+| Accessibility | <status and scope> | <main finding or reason coverage is missing> | <result and observation links> |
+| Requirements triage | <status> | <what still needs UI verification, or why triage did not run> | <criteria and receipt links> |
+| PatternFly interaction fit | <status and scope> | <fit, mismatch, or what is missing> | <observation and guidance links> |
 
 ## Next step
 
@@ -28,6 +27,7 @@ menu order. Include the environment line; leave out other details that do not ap
 ## Details
 
 - **Environment:** <host/harness> · **Model:** <model> · **Input mode:** <source, preview, source and preview, written criteria only, or Unknown>
+- <For each check: UTC timing, skill and verified version; distinguish actual work from the intended skill>
 - <Linked inputs and revisions, finding IDs, methods, route used, or changes to scope not already explained above>
 - <For requirements triage: confirmed packet, Evaluate approval, native run ID, digest, and link to pe-state.json>
 - <Previous run, reviewer access gaps, unresolved concerns, or corrections, if any>
@@ -35,6 +35,9 @@ menu order. Include the environment line; leave out other details that do not ap
 
 - **Next step:** Name the decision still needed, including the check names
   when awaiting Evaluate approval. Keep this distinct from approving a report.
+- **Check summary:** Use one short row per check. Put the concrete finding or
+  missing coverage next to the status, and link to detail rather than putting
+  IDs or long diagnostics in the row. Use `—` when no evidence exists.
 - **Status:** For a selected, ready check awaiting Evaluate approval, write
   `Planned — awaiting your approval to run`. `Skipped` is a user choice;
   `Blocked` needs something to proceed; `Not applicable` does not fit.
