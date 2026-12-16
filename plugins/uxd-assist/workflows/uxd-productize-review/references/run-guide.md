@@ -74,15 +74,10 @@ can choose, review, and reopen the same results.
 
 ## Planning-mode handoff
 
-In Codex Desktop, use a direct waiting question tool when available. If
-Default mode offers only an async picker, do not use it for Productize
-decisions. Do not introduce a mode choice during bare Phase 0. Once the
-prototype and user-visible change are known (or an explicit resume has been
-recapped), explain once:
-
-> Switch to **Plan** in this thread for clickable choices, or stay here and
-> answer in chat. The Default-mode picker can disappear before you answer.
-> Neither choice starts checks or creates artifacts.
+If Default mode has only an async picker, ask the decision in chat. Keep the
+plan and evidence in the thread. If the user asks for clickable choices, you
+can explain that a waiting picker may be available in Plan mode. Switching
+modes is optional for answering decisions and does not start checks.
 
 In **Plan**, show the concrete plan before asking for scope confirmation.
 Keep the confirmed plan and explicit approvals in the same thread; if a picker

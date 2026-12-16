@@ -69,8 +69,9 @@ load the draft by absolute path in the desktop client and verify the displayed
 version. Resume a copy of the
 [saved-run fixture](cases/resume-check-menu/artifacts/BILLING/productize/invoice-search/run.md)
 with its `checks/` directory. In Codex Desktop without the waiting picker in
-Default mode, expect a brief explanation and a choice to switch to Plan or
-reply in chat. In Plan mode, verify the picker opens and that the run remains
+Default mode with no waiting picker, expect a short question in chat and no
+mode-switch prompt. In Plan mode, verify the picker contains only the question
+and choices, the context stays in chat, and the run remains
 unchanged before the user responds. Then test both approval paths with a shown
 concrete plan:
 confirm scope alone, switch back to Default in the same thread, and verify

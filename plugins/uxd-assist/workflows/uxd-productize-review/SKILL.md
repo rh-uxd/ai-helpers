@@ -55,12 +55,13 @@ Show all three choices with the producing skill and what the check answers.
 Say what is available, blocked by a missing prerequisite, or not applicable.
 Every check-selection menu, including a host picker, must include all three
 checks and **No checks**, even when some checks are blocked or not applicable.
-Use a synchronous waiting multi-select picker when available; never use an
-async picker that can disappear before the user answers. In Codex Desktop's
-async-only Default mode, use the [Plan mode or chat handoff](references/run-guide.md#planning-mode-handoff)
-after Phase 0 has identified the prototype and change, or after recapping an
-explicit resume when a decision is due. Do not precede a bare first-use
-introduction with mode choices. Otherwise present the menu in plain text.
+Use a synchronous waiting multi-select picker when available; otherwise ask
+in chat. Never use an async picker that can disappear before the user answers.
+For any decision, keep the plan, blockers, and exact evidence links in normal
+chat so they remain visible. Put only one short question and its choices in
+any picker. Use full check names and plain-language actions; explain any IDs
+beside the evidence. For users working in Plan mode, see the
+[planning-mode handoff](references/run-guide.md#planning-mode-handoff).
 State each check's availability; available or selected does not mean approved
 to run. This workflow offers only these three checks; ask what the user wants
 to learn if their request is unclear. Don't offer requirements verification
@@ -180,8 +181,6 @@ not resume merely because the user asks a question about saved evidence.
 
 Once the prototype and change are understood and check selection is the next
 unresolved decision, show the three checks in menu order plus **No checks**.
-On Codex Desktop, apply the linked mode handoff only at this point, not before
-the bare Phase 0 intake.
 Note prerequisites and recommend checks for the changed journey.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
