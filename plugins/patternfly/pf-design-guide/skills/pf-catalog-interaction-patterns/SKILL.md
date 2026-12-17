@@ -1,10 +1,14 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including forms and wizards. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, looking up a component's supported interactions, building prototypes that require interaction-based component lookup, or defining workflow behaviors such as validation, navigation, unsaved-work protection, and submission/recovery.
+description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including forms and wizards. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, looking up a component's supported interactions, building prototypes that require interaction-based component lookup, or defining workflow behaviors such as validation, navigation, unsaved-work protection, and submission/recovery. Also use when coordinating completed attachments and downloads.
 version: 0.1.0
 ---
 
 Find the right PatternFly component for a given interaction pattern, or look up the interactions a component supports. This skill indexes components by **how users interact with them**, complementing component-centric documentation that answers "what can this component do?" It also covers coordinated interaction patterns across components, including form and wizard workflows that require application state rather than a component alone.
+
+## Scope gate
+
+If the request explicitly uses a different design system or framework, explain that this catalog does not apply. Do not append hypothetical PatternFly recommendations; offer relevant next steps for the stated stack instead.
 
 ## PatternFly MCP
 
@@ -27,6 +31,10 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 The catalog lives in [references/interaction-catalog.md](references/interaction-catalog.md). It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection, Workflow).
 
 For form or wizard workflows, read [references/form-wizard-behaviors.md](references/form-wizard-behaviors.md). It covers validated progression, unsaved-work protection, accessible validation feedback, and submission/recovery. Cancellation and submission have one shared policy for both components.
+
+## Attachment behavior lookup
+
+For attached-file completion or post-upload downloads, read `references/attachment-download-behaviors.md`. Return the applicable U1–U4 state transitions, component mapping, verification steps, and source boundaries—not just component names. When tracing provenance, report both ticket M locators and distinct pinned commit/line locators; preserve unresolved gaps. Distinguish download Cancel from upload cancellation and do not invent upload recovery policy.
 
 ## Workflow
 

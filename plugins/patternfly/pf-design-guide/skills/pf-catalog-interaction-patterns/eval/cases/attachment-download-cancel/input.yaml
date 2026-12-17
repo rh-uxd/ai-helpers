@@ -1,0 +1,3 @@
+prompt: A successfully uploaded attachment is downloading. Cancel is labelled Cancel upload; clicking
+  it cancels the browser transfer, deletes the server attachment, and permanently hides Remove. What does
+  U4 actually require during download and on cancellation? What must we verify?

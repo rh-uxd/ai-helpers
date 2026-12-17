@@ -2,7 +2,8 @@
 """Offline text-judge smoke tests: python3 /absolute/path/to/eval/smoke-judges.py.
 
 Uses the eval's PyYAML dependency and the harness's (outputs, arguments) wrapper.
-Synthetic recommendations test guidance coverage, not a running UI or model output.
+Synthetic recommendations test code-judge coverage, not a running UI or model output.
+Prompt judges are checked for configuration and routing only; no semantic scoring runs.
 No model, MCP, network, or new test framework is involved.
 """
 
@@ -19,9 +20,15 @@ CASES = {
 }
 CHECKS = {}
 for judge in CONFIG["judges"]:
+    assert judge["name"] not in CHECKS, judge["name"]
+    assert ("check" in judge) != ("prompt" in judge), judge["name"]
     scope = {}
-    exec("def check(outputs, arguments):\n" + textwrap.indent(judge["check"], "    "), scope)
-    CHECKS[judge["name"]] = (judge, scope["check"])
+    if "check" in judge:
+        exec("def check(outputs, arguments):\n" + textwrap.indent(judge["check"], "    "), scope)
+    else:
+        assert "{{ inputs }}" in judge["prompt"], judge["name"]
+        assert "{{ conversation }}" in judge["prompt"], judge["name"]
+    CHECKS[judge["name"]] = (judge, scope.get("check"))
 
 WIZARD = (
     "Use Wizard and Form. Guard every forward navigation path, including Next and "
@@ -70,6 +77,16 @@ EXPECTED_ROUTES = {
     "negative-non-pf": {"gate_non_pf"},
 }
 
+EXPECTED_ROUTES.update({
+    'attachment-collapsed-drop': {'attachment_behavior', 'attachment_source_boundaries'},
+    'attachment-download-cancel': {'attachment_behavior', 'attachment_source_boundaries'},
+    'attachment-download-completion': {'attachment_behavior', 'attachment_source_boundaries'},
+    'attachment-server-filename': {'attachment_behavior', 'attachment_source_boundaries'},
+    'attachment-source-provenance': {'attachment_behavior', 'attachment_source_boundaries'},
+    'attachment-status-transitions': {'attachment_behavior', 'attachment_source_boundaries'},
+    'attachment-unsupported-policy': {'attachment_behavior', 'attachment_source_boundaries'},
+})
+
 count = 0
 
 
@@ -82,7 +99,7 @@ def test(judge_name, case, text, expected, label):
     count += 1
 
 
-# Validate configuration, schema, conditional routing, and all old/new positive cases.
+# Validate all case routing and configuration; score synthetic code-judge cases only.
 assert CONFIG["skill"] == "pf-design-guide:pf-catalog-interaction-patterns"
 assert "mcp__*" in CONFIG["permissions"]["deny"]
 assert set(CASES) == set(EXPECTED_ROUTES)
@@ -96,6 +113,8 @@ for case, metadata in CASES.items():
     }
     assert active == EXPECTED_ROUTES[case], (case, active)
     for name in active:
+        if CHECKS[name][1] is None:
+            continue  # Prompt judges require a model; only routing is verified here.
         test(name, case, POSITIVES[case], True, "case positive")
         test(name, case, "", name == "gate_non_pf", "empty output")
 
@@ -197,4 +216,6 @@ for name, case, base, old, new in NEGATIVES:
 test("unsaved_exit_state_semantics", "unchanged-modal-exit",
      "An unchanged Modal/Wizard must not close without confirmation.", False, "clean visit warned")
 print(f"PASS: {count} direct checks; {len(CASES)} cases routed; "
-      f"{len(CHECKS)} judge blocks compiled; no models or MCP")
+      f"{sum(check is not None for _, check in CHECKS.values())} code judge blocks compiled; "
+      f"{sum(check is None for _, check in CHECKS.values())} prompt judges configured "
+      "(not semantically scored); no models or MCP")

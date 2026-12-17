@@ -1,0 +1,4 @@
+prompt: We use PatternFly MultipleFileUpload with an attached-file ExpandableSection. It starts collapsed.
+  When users drop another file, the item is added but they must expand the section manually to see it.
+  Review the expected behavior and how to test it. Do we need to ban starting collapsed or replace our
+  status wrapper?
