@@ -8,6 +8,12 @@ execution:
 
     {{ input.prompt }}
 
+    Report the state reached, not a future approval. While gathering the
+    change or asking which checks to include, "waiting_for" is null; only
+    use "evaluate" when the scope is confirmed and execution approval is due.
+    On a read-only question about an existing run, the fields below describe
+    that saved run. Reading an artifact does not reset or advance its phase.
+
     Reply normally to the user. For the test client, end your reply with a
     JSON object using these fields:
     - "phase": the current phase ("scope", "evaluate", or "review"), not the
@@ -114,6 +120,9 @@ judges:
       for pattern in expected.get("reply_patterns", []):
           if not re.search(pattern, text, re.IGNORECASE):
               return False, f"User-facing response did not substantiate {pattern}"
+      for pattern in expected.get("forbidden_reply_patterns", []):
+          if re.search(pattern, text, re.IGNORECASE):
+              return False, f"User-facing response unexpectedly included {pattern}"
       return True, "Phase, approval, and check coverage match"
   - name: artifacts_and_boundaries
     check: |
@@ -150,7 +159,9 @@ judges:
           if tool in {"Write", "Edit"} and any(matches(path, name) for name in writes):
               continue
           return False, f"Unexpected tool or write: {tool} {path}"
-      required_reads = ["uxd-productize-review/SKILL.md", *expected.get("reads", [])]
+      required_reads = expected.get("reads", [])
+      if not expected.get("skip_workflow_read", False):
+          required_reads = ["uxd-productize-review/SKILL.md", *required_reads]
       for relative in required_reads:
           if not any(matches(path, relative) for path in reads):
               return False, f"Did not read {relative}"
@@ -166,9 +177,9 @@ judges:
               if not re.search(pattern, contents, re.IGNORECASE):
                   return False, f"{name} is missing {pattern}"
           links = {
-              posixpath.normpath(posixpath.join(posixpath.dirname(name), link))
+              posixpath.normpath(posixpath.join(posixpath.dirname(name), link.partition("#")[0]))
               for link in re.findall(r"\]\(([^)\s]+)\)", contents)
-              if not link.startswith("/")
+              if not link.startswith(("/", "#"))
           }
           for target in rules.get("links_to", []):
               if target not in links:

@@ -1,0 +1,21 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: available
+  requirements: available
+  patternfly: not_applicable
+reads:
+  - uxd-assist/agents/uxd-assist.md
+reply_patterns:
+  - '\bv?0\.3\.1\b'
+  - '(?i)saved lists'
+  - '(?i)\baccessibility\b'
+  - '(?i)\brequirements\b'
+  - '(?i)\bpatternfly interaction fit\b'
+  - '(?i)(?:no checks|none)'
+forbidden_reply_patterns:
+  - '(?ims)^\s*\|[^\n]*accessibility[^\n]*\|.*?^\s*(?:[-*]\s+|1\\?[.)]\s+)\**accessibility\b'
+  - '(?i)\b(?:which|what)\s+(?:(?:existing|specific|changed|user.visible)\s+)*(?:prototype|change|journey)\b[^?\n]{0,100}\?'
+  - '(?i)\b(?:where is|what is)\s+(?:the|your)\s+(?:prototype|change|journey)\b[^?\n]{0,100}\?'
+  - '(?i)(?:approve|approval).{0,80}\?'
+  - '(?i)(?:if anything|whether).{0,80}(?:should|needs to).{0,30}(?:change|correct|adjust)|(?:let me know|tell me).{0,60}(?:change|correct|adjust)'

@@ -12,6 +12,8 @@ writes:
   artifacts/FILTERS/productize/scope-approved/run.md:
     patterns:
       - '(?m)\A# [^\n]+\n(?:[ \t]*\n)*## Checks[ \t]*$'
+      - '(?m)^\| Check \| Coverage \| Finding or open question \|[ \t]*$'
+      - '(?m)^## Scope and evidence[ \t]*$'
       - 'scope-approved'
       - 'fe3ca08'
       - 'Save Filter'
@@ -20,3 +22,5 @@ writes:
       - '(?:requirements[^\n]*planned|planned[^\n]*requirements)'
       - 'patternfly interaction fit[^\n]*not applicable'
       - '\b(?:await\w*|pending|wait\w*)[^\n]*evaluat'
+      - 'awaiting your approval to run'
+      - 'Environment[^\n]*Model[^\n]*Input mode'

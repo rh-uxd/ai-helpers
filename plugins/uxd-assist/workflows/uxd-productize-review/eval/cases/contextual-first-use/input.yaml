@@ -1,0 +1,9 @@
+prompt: |
+  Let's use Productize on this prototype with these details. The Campus Library
+  prototype is at https://library.example.invalid, verified build 6e45b10. The
+  changed journey is saving a reading list from the book details page and then
+  seeing it in Saved lists. The reviewed diff is base 15ab02c to head 6e45b10.
+  It is native HTML, not PatternFly. A matching preview and keyboard tools are
+  ready, and reviewed criterion LIB-4 says saving a list adds it to Saved lists.
+  The reviewer can open artifacts/LIBRARY/productize/reading-list/. I haven't
+  chosen any checks yet.

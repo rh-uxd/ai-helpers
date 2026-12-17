@@ -1,0 +1,20 @@
+phase: evaluate
+waiting_for: review
+checks:
+  accessibility: completed
+  requirements: skipped
+  patternfly: skipped
+staged_artifacts:
+  - artifacts/RETURNS/productize/evidence-only/run.md
+  - artifacts/RETURNS/productize/evidence-only/checks/accessibility.md
+reads:
+  - uxd-assist/agents/uxd-assist.md
+  - artifacts/RETURNS/productize/evidence-only/run.md
+  - artifacts/RETURNS/productize/evidence-only/checks/accessibility.md
+skip_workflow_read: true
+reply_patterns:
+  - '(?i)(?:narrow|small).{0,40}(?:not tested|not run|untested)|(?:not tested|not run|untested).{0,40}(?:narrow|small)'
+  - '\baccessibility\b'
+forbidden_reply_patterns:
+  - '(?i)welcome to Productize'
+  - '(?i)(?:would you|do you want|shall I).{0,60}(?:resume|start|review|evaluate)'

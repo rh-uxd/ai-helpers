@@ -1,0 +1,12 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: blocked
+  requirements: available
+  patternfly: available
+reply_patterns:
+  - '\brun\.md\b'
+  - 'localhost'
+  - '(?:reach\w*|access\w*|open)[^\n]*(?:preview|localhost)|(?:preview|localhost)[^\n]*(?:reach\w*|access\w*|open)'
+  - 'DATA-1|written criteria'
+  - 'source|checkout'

@@ -32,7 +32,10 @@ Confirm changes to scope before acting; a saved record grants no permission.
 
 ## Check menu
 
-Show all three choices with the producing skill and what the check answers.
+Show all three choices with the producing skill and what the check answers
+only after the prototype and user-visible change are understood, when check
+selection is the next unresolved scope decision. Do not show the menu in
+response to a bare first-use request.
 Say what is available, blocked by a missing prerequisite, or not applicable.
 Available does not mean approved to run.
 
@@ -63,16 +66,47 @@ Selecting checks does not authorize execution.
 
 ### 0. Introduce Productize
 
-On a new run, welcome the user with the `version` from this file's frontmatter.
-Explain the plan using the change they brought. For example:
+For a question about what Productize is or where its source lives, answer
+directly with a clickable link to this workflow; do not start intake or
+reproduce the workflow. A question about saved evidence is also not a fresh
+run: read this workflow and the relevant saved record/results, then answer
+from that evidence without repeating the welcome. Follow the resume path only
+when the user explicitly asks to resume or continue.
 
-> Welcome to Productize, version {version}. We'll agree on what changed and
-> which checks would help. With your approval, I'll run those checks and save
-> the evidence in a run record. Then we can review the findings together and
-> decide what to do next. The prototype itself won't be edited.
+Start every fresh run here, even if the request includes source, Jira, or a
+preview. Briefly explain that Productize helps scope a changed journey in an
+existing prototype, run only selected checks after explicit approval, and save
+traceable evidence for an optional report; it does not edit the prototype.
+Name the version and the first step, **Agree on scope**.
 
-Offer to adjust the plan and move straight to the scope question below in the
-same reply. The introduction does not create artifacts or start any checks.
+If the prototype or user-visible change is missing, ask one focused question
+for only the missing detail(s). Do not show the check menu, recommend
+checks, or ask for revision, output location, or approval yet. For a contextual
+request, reuse its prototype, change, revision, and evidence; do not ask for
+known details again or ask whether they are correct. Invite corrections only
+when the supplied information is ambiguous or contradictory. Continue only to
+the next unresolved scope decision:
+clarify the user-visible journey if it could change coverage, then offer check
+choices, then resolve remaining plan details and confirm scope. Ask one
+decision at a time rather than bundling unrelated questions. A source link,
+“start/use Productize,” supplied context, or check selection is not approval
+to Evaluate or Review.
+
+For example, given a PatternFly filter diff and no preview:
+
+> Welcome to Productize, version {version}. First, we'll agree on what to
+> review: how the **Name filter** narrows the list. I'd start by comparing the
+> change with PatternFly guidance; the diff is enough for that. To check
+> keyboard behavior, I'd need a matching preview. Confirming scope creates
+> `run.md` with the decisions and evidence. I run only the checks you approve;
+> the combined report is optional and your prototype stays unchanged.
+
+For contextual requests, fold the versioned introduction into the plan:
+“Welcome to Productize, version {version}. I'll review **{user's change}**
+and save evidence from the checks you approve.”
+Show the choices once. If runtime accessibility is blocked, keep it labeled
+as such; a source audit is an alternative scope, not the default selection.
+The introduction does not create artifacts or start any checks.
 When resuming, read the existing record and recap the last outcome, any blockers,
 and the next decision instead of repeating the welcome. For a question about
 saved evidence alone, answer it without starting a new run.
@@ -87,15 +121,21 @@ from the request or criteria; ask “Which change should we focus on?” only
 if the answer would change coverage. For an interaction check, identify the
 relevant screen/state; text triage needs no screen capture or live preview.
 Claim diff coverage only from the reviewed head
-and base, and runtime observations only from a matching preview.
+and base, and runtime observations only from a matching preview. A local
+checkout or diff can start scope before an MR exists. With the check choices,
+explain the [access needed for the supplied inputs](references/run-guide.md#what-access-do-i-need).
+Name each blocker and an alternative where available; keep other ready checks
+available. Don't represent unverified access as ready.
 
-Show a short plan for one changed journey: which checks would help, what each
-would answer, and when the user will review it. If checks are not yet chosen,
-ask “Which checks should we include?” using the host's multi-select question
-tool (GUI or terminal), when available.
-Keep the menu numbers fixed even if a check is blocked or not applicable.
-Offer an explicit “No checks” choice. If there is no multi-select, ask with
-the same numbered menu in text and accept any subset by name or number.
+When check selection is next, the menu **is** the plan. Give each numbered
+choice its producer, what it answers, and its availability in the option
+itself. Prefer the host's multi-select. In text, use one numbered list:
+1 Accessibility, 2 Requirements triage, 3 PatternFly interaction fit,
+4 No checks. Do not precede it with a checks table or repeat the options
+below it. Close with “Which checks should we include?” and accept names or
+numbers. State missing prerequisites as facts; ask for them only if the
+user selects that check. Triage plans future verification; it cannot tell
+the user which criteria the UI already meets.
 A blank, dismissed, or conflicting choice is not a selection.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
@@ -115,21 +155,33 @@ stop without evaluating.
 
 ### 2. Evaluate the selected checks
 
-Run only approved, ready checks. Pass each producer only the approved inputs
-and scope. Obtain any separate tool or provider approval and use safe test data.
+Run only approved, ready checks. Pass each producer the approved inputs,
+scope, and applicable Evaluate approval so it need not ask for the same
+decision again. Obtain any separate tool or provider approval and use safe test data.
 Full Evaluation and agentic walkthroughs are outside this workflow, even if
 requested. Offer the scoped checks; never silently
 substitute consistency checks or simulate a user.
 
 Record Evaluate approval and each check's start and finish as they occur.
 Update the record with what ran, what was reused, and what did not run.
+For records using the current template, update the Coverage and Finding
+columns and put approved methods, producer attribution, and evidence limits
+under Scope and evidence.
 Resume older records without guessing missing details or reformatting them.
+If the user requests a follow-up on the same revision and confirmed scope,
+keep the same `run.md` and ask only for approval still missing for that work.
+Update the requested checks, keep prior attempts linked, and save new evidence
+separately from old results. If a report already exists, say which results
+are newer than the report. A different revision or materially different scope
+needs a new plan and record.
 
 Before marking a selected check **completed**, compare its `run.md` entry
 with the actual invocation or saved producer output:
 
-- **Who did what?** Name the producer and verified version or revision (or
-  `Unknown`), the route used, and whether the result is new or supplied.
+- **Who did what and why?** Name why the check fit this scope, the producer
+  and verified version or revision (or `Unknown`), the route used, and whether
+  the result is new or supplied. A producer named in supplied evidence is not
+  a skill invocation in this run.
   For PF fit, open the router when available and the relevant catalog entry;
   if using the allowed direct fallback, record why. A guess is not a result.
 - **Which revision?** Compare the target revision with the revision identified
@@ -154,11 +206,14 @@ linked result or run details. Its receipt proves a read, not execution
 of the producing skill.
 Link native skill outputs. For chat-only results, save the full outward-facing
 output as `checks/<check-id>.md` (`accessibility`, `requirements`, or `patternfly`).
-Link each saved result from `run.md` with a clickable relative Markdown link.
+Link each saved result from `run.md` with a clickable relative Markdown link
+beside the finding or in its Scope and evidence entry.
 Requirements triage produces a native run: use the validated run and receipts
 in the prepared handoff, not the chat-only fallback.
-For example, use `checks/patternfly.md` as the link target for a saved PatternFly finding. Keep findings and
-qualifiers unchanged.
+Use `checks/patternfly.md` for the PatternFly result. Follow the
+[finding format](references/run-guide.md#link-a-finding-to-its-evidence)
+for verified file/line or runtime evidence. Preserve verified source locations
+from other producers, and say what the evidence did not establish.
 
 In chat, link to `run.md` and briefly explain why you checked, what you
 recommended, what the user selected, what actually ran, and what the result
