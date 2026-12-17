@@ -3,6 +3,7 @@
 
 Uses the eval's PyYAML dependency and the harness's (outputs, arguments) wrapper.
 Synthetic recommendations test guidance coverage, not a running UI or model output.
+Prompt-based judges are checked for routing only, not executed or scored.
 No model, MCP, network, or new test framework is involved.
 """
 
@@ -17,8 +18,12 @@ CASES = {
     path.parent.name: yaml.safe_load(path.read_text())
     for path in sorted((ROOT / "cases").glob("*/annotations.yaml"))
 }
+JUDGES = {judge["name"]: judge for judge in CONFIG["judges"]}
 CHECKS = {}
 for judge in CONFIG["judges"]:
+    if "check" not in judge:
+        assert judge.get("prompt") and judge.get("feedback_type") == "bool"
+        continue
     scope = {}
     exec("def check(outputs, arguments):\n" + textwrap.indent(judge["check"], "    "), scope)
     CHECKS[judge["name"]] = (judge, scope["check"])
@@ -70,6 +75,14 @@ EXPECTED_ROUTES = {
     "negative-non-pf": {"gate_non_pf"},
 }
 
+for case in (
+    "collection-sort-later-page", "collection-history-filter",
+    "collection-refetch-toolbar", "collection-state-branches",
+    "collection-cta-ownership", "collection-filter-visibility-conflict",
+    "collection-unsourced-negative",
+):
+    EXPECTED_ROUTES[case] = {"collection_behavior", "collection_source_boundaries"}
+
 count = 0
 
 
@@ -86,16 +99,16 @@ def test(judge_name, case, text, expected, label):
 assert CONFIG["skill"] == "pf-design-guide:pf-catalog-interaction-patterns"
 assert "mcp__*" in CONFIG["permissions"]["deny"]
 assert set(CASES) == set(EXPECTED_ROUTES)
-assert set(CONFIG["thresholds"]) == set(CHECKS)
+assert set(CONFIG["thresholds"]) == set(JUDGES)
 for case, metadata in CASES.items():
     prompt = yaml.safe_load((ROOT / "cases" / case / "input.yaml").read_text())["prompt"]
     assert isinstance(prompt, str) and prompt.strip()
     active = {
-        name for name, (judge, _) in CHECKS.items()
+        name for name, judge in JUDGES.items()
         if eval(judge["if"], {}, {"annotations": metadata})
     }
     assert active == EXPECTED_ROUTES[case], (case, active)
-    for name in active:
+    for name in active & CHECKS.keys():
         test(name, case, POSITIVES[case], True, "case positive")
         test(name, case, "", name == "gate_non_pf", "empty output")
 
@@ -197,4 +210,5 @@ for name, case, base, old, new in NEGATIVES:
 test("unsaved_exit_state_semantics", "unchanged-modal-exit",
      "An unchanged Modal/Wizard must not close without confirmation.", False, "clean visit warned")
 print(f"PASS: {count} direct checks; {len(CASES)} cases routed; "
-      f"{len(CHECKS)} judge blocks compiled; no models or MCP")
+      f"{len(CHECKS)} deterministic judge blocks compiled; "
+      f"{len(JUDGES) - len(CHECKS)} prompt judges routing-only (not scored); no models or MCP")
