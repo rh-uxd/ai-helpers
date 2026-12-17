@@ -1,0 +1,4 @@
+scenario: permission-navigation
+requirements: 'Details/activity keep resource Cedar final non-link, no extra peer-tab crumb. Distinct Edit adds
+  subordinate segment, Edit current non-link; accessible resource may become ancestor. State ticket N4 has extra
+  specificity: pinned L242 only current-page non-link, not explicit peer/Edit coordination.'

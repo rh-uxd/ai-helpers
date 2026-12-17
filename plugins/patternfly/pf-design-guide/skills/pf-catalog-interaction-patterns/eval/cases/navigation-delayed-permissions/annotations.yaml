@@ -1,0 +1,4 @@
+scenario: permission-navigation
+requirements: Pending hides gated Workflows and its content, no unauthorized flash; allowed adds it; denied leaves
+  it absent. Do not redirect on transient loading-time emptiness. Preserve ordinary permitted Details; do not invent
+  a forbidden-default or zero-tab policy.

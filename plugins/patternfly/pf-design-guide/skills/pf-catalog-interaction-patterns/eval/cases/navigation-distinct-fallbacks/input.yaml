@@ -1,0 +1,3 @@
+prompt: In PatternFly, a hub and a resource detail page both have visible tabs [activity, details], with details
+  configured as the detail default. The requested tab is invalid. A teammate says both must select activity because
+  it is first permitted. Is that the extracted rule?
