@@ -41,10 +41,10 @@ Components indexed by the user interactions they support. Use this catalog to fi
 
 | Component | Behavior |
 |-----------|----------|
-| Modal | Click trigger to open; click backdrop or X to close |
+| Modal | Click trigger to open; supported dismiss actions request closure (apply unsaved-work protection for editing workflows) |
 | Drawer | Click trigger to slide panel in from edge |
 | Popover | Click trigger to show contextual content (NOT hover) |
-| Wizard | Click actions to progress through steps |
+| Wizard | Click actions to progress through steps; validation-gated flows need application-owned eligibility checks |
 
 ### Navigate
 
@@ -117,13 +117,13 @@ Components indexed by the user interactions they support. Use this catalog to fi
 
 | Component | Behavior |
 |-----------|----------|
-| Modal | Closes and restores focus |
+| Modal | Requests closure; editing workflows apply the shared abandonment policy before closing and restoring focus |
 | Drawer | Closes panel |
 | Popover | Closes popover |
 | Menu | Closes and returns focus to toggle |
 | Select | Closes dropdown |
 | DatePicker | Closes calendar |
-| Wizard | Closes wizard (if modal) |
+| Wizard | Modal-host Escape dismissal must use the same abandonment policy as Cancel and Close |
 
 ### Tab navigation
 
@@ -156,7 +156,7 @@ Components indexed by the user interactions they support. Use this catalog to fi
 | Component | Behavior |
 |-----------|----------|
 | Modal | Traps focus within modal while open |
-| Wizard | Traps focus within wizard dialog |
+| Wizard (within Modal) | Modal host traps focus; in-page wizards do not need a dialog focus trap |
 | Drawer (modal) | Traps focus when `isInline={false}` |
 | Popover | Traps focus when interactive content present |
 
@@ -212,7 +212,6 @@ Components indexed by the user interactions they support. Use this catalog to fi
 | DataList (bulk select) | Bulk selection toolbar pattern |
 | Toolbar (bulk select) | Bulk selection dropdown with count |
 
-
 ---
 
 ## Attached-file completion and post-upload downloads
@@ -225,3 +224,19 @@ Read [Attachment completion and download coordination](attachment-download-behav
 | Distinguish completed attachments from upload progress/errors | MultipleFileUpload, ExpandableSection | All-success attached-file count versus uploaded/total during active upload or errors (U2) |
 | Download a successfully uploaded attachment | Button | Fetch and trigger browser download preserving the server-provided filename (U3) |
 | Coordinate actions during an attachment download | Button, Spinner | Replace that file's download with progress and download Cancel; hide its remove action until completion or cancellation (U4) |
+
+---
+
+## Workflow — Form and wizard behaviors
+
+These interactions require application state and coordinated handlers, not just component selection. Read [Form and wizard behaviors](form-wizard-behaviors.md) for applicability, required state, defaults, exceptions, and verification.
+
+| Interaction need | Components | Behavior reference |
+|------------------|------------|--------------------|
+| Collect related input in a suitable editing surface | Form, FormGroup, Modal, Wizard | [Surface and baseline guidance](form-wizard-behaviors.md#surface-and-baseline-guidance) |
+| Validate ordered steps without sidebar bypasses | Wizard, WizardStep, Form | [Validated wizard progression](form-wizard-behaviors.md#validated-wizard-progression) |
+| Cancel or dismiss without losing meaningful edits | Form, Wizard, Modal | [Shared unsaved-work protection](form-wizard-behaviors.md#shared-unsaved-work-protection) |
+| Explain errors and make updates perceivable | FormGroup, FormHelperText, HelperText, HelperTextItem, Alert | [Accessible validation feedback](form-wizard-behaviors.md#accessible-validation-feedback) |
+| Save once, show pending status, and recover from failure | Form, ActionGroup, Wizard, Button, Spinner, Alert | [Shared submission and recovery](form-wizard-behaviors.md#shared-submission-and-recovery) |
+
+The default PoC is **Details → Configuration → Review**, with a small Form and a mock asynchronous save. The four behavior sections are reusable across products; validation rules, dirty-state criteria, and recovery semantics remain explicit application policies.

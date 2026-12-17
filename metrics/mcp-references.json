@@ -232,6 +232,14 @@
     ]
   },
   {
+    "name": "gkganesh12/execlock",
+    "url": "https://github.com/gkganesh12/execlock",
+    "description": "A lockfile for the files your AI coding agent runs automatically: hooks, MCP servers, folder-open tasks, git hooks. Rust.",
+    "files": [
+      "evals/realworld/results/findings.tsv"
+    ]
+  },
+  {
     "name": "guacsec/trustify-ui",
     "url": "https://github.com/guacsec/trustify-ui",
     "description": "Trustify UI component.",
@@ -338,6 +346,15 @@
     "description": "",
     "files": [
       "BOOKMARKS.md"
+    ]
+  },
+  {
+    "name": "project-koku/cost-management-agent-dev",
+    "url": "https://github.com/project-koku/cost-management-agent-dev",
+    "description": "Rehor bot instance for Cost Management",
+    "files": [
+      "instance/cost-management-config/agent/AGENTS.md",
+      "instance/cost-management-config/agent/instance.yaml"
     ]
   },
   {
