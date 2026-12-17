@@ -8,7 +8,7 @@ Choose by actual role, task, and interaction model, not component name alone. Na
 |---|---|
 | Button/link | Buttons activate with Enter and Space; links with Enter. Space activation is not required for links. Verify actual outcome and no accidental duplicate activation. |
 | Checkbox/switch/radio | Space changes state. For radio groups, check pattern-appropriate arrows and selection; toolbar variants differ. Verify state exposure as well as appearance. |
-| Tabs | Arrow keys move among tabs by orientation; Tab enters/leaves the tablist. Manual activation uses Enter/Space; automatic activation is valid when appropriate. Verify selected panel, entry, and exit. |
+| [Tabs](tabs.md) | Arrow keys move among tabs by orientation; Tab enters/leaves the tablist. Manual activation uses Enter/Space; automatic activation is valid when appropriate. Verify selected panel, entry, and exit. |
 | Menu/menu button | Open from trigger, navigate items with appropriate arrows, activate, dismiss with Escape, and verify focus return. Check submenu direction and disabled-item behavior against the chosen pattern; Home/End/typeahead support varies. |
 | Listbox/combobox | Distinguish select-only, editable, and multiselect models from menus. Check navigation, selection/commit, dismissal, and editing. Editable combobox DOM focus may stay on input with active-descendant navigation; do not force focus onto each option or consume normal text-editing keys. |
 | Disclosure | Keyboard toggles content and expanded state; trigger focus can remain. Verify content reachability without imposing modal containment. |

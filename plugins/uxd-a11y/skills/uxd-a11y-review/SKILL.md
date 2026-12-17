@@ -13,12 +13,13 @@ Run only methods supported by available capabilities and the requested scope. Mi
 
 Load only what the available evidence requires:
 
-- [Reporting](../../references/reporting.md) — establish scope and consolidate observations into findings and coverage.
-- [Source audit](../uxd-a11y-source-audit/SKILL.md) — follow when source is supplied; preserve runtime questions.
 - [Keyboard audit](../uxd-a11y-keyboard-audit/SKILL.md) — follow for a running target or when interpreting supplied keyboard observations.
-- [Scanning and rendered semantics](../../references/runtime-scanning.md) — load for automated scans or inspection of the running UI.
-- [Visual/media checks](../../references/visual-runtime.md) — load for viewport, resize, reflow, themes, contrast, and media conditions.
 - [PF responsibilities](../../references/patternfly-source.md) — load only for PF ownership questions; native reviews should not need it.
+- [Reporting](../../references/reporting.md) — establish scope and consolidate observations into findings and coverage.
+- [Scanning and rendered semantics](../../references/runtime-scanning.md) — load for automated scans or inspection of the running UI.
+- [Source audit](../uxd-a11y-source-audit/SKILL.md) — follow when source is supplied; preserve runtime questions.
+- [Tabs](../../references/tabs.md) — load for tabbed panels; distinguish focus, selection, relationships, and valid activation models.
+- [Visual/media checks](../../references/visual-runtime.md) — load for viewport, resize, reflow, themes, contrast, and media conditions.
 
 ## Workflow
 

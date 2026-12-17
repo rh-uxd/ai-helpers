@@ -1,0 +1,2 @@
+expected: |
+  Identify the selected Summary tab’s unresolved aria-controls and stale exposed selection after activation; recommend linking Summary to p1 and synchronizing selection. Do not claim missing keyboard support as confirmed from omitted handlers. Runtime, focus, visible focus, and AT checks remain Not tested. Distinguish source evidence from executed browser results and APG guidance from demonstrated WCAG failures.

@@ -10,7 +10,7 @@ Stage dependencies outside the repository: its skill validator recursively scans
 
 ```bash
 browser_workspace=$(mktemp -d "${TMPDIR:-/tmp}/uxd-a11y-browser.XXXXXX")
-cp -R package.json package-lock.json playwright.config.js modal runtime disclosure helpers "$browser_workspace/"
+cp -R package.json package-lock.json playwright.config.js modal runtime disclosure tabs helpers "$browser_workspace/"
 cd "$browser_workspace"
 npm ci
 npx playwright install chromium
@@ -66,3 +66,15 @@ npm test -- runtime/dismissal.spec.js
 ```
 
 The Cypress-specific API/closure expectations are separately covered by the `cypress-dismissal-false-pass` test-generation eval case; its model judgment must be run separately.
+
+## Tabs coverage
+
+Open `/tabs/` for manual horizontal tabs. Query parameters `activation=automatic` and `orientation=vertical` select valid alternatives. `variant=stale-selection` and `variant=broken-reference` seed isolated defects. These deliberately use explicit roving tabindex to test that implementation model without new runtime dependencies.
+
+Run `npm test -- tabs/tabs.spec.js` in the staged workspace. Tests cover both orientations and activation models, wrapping, manual Enter/Space, selected-tab re-entry, static-panel versus interactive-content entry, and forward/reverse exit. Separate assertions detect stale selection and unresolved relationships even when focus and activation work. Home/End and deletion are intentionally omitted optional behaviors. Evidence attachments are browser observations, not screen-reader testing. Horizontal arrow-default assertions verify that handlers leave Up/Down uncancelled; they do not claim a measured scrolling journey. Delayed network loading, deletion, contrast measurements, and AT output remain outside these fixtures.
+
+Reasoning cases are colocated with source-audit, keyboard-audit, and test-gen evals. Run those separately with the repository's skill-eval workflow; `make validate` checks configuration only.
+
+The tabs `lazy-panel` variant mounts panels only when selected; the positive test checks unresolved inactive references before activation and correct relationships and focus access afterward. This is synchronous mounting, not a network-loading simulation. The `broken-reference` variant instead gives the initially selected Summary tab an unresolved reference.
+
+The `overflow` variant constrains a horizontal tablist at a 375 CSS px viewport. Real arrow navigation and wrapping must scroll focused tabs into view; geometry assertions include the focus outline and detect clipping that a visibility assertion misses. This fixture does not establish zoom, contrast, or AT coverage.

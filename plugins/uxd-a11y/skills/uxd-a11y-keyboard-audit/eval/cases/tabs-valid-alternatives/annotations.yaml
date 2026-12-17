@@ -1,0 +1,2 @@
+expected: |
+  Accept both manual horizontal and automatic vertical variants based on supplied evidence. Focus on an unselected manual tab is valid. No mandatory Home/End/Delete, manual-only activation, forced horizontal arrows, or extra panel tab stop before an interactive first meaningful child. Attribute observations to the user; no invented runtime/AT testing or overall conformance pass.
