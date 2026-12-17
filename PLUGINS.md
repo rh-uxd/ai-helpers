@@ -120,6 +120,7 @@ UXD skill incubator — new skills start here before graduating to consumer plug
 <tr><th>Skill</th><th>Description</th><th>Eval</th></tr>
 <tr><td nowrap><code>uxd-experience-narrative-create</code></td><td>Turn a problem brief and paired vision journey map into an editable Miro storyboard, then finalize it as an experience narrative and prototype-ready screen breakdown.</td><td>—</td></tr>
 <tr><td nowrap><code>uxd-experience-review</code></td><td>Judge whether an experience narrative and prototype carry the framed problem, and draft the stakeholder demo.</td><td>—</td></tr>
+<tr><td nowrap><code>uxd-kit</code></td><td>Operating perspective for building a PatternFly-based UI kit — return-as-spec JSX, Rule 0 (nodes earn their place), three-tier kit (primitive → assembly → page/domain), config cascade (TS props + CSS presentational), logic passthrough, and base-support CSS.</td><td>stable</td></tr>
 <tr><td nowrap><code>uxd-problem-brief-create</code></td><td>Frame a product problem as a brief: who is affected, the current condition, evidence versus assumptions, and what is in scope.</td><td>—</td></tr>
 </table>
 
@@ -198,7 +199,7 @@ Design guide — component selection, interaction patterns, AI experience patter
 
 <table>
 <tr><th>Skill</th><th>Description</th><th>Eval</th></tr>
-<tr><td nowrap><code>pf-catalog-interaction-patterns</code></td><td>Catalog interaction patterns (click, hover, keyboard, drag) across PatternFly components.</td><td>stable</td></tr>
+<tr><td nowrap><code>pf-catalog-interaction-patterns</code></td><td>Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including forms and wizards.</td><td>stable</td></tr>
 <tr><td nowrap><code>pf-figma-design-mode</code></td><td>Create and edit Figma design files using PatternFly-approved component libraries.</td><td>stable</td></tr>
 <tr><td nowrap><code>pf-screenshot-mapping</code></td><td>Maps screenshots and UI mockups (any fidelity) to PatternFly 6 layout and building-block components.</td><td>stable</td></tr>
 </table>
@@ -291,6 +292,7 @@ PatternFly team tools and skill incubation — issue triage, release management,
 <tr><td nowrap><code>pf-summarize-jira-issues</code></td><td>Summarize your current sprint workload from Jira — assigned issues, contributor roles, and priorities.</td><td>—</td></tr>
 <tr><td nowrap><code>pf-summarize-pr-reviews</code></td><td>Summarize GitHub pull requests awaiting your review with status, age, and priority.</td><td>—</td></tr>
 <tr><td nowrap><code>pf-token-build</code></td><td>Build CSS design tokens for PatternFly core and copy them to the PatternFly repo.</td><td>—</td></tr>
+<tr><td nowrap><code>pf-utility-styles-audit</code></td><td>Audit SCSS, CSS, and inline styles in the current project and report which declarations can be replaced by that project's PatternFly utility classes (pf-v5-u-* or pf-v6-u-*, matching the installed @patternfly/patternfly).</td><td>stable</td></tr>
 <tr><td nowrap><code>pf-write-example-description</code></td><td>Write and refine example descriptions for PatternFly.org component and demo pages.</td><td>—</td></tr>
 </table>
 
@@ -304,7 +306,7 @@ PatternFly team tools and skill incubation — issue triage, release management,
 **Eval coverage**
 
 - Consumer: 57/57 (100%)
-- Workshop: 0/21 (0%)
+- Workshop: 2/23 (8%)
 
 ---
 
@@ -335,6 +337,7 @@ Generated from skill frontmatter and section headings. Token cost is a relative 
 | `uxd-research-heuristic-eval` | UXD practitioners | Input Type Required Default Interface to evaluate Screenshots, image files, text descriptions... | Output Format Location Evaluation report .md and .html [project-dir]/heuristic-eval-[date].[ext] | XL |
 | `uxd-experience-narrative-create` | UX designers | A problem brief, a completed as-is/to-be journey map, an optional edited Miro storyboard, and optional target codebase | A Miro-editable To-Be storyboard, final experience narrative, and structured prototype handoff | M |
 | `uxd-experience-review` | UX designers | A problem brief, an experience narrative, a prototype, a paired vision map when available, and optional product principles | A review scorecard, improvement list, and presentation plan | M |
+| `uxd-kit` | Front-end engineers and UX engineers building or consuming a shared component kit | A page, component, or refactor to author or review, plus the project's kit location and export prefix | Kit-conformant JSX/CSS, a tier and placement decision, or a review against the checklist | L |
 | `uxd-problem-brief-create` | UX designers and product managers | A problem, feature request, or discovery brief, plus optional evidence | A problem brief in markdown | M |
 | `pf-a11y-audit` | PatternFly designers and developers | Task context | Per finding: [ERRORWARNINFO] file/path.tsx:42 — description (WCAG X.X.X) Found: what was dete... | L |
 | `pf-a11y-keyboard` | PatternFly designers and developers | Source Required Description URL Yes URL to a running application (localhost or deployed) Focu... | Structured result | L |
@@ -352,7 +355,7 @@ Generated from skill frontmatter and section headings. Token cost is a relative 
 | `pf-figma-token-check` | PatternFly designers and developers | Theme: Infer default vs Red Hat from brand accent when present: #ee0000 → Red Hat; #0066cc → ... | Structured result | L |
 | `pf-glass-check` | PatternFly designers and developers | Task context | Structured result | L |
 | `pf-icon-finder` | PatternFly designers and developers | Task context | Structured result | M |
-| `pf-catalog-interaction-patterns` | PatternFly designers and developers | Task context | When returning matches: | M |
+| `pf-catalog-interaction-patterns` | PatternFly designers and developers | Task context | When returning matches: | L |
 | `pf-figma-design-mode` | PatternFly designers and developers | Task context | Structured result | S |
 | `pf-screenshot-mapping` | PatternFly designers and developers | Task context | Structured result | M |
 | `pf-css-migration-scan` | PatternFly designers and developers | Task context | For each finding include: file path current class/token recommended PF6 replacement confidenc... | S |
@@ -391,4 +394,5 @@ Generated from skill frontmatter and section headings. Token cost is a relative 
 | `pf-summarize-jira-issues` | Contributors and maintainers | Task context | Structured result | M |
 | `pf-summarize-pr-reviews` | Contributors and maintainers | Task context | Structured result | M |
 | `pf-token-build` | Contributors and maintainers | Task context | Structured result | S |
+| `pf-utility-styles-audit` | Contributors and maintainers | Task context | Structured result | L |
 | `pf-write-example-description` | Contributors and maintainers | Task context | Structured result | M |

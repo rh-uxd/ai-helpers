@@ -1,0 +1,95 @@
+# Custom prototype agent harness.
+#
+# NOT derived from the code agent — the code agent's providers (vertex-ai,
+# gitleaks, package-registries) require CI-only credentials. This harness
+# is self-contained with only the providers needed for prototyping.
+#
+# Flow: pre_script → sandbox (prototype agent) → post_script (skipped locally)
+agent: agents/prototype.md
+doc: docs/prototype.md
+description: "UX prototype creator — generates PatternFly prototypes from feature descriptions"
+
+model: google-vertex/gemini-3.8-flash
+effort: high
+role: coder
+slug: fullsend-ai-prototype
+
+image: ghcr.io/fullsend-ai/fullsend-code@sha256:0548bcd89b448bfa00ccaba9e63700791b22d2e57b9f86da9bb310ee9e8087ef
+policy: policies/base.yaml
+
+# Inference: Vertex AI via WIF in CI.
+providers:
+  - vertex-ai
+
+pre_script: scripts/pre-prototype.sh
+post_script: scripts/post-prototype-wrapper.sh
+
+# Vertex AI credentials for the sandbox (local copies of upstream agent env files).
+host_files:
+  - src: env/gcp-vertex.env
+    dest: /sandbox/workspace/.env.d/gcp-vertex.env
+    expand: true
+  - src: env/ssl-cainfo.env
+    dest: /sandbox/workspace/.env.d/ssl-cainfo.env
+    expand: true
+  - src: ${GOOGLE_APPLICATION_CREDENTIALS}
+    dest: /tmp/.gcp-credentials.json
+    optional: true
+  - src: ${GCP_OIDC_TOKEN_FILE}
+    dest: /sandbox/workspace/.gcp-oidc-token
+    optional: true
+  # Pre-script writes issue JSON on the runner; mount it into the sandbox.
+  - src: ${RUNNER_TEMP}/issue-context.json
+    dest: /tmp/issue-context.json
+    optional: true
+
+# The prototype-context skill provides autonomous prototyping instructions.
+# GitHub-only for v1. Jira/GitLab overlays planned.
+skills:
+  - skills/prototype-context
+
+validation_loop:
+  script: scripts/validate-prototype-output.sh
+  preflight_check: 'python3 -c "import jsonschema"'
+  schema: schemas/prototype-result.schema.json
+  max_iterations: 2
+  feedback_mode: append
+
+# Prototype generation is opt-in only via /fs-prototype slash command.
+# Same interaction model on both GitHub and Jira (comment polling).
+trigger: >
+  event.entity.kind == "work_item"
+    && event.transition.kind == "comment_added"
+    && has(event.transition.comment.command)
+    && event.transition.comment.command == "/fs-prototype"
+
+allow_runtime_fetch: true
+allowed_remote_resources:
+  - https://raw.githubusercontent.com/fullsend-ai/fullsend/
+  - https://raw.githubusercontent.com/fullsend-ai/agents/
+  - https://raw.githubusercontent.com/rh-uxd/ai-helpers/
+
+timeout_minutes: 60
+
+env:
+  runner:
+    REPO_FULL_NAME: "${REPO_FULL_NAME}"
+    PUSH_TOKEN: "${PUSH_TOKEN}"
+    PUSH_TOKEN_SOURCE: "${PUSH_TOKEN_SOURCE}"
+    ISSUE_NUMBER: "${ISSUE_NUMBER}"
+    JIRA_BASE_URL: "${JIRA_BASE_URL}"
+    ISSUE_URL: "${GITHUB_ISSUE_URL}"
+    GH_TOKEN: "${GH_TOKEN}"
+    FULLSEND_FORGE: github
+  sandbox:
+    ISSUE_NUMBER: "${ISSUE_NUMBER}"
+    ISSUE_URL: "${GITHUB_ISSUE_URL}"
+    REPO_FULL_NAME: "${REPO_FULL_NAME}"
+    FULLSEND_FORGE: github
+    GIT_AUTHOR_NAME: "fullsend-prototype"
+    GIT_AUTHOR_EMAIL: "${GIT_BOT_EMAIL}"
+    GIT_COMMITTER_NAME: "fullsend-prototype"
+    GIT_COMMITTER_EMAIL: "${GIT_BOT_EMAIL}"
+    # Inference credentials are provided by Vertex AI WIF in CI.
+    # For local testing with direct Anthropic API, set these in the env file:
+    #   ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL

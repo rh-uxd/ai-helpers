@@ -38,4 +38,6 @@ Sample-data columns are ID, Screen (`SCR-*`), Purpose, and Starting state. The t
 
 ## After writing
 
+Verify that every element ID referenced in `journeys.json` action selectors appears in the corresponding `SCR-*` screen HTML, and that every visible UI section in the prototype has a counterpart in the spec. The design spec must be a complete projection of what was built - a QE engineer reading only the spec should know every control exists.
+
 Set `design_spec_path` in `metadata.json` and `prototype-summary.yaml` to the file written. On refinement, rewrite the file from the updated prototype, `journeys.json`, and `states.json` so the HTML stays the built UI.

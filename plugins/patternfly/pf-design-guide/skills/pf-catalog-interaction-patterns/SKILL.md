@@ -1,10 +1,10 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns and collection-view coordination across PatternFly components. Use when selecting components by interaction, coordinating list queries and empty states, or reviewing collection toolbar behavior during refetch.
+description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including collections, forms, and wizards. Use when selecting components by interaction, looking up supported interactions, coordinating list queries and empty states, reviewing collection toolbar behavior during refetch, or defining validation, navigation, unsaved-work protection, and submission/recovery.
 version: 0.1.0
 ---
 
-Find the right PatternFly component for a given interaction pattern. This skill indexes components by **how users interact with them**, complementing component-centric documentation that answers "what can this component do?"
+Find the right PatternFly component for a given interaction pattern, or look up the interactions a component supports. This skill indexes components by **how users interact with them**, complementing component-centric documentation that answers "what can this component do?" It also covers coordinated interaction patterns across components, including form and wizard workflows that require application state rather than a component alone.
 
 For an explicitly non-PatternFly application, stay within the requested framework; do not append PatternFly component recommendations.
 
@@ -12,18 +12,24 @@ For an explicitly non-PatternFly application, stay within the requested framewor
 
 If `@patternfly/patternfly-mcp` is available, use it to fetch full documentation, props, and examples **after** identifying the right component from this catalog.
 
+For form and wizard implementation, retrieve their design guidelines and relevant examples, plus Helper text accessibility guidance. Match APIs and examples to the project's installed PatternFly version. If MCP is unavailable, use the linked official guidance in the behavior reference; do not invent props or claim examples implement every application policy.
+
 ## When to use this skill
 
 - "I need a component that lets users reorder items"
 - "What supports keyboard shortcuts?"
 - "Which components can expand/collapse content?"
 - "What's the right component for a toggle action?"
+- "How should a wizard validate steps and protect unsaved work?"
+- "How should a form report errors and recover from a failed save?"
 - Prototyping a UI and need to select components based on required interactions
 - Coordinating sort/filter changes, refetching toolbars, or first-use versus filtered-empty collection views
 
 ## Interaction catalog
 
-The catalog lives in `references/interaction-catalog.md`. It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection). Read the reference file for the full mapping.
+The catalog lives in [references/interaction-catalog.md](references/interaction-catalog.md). It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection, Workflow).
+
+For form or wizard workflows, read [references/form-wizard-behaviors.md](references/form-wizard-behaviors.md). It covers validated progression, unsaved-work protection, accessible validation feedback, and submission/recovery. Cancellation and submission have one shared policy for both components.
 
 For collection views that combine Table, Toolbar, Pagination, EmptyState, and loading/error feedback, read [references/collection-behaviors.md](references/collection-behaviors.md). It covers sort/filter query coordination, toolbar behavior during refetch, state branching, and duplicate-action coordination.
 
@@ -45,6 +51,14 @@ Read `references/collection-behaviors.md` and apply only the relevant C1–C5 be
 1. User asks what interactions a component supports.
 2. Search the catalog for that component name.
 3. Return all interaction patterns the component appears in.
+
+### Coordinating form and wizard behaviors
+
+1. Choose a surface based on task complexity, dependencies, and context; do not force simple forms into wizards.
+2. Read the form and wizard behavior reference and identify the applicable behaviors and their required state.
+3. State product-specific validation gates, meaningful-edit criteria, supported exit paths, and submission/retry semantics. Ask for missing policy when it affects correctness.
+4. Recommend components together with the application-owned coordination, exceptions, and interaction checks. For implementation details, retrieve version-matched MCP guidance if available.
+5. Distinguish guidance coverage from verified behavior. Do not report success based only on compilation, component props, or a prose checklist.
 
 ## Output format
 
@@ -68,6 +82,8 @@ When listing a component's interactions:
 - **Keyboard**: Enter/Space to toggle; Escape to close
 - **Focus**: Traps focus when open; restores on close
 ```
+
+For coordinated workflows, add the applicable behavior, required application state/policy, and verification checks after the component matches. Keep the response scoped to the user's task; do not reproduce the entire reference.
 
 ## Common misconception
 

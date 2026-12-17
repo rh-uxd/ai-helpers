@@ -8,22 +8,6 @@
     ]
   },
   {
-    "name": "FlyingWHR/tashan",
-    "url": "https://github.com/FlyingWHR/tashan",
-    "description": "",
-    "files": [
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-mcp.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-react.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-patternfly.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-workshop.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-uxd-workshop.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-migration.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-code-review.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-design-audit.html",
-      "web/capability/plugin-rh-uxd-ai-helpers-pf-design-guide.html"
-    ]
-  },
-  {
     "name": "andre-motta/model-routing-eval",
     "url": "https://github.com/andre-motta/model-routing-eval",
     "description": "Cheapest model and effort that still passes, per coding-task tier. agent-eval-harness dataset behind the Red Hat AI Enablement session on token and model cost optimization.",
@@ -58,7 +42,32 @@
       "data/discovery/2026-11-12/baseline-identities.json",
       "data/discovery/2026-11-13/baseline-identities.json",
       "data/discovery/2026-11-14/baseline-identities.json",
-      "data/discovery/2026-11-16/baseline-identities.json"
+      "data/discovery/2026-11-16/baseline-identities.json",
+      "data/discovery/2026-11-17/baseline-identities.json",
+      "data/discovery/2026-11-18/baseline-identities.json",
+      "data/discovery/2026-11-19/baseline-identities.json",
+      "data/discovery/2026-11-20/baseline-identities.json",
+      "data/discovery/2026-11-21/baseline-identities.json",
+      "data/discovery/2026-11-22/baseline-identities.json",
+      "data/discovery/2026-11-23/baseline-identities.json",
+      "data/discovery/2026-11-24/baseline-identities.json",
+      "data/discovery/2026-11-25/baseline-identities.json",
+      "data/discovery/2026-11-26/baseline-identities.json",
+      "data/discovery/2026-11-27/baseline-identities.json",
+      "data/discovery/2026-11-28/baseline-identities.json",
+      "data/discovery/2026-11-29/baseline-identities.json",
+      "data/discovery/2026-11-30/baseline-identities.json",
+      "data/discovery/2026-12-01/baseline-identities.json",
+      "data/discovery/2026-12-02/baseline-identities.json",
+      "data/discovery/2026-12-03/baseline-identities.json",
+      "data/discovery/2026-12-04/baseline-identities.json",
+      "data/discovery/2026-12-05/baseline-identities.json",
+      "data/discovery/2026-12-06/baseline-identities.json",
+      "data/discovery/2026-12-11/baseline-identities.json",
+      "data/discovery/2026-12-12/baseline-identities.json",
+      "data/discovery/2026-12-13/baseline-identities.json",
+      "data/discovery/2026-12-14/baseline-identities.json",
+      "data/discovery/2026-12-15/baseline-identities.json"
     ]
   },
   {
@@ -118,27 +127,7 @@
       "skills/2998-patternfly/12763-pf-css-token-check/README.md",
       "skills/3001-pf-design-audit/12813-pf-css-token-check/README.md",
       "skills/2998-patternfly/12791-pf-figma-diff/references/troubleshooting.md",
-      "skills/3006-pf-workshop/12841-pf-figma-diff/references/troubleshooting.md",
-      "skills/3011-uxd-research/12864-uxd-research-heuristic-eval/references/report-templates.md"
-    ]
-  },
-  {
-    "name": "kosif199022-jpg/kosif-tool",
-    "url": "https://github.com/kosif199022-jpg/kosif-tool",
-    "description": "KOSIF TOOL: Claude motion style library, original production prompts and source video links",
-    "files": [
-      ".claude/skills/kosif-superpowers/vendor/kosif-atlas/skills/3011-uxd-research/SOURCE.md",
-      ".claude/skills/kosif-superpowers/vendor/kosif-atlas/skills/3000-pf-code-review/SOURCE.md",
-      ".claude/skills/kosif-superpowers/vendor/100-superskills/skills/accessibility-wcag/references/sources.md",
-      ".claude/skills/kosif-superpowers/vendor/kosif-atlas/skills/3011-uxd-research/12864-uxd-research-heuristic-eval/references/report-templates.md"
-    ]
-  },
-  {
-    "name": "opendatahub-io/agentic-ci",
-    "url": "https://github.com/opendatahub-io/agentic-ci",
-    "description": "Run AI coding agents in sandboxed CI environments",
-    "files": [
-      "tests/test_plugins.py"
+      "skills/3006-pf-workshop/12841-pf-figma-diff/references/troubleshooting.md"
     ]
   },
   {
@@ -177,11 +166,7 @@
     "files": [
       "docs/architecture.md",
       "src/docs.json",
-      "src/collection.patternFlyApi.json",
-      "tooling/collections/__tests__/update.patternFlyDocsHelpers.test.ts",
-      "tooling/collections/__tests__/update.patternFlyDocs.test.ts",
-      "tooling/collections/__tests__/helpers.test.ts",
-      "src/__tests__/__snapshots__/collection.patternFlyDocs.test.ts.snap"
+      "src/collection.patternFlyApi.json"
     ]
   },
   {
@@ -200,16 +185,7 @@
     "description": "Nixpkgs overlay for AI agent skills from skills.sh and skillsdirectory.com",
     "files": [
       "data/codex-marketplaces/github.com/opendatahub-io/skills-registry.json",
-      "data/codex-plugins/sources.json",
-      "data/claude-code-plugins/sources.json"
-    ]
-  },
-  {
-    "name": "tal-hason/cursor-stuff",
-    "url": "https://github.com/tal-hason/cursor-stuff",
-    "description": "my private Cursor pipeline workflow",
-    "files": [
-      "agents/pf-coding-standards.md"
+      "data/codex-plugins/sources.json"
     ]
   }
 ]

@@ -1,0 +1,147 @@
+# Prototype Agent
+
+Generates UX prototypes from feature descriptions in GitHub
+issues or Jira tickets. Produces a standalone HTML prototype, user journey
+definitions, page state coverage, and a QE-companion design spec.
+
+## When to use
+
+Comment `/fs-prototype` on an issue that describes a feature you want to
+visualize. The agent generates a prototype, opens a draft PR, and posts
+a preview URL directly on the issue.
+
+## Prerequisites
+
+- Fullsend must be installed in the repository (`.fullsend/config.yaml` +
+  GitHub App)
+- The prototype agent must be registered in the repository's
+  `.fullsend/config.yaml`:
+
+```yaml
+agents:
+  - name: prototype
+    source: harness/prototype.yaml
+    model: google-vertex/gemini-3.8-flash  # or sonnet/opus
+```
+
+- For Jira-triggered runs, the Jira poller workflow must be configured
+
+## Issue requirements
+
+The preflight check classifies the issue into a tier based on **extractable
+content** — not text formatting. It checks for what `uxd-prototype-create`
+Step 4 actually consumes: user needs, flows, and entities.
+
+### Core signals (need at least 2 of 3 to proceed)
+
+| Signal | What the pre-script looks for | Without it, the agent... |
+|--------|------------------------------|--------------------------|
+| **User need** | Description with 50+ words describing who needs what | Invents a use case from the title alone |
+| **Flows** | Action verbs suggesting user workflows ("create," "manage," "configure") | Guesses at journeys with no grounding |
+| **Entities** | Concrete nouns the user works with ("projects," "API keys," "pipelines") | Generates generic placeholders |
+
+If the issue has fewer than 2 core signals, the agent comments with a
+fillable checklist of what's missing and removes the label. No AI tokens
+are used (~$0.00).
+
+**API-only tickets** (no UI component) are always rejected — the prototype
+agent generates UI prototypes and cannot prototype backend-only features.
+
+### Tiers
+
+| Tier | Signals | What happens |
+|------|---------|-------------|
+| **Reject** | <2 core signals | Comment with checklist. Stop. $0.00. |
+| **Basic** | 2+ core signals, no enrichments | Prototype with explicit assumption markers in PR body |
+| **Full** | 3 core signals + enrichments | Full prototype with grounded journeys and states |
+
+### Enrichments (improve quality, never block)
+
+- **State triggers** — mentions of empty, error, loading, or permission states
+- **Figma link or screenshot** — design reference for layout and components
+- **Acceptance criteria** — testable conditions for "done"
+- **Target codebase** — builds within an existing repo instead of standalone
+- **Persona** — which user role the prototype targets (defaults to "application user")
+
+## Triggers
+
+| Trigger | Source | How it works |
+|---------|--------|-------------|
+| `/fs-prototype` comment | GitHub issue | Fullsend dispatch workflow detects the slash command |
+| `/fs-prototype` comment | Jira issue | Jira poller dispatches via GitHub |
+
+## What you get
+
+When the agent completes, you receive:
+
+1. **A PR** with the prototype artifacts on a feature branch
+2. The PR body includes local preview instructions and a summary of what was built
+
+The PR contains:
+
+| Artifact | Path | Description |
+|----------|------|-------------|
+| Prototype | `artifacts/{ID}/prototype/` | Standalone HTML with PatternFly |
+| Journeys | `artifacts/{ID}/journeys.json` | User journey definitions |
+| States | `artifacts/{ID}/states.json` | Page state definitions |
+| Design spec | `artifacts/{ID}/{ID}-design-spec.md` | QE companion document |
+| Metadata | `artifacts/{ID}/metadata.json` | Provenance and configuration |
+
+## How to preview
+
+Clone the prototype branch and open the HTML directly:
+
+```bash
+git clone https://github.com/rh-uxd/ai-helpers.git && cd ai-helpers
+git checkout agent/123-feature-name
+open artifacts/123/prototype/index.html
+```
+
+Use URL parameters to switch states: `?state=empty`, `?state=loading`, `?state=error`.
+
+## Configuration
+
+### Model selection
+
+The agent defaults to the model specified in `config.yaml`. Override per-run
+with `fullsend agent set prototype --model sonnet`.
+
+| Model | Use case | Cost |
+|-------|----------|------|
+| Haiku | Not recommended — prototype quality too low | Lowest |
+| Sonnet | Good for testing and iteration | Moderate |
+| Opus | Production quality prototypes | Highest |
+
+### Environment variables
+
+| Variable | Scope | Description |
+|----------|-------|-------------|
+| `ISSUE_URL` | Sandbox | Canonical work item URL |
+| `ISSUE_NUMBER` | Sandbox | Issue number or Jira key |
+| `REPO_FULL_NAME` | Sandbox | Repository slug |
+| `FULLSEND_TRACKER` | Sandbox | `jira` when source is Jira |
+
+## Architecture
+
+The prototype agent is a **custom agent** — same architecture pattern as
+`fullsend-ai/rfe-creator`. It has its own harness, pre-script, validation
+schema, and docs with no `base:` chain to the upstream code agent.
+
+### Skills loaded
+
+- `prototype-context` — Fullsend sandbox adapter (env var mapping, output contract, PF component guidance)
+
+The `prototype-context` skill provides the autonomous prototyping
+instructions. The interactive `uxd-prototype-create` skill in
+`plugins/uxd-prototype/` is the Claude Code counterpart for human-in-the-loop
+prototyping.
+
+## Limitations
+
+- **Standalone only** — workspace integration (building within an existing
+  codebase) is not yet supported in autonomous mode.
+- **No interactive design decisions** — the agent uses sensible defaults.
+  Human-in-the-loop design choices require the interactive
+  `uxd-prototype-create` skill in Claude Code or Cursor.
+- **No Figma rendering** — the agent reads Figma metadata but cannot
+  screenshot or render Figma designs without the Figma MCP.

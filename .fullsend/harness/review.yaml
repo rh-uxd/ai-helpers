@@ -1,5 +1,5 @@
 # Thin ai-helpers overlay over the pinned upstream review harness.
-base: https://raw.githubusercontent.com/fullsend-ai/agents/87a43fcb849546b267a619434ca19dedde8df476/harness/review.yaml#sha256=d3e79644c7d3361d8aafb643f94b34779c5779bcdb3a7a952b8b53ff2e14cfd9
+base: https://raw.githubusercontent.com/fullsend-ai/agents/8f5ebd4ad8021d6d593e1f692e81bb22ce2549da/harness/review.yaml#sha256=b158867d03fd8f35f40f6fcd9ff75405abc8c0d5cf72f0cc8a0900f5d58439ea
 
 description: "Fullsend review with ai-helpers-specific augmentation"
 

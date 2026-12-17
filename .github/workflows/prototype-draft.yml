@@ -1,0 +1,21 @@
+name: Prototype PR Draft
+
+on:
+  pull_request:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  draft:
+    name: Convert to draft
+    if: startsWith(github.head_ref, 'agent/')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Convert prototype PR to draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr ready --undo "${{ github.event.pull_request.number }}" \
+            --repo "${{ github.repository }}" 2>/dev/null || true
