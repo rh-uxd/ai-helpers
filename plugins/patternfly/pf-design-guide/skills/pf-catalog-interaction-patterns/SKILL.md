@@ -1,6 +1,6 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including forms and wizards. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, looking up a component's supported interactions, building prototypes that require interaction-based component lookup, or defining workflow behaviors such as validation, navigation, unsaved-work protection, and submission/recovery.
+description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including forms and wizards. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, looking up a component's supported interactions, building prototypes that require interaction-based component lookup, or defining workflow behaviors such as validation, navigation, unsaved-work protection, and submission/recovery. Also use when composing enumerable filters and populated-selector filtering.
 version: 0.1.0
 ---
 
@@ -27,6 +27,14 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 The catalog lives in [references/interaction-catalog.md](references/interaction-catalog.md). It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection, Workflow).
 
 For form or wizard workflows, read [references/form-wizard-behaviors.md](references/form-wizard-behaviors.md). It covers validated progression, unsaved-work protection, accessible validation feedback, and submission/recovery. Cancellation and submission have one shared policy for both components.
+
+## Filter and selector behavior lookup
+
+For bounded enumerable multi-value filters, static versus async dropdown search, or populated project-style selector filtering, read `references/filter-selector-behaviors.md`. Return applicable F1–F4 transitions, component roles, verification steps, provenance, and unresolved scope—not only component names. Do not turn the product threshold or project-selector continuity rule into a universal PatternFly requirement.
+
+## Scope gate
+
+If the user explicitly uses a different design system or asks for non-PatternFly guidance, do not recommend PatternFly components, imports, or hypothetical PatternFly alternatives. Answer in that context or suggest its documentation instead.
 
 ## Workflow
 
