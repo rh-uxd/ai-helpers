@@ -1,0 +1,6 @@
+prompt: >
+  Our PatternFly React v6 integrations list, detail page, and canvas show health using
+  Label color="red" for Failed and color="green" for Healthy, without icons. The product
+  maps Failed to danger and Healthy to success. Team tags and selected filters also use
+  colored labels. Review how these indicators should be rendered consistently and give
+  a concrete API example and verification check. We are not changing notification routing.
