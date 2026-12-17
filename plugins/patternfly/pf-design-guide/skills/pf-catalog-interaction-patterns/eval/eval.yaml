@@ -54,6 +54,11 @@ traces:
   events: true
   metrics: true
 
+# Prompt context verified against agent-eval-harness 1.22.0 score.py:
+# _render_jinja2_template exposes inputs, annotations, and conversation.
+# Hover/scope use semantic judges deliberately: proximity regexes reject correct
+# negations ("Popover must not open on hover") and miss hypothetical PF addenda.
+# These remain model-scored assertions, not deterministic offline guarantees.
 judges:
   - name: hover_not_popover
     description: Hover queries return Tooltip, NOT Popover/Menu as hover-triggered
