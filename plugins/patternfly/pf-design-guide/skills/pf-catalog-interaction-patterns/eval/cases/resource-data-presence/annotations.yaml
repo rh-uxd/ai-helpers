@@ -1,0 +1,6 @@
+scenario: resource-detail
+acceptance:
+- Initially hide the switcher and show EmptyState; disabled is not sufficient.
+- When data exists show the switcher and the selected representation.
+- When data becomes absent hide the switcher again and show the empty state.
+- Do not invent an emptiness or view-applicability algorithm.

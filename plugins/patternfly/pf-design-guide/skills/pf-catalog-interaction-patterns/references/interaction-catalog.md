@@ -214,6 +214,19 @@ Components indexed by the user interactions they support. Use this catalog to fi
 
 ---
 
+## Resource-detail coordination — separate applicability
+
+These mappings supplement basic component interactions. Read [Resource-detail behaviors](resource-detail-behaviors.md) for R1–R4, exact provenance, and boundaries.
+
+| Interaction need | Components | Scoped behavior |
+|------------------|------------|-----------------|
+| A related resource was soft-deleted | Table / DescriptionList, Label, Tooltip | Replace its dead link with plain text plus Deleted and an explanation, consistently in list/detail (R1) |
+| Switch workflow structured-data representations | ToggleGroup, TreeView, Table, CodeEditor | Typed read-only Schema, data-key Table columns, formatted searchable read-only JSON; no invented view-applicability tests or all-three-everywhere requirement (R2) |
+| Workflow panel changes between data and no data | ToggleGroup, EmptyState | Show the switcher only with data; hide it and show the empty state without data (R3) |
+| Inspect workflow output versus input | TreeView, Table, CodeEditor | Preserve contextual defaults; output read-only/no dragging, input schema-field dragging optional (R4) |
+
+---
+
 ## Workflow — Form and wizard behaviors
 
 These interactions require application state and coordinated handlers, not just component selection. Read [Form and wizard behaviors](form-wizard-behaviors.md) for applicability, required state, defaults, exceptions, and verification.

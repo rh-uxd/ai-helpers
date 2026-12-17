@@ -1,6 +1,6 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including forms and wizards. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, looking up a component's supported interactions, building prototypes that require interaction-based component lookup, or defining workflow behaviors such as validation, navigation, unsaved-work protection, and submission/recovery.
+description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including forms and wizards. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, looking up a component's supported interactions, building prototypes that require interaction-based component lookup, or defining workflow behaviors such as validation, navigation, unsaved-work protection, and submission/recovery. Also use when coordinating deleted-resource references and workflow structured-data panels.
 version: 0.1.0
 ---
 
@@ -27,6 +27,10 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 The catalog lives in [references/interaction-catalog.md](references/interaction-catalog.md). It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection, Workflow).
 
 For form or wizard workflows, read [references/form-wizard-behaviors.md](references/form-wizard-behaviors.md). It covers validated progression, unsaved-work protection, accessible validation feedback, and submission/recovery. Cancellation and submission have one shared policy for both components.
+
+## Resource-detail behavior lookup
+
+For deleted related-resource links in lists/details or workflow input/output data panels, read `references/resource-detail-behaviors.md`. Keep its two applicability sections separate. Return the scoped behavior, component mapping, source boundary, and verification steps—not just component names. Preserve unresolved view applicability; do not invent an algorithm or require all three views for every dataset. When explaining provenance, report both the ticket’s M locator and the verified pinned passage/commit; they are different snapshots, not interchangeable line numbers.
 
 ## Workflow
 
