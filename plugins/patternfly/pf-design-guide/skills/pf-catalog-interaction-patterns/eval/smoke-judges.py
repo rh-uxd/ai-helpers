@@ -78,6 +78,7 @@ EXPECTED_ROUTES = {
 }
 
 EXPECTED_ROUTES.update({
+    'background-status-labels': {'background_behavior', 'background_boundaries'},
     'background-health-transition': {'background_behavior', 'background_boundaries'},
     'background-page-error-shell': {'background_behavior', 'background_boundaries'},
     'background-partial-success': {'background_behavior', 'background_boundaries'},

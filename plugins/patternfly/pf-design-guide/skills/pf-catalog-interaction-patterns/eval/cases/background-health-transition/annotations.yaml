@@ -4,4 +4,6 @@ acceptance:
   positioned overlay or local dismiss machinery.
 - Identify Payments-east in notification description; a visible status Label does not justify dropping
   failure feedback.
+- Render resource health as semantic status Labels with defined status colors and icons, not
+  merely nonstatus colored labels; retain readable status text.
 - Verify named entity transition while attention is elsewhere, shared routing and absence of bespoke overlay.

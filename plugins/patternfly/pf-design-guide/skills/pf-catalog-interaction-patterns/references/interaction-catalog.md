@@ -224,7 +224,7 @@ For resource lists, detail pages, and canvases, use [background resource-status 
 | Success already evident in control, navigation, saved state, or bulk rows | Success toast optional; retain creation success, errors, and essential context (A2) |
 | Primary action succeeds, dependent non-fatal step fails | Persistent warning toast, not normal auto-dismissing success or total failure (A3) |
 | Page-level loading failure | Error inside content frame; preserve header, shell, and navigation away (A4) |
-| List/detail resource status | Label provides entity state; does not replace shared background error notification |
+| List/detail resource status | Use semantic status Label with its defined status color and icon, not a nonstatus colored label; entity state does not replace shared background error notification |
 
 ---
 

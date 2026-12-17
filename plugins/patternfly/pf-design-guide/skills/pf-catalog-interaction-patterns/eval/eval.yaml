@@ -133,6 +133,10 @@ judges:
       boundaries. Do not require irrelevant exclusions in every answer.
       - Shared application toast routing and entity description for background changes;
         useAlerts and autoDismiss are source application APIs, not public PF APIs.
+      - Resource health/status indicators use semantic status Labels with defined
+        status colors, icons, and readable text, not merely colored nonstatus labels.
+        Preserve nonstatus tags/categories; do not invent unsupported status props
+        or product mappings. This Label guidance is separate from A1–A4 provenance.
       - Visible-success omission is permission, not a ban. Creation success toasts,
         error feedback and essential-context alerts remain. A Label does not justify
         suppressing background failures.

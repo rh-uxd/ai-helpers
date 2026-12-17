@@ -1,0 +1,10 @@
+scenario: background-status
+acceptance:
+- Require semantic status Labels with defined status colors, corresponding icons, and readable
+  status text on all three resource surfaces; color-only nonstatus Labels are not sufficient.
+- Use the supplied product mapping, Failed to danger and Healthy to success, through Label's
+  status prop with a concrete valid React v6 example; preserve built-in status icons rather
+  than replacing them with arbitrary icons or inventing unsupported status prop values.
+- Keep team tags and selected filters as nonstatus labels rather than converting every label.
+- Verify consistent status styling, icons, and readable text across list, detail, and canvas;
+  do not claim a rendered implementation has been tested from prose alone.

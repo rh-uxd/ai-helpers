@@ -33,7 +33,7 @@ The catalog lives in [references/interaction-catalog.md](references/interaction-
 
 For form or wizard workflows, read [references/form-wizard-behaviors.md](references/form-wizard-behaviors.md). It covers validated progression, unsaved-work protection, accessible validation feedback, and submission/recovery. Cancellation and submission have one shared policy for both components.
 
-For background list/detail/canvas status changes, read [background resource-status feedback](references/background-status-behaviors.md) for shared Alert/AlertGroup routing, entity context, A1–A4 exceptions, and shell-preserving errors. Use it for coordinated behavior, not only component lookup.
+For background list/detail/canvas status changes, read [background resource-status feedback](references/background-status-behaviors.md) for shared Alert/AlertGroup routing, entity context, A1–A4 exceptions, semantic status Labels with defined icons (not nonstatus colored labels), and shell-preserving errors. Use it for coordinated behavior, not only component lookup.
 
 ## Workflow
 

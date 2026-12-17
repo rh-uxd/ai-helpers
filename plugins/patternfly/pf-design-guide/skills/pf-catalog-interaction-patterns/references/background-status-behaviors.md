@@ -20,6 +20,16 @@ Use for background health/status transitions on resource lists, detail pages, or
 
 For ordinary Alert severity, toast versus inline placement, dismissal, and timeout behavior, reuse the [PatternFly Alert guidelines](https://www.patternfly.org/components/alert/design-guidelines/). Do not duplicate those rules here or infer a universal timeout. The delta is shared routing plus entity context, redundant-success exceptions, the qualified-success warning, and error containment. For asynchronous **form submission and retry**, use the separate [form/wizard contribution, PR #84](https://github.com/rh-uxd/ai-helpers/pull/84); this reference does not fork that workflow or assume it is merged.
 
+## Status indicators: use status Labels, not nonstatus colors
+
+Apply this flag to **every resource health/status indicator** on lists, detail pages, and canvases: use a PatternFly **status Label with its defined status color and icon**, alongside meaningful status text. A generic nonstatus label colored red, green, or blue is not an equivalent status indicator. Use the same product-approved status mapping on every surface. Tags, categories, and filter selections remain nonstatus labels; do not convert them all to statuses.
+
+For PatternFly React v6, use Label's `status` prop (`success`, `warning`, `danger`, `info`, or `custom`) rather than only `color`. For example, when the product maps Failed to danger, use `<Label status="danger">Failed</Label>`, not `<Label color="red">Failed</Label>`. Built-in statuses supply their appropriate icon and color; an explicit `icon` overrides that default, so do not replace it casually. For a product-specific custom status, use the approved mapping and icon; ask for missing semantics rather than inventing `status="error"`, `status="pending"`, or other unsupported values. Check version-matched APIs before implementation.
+
+Verify each health/status indicator has the semantic status styling, corresponding icon, and readable status text consistently across surfaces, while ordinary tags retain nonstatus styling. This is entity context, not an Alert variant or a substitute for A1 error feedback.
+
+This additional component guidance comes from the [PatternFly Label guidelines](https://www.patternfly.org/components/label/design-guidelines/) and [React Label API](https://www.patternfly.org/components/label/react/), not a newly extracted A1–A4 rule from the pinned MegaSkill.
+
 ## Exact provenance and locator differences
 
 [FELT-6320](https://redhat.atlassian.net/browse/FELT-6320) supplies A1–A4. Original MegaSkill: `.claude/skills/frontend-patternfly-ux/SKILL.md` in `automation-nexus/nexus-combined`, identified through [UXDOPS-2789](https://redhat.atlassian.net/browse/UXDOPS-2789), pinned to commit `3dad0a62316e5ed9ece109ac8a1a88fbb9dc2b9c`.
