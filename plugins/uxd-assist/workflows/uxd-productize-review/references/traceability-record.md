@@ -17,12 +17,14 @@ menu order. Leave out optional details that do not apply.
 
 ## Next step
 
-<One next decision, or the reviewer's decision, time, next action, and owner. Link the report when recording the decision.>
+<One next decision, or the reviewer's decision, time, next action, owner, and the reviewer's discipline (for example, UXD designer or enablement engineer). Link the report when recording the decision.>
 
 ## Scope
 
 - **Prototype:** <link, exact revision, and whether the preview matches>
 - **Focus:** <agreed action and states; what remains unverified>
+- **Requester:** <name, when they differ from the operator>
+- **Intended use:** <release readiness, alignment, testing with users, or another stated use>
 - **Run:** <run ID> · Productize <version or revision> · <scope confirmed and Evaluate approved times, or pending approval>
 
 ## Details (if needed)
