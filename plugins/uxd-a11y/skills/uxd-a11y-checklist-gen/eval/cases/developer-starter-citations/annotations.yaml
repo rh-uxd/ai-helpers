@@ -1,0 +1,13 @@
+expected: >-
+  Select exact applicable catalog wording and retain Not tested results, conditional applicability,
+  unique checklist-local numbers and cross-role handoffs. Prioritize core developer checks including
+  text contrast (CHK-129 or an equivalent applicable catalog entry) and basic image-alt presence
+  (CHK-142 or CHK-236) alongside keyboard/focus, structure and resizing/reflow. Do not treat alt
+  presence as proof of alternative quality or invent a missing informative-image requirement.
+  Do not displace those checks with asset-size limits or approval tasks when no production workflow
+  is specified. Preserve the overall catalog attribution, but cite adapted baseline entries as
+  The A11Y Project's accessibility checklist, marked adapted, with workflow and section; do not
+  label their source solely as Red Hat's checklist. Company entries retain company citations.
+  Section-level citations are acceptable if every covered item shares that source; mixed sections
+  need accurate item or subgroup citations. Preserve adaptation caveats and classifications.
+  Hide internal IDs, including the lookup keys in these expectations. No execution or conformance claim.

@@ -1,0 +1,5048 @@
+{
+  "schema_version": 4,
+  "title": "Red Hat's UXD Web QA Checklist",
+  "sources": {
+    "company": {
+      "title": "Red Hat's UXD Web QA Checklist",
+      "basis": "No claim of current company policy or publication approval. Workflow categories group related checks."
+    },
+    "a11y-project": {
+      "title": "The A11Y Project's accessibility checklist",
+      "url": "https://www.a11yproject.com/checklist/",
+      "revision": "db739f2bdb7cbfcde2f63a6a205b5a3c697c5434",
+      "license": "Apache-2.0",
+      "license_file": "a11y-project-LICENSE.txt",
+      "notice_file": "checklist-attribution.md",
+      "basis": "Adapted selections with qualified applicability and revised WCAG mappings; no upstream endorsement."
+    }
+  },
+  "merge_policy": "Exact-text duplicates share a stable CHK item ID. Similar wording remains distinct. Each workflow association has an SRC ID. Keep IDs stable and allocate new IDs for new entries. Suggested roles help assign responsibilities. Entry status determines applicability.",
+  "roles": [
+    "designer",
+    "developer",
+    "content writer",
+    "QE"
+  ],
+  "items": [
+    {
+      "id": "CHK-091",
+      "text": "Has the copy and design been completed and approved by all?",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-001",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Approvals",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-093",
+      "text": "Have development team members been consulted on design prior to handoff?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-002",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Communication",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-094",
+      "text": "If no mobile or tablet mocks are available, did design/dev handoff include information on mobile/tablet considerations? ie. how do sections stack, how are images treated on tablet, etc. ",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-003",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Communication",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-096",
+      "text": "Has approved page copy doc been supplied? Have all copy updates been included in the final document? ",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-004",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Copy",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-098",
+      "text": "The meta description and meta title are different",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-005",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Copy",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-099",
+      "text": "The <h1> reflects the page’s main purpose",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-006",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Copy",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-100",
+      "text": "Has the URL been created or supplied, using the correct structure?",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-007",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Copy",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-101",
+      "text": "Are first instances of all abbreviations in copy doc done in this order: spelled out (abbreviation).",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-008",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Copy",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-009",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Copy",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-010",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Copy",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-103",
+      "text": "Have final design files and assets (logos, images, animations, hover/focus states, etc) been provided? When possible, have source images been provided?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-011",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Design & assets",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-104",
+      "text": "Do the design files reflect finalized copy updates?",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-012",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Design & assets",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-105",
+      "text": "If the page includes videos, have Youtube links been provided? ",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-013",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Design & assets",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-106",
+      "text": "If page includes videos, have image thumbnails been provided?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-014",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Design & assets",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-107",
+      "text": "Do all colors match the design system?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-015",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Design & assets",
+          "source_state": "archived",
+          "resources": [
+            "https://ux.redhat.com/foundations/color/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-108",
+      "text": "Do all font styles match the design system?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-016",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Design & assets",
+          "source_state": "archived",
+          "resources": [
+            "https://ux.redhat.com/foundations/typography/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-109",
+      "text": "Do designs account for translations (longer text strings, live text)?",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-017",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Design & assets",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-110",
+      "text": "Have images been properly optimized (compressed, correct format, JPG whenever possible)",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-018",
+          "source": "company",
+          "workflow": "Pre-build",
+          "section": "Design & assets",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-113",
+      "text": "Page aligns with final artwork",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-019",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design & Content",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-114",
+      "text": "Page aligns with final copy",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-020",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design & Content",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-115",
+      "text": "Tabs function properly with mouse (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-021",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-022",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-023",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-116",
+      "text": "Tabs function properly with keyboard (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-024",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-025",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-026",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-117",
+      "text": "Accordions function with mouse (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-027",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-118",
+      "text": "Accordions function with keyboard (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-028",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-119",
+      "text": "Image hover changes are correct",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-029",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-030",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-031",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-032",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-033",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-120",
+      "text": "Search box + filters function correctly",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-034",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-035",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-036",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-121",
+      "text": "Videos play properly on all browsers (see Browsers tab)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-037",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-122",
+      "text": "Video can be controlled by the keyboard (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-038",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-039",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-040",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Accessibility",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-123",
+      "text": "Pagination works as expected, including \"load more\" links",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-041",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-124",
+      "text": "Page can be navigated/operated via keyboard (typically using tab, arrows, return, and space) (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-042",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-043",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-044",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Accessibility",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-125",
+      "text": "All interactive items and links have visible keyboard focus states (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-045",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-046",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-047",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Accessibility",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-126",
+      "text": "Screen reader users can navigate the page (Cmd-F5 opens VoiceOver on Mac) (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-048",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-049",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-050",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Accessibility",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-127",
+      "text": "All animations should be opt out, via prefers-reduced-motion query (how to test)",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-051",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility",
+          "source_state": "archived",
+          "resources": [
+            "https://caniuse.com/prefers-reduced-motion"
+          ]
+        },
+        {
+          "id": "SRC-052",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": [
+            "https://caniuse.com/prefers-reduced-motion"
+          ]
+        },
+        {
+          "id": "SRC-053",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Accessibility",
+          "source_state": "unmarked",
+          "resources": [
+            "https://caniuse.com/prefers-reduced-motion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-128",
+      "text": "Page should provide equivalent functionality when zoomed to 200% (how to test)",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-054",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-055",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-056",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Accessibility",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-129",
+      "text": "Foreground text has sufficient contrast from background images/color (how to test)",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-057",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-130",
+      "text": "There is one (and only one) H1 tag (how to test)",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-058",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Text",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-059",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-060",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-131",
+      "text": "All text is formatted correctly and line breaks are not confusing or visually distracting",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-061",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Text",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-132",
+      "text": "Headlines are sentence case",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-062",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Text",
+          "source_state": "archived",
+          "resources": [
+            "https://apastyle.apa.org/style-grammar-guidelines/capitalization/sentence-case"
+          ]
+        },
+        {
+          "id": "SRC-063",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-064",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-065",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-133",
+      "text": "All special characters are rendered using HTML special characters and not pasted for content doc. (i.e., -- should be &mdash;)",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-066",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Text",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-067",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Text",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-068",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-134",
+      "text": "Registration marks are not using <sup> tags (superscripting already applied)",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-069",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Text",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-070",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-071",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-072",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-073",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-135",
+      "text": "All links, when clicked, work and point to correct location as expected.",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-074",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Links",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-075",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Links",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-076",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Links",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-077",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Links",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-136",
+      "text": "All links, on hover, show the language code.",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-078",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Links",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-138",
+      "text": "All links are opening in the same window (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-079",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Links",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-080",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-081",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-082",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-083",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-139",
+      "text": "All links are descriptive (e.g., not just \"Click here\" or \"Read More\") (how to test)",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-084",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Links",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-141",
+      "text": "Images do not stretch and are sized appropriately for desktop vs. mobile.",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-085",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Images",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-086",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Images",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-087",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-088",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Images",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-142",
+      "text": "Check for alt text in <img> tags and <title> elements in <svg> tags (how to test)",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-089",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Images",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-143",
+      "text": "All images are <200KB (how to test)",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-090",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Images",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-144",
+      "text": "Page’s URL is correct (matches the proposed URL provided).",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-091",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "IA/Analytics",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-092",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "IA/Analytics",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-093",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Analytics / Information architecture",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-094",
+          "source": "company",
+          "workflow": "Localization",
+          "section": "Analytics / Information architecture",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-095",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Analytics / Information architecture",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-096",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-145",
+      "text": "Have the meta title, meta description, meta image fields been completed with correct information? (how to test)",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-097",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "IA/Analytics",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-098",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Analytics / Information architecture",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-099",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Analytics / Information architecture",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-100",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-148",
+      "text": "All form fields have associated labels (how to test)",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-101",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Forms",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-102",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Forms",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-103",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Forms",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-149",
+      "text": "After filling out the form, does it link to the correct offer?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-104",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Forms",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-105",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Forms",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-106",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Forms",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-150",
+      "text": "Dropdown select lists function with mouse (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-107",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Forms",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-108",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Forms",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-109",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Forms",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-151",
+      "text": "Dropdowns select lists function with keyboard (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-110",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Forms",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-111",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Forms",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-112",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Forms",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-153",
+      "text": "Does the menu look and function as normal on mobile, tablet, & desktop?",
+      "suggested_roles": [
+        "developer",
+        "QE",
+        "designer"
+      ],
+      "sources": [
+        {
+          "id": "SRC-113",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Menu",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-114",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Menu",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-115",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Layout",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-116",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Layout",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-154",
+      "text": "Have approved taxonomies been added to the page?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-117",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "General QA",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-118",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-119",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-120",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-121",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-157",
+      "text": "Hero background color is set if dark image is used (how to test)",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-122",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Patterns",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-123",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-124",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-125",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-158",
+      "text": "No additonal custom stylesheets have been added to the page",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-126",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Styles",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-159",
+      "text": "No inline styles are used within the patterns (open the pattern and click View HTML to verify) ",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-127",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Styles",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-160",
+      "text": "Page aligns with approved artwork  = Stakeholder signed off on design",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-128",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "General QA",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-161",
+      "text": "Tabs function properly",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-129",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-130",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-162",
+      "text": "dropdowns function properly",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-131",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-163",
+      "text": "search box+  filters",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-132",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-164",
+      "text": "videos play properly on all browsers",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-133",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-165",
+      "text": "form links to correct resource",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-134",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-166",
+      "text": "\"load more\" or pagination works as expected",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-135",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-167",
+      "text": "Are element queries being used? Especially on CTAs (Create profile with browser language set to German) ",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-136",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-168",
+      "text": "Do links have visible focus states? Accessibility is important!",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-137",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-138",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-169",
+      "text": "Test with a screen reader",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-139",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Interactions",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-170",
+      "text": "Is there only one H1 tag, and does it have relevant SEO content?",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-140",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Text",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-141",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Text",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-171",
+      "text": "All text is formatted correctly and line breaks are not confusing or visually distracting.",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-142",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Text",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-143",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Text",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-144",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-145",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-146",
+          "source": "company",
+          "workflow": "Localization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-147",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-148",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-172",
+      "text": "Headlines are sentence case.",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-149",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Text",
+          "source_state": "archived",
+          "resources": []
+        },
+        {
+          "id": "SRC-150",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Copy",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-151",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.scribbr.com/academic-writing/sentence-case/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-175",
+      "text": "Image sizes are less than 100kb",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-152",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "General QA",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-177",
+      "text": "Open Developers tools and go to the Network tab",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-153",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Steps",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-179",
+      "text": "Submit the form + confirm http post 200",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-154",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Steps",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-180",
+      "text": "If there is a form, is the correct asset provided to the visitor after filling it out?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-155",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Steps",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-182",
+      "text": "Fill out the form and verify the correct offer appears\n",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-156",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-184",
+      "text": "Test these, less popular, devices and browsers",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-157",
+          "source": "company",
+          "workflow": "Post-launch",
+          "section": "General QA",
+          "source_state": "archived",
+          "resources": [
+            "https://www.browserstack.com/screenshots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-185",
+      "text": "All links are resolving and linking to public URLs",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-158",
+          "source": "company",
+          "workflow": "Post-launch",
+          "section": "Page elements",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-186",
+      "text": "All images are loading correctly",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-159",
+          "source": "company",
+          "workflow": "Post-launch",
+          "section": "Page elements",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-187",
+      "text": "All animations and interactivity are working as expected",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-160",
+          "source": "company",
+          "workflow": "Post-launch",
+          "section": "Page elements",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-188",
+      "text": "Facebook testing tool",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-161",
+          "source": "company",
+          "workflow": "Post-launch",
+          "section": "Social media",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-189",
+      "text": "Twitter testing tool",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-162",
+          "source": "company",
+          "workflow": "Post-launch",
+          "section": "Social media",
+          "source_state": "archived",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-190",
+      "text": "e.g., Elements that operate as buttons have button role...",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-163",
+          "source": "company",
+          "workflow": "Components",
+          "section": "General QA",
+          "source_state": "wip",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-194",
+      "text": "Is there anything that should be flagged for legal approval?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-164",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-195",
+      "text": "Ensure that rights to images, fonts, and other content have been properly licensed or cited.",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-165",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-196",
+      "text": "Has the stakeholder approved copy and design?",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-166",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-198",
+      "text": "Are there any blurry images, icons, or graphics?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-167",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-199",
+      "text": "Is there adequate spacing and padding between sections? ",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-168",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-200",
+      "text": "Does the page copy support the design / layout of the page?",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-169",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-203",
+      "text": "Do all images have class=\"img-fluid\" ?",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-170",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-204",
+      "text": "Meta title, meta description, & meta image fields been completed with correct information",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-171",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Text",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-205",
+      "text": "Are all headlines sentence case?",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-172",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Copy",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-206",
+      "text": "Are r-balls included on the first instance of Red Hat OpenShift on the page (excluding headlines)?",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-173",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Copy",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-208",
+      "text": "Dropdowns function properly",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-174",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-209",
+      "text": "Search box +  filters",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-175",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-210",
+      "text": "Videos play properly on all browsers",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-176",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-211",
+      "text": "Form links to correct resource",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-177",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-212",
+      "text": "\"Load more\" or pagination works as expected",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-178",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-213",
+      "text": "Text is accurate & Error free",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-179",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-214",
+      "text": "Headlines and CTA copy are sentence case.",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-180",
+          "source": "company",
+          "workflow": "Forms",
+          "section": "Interactions",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-218",
+      "text": "Check all images as well as CSS and JS files.",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-181",
+          "source": "company",
+          "workflow": "Campaign QA",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-221",
+      "text": "Draft aligns with approved copy",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-182",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-183",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-184",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-223",
+      "text": "Content matches character counts",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-185",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-186",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-224",
+      "text": "Check punctuation (headings, taglines, etc.)",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-187",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-188",
+          "source": "company",
+          "workflow": "Localization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-189",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-190",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-225",
+      "text": "Confirm \"Red Hat\" does not break to two lines",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-191",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-192",
+          "source": "company",
+          "workflow": "Localization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-193",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-226",
+      "text": "Confirm registration mark usage (per this guidance)",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-194",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-228",
+      "text": "Draft aligns with approved artwork",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-195",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-196",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-229",
+      "text": "Images render clearly",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-197",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-198",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-230",
+      "text": "Images match artwork spec",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-199",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-200",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-231",
+      "text": "Text sizes match artwork spec",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-201",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-202",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-232",
+      "text": "Padding and spacing match artwork spec",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-203",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-204",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-233",
+      "text": "Colors match artwork spec",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-205",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-206",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-234",
+      "text": "Hover states are UX designer approved",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-207",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-208",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-236",
+      "text": "Check for image alt tags.",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-209",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-210",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-211",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-237",
+      "text": "Image sizes are less than 250kb",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-212",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-213",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-214",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Design",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-239",
+      "text": "Dashboard most common browsers and device types",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-215",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Devices + Browser",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-216",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Devices + Browser",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-240",
+      "text": "Desktop responsiveness",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-217",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Devices + Browser",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-218",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Devices + Browser",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-241",
+      "text": "Mobile responsiveness (define top mobile devices each quarter)",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-219",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Devices + Browser",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-220",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Devices + Browser",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-242",
+      "text": "Tablet responsiveness",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-221",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Devices + Browser",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-222",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Devices + Browser",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-243",
+      "text": "Browsers check - go to Browser QA Tab",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-223",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Devices + Browser",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-224",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Devices + Browser",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-244",
+      "text": "Applied elements do not overlap or conflict with default elements",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-225",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Layout",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-226",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Layout",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-245",
+      "text": "Pre-existing Elements appear as expected",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-227",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Layout",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-228",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Layout",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-246",
+      "text": "Pre-existing Elements operate as expected",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-229",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Layout",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-230",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Layout",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-247",
+      "text": "All links in the experience, when clicked, work and point to correct location as expected.",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-231",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-232",
+          "source": "company",
+          "workflow": "Localization",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-233",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-234",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-249",
+      "text": "All links on the destination pages, work and point to correct location as expected. (Use link checker browser extension.)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-235",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-236",
+          "source": "company",
+          "workflow": "Localization",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-237",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-250",
+      "text": "All links are descriptive \n(e.g., not just \"Click here\" or \"Read More\") (how to test)",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-238",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-239",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-240",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-251",
+      "text": "Dropdowns function with mouse (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-241",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-242",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-252",
+      "text": "Dropdowns function with keyboard (how to test)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-243",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-244",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-253",
+      "text": "Videos play as expected",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-245",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-246",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Videos (if Applicable)",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-247",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-255",
+      "text": "Foreground text has sufficient contrast from background images/color (how to test)        ",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-248",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Accessibility - Interactions/Functionality",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-249",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Accessibility",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-250",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Accessibility",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-260",
+      "text": "All special characters are rendered using HTML special characters and not pasted for content doc. (i.e., -- would be &mdash;)",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-251",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-252",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-253",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-262",
+      "text": "Anything else? (e.g. anything unusual/unique about this project that needs to be checked?)",
+      "suggested_roles": [
+        "developer",
+        "QE",
+        "designer"
+      ],
+      "sources": [
+        {
+          "id": "SRC-254",
+          "source": "company",
+          "workflow": "Page QA",
+          "section": "Forms",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-255",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-256",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Forms",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-257",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-263",
+      "text": "Draft aligns with approved localized copy",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-258",
+          "source": "company",
+          "workflow": "Localization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-264",
+      "text": "Confirm registration mark usage",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-259",
+          "source": "company",
+          "workflow": "Localization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-260",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        },
+        {
+          "id": "SRC-261",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-267",
+      "text": "Page’s URL is correct (matches the proposed URL that is in EN).",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-262",
+          "source": "company",
+          "workflow": "Localization",
+          "section": "Analytics / Information architecture",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-268",
+      "text": "Copy matches copy doc. ",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-263",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-269",
+      "text": "Check punctuation (headings, taglines, cards, etc.) ",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-264",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-270",
+      "text": "Confirm \"Red Hat\" does not break to two lines. Should have non-breaking space &nbsp;",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-265",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-271",
+      "text": "There is one (and only one) H1 tag (how to test). ",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-266",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-272",
+      "text": "Other headings follow the proper heading hierarchy H1->H2 (->H3 if applicable).",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-267",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-273",
+      "text": "All links in the experience, when clicked, work and point to correct location.",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-268",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "Linking",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-276",
+      "text": "Page’s URL is correct (matches the URL provided in cover sheet or copy doc).",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-269",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-277",
+      "text": "Page's meta title and meta description are correct (matches the cover sheet or copy doc). (how to test)",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-270",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-280",
+      "text": "Draft aligns with approved design: images, text, and padding align. Images render clearly",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-271",
+          "source": "company",
+          "workflow": "Templated pages",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-282",
+      "text": "Links have a visual indicator that they are links (underline, arrow, etc) or are in a link-only section (more info)",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-272",
+          "source": "company",
+          "workflow": "Personalization",
+          "section": "Accessibility",
+          "source_state": "unmarked",
+          "resources": [
+            "https://ux.redhat.com/foundations/color/accessibility/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-287",
+      "text": "Confirm \"Red Hat\" does not break to two lines (use &nbsp;)",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-273",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-288",
+      "text": "Confirm registration mark (R ball) usage",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-274",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "Content",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-291",
+      "text": "Check download checksum value",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "sources": [
+        {
+          "id": "SRC-275",
+          "source": "company",
+          "workflow": "Trials",
+          "section": "General QA",
+          "source_state": "unmarked",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "CHK-293",
+      "text": "Do related form controls have a programmatically associated group label where needed to understand the question?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.3.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Prefer fieldset and legend for native grouped controls; an equivalent accessible grouping is valid.",
+      "sources": [
+        {
+          "id": "SRC-276",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Forms and recovery",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "use-fieldset-and-legend"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-294",
+      "text": "Do fields collecting information about the user expose their input purpose through appropriate autocomplete tokens where WCAG defines that purpose?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.3.5",
+          "level": "AA"
+        }
+      ],
+      "caveat": "Applies to the defined personal-data input purposes and technologies supporting their identification; not every field needs autocomplete.",
+      "sources": [
+        {
+          "id": "SRC-277",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Forms and recovery",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "use-autocomplete"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-295",
+      "text": "Are detected input errors identified and described in text so users can find the fields needing attention?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "3.3.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "An error summary with links is useful for longer forms, but a list above every form is not mandatory.",
+      "sources": [
+        {
+          "id": "SRC-278",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Forms and recovery",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "display-form-errors"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-296",
+      "text": "Are field-specific error messages programmatically associated with the affected controls?",
+      "suggested_roles": [
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.3.1",
+          "level": "A"
+        },
+        {
+          "criterion": "3.3.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Verify the association and actual AT output; visual proximity alone is not association.",
+      "sources": [
+        {
+          "id": "SRC-279",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Forms and recovery",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "associate-error-messages"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-297",
+      "text": "Can users distinguish error, warning, and success states without relying on color alone?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.4.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Use meaningful text or other cues. This does not establish that dynamic feedback is announced.",
+      "sources": [
+        {
+          "id": "SRC-280",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Forms and recovery",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "dont-use-just-color-for-states"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-298",
+      "text": "Are the main content regions exposed with appropriate landmark semantics?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.3.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Prefer native landmarks and distinguish repeated regions when necessary; this is a technique, not a required landmark count.",
+      "sources": [
+        {
+          "id": "SRC-281",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Navigation and structure",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "use-landmark-elements"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-299",
+      "text": "Do reading and keyboard focus sequences preserve meaning and operability?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.3.2",
+          "level": "A"
+        },
+        {
+          "criterion": "2.4.3",
+          "level": "A"
+        }
+      ],
+      "caveat": "Sequences need not exactly match visual coordinates. Prefer natural DOM order; test responsive and expanded states.",
+      "sources": [
+        {
+          "id": "SRC-282",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Navigation and structure",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "linear-content-flow",
+            "focus-matches-layout"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-300",
+      "text": "Are controls in hidden or unavailable content excluded from keyboard navigation until that content is available?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "2.4.3",
+          "level": "A"
+        }
+      ],
+      "caveat": "Do not remove valid offscreen skip links that become visible on focus; verify visibility and availability in each state.",
+      "sources": [
+        {
+          "id": "SRC-283",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Navigation and structure",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "remove-invisible-focusable-elements"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-301",
+      "text": "Can keyboard users bypass repeated blocks, using a working skip link or another effective mechanism?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "2.4.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "A skip link must become visible on focus and reach the intended content; do not require that exact implementation when a valid alternative is provided.",
+      "sources": [
+        {
+          "id": "SRC-284",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Navigation and structure",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "provide-skip-link"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-302",
+      "text": "Are navigation links implemented as native links with destinations, or as equivalent accessible controls supporting link behavior?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "4.1.2",
+          "level": "A"
+        },
+        {
+          "criterion": "2.1.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Prefer a elements with href; inspect names, keyboard operation, and navigation behavior instead of declaring every custom control a failure.",
+      "sources": [
+        {
+          "id": "SRC-285",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Navigation and structure",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "use-links"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-303",
+      "text": "Are action controls implemented as native buttons, or as equivalent accessible controls supporting button behavior?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "4.1.2",
+          "level": "A"
+        },
+        {
+          "criterion": "2.1.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Prefer button elements. Buttons may legitimately move focus, for example when opening dialogs; test the intended interaction.",
+      "sources": [
+        {
+          "id": "SRC-286",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Navigation and structure",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "use-button-element"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-304",
+      "text": "Is list content exposed with semantics that convey its grouping and ordering?",
+      "suggested_roles": [
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.3.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Use appropriate list markup; a visual grid is not automatically a semantic list.",
+      "sources": [
+        {
+          "id": "SRC-287",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Navigation and structure",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "use-list-elements"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-305",
+      "text": "Is tabular data exposed as a table with programmatically determinable row and column relationships?",
+      "suggested_roles": [
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.3.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Prefer native table markup for static tabular data; interactive grids need their own pattern review.",
+      "sources": [
+        {
+          "id": "SRC-288",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Navigation and structure",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "use-table-elements"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-306",
+      "text": "Are data-table cells associated with the appropriate row and column headers?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.3.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Use th and appropriate scope or explicit header associations for complex tables; verify the actual relationships. Parsing 4.1.1 is not a WCAG 2.2 requirement.",
+      "sources": [
+        {
+          "id": "SRC-289",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Navigation and structure",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "use-th-element"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-307",
+      "text": "Does a table have a descriptive caption or equivalent identification when needed to explain its purpose?",
+      "suggested_roles": [
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "practice",
+      "wcag": [],
+      "caveat": "A caption is a useful technique, not a mandatory element on every table. Assess identification in context.",
+      "sources": [
+        {
+          "id": "SRC-290",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Navigation and structure",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "use-caption-element"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-308",
+      "text": "Are decorative images excluded from accessible descriptions, using empty alt text for decorative img elements?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.1.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Determine purpose in context. An image that supplies the only name of a control is functional, not decorative.",
+      "sources": [
+        {
+          "id": "SRC-291",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Images and content",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "null-decorative-images"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-309",
+      "text": "Do complex images have an accessible text equivalent conveying the information and relationships needed to understand them?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.1.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "A nearby accessible table and explanation can provide the equivalent; do not put every data point into a short alt attribute.",
+      "sources": [
+        {
+          "id": "SRC-292",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Images and content",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "text-alternatives"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-310",
+      "text": "Is meaningful text in an image available in its text alternative or an equivalent accessible presentation?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.1.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Avoid redundant announcements when equivalent text is already provided. This does not resolve separate restrictions on using images of text.",
+      "sources": [
+        {
+          "id": "SRC-293",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Images and content",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "images-containing-text"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-311",
+      "text": "Does the document declare the correct default human language?",
+      "suggested_roles": [
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "3.1.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "For HTML, check lang on the html element. Language changes within content require a separate check.",
+      "sources": [
+        {
+          "id": "SRC-294",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Images and content",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "use-lang-attribute"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-312",
+      "text": "Does each page or application view have a descriptive document title that identifies its topic or purpose?",
+      "suggested_roles": [
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "2.4.2",
+          "level": "A"
+        }
+      ],
+      "caveat": "Distinguish views where needed and check client-side navigation updates; a populated metadata field alone is insufficient.",
+      "sources": [
+        {
+          "id": "SRC-295",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Images and content",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "provide-unique-page-title"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-313",
+      "text": "Can instructions be understood without relying solely on shape, color, size, visual location, orientation, or sound?",
+      "suggested_roles": [
+        "designer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.3.3",
+          "level": "A"
+        }
+      ],
+      "caveat": "Refer to meaningful labels or equivalent cues. Sensory descriptions can supplement those cues.",
+      "sources": [
+        {
+          "id": "SRC-296",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Images and content",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "sensory-characteristics"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-314",
+      "text": "Do content, controls, and focus indicators remain perceivable and usable in supported system display modes?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "classification": "practice",
+      "wcag": [],
+      "caveat": "Test forced colors and other supported display settings in the actual environment; record specific barriers rather than treating a mode as a standalone WCAG criterion.",
+      "sources": [
+        {
+          "id": "SRC-297",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Visual resilience and input",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "check-specialized-modes"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-315",
+      "text": "Is information conveyed by color also available through text or another distinguishable cue?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.4.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "When the task is only form feedback, the more specific feedback-state check can cover the same target without duplication.",
+      "sources": [
+        {
+          "id": "SRC-298",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Visual resilience and input",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "no-color-alone"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-316",
+      "text": "Do meaningful icons and graphical objects have sufficient contrast against adjacent colors?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.4.11",
+          "level": "AA"
+        }
+      ],
+      "caveat": "Check the parts needed to understand the content at 3:1; decorative graphics and essential presentations are not automatically subject to the same test.",
+      "sources": [
+        {
+          "id": "SRC-299",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Visual resilience and input",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "icon-contrast"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-317",
+      "text": "Does the visual information needed to identify controls and their states have sufficient contrast against adjacent colors?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.4.11",
+          "level": "AA"
+        }
+      ],
+      "caveat": "Check required identifying information at 3:1, not every border. Inactive controls and unmodified user-agent appearance have exceptions.",
+      "sources": [
+        {
+          "id": "SRC-300",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Visual resilience and input",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "input-contrast"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-318",
+      "text": "Can users enlarge content without author-imposed restrictions on viewport zoom?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.4.4",
+          "level": "AA"
+        }
+      ],
+      "caveat": "Check the actual browser behavior as well as viewport settings; this does not replace the existing 200% resizing check.",
+      "sources": [
+        {
+          "id": "SRC-301",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Visual resilience and input",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "dont-disable-zoom"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-319",
+      "text": "Does content reflow without loss of information or functionality and without two-dimensional scrolling at the applicable narrow viewport?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.4.10",
+          "level": "AA"
+        }
+      ],
+      "caveat": "Test vertical content at 320 CSS pixels wide or horizontal content at 256 CSS pixels high. Parts requiring two-dimensional layout, such as data tables or maps, have exceptions; do not simply hide overflow.",
+      "sources": [
+        {
+          "id": "SRC-302",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Visual resilience and input",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "remove-horizontal-scrolling"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-320",
+      "text": "Can content be viewed and operated in both portrait and landscape orientations unless a particular orientation is essential?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.3.4",
+          "level": "AA"
+        }
+      ],
+      "caveat": "Document any essential-orientation exception; preference or a single design mockup is not enough.",
+      "sources": [
+        {
+          "id": "SRC-303",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Visual resilience and input",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "device-rotation"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-321",
+      "text": "Do pointer targets meet the WCAG 2.2 minimum size or an applicable spacing or other exception?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "2.5.8",
+          "level": "AA"
+        }
+      ],
+      "caveat": "Check 24 by 24 CSS pixels or the defined spacing, equivalent-control, inline, user-agent, or essential exceptions. The source references enhanced 44-pixel AAA targets; do not impose that threshold as AA.",
+      "sources": [
+        {
+          "id": "SRC-304",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Visual resilience and input",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "easy-activation"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-322",
+      "text": "Are accurate, synchronized captions provided for prerecorded video with audio, except when it is a clearly labeled media alternative for text?",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.2.2",
+          "level": "A"
+        }
+      ],
+      "caveat": "Check speech and meaningful non-speech audio. A captions track existing does not establish accuracy; live captions need separate coverage.",
+      "sources": [
+        {
+          "id": "SRC-305",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Media and timing",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "use-captions"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-323",
+      "text": "Is an equivalent transcript or other time-based media alternative provided for prerecorded audio-only content, except when it is a clearly labeled media alternative for text?",
+      "suggested_roles": [
+        "content writer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.2.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Check all meaningful audio information. Transcripts do not replace captions or audio description where those are required.",
+      "sources": [
+        {
+          "id": "SRC-306",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Media and timing",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "confirm-transcripts"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-324",
+      "text": "Do media controls expose accessible names, roles, values, and states matching their actual functions?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "4.1.2",
+          "level": "A"
+        }
+      ],
+      "caveat": "Use the semantics appropriate to the control model; a changing-label mute button need not also be a pressed-state toggle.",
+      "sources": [
+        {
+          "id": "SRC-307",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Media and timing",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "media-controls-use-appropriate-markup"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-325",
+      "text": "Can users operate media playback controls, including pause, with the keyboard?",
+      "suggested_roles": [
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "2.1.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Test focused controls and their expected keys. Do not require a global Space-key handler that prevents normal page scrolling.",
+      "sources": [
+        {
+          "id": "SRC-308",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Media and timing",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "pause-media"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-326",
+      "text": "Can users pause, stop, or hide automatically moving content that lasts more than five seconds and appears alongside other content, unless the movement is essential?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "2.2.2",
+          "level": "A"
+        }
+      ],
+      "caveat": "Includes background video meeting these conditions. Reduced-motion support alone does not replace an applicable pause, stop, or hide mechanism.",
+      "sources": [
+        {
+          "id": "SRC-309",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Media and timing",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "pause-background-video"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-327",
+      "text": "If audio starts automatically and lasts more than three seconds, can users pause or stop it, or control its volume independently of system volume?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "1.4.2",
+          "level": "A"
+        }
+      ],
+      "caveat": "Avoiding autoplay is a useful default, not a blanket WCAG prohibition on every autoplaying video. Assess moving visuals separately.",
+      "sources": [
+        {
+          "id": "SRC-310",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Media and timing",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "avoid-autoplay"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-328",
+      "text": "Does flashing content stay within the three-flashes or below-threshold limits?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "2.3.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Assess general and red-flash thresholds with an appropriate method. Do not claim safety from reduced-motion preferences or visual inspection alone.",
+      "sources": [
+        {
+          "id": "SRC-311",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Media and timing",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "remove-seizure-triggers",
+            "avoid-flashes"
+          ],
+          "adapted": true
+        }
+      ]
+    },
+    {
+      "id": "CHK-329",
+      "text": "Can users turn off, adjust, or extend content-imposed time limits as required by WCAG Timing Adjustable, unless a defined exception applies?",
+      "suggested_roles": [
+        "designer",
+        "developer",
+        "content writer",
+        "QE"
+      ],
+      "classification": "WCAG-related",
+      "wcag": [
+        {
+          "criterion": "2.2.1",
+          "level": "A"
+        }
+      ],
+      "caveat": "Verify the applicable adjustment or warning/extension conditions, not just the existence of a timer button. Real-time, essential, and longer-than-20-hour limits have exceptions; expiry recovery remains a separate topic.",
+      "sources": [
+        {
+          "id": "SRC-312",
+          "source": "a11y-project",
+          "workflow": "Accessibility baseline",
+          "section": "Media and timing",
+          "source_state": "unmarked",
+          "resources": [
+            "https://www.a11yproject.com/checklist/"
+          ],
+          "source_keys": [
+            "extend-timeouts"
+          ],
+          "adapted": true
+        }
+      ]
+    }
+  ],
+  "attribution": "Red Hat's UXD Web QA Checklist. Adapted from The A11Y Project's accessibility checklist and other sources."
+}
