@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- `uxd-vision-create` 0.3.1 and `uxd-productize-review` 0.3.2: the run
+  records now carry the fields the shared contract asks for explicitly —
+  an intended-use label and the requester when they differ from the
+  operator (both records), and the reviewer's discipline wherever a
+  reviewer decision is recorded. No behavior change; template and
+  guidance text only.
+
 - `uxd-prototype` and `uxd-design`: add `version: 0.1.0` to the plugin
   manifests so consumers can pin a release tag (`uxd-prototype@0.1.0`,
   `uxd-design@0.1.0`) instead of tracking `main`. Both plugins are now used by
