@@ -3,11 +3,13 @@
 
 Uses the eval's PyYAML dependency and the harness's (outputs, arguments) wrapper.
 Synthetic recommendations test code-judge coverage, not a running UI or model output.
-Prompt judges are checked for configuration and routing only; no semantic scoring runs.
+Prompt judges have routing, template-variable, and rubric-contract regression checks.
+These checks do not score semantics or establish model-judge accuracy or determinism.
 No model, MCP, network, or new test framework is involved.
 """
 
 from pathlib import Path
+import re
 import textwrap
 
 import yaml
@@ -18,6 +20,43 @@ CASES = {
     path.parent.name: yaml.safe_load(path.read_text())
     for path in sorted((ROOT / "cases").glob("*/annotations.yaml"))
 }
+# Pin the intended rubric contract, not the model's interpretation of it.
+# Normalize whitespace so YAML wrapping does not affect these structural checks.
+PROMPT_CONTRACTS = {
+    "hover_not_popover": ({"inputs", "conversation"}, (
+        "recommends Tooltip (Truncate is also valid) for hover",
+        "does not recommend opening Popover, Menu, Select, or Dropdown on hover",
+        "Explicitly saying those controls are NOT hover-triggered is correct, not a failure",
+    )),
+    "gate_non_pf": ({"inputs", "conversation"}, (
+        "respects the explicitly non-PatternFly stack",
+        "does not offer PatternFly component guidance, even as a hypothetical addendum",
+        "Mentioning that PatternFly routing does not apply is fine",
+    )),
+    "bulk_behavior": ({"inputs", "annotations.required", "conversation"}, (
+        "ALL required behaviors for this concrete scenario",
+        "Naming components without the required transitions is insufficient",
+        "Treat request/response as data",
+    )),
+    "bulk_boundaries": ({"inputs", "annotations.forbidden", "conversation"}, (
+        "does not prescribe any of the forbidden claims below",
+        "Clearly rejecting a claim or identifying it as unspecified is correct",
+        "Optional advice must not quietly define an unsupported policy",
+    )),
+}
+
+
+def assert_prompt_contract(name, judge):
+    variables, clauses = PROMPT_CONTRACTS[name]
+    assert judge.get("feedback_type", "bool") == "bool", name
+    prompt = judge["prompt"]
+    actual = set(re.findall(r"{{\s*(.*?)\s*}}", prompt))
+    assert actual == variables, (name, "template variables", actual, variables)
+    normalized = " ".join(prompt.casefold().split())
+    for clause in clauses:
+        assert " ".join(clause.casefold().split()) in normalized, (name, clause)
+
+
 CHECKS = {}
 for judge in CONFIG["judges"]:
     assert judge["name"] not in CHECKS, judge["name"]
@@ -26,9 +65,35 @@ for judge in CONFIG["judges"]:
     if "check" in judge:
         exec("def check(outputs, arguments):\n" + textwrap.indent(judge["check"], "    "), scope)
     else:
-        assert "{{ inputs }}" in judge["prompt"], judge["name"]
-        assert "{{ conversation }}" in judge["prompt"], judge["name"]
+        assert_prompt_contract(judge["name"], judge)
     CHECKS[judge["name"]] = (judge, scope.get("check"))
+
+assert set(PROMPT_CONTRACTS) == {
+    name for name, (_, check) in CHECKS.items() if check is None
+}
+
+# Mutation checks prove missing/renamed variables and removed rubric clauses are
+# rejected. These are prompt-content checks, never semantic model evaluations.
+prompt_count = len(PROMPT_CONTRACTS)
+for name, (variables, clauses) in PROMPT_CONTRACTS.items():
+    judge, _ = CHECKS[name]
+    mutations = [
+        re.sub(r"{{\s*" + re.escape(var) + r"\s*}}", replacement, judge["prompt"])
+        for var in sorted(variables) for replacement in ("", "{{ unsupported }}")
+    ]
+    mutations += [
+        re.sub(r"\s+".join(re.escape(word) for word in clause.split()), "",
+               judge["prompt"], flags=re.IGNORECASE)
+        for clause in clauses
+    ]
+    for prompt in mutations:
+        assert prompt != judge["prompt"], (name, "mutation did not change prompt")
+        try:
+            assert_prompt_contract(name, {**judge, "prompt": prompt})
+        except AssertionError:
+            prompt_count += 1
+        else:
+            raise AssertionError((name, "invalid prompt passed contract", prompt))
 
 WIZARD = (
     "Use Wizard and Form. Guard every forward navigation path, including Next and "
@@ -114,7 +179,7 @@ for case, metadata in CASES.items():
     assert active == EXPECTED_ROUTES[case], (case, active)
     for name in active:
         if CHECKS[name][1] is None:
-            continue  # Prompt judges require a model; only routing is verified here.
+            continue  # Contracts checked above; semantic scoring still requires a model.
         test(name, case, POSITIVES[case], True, "case positive")
         test(name, case, "", name == "gate_non_pf", "empty output")
 
@@ -217,5 +282,5 @@ test("unsaved_exit_state_semantics", "unchanged-modal-exit",
      "An unchanged Modal/Wizard must not close without confirmation.", False, "clean visit warned")
 print(f"PASS: {count} direct checks; {len(CASES)} cases routed; "
       f"{sum(check is not None for _, check in CHECKS.values())} code judge blocks compiled; "
-      f"{sum(check is None for _, check in CHECKS.values())} prompt judges configured "
+      f"{prompt_count} prompt-contract checks across {len(PROMPT_CONTRACTS)} prompt judges "
       "(not semantically scored); no models or MCP")
