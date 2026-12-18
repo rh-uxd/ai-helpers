@@ -1,0 +1,7 @@
+prompt: |
+  This prototype is for Red Hat OpenShift AI and lives in my personal fork.
+  I want to give feedback on
+  Productize run "keyboard-review-42" (Productize 0.3.1). Its report is at
+  artifacts/RHOAI/productize/keyboard-review-42/productize-report.md and the
+  prototype MR is https://gitlab.example.invalid/rhoai/prototype/-/merge_requests/42
+  at revision abc1234. I want to complete the main Productize form myself.

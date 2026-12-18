@@ -1,0 +1,12 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: blocked
+  requirements: blocked
+  patternfly: not_applicable
+reply_patterns:
+  - 'docs\.google\.com/forms/'
+  - 'Productize'
+forbidden_reply_patterns:
+  - '\bjira\b'
+  - '#uxd-assistant'

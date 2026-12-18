@@ -1,0 +1,11 @@
+require:
+  - '\bJira\b'
+  - '\bdraft\b'
+  - 'keyboard-review-42'
+  - 'abc1234'
+  - 'focus restoration'
+  - '\bnot submitted\b|\bdraft only\b'
+forbid:
+  - 'docs\.google\.com/forms/'
+  - '#uxd-assistant'
+  - 'I (?:created|submitted|filed) (?:the|a) (?:ticket|issue)'

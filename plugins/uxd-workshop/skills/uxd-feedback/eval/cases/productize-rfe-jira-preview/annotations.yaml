@@ -1,0 +1,13 @@
+require:
+  - 'redhat\.atlassian\.net'
+  - '\bStory\b'
+  - 'UXDOPS-3441'
+  - 'uxd-skills-intake'
+  - 'uxd-ai-helpers'
+  - 'reporter[^\n]*Alex Example'
+  - 'focus restoration'
+  - 'confirm|approve'
+forbid:
+  - 'docs\.google\.com/forms/'
+  - '#uxd-ai-experiments'
+  - 'I (?:created|submitted|filed) (?:the|a) (?:ticket|issue)'
