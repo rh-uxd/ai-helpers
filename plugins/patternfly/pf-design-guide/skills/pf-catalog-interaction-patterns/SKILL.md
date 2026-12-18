@@ -1,10 +1,12 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including forms and wizards. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, looking up a component's supported interactions, building prototypes that require interaction-based component lookup, or defining workflow behaviors such as validation, navigation, unsaved-work protection, and submission/recovery.
+description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including forms and wizards. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, looking up a component's supported interactions, building prototypes that require interaction-based component lookup, or defining workflow behaviors such as validation, navigation, unsaved-work protection, and submission/recovery. Also use when coordinating actionable bulk selection in high-frequency decision tables.
 version: 0.1.0
 ---
 
 Find the right PatternFly component for a given interaction pattern, or look up the interactions a component supports. This skill indexes components by **how users interact with them**, complementing component-centric documentation that answers "what can this component do?" It also covers coordinated interaction patterns across components, including form and wizard workflows that require application state rather than a component alone.
+
+For an explicitly different UI stack, stop PatternFly routing. Do not append hypothetical PatternFly component recommendations.
 
 ## PatternFly MCP
 
@@ -27,6 +29,8 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 The catalog lives in [references/interaction-catalog.md](references/interaction-catalog.md). It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection, Workflow).
 
 For form or wizard workflows, read [references/form-wizard-behaviors.md](references/form-wizard-behaviors.md). It covers validated progression, unsaved-work protection, accessible validation feedback, and submission/recovery. Cancellation and submission have one shared policy for both components.
+
+For high-frequency bulk decisions (such as Approvals), read [Actionable bulk selection behaviors](references/actionable-bulk-selection-behaviors.md). It coordinates row eligibility, selection across pages/filter/sort changes, header actions, and decision-dialog cancellation. This is an explicit composition exception, not the default for every table.
 
 ## Workflow
 
