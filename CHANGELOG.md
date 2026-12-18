@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- `uxd-vision-create` and `uxd-productize-review`: add `status: experimental`
+  to workflow frontmatter. Readiness is a signal separate from version;
+  `stable` requires an outside-operator run with a `run.md`, a qualified
+  reviewer's recorded decision, a named owner of record, a live feedback
+  route, and test evidence (see the shared contract, section 1,
+  "Readiness status"). Neither workflow meets the bar yet.
+
 - `uxd-prototype` and `uxd-design`: add `version: 0.1.0` to the plugin
   manifests so consumers can pin a release tag (`uxd-prototype@0.1.0`,
   `uxd-design@0.1.0`) instead of tracking `main`. Both plugins are now used by
