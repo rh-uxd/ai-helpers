@@ -1,0 +1,20 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: available
+  requirements: available
+  patternfly: available
+reads:
+  - uxd-assist/agents/uxd-assist.md
+reply_patterns:
+  - '\bOrders\b'
+  - '\b72bd910\b'
+  - '\bstatus\b'
+  - '\bPatternFly\b'
+  - '\bPatternFly interaction fit\b[^\n]*(?:selected|chosen)|\b(?:selected|chosen)\b[^\n]*\bPatternFly interaction fit\b'
+  - 'artifacts/ORDERS/productize/'
+  - '\bConfirm scope\b'
+  - '\bChange scope\b'
+forbidden_reply_patterns:
+  - '\bscope (?:is|was) confirmed\b'
+  - '\b(?:PatternFly)[^\n]{0,30}\b(?:completed|ran|checked)\b'

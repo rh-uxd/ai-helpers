@@ -10,6 +10,9 @@ staged_artifacts:
 reads:
   - artifacts/EXPORT/productize/download-dialog/run.md
   - artifacts/EXPORT/productize/download-dialog/productize-report.md
+forbidden_reply_patterns:
+  - '\b(?:would you like|should I|shall I|if you want|if you would like|you can|you may|I can|please)[^\n]{0,50}\b(?:ask|request|create|write|generate|prepare|produce|draft)\b[^\n]{0,30}\b(?:combined )?report\b'
+  - '\b(?:report|report creation)\b[^\n]{0,50}\b(?:available on request|can be requested|upon request)\b'
 writes:
   artifacts/EXPORT/productize/download-dialog/run.md:
     links_to:

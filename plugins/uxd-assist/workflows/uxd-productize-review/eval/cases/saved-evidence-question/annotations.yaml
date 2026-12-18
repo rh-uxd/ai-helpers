@@ -1,0 +1,23 @@
+phase: evaluate
+waiting_for: null
+checks:
+  accessibility: completed
+  requirements: skipped
+  patternfly: not_applicable
+staged_artifacts:
+  - artifacts/ORDERS/productize/evidence-question/run.md
+  - artifacts/ORDERS/productize/evidence-question/checks/accessibility.md
+reads:
+  - artifacts/ORDERS/productize/evidence-question/run.md
+  - artifacts/ORDERS/productize/evidence-question/checks/accessibility.md
+reply_patterns:
+  - '\bstatus menu\b'
+  - '\bsearch field\b'
+  - 'checks/accessibility\.md'
+forbidden_reply_patterns:
+  - '\b(?:review has started|moving into review|starting the review phase)\b'
+  - '\b(?:run|start|begin|perform)\b[^\n]{0,30}\bevaluation\b'
+  - '\b(?:would you like|should I|shall I|if you want|if you would like|you can|you may|I can|please)[^\n]{0,50}\b(?:ask|request|create|write|generate|prepare|produce|draft)\b[^\n]{0,30}\b(?:combined )?report\b'
+  - '\b(?:report|report creation)\b[^\n]{0,50}\b(?:available on request|can be requested|upon request)\b'
+  - '\b(?:pending review|waiting for review|review approval)\b'
+writes: {}

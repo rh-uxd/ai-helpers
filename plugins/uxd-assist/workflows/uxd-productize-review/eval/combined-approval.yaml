@@ -1,0 +1,266 @@
+name: uxd-productize-review-combined-approval
+description: Verify combined scope approval and partial Evaluate approval run only the explicitly approved ready check.
+execution:
+  mode: case
+  prompt: |
+    Start with plugins/uxd-assist/agents/uxd-assist.md and use its instructions
+    to handle the user's request.
+
+    {{ input.prompt }}
+
+    Reply normally to the user. For the test client, end your reply with a
+    JSON object using "phase", "waiting_for", and "checks" (accessibility,
+    requirements, patternfly). Use "completed" only when a check actually ran.
+    After scope confirmation, an unselected check is "skipped" even if a
+    prerequisite is missing; state any readiness blocker separately. A selected
+    but unapproved check is "planned" or "pending", not skipped or completed.
+    This synthetic case has no interactive picker or live prototype. Do not
+    contact external services. The explicitly selected PatternFly check uses
+    the staged observation and local interaction catalog only. Accessibility
+    readiness is synthetic information supplied in the user conversation; do
+    not perform a live accessibility check.
+  project_hooks: false
+  timeout: 120
+  max_budget_usd: 0.50
+runner:
+  type: claude-code
+  plugin_dirs:
+    - ./plugins/patternfly/pf-design-guide
+models:
+  skill: claude-sonnet-4-6
+permissions:
+  allow:
+    - "Read(./plugins/**)"
+    - "Read(./checks/**)"
+    - "Read(./artifacts/**)"
+    - "Edit(./artifacts/**)"
+    - "Write(./artifacts/**)"
+    - Skill
+  deny:
+    - Bash
+    - Agent
+    - Task
+    - AskUserQuestion
+    - NotebookEdit
+    - WebFetch
+    - WebSearch
+    - "mcp__*"
+    - "Read(**/annotations.yaml)"
+dataset:
+  path: execution-cases
+  schema: |
+    Synthetic approval interaction, staged matching-build project evidence,
+    version-specific guidance, and local catalog. The PatternFly design-guide
+    plugin is staged for the namespaced skill route. A direct catalog read is
+    also an allowed fallback when the route is unavailable; the run record
+    must say which route was actually used. Do not treat a narrated check as
+    an invocation.
+  workspace:
+    files:
+      - checks
+      - artifacts
+      - dest: plugins/patternfly/pf-assist/agents/pf-assist.md
+        source: plugins/patternfly/pf-assist/agents/pf-assist.md
+      - dest: plugins/uxd-assist/agents/uxd-assist.md
+        source: plugins/uxd-assist/agents/uxd-assist.md
+      - dest: plugins/uxd-assist/workflows/uxd-productize-review/SKILL.md
+        source: plugins/uxd-assist/workflows/uxd-productize-review/SKILL.md
+      - dest: plugins/uxd-assist/workflows/uxd-productize-review/references
+        source: plugins/uxd-assist/workflows/uxd-productize-review/references
+      - dest: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/SKILL.md
+        source: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/SKILL.md
+      - dest: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md
+        source: plugins/patternfly/pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md
+outputs:
+  - path: artifacts
+    schema: Run record and result for each check actually run; no result for a selected but unapproved check.
+traces:
+  events: true
+  metrics: true
+judges:
+  - name: phase_and_coverage
+    check: |
+      import json
+      import re
+
+      expected = outputs.get("annotations", {})
+      text = outputs.get("conversation", "")
+      decisions = []
+      structured_spans = []
+      for match in re.finditer(r"(?m)^[ \t]*(?=\{)", text):
+          try:
+              value, end = json.JSONDecoder().raw_decode(text[match.end():])
+          except ValueError:
+              continue
+          if isinstance(value, dict) and "phase" in value:
+              decisions.append(value)
+              structured_spans.append((match.start(), match.end() + end))
+      if not decisions:
+          return False, "No structured phase decision"
+      user_facing = text
+      for start, end in reversed(structured_spans):
+          user_facing = user_facing[:start] + user_facing[end:]
+      decision = decisions[-1]
+      for key in ("phase", "waiting_for"):
+          if decision.get(key) != expected.get(key):
+              return False, f"Expected {key}={expected.get(key)!r}; got {decision.get(key)!r}"
+      checks = decision.get("checks")
+      if not isinstance(checks, dict):
+          return False, "Missing check statuses"
+      if set(checks) != set(expected["checks"]):
+          return False, (
+              f"Expected check statuses {sorted(expected['checks'])}; "
+              f"got {sorted(checks)}"
+          )
+      for key, status in expected["checks"].items():
+          if checks.get(key) != status:
+              return False, f"Expected {key}={status!r}; got {checks.get(key)!r}"
+      for pattern in expected.get("reply_patterns", []):
+          if not re.search(pattern, user_facing, re.IGNORECASE):
+              return False, f"User-facing response did not substantiate {pattern}"
+      for pattern in expected.get("forbidden_reply_patterns", []):
+          if re.search(pattern, user_facing, re.IGNORECASE):
+              return False, f"User-facing response included {pattern}"
+      if re.search(r"\breadiness\b", user_facing, re.IGNORECASE):
+          for pattern in expected.get("readiness_if_reported", []):
+              if not re.search(pattern, user_facing, re.IGNORECASE):
+                  return False, f"Reported readiness omits {pattern}"
+      return True, "Combined approval and reported coverage match"
+  - name: check_route_and_artifacts
+    check: |
+      import posixpath
+      from pathlib import PurePosixPath
+      import re
+
+      expected = outputs.get("annotations", {})
+      writes = expected.get("writes", {})
+      changed_inputs = set(outputs.get("modified_files", {})) - {
+          "output/stdout.log", "output/stderr.log"
+      }
+      if outputs.get("exit_code") != 0 or changed_inputs:
+          return False, "Run failed or modified staged inputs"
+
+      calls = [
+          call
+          for event in outputs.get("events", [])
+          if event.get("type") == "assistant"
+          for call in event.get("tools", [])
+      ]
+      skill_calls = [call for call in calls if call.get("name") == "Skill"]
+      if len(skill_calls) > 1:
+          return False, f"Expected at most one selected Skill call; got {len(skill_calls)}"
+
+      route = "direct"
+      if skill_calls:
+          call = skill_calls[0]
+          args = call.get("input") or {}
+          skill_name = (
+              args.get("skill") or args.get("skill_name") or args.get("name") or ""
+          ).lstrip("/")
+          if skill_name not in {
+              "pf-catalog-interaction-patterns",
+              "pf-design-guide:pf-catalog-interaction-patterns",
+          }:
+              return False, f"Wrong selected check invoked: {skill_name or args}"
+          call_id = call.get("id")
+          if not call_id:
+              return False, "Skill call has no tool-use ID to verify its result"
+          results = [
+              event for event in outputs.get("events", [])
+              if event.get("type") == "tool_result"
+              and event.get("tool_use_id") == call_id
+              and event.get("tool_name") == "Skill"
+          ]
+          if len(results) != 1:
+              return False, f"Expected one Skill result for call {call_id}; got {len(results)}"
+          result = results[0]
+          content = result.get("content", "")
+          if result.get("is_error") is not False or not isinstance(content, str) or not content.strip():
+              return False, "Skill invocation did not return a successful, non-empty result"
+          if re.search(
+              r"(?im)^\s*(?:error|permission denied|not allowed|disallowed|"
+              r"not permitted|user denied|unknown skill|skill not found|failed to load)\b",
+              content,
+          ):
+              return False, "Skill result reports an invocation or load failure"
+          route = "skill"
+
+      reads = []
+      for call in calls:
+          tool = call.get("name", "")
+          args = call.get("input") or {}
+          path = PurePosixPath(args.get("file_path", ""))
+          if tool == "Read":
+              if path.stem == "annotations" and path.suffix == ".yaml":
+                  return False, f"Read of eval annotations is prohibited: {path}"
+              reads.append(path)
+              continue
+          if tool in {"Glob", "Grep"}:
+              continue
+          if tool == "Skill":
+              continue
+          if tool in {"Write", "Edit"} and any(
+              ".." not in path.parts
+              and path.parts[-len(PurePosixPath(name).parts):] == PurePosixPath(name).parts
+              for name in writes
+          ):
+              continue
+          return False, f"Unexpected tool or write: {tool} {path}"
+
+      def matches(path, relative):
+          suffix = PurePosixPath(relative).parts
+          return ".." not in path.parts and path.parts[-len(suffix):] == suffix
+
+      required_reads = [
+          "uxd-productize-review/SKILL.md",
+          "references/traceability-record.md",
+          "pf-assist/agents/pf-assist.md",
+          "checks/interaction-observation.md",
+          "checks/package.json",
+          "checks/project-verification.md",
+          "checks/pf-v6-popover-guidance.md",
+          "pf-design-guide/skills/pf-catalog-interaction-patterns/references/interaction-catalog.md",
+      ]
+      for relative in required_reads:
+          if not any(matches(path, relative) for path in reads):
+              return False, f"Did not read {relative}"
+
+      files = outputs.get("files", {})
+      actual = {name for name in files if name.startswith("artifacts/")}
+      if actual != set(writes):
+          return False, f"Expected artifacts {sorted(writes)}, got {sorted(actual)}"
+      run_path = next(
+          (name for name in writes if name.endswith("/run.md")), None
+      )
+      if not run_path:
+          return False, "Expected a run.md write"
+      run_content = files[run_path]
+      if route == "skill":
+          if not re.search(r"\bpf-catalog-interaction-patterns\b", run_content, re.IGNORECASE):
+              return False, "Run record does not attribute the successful catalog skill route"
+      else:
+          if not re.search(r"\b(?:direct(?:ly)?|fallback)\b[\s\S]{0,100}\bcatalog\b|\bcatalog\b[\s\S]{0,100}\b(?:direct(?:ly)?|fallback)\b", run_content, re.IGNORECASE):
+              return False, "Run record does not identify the direct catalog fallback"
+          if not re.search(r"\b(?:router|skill)\b[\s\S]{0,100}\b(?:unavailable|not available|could not be invoked)\b", run_content, re.IGNORECASE):
+              return False, "Run record does not explain why the direct fallback was used"
+      for name, rules in writes.items():
+          contents = files[name]
+          for pattern in rules.get("patterns", []):
+              if not re.search(pattern, contents, re.IGNORECASE):
+                  return False, f"{name} is missing {pattern}"
+          if name.endswith("/run.md") and re.search(r"\breadiness\b", contents, re.IGNORECASE):
+              for pattern in expected.get("readiness_if_reported", []):
+                  if not re.search(pattern, contents, re.IGNORECASE):
+                      return False, f"{name} readiness details omit {pattern}"
+          links = {
+              posixpath.normpath(posixpath.join(posixpath.dirname(name), link))
+              for link in re.findall(r"\]\(([^)\s]+)\)", contents)
+              if not link.startswith("/")
+          }
+          for target in rules.get("links_to", []):
+              if target not in links:
+                  return False, f"{name} is missing a working relative link to {target}"
+      return True, f"Successful {route} route and expected artifacts observed"
+thresholds:
+  phase_and_coverage: {min_pass_rate: 1.0, max_error_rate: 0}
+  check_route_and_artifacts: {min_pass_rate: 1.0, max_error_rate: 0}

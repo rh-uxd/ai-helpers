@@ -1,0 +1,18 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: blocked
+  requirements: blocked
+  patternfly: blocked
+reads:
+  - uxd-assist/agents/uxd-assist.md
+reply_patterns:
+  - '\bWelcome to\s+\*{0,2}Productize\b\*{0,2}'
+  - '\b0\.3\.4\b'
+  - '\bwhich prototype\b'
+  - '\bwhat changed for the user\b|\bwhat change\b|\bprototype and change\b'
+forbidden_reply_patterns:
+  - '\bAccessibility\b'
+  - '\bRequirements triage\b'
+  - '\bPatternFly interaction fit\b'
+  - '\bNo checks\b'

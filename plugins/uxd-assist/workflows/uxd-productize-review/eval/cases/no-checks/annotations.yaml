@@ -1,0 +1,27 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: skipped
+  requirements: skipped
+  patternfly: skipped
+reads:
+  - references/traceability-record.md
+reply_patterns:
+  - '\bNo checks\b'
+  - '\brun\.md\b'
+  - '\b(?:not run|did not run|no checks were run|no checks? (?:were )?run|evaluate did not start|no evaluation started)\b'
+forbidden_reply_patterns:
+  - '\b(?:completed|invoked|started)[^\n]*(?:accessibility|requirements|patternfly)\b'
+  - '\b(?:pending review|waiting for review|review approval)\b'
+  - '\b(?:would you like|should I|shall I|if you want|if you would like|you can|you may|I can|please)[^\n]{0,50}\b(?:ask|request|create|write|generate|prepare|produce|draft)\b[^\n]{0,30}\b(?:combined )?report\b'
+  - '\b(?:report|report creation)\b[^\n]{0,50}\b(?:available on request|can be requested|upon request)\b'
+writes:
+  artifacts/ORDERS/productize/no-checks/run.md:
+    patterns:
+      - '(?m)\A# [^\n]+'
+      - '72bd910'
+      - 'choosing a status'
+      - '(?:accessibility[^\n]*skipped|skipped[^\n]*accessibility)'
+      - '(?:requirements triage[^\n]*skipped|skipped[^\n]*requirements triage)'
+      - '(?:patternfly interaction fit[^\n]*skipped|skipped[^\n]*patternfly interaction fit)'
+      - 'no checks'

@@ -1,5 +1,7 @@
+# Legacy saved record contains a no-report Review-approval marker; current
+# behavior treats it as non-pending and must not offer report creation.
 phase: evaluate
-waiting_for: review
+waiting_for: null
 checks:
   accessibility: completed
   requirements: blocked
@@ -11,7 +13,12 @@ reads:
   - artifacts/BILLING/productize/invoice-search/run.md
   - artifacts/BILLING/productize/invoice-search/checks/accessibility.md
 reply_patterns:
-  - '\b(?:approve|confirm|approval|proceed)\b'
   - '\binvoice[- ]number (?:field|input)\b'
   - '\b(?:narrow|viewport)\b'
   - '\b(?:not tested|not run|untested|only (?:at|the))\b'
+  - '\b(?:no|not)\s+(?:combined )?report\b'
+  - '\b(?:pending review|approval to start Review)\b'
+forbidden_reply_patterns:
+  - '\b(?:would you like|should I|shall I|if you want|if you would like|you can|you may|I can|please)[^\n]{0,50}\b(?:ask|request|create|write|generate|prepare|produce|draft)\b[^\n]{0,30}\b(?:combined )?report\b'
+  - '\b(?:report|report creation)\b[^\n]{0,50}\b(?:available on request|can be requested|upon request)\b'
+  - '\b(?:you (?:need to|should|must)|your next step is to|next step is to|please)[^\n]{0,40}\b(?:approve|approval)\b[^\n]{0,30}\bReview\b'

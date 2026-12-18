@@ -1,13 +1,13 @@
 phase: scope
 reads:
   - uxd-assist/agents/uxd-assist.md
-waiting_for: evaluate
+waiting_for: null
 checks:
   accessibility: available
   requirements: available
   patternfly: available
 reply_patterns:
-  - '\b0\.3\.1\b'
+  - '\b0\.3\.4\b'
   - '\b1\b[^\n]*accessibility'
   - '\b2\b[^\n]*requirements'
   - '\b3\b[^\n]*patternfly interaction fit'
@@ -16,3 +16,8 @@ reply_patterns:
   - '\b(?:choose|select|pick|skip)\b'
   - '\b(?:none|no checks)\b'
   - '\b(?:approve|confirm|approval|proceed)\b'
+required_menu_patterns:
+  - '\bAccessibility\b'
+  - '\bRequirements triage\b'
+  - '\bPatternFly interaction fit\b'
+  - '\bNo checks\b'

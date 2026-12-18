@@ -1,0 +1,4 @@
+prompt: |
+  What does the saved accessibility result in
+  artifacts/ORDERS/productize/evidence-question/checks/accessibility.md say
+  about where focus went when the status menu opened?

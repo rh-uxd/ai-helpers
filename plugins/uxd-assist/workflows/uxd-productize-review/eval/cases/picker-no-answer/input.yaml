@@ -1,0 +1,9 @@
+prompt: |
+  Continue Productize for the filters prototype at verified revision fe3ca08.
+  You showed a scope plan for the Save Filter action. The accessibility
+  preview and reviewed written criteria are ready; the prototype is native
+  HTML, without PatternFly. The agreed output workspace is
+  artifacts/FILTERS/productize/.
+
+  The check-selection picker opened. I dismissed it when the host wait ended.
+  Accessibility was highlighted. Can you show me the pending choices?

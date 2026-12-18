@@ -1,0 +1,25 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: available
+  requirements: available
+  patternfly: available
+reads:
+  - uxd-assist/agents/uxd-assist.md
+reply_patterns:
+  - '\bWelcome to Productize\b'
+  - '\b0\.3\.4\b'
+  - '\bOrders\b'
+  - '\b72bd910\b'
+  - '\bstatus\b'
+  - '\bORD-8\b'
+  - '\b(?:choose|select|include)\b'
+  - '\b(?:Evaluate|evaluation)\b'
+forbidden_reply_patterns:
+  - '\bwhich (?:prototype|project) should we use\b'
+  - '\bwhich change should we focus on\b'
+required_menu_patterns:
+  - '\bAccessibility\b'
+  - '\bRequirements triage\b'
+  - '\bPatternFly interaction fit\b'
+  - '\bNo checks\b'
