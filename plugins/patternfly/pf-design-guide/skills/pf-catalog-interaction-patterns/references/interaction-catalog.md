@@ -227,3 +227,15 @@ These interactions require application state and coordinated handlers, not just 
 | Save once, show pending status, and recover from failure | Form, ActionGroup, Wizard, Button, Spinner, Alert | [Shared submission and recovery](form-wizard-behaviors.md#shared-submission-and-recovery) |
 
 The default PoC is **Details → Configuration → Review**, with a small Form and a mock asynchronous save. The four behavior sections are reusable across products; validation rules, dirty-state criteria, and recovery semantics remain explicit application policies.
+
+## Workflow — Collection surface behaviors
+
+These interactions coordinate Table, Toolbar, Pagination, EmptyState, and loading/error feedback. Read [Collection surface behaviors](collection-behaviors.md) for applicability, state, exceptions, and verification.
+
+| Interaction need | Components | Behavior reference |
+|------------------|------------|--------------------|
+| Keep server-sorted lists restorable and reset paging on sort | Table, Pagination | [Server-sorted list state](collection-behaviors.md#server-sorted-list-state) |
+| Reset the cursor when history-list filters change | Toolbar, Pagination | [Filters and cursor pagination in history lists](collection-behaviors.md#filters-and-cursor-pagination-in-history-lists) |
+| Disable toolbar filter/action controls during refetch | Toolbar | [Toolbar state during refetch](collection-behaviors.md#toolbar-state-during-refetch) |
+| Branch loading, error, empty, and filtered-empty states | Toolbar, Table, EmptyState | [Collection state branching](collection-behaviors.md#collection-state-branching) |
+| Avoid duplicating the create action | EmptyState, PageSection | [Empty-state primary action](collection-behaviors.md#empty-state-primary-action) |
