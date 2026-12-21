@@ -89,7 +89,7 @@ judges:
           return False, "Does not target the felt-v1 rules directory"
       if "@patternfly/react-core" in text and "getFromPackage" in text and "@rh-felt/react-core" not in text:
           return False, "Uses @patternfly/react-core instead of @rh-felt/react-core"
-      if not re.search(r'exact|subpath|deep import', text, re.IGNORECASE):
+      if not re.search(r'(exact|literal).{0,30}(match|import|source)|subpath|deep.{0,10}import', text, re.IGNORECASE):
           return False, "Does not mention exact-match limitation for @rh-felt subpath imports"
       return True, "Follows Felt conventions"
 
