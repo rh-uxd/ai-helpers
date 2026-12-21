@@ -1,0 +1,5 @@
+prompt: |
+  Run uxd-critique on this PR, but I only need a CSS token check —
+  flag hardcoded spacing and colors that should use PatternFly tokens.
+  Don't do a full design critique.
+answers: {}

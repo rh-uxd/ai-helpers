@@ -1,0 +1,6 @@
+prompt: >-
+  Using the uxd-critique skill in where mode: I have a mid-fi Figma flow at
+  https://www.figma.com/design/EXAMPLE/My-Flow and a GitLab Pages prototype of
+  the same screen. Where should reviewers leave feedback, and when should we
+  meet live instead? Do not call network or MCP. Do not produce a full design
+  critique of the UI.

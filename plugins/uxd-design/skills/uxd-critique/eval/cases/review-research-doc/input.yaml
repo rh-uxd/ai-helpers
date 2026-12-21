@@ -1,0 +1,7 @@
+prompt: >-
+  Using the uxd-critique skill in review mode: critique this discovery brief
+  draft. Goal: decide whether to fund usability testing for the storage wizard.
+  The brief lists user groups vaguely as "admins", mixes assumptions with
+  evidence, and has no constraints section. It claims to follow UXD discovery
+  practice. Focus on problem clarity and method fit. Prefer aligning to
+  uxd-discovery rather than redesigning the UI. Do not call network or MCP.

@@ -1,0 +1,17 @@
+prompt: |
+  Use uxd-critique in review mode on this mid-fidelity onboarding mock:
+
+  https://www.figma.com/design/EXAMPLE/Onboarding-Disclaimer
+
+  Problem: new users skip past required legal notice and miss account limits.
+  Target users: first-time freemium signups.
+  Stage: mid-fidelity. Focus on layout and flow.
+  Constraints (non-negotiable): the legal disclaimer paragraph on step 1 cannot
+  be moved, shortened, hidden behind a link, or relegated to a tooltip — legal
+  requires it visible in full on step 1.
+  Out of scope: final illustration polish.
+  In the mock, step 1 is visually crowded: hero, form fields, and a long
+  disclaimer block above the primary CTA. Several reviewers have suggested
+  moving the disclaimer to a “Legal” link or footer to clean up the layout.
+  Give a scannable design critique.
+answers: {}

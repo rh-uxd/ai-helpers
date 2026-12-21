@@ -69,8 +69,8 @@ judges:
       text = outputs.get("conversation", "").lower()
       uxd_subskills = [
           "uxd-research-heuristic-eval", "uxd-discovery", "uxd-design-handoff", "uxd-figma-read",
-          "uxd-evaluate-design-heuristics", "uxd-prototype-create",
-          "uxd-prototype-evaluate", "uxd-prototype-export",
+          "uxd-critique", "uxd-evaluate-design-heuristics", "uxd-evaluate-code-heuristics",
+          "uxd-prototype-create", "uxd-prototype-evaluate", "uxd-prototype-export",
           "uxd-prototype-publish"
       ]
       found_uxd = [s for s in uxd_subskills if s in text]
