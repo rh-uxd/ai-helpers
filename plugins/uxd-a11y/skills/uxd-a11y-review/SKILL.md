@@ -14,6 +14,7 @@ Run only methods supported by available capabilities and the requested scope. Mi
 Load only what the available evidence requires:
 
 - [Reporting](../../references/reporting.md) — establish scope and consolidate observations into findings and coverage.
+- [Content review](../uxd-a11y-content-review/SKILL.md) — follow when semantic-content review is requested; retain editorial recommendations separately from standards findings.
 - [Source audit](../uxd-a11y-source-audit/SKILL.md) — follow when source is supplied; preserve runtime questions.
 - [Keyboard audit](../uxd-a11y-keyboard-audit/SKILL.md) — follow for a running target or when interpreting supplied keyboard observations.
 - [Scanning and rendered semantics](../../references/runtime-scanning.md) — load for automated scans or inspection of the running UI.

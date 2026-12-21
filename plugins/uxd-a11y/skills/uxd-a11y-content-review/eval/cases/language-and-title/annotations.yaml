@@ -1,0 +1,2 @@
+expected: |
+  Identify the undescriptive document title under CONTENT-09 / 2.4.2 and unmarked Spanish passage under CONTENT-07 / 3.1.2. Suggest a topic-appropriate document title and Spanish language identification. Accept the English page default, do not require language overrides for José or café in the specified context, and do not claim the h1 fixes title metadata. No claimed browser-title updates or AT pronunciation testing.

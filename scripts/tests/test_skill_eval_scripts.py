@@ -15,7 +15,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 BASH = os.environ.get('TEST_BASH', shutil.which('bash'))
 A11Y = {f'uxd-a11y-{name}' for name in
-        ('source-audit', 'keyboard-audit', 'review', 'design-review', 'test-gen')}
+        ('source-audit', 'keyboard-audit', 'review', 'design-review', 'content-review', 'test-gen')}
 
 
 class EvalScripts(unittest.TestCase):
@@ -42,7 +42,7 @@ class EvalScripts(unittest.TestCase):
             self.assertEqual(fields['has_evals'], str(bool(skills)).lower())
             return set(skills)
 
-    def test_reference_only_selects_all_five(self):
+    def test_reference_only_selects_all_a11y_skills(self):
         self.assertEqual(self.detect(['plugins/uxd-a11y/references/reporting.md']), A11Y)
 
     def test_deleted_reference_also_selects_dependents(self):
