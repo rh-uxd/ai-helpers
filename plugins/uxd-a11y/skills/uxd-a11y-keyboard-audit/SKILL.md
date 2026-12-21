@@ -13,12 +13,13 @@ Use available browser automation or observed manual results; no named tool is ma
 
 Load references as needed for the steps below:
 
-- [Reporting](../../references/reporting.md) — establish scope/environment and record observations or limitations.
 - [Keyboard navigation](../../references/keyboard-navigation.md) — establish the journey, bypass, order, scrolling, and transition checks.
-- [Widget patterns](../../references/keyboard-patterns.md) — load applicable activation/composite checks and conditional PF variants.
 - [Modal expectations](../../references/modal-dialog.md) — load for actual dialogs, including initial focus, boundaries, dismissal, and restoration.
 - [Names and semantics](../../references/names-and-semantics.md) — inspect the structure and control names used in the task.
 - [PF responsibilities](../../references/patternfly-source.md) — load only when investigating PF-specific ownership or API questions.
+- [Reporting](../../references/reporting.md) — establish scope/environment and record observations or limitations.
+- [Tabs](../../references/tabs.md) — load for tabbed panels; distinguish focus, selection, relationships, and valid activation models.
+- [Widget patterns](../../references/keyboard-patterns.md) — load applicable activation/composite checks and conditional PF variants.
 
 ## Method
 
