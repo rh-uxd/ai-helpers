@@ -50,9 +50,9 @@ Gather (ask, or infer from a PR/diff/branch the user points at):
 
 - **Component(s)** affected and the **exact change** — capture real *before* and *after* JSX.
 - **Originating PR** in `patternfly-react` (or `patternfly`) — rules link to it for traceability.
-- **Target rule directory** — rules live under `src/rules/<version>/` (e.g. `v5`, `v6`). Felt is a
+- **Target rule directory** — rules live under `packages/eslint-plugin-pf-codemods/src/rules/<version>/` (e.g. `v5`, `v6`). Felt is a
   new design system, not a react-core version bump, so Felt codemods get their **own dedicated dir,
-  `src/rules/felt-v1/`**.
+  `packages/eslint-plugin-pf-codemods/src/rules/felt-v1/`**.
   Run tests against it with `yarn test:felt-v1` (mirror the existing `test:v6` scripts).
 - **Import source** — which package the affected component is published from. Felt components ship
   from **`@rh-felt/react-core`** (not `@patternfly/react-core`), so Felt rules call
@@ -130,7 +130,7 @@ The essentials every rule follows:
 
 ### 4. Severity and beta flags
 
-In `eslint-plugin-pf-codemods/src/ruleCustomization.js`:
+In `packages/eslint-plugin-pf-codemods/src/ruleCustomization.js`:
 
 - add the rule name to `warningRules` if it should warn rather than error;
 - add it to `betaRuleNames` if consumers must opt in to run it manually.
