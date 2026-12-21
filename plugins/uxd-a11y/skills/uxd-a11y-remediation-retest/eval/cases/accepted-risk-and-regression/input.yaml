@@ -1,0 +1,2 @@
+prompt: |
+  Reconcile only. F-08 is an established keyboard barrier on Export that the release owner explicitly accepts for this release; no fix or retest exists. F-09 is a missing computed field name: a documented r41 fix and matching rendered-name retest confirm the name now exists on its only occurrence. The same retest newly observes that Enter submits the form twice; it was previously once. Report both findings and next steps. Do not file tickets.

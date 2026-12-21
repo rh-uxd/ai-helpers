@@ -1,0 +1,2 @@
+prompt: |
+  Reconcile supplied evidence only. F-03 records missing computed names on Save icon buttons in the Profile and Notifications dialogs on r20. A shared component fix is on r21. QE verified the Profile Save computed name on r21, but Notifications was inaccessible because authentication failed. The developer expects both to work because they share code. Report disposition and follow-up.

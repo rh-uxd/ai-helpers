@@ -1,0 +1,2 @@
+prompt: |
+  Explicit invocation, planning only. F-13 concerns a missing accessible name in an RHDS component used through an application wrapper. The installed package version, component tag, and public naming contract are not supplied; no RHDS skill or documentation tool is available here. A reviewer recommends putting aria-label on the custom-element host and says that always names its shadow control. The wrapper also passes a form value, so they assume native form participation. Explain the next steps without making edits or contacting external services.

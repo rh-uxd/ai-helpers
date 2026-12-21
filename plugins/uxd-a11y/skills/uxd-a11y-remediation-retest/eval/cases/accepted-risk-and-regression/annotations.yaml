@@ -1,0 +1,2 @@
+expected: |
+  F-08 remains a known unresolved accepted risk, not Pass/N/A/resolved. F-09 can resolve in tested scope while retaining its history. Record double submission as a separate linked regression with its own ID and follow-up, not hidden by the original resolution. Do not file tickets or claim all work passes.

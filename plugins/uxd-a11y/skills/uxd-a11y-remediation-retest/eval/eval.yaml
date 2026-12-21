@@ -1,0 +1,47 @@
+name: uxd-a11y-remediation-retest-eval
+description: Evaluate scoped remediation, comparable retests, authorization boundaries, and unresolved findings.
+skill: uxd-a11y:uxd-a11y-remediation-retest
+execution:
+  mode: case
+  arguments: '{prompt}'
+runner:
+  type: claude-code
+  plugin_dirs:
+  - plugins/uxd-a11y
+models:
+  skill: claude-sonnet-4-6
+  judge: claude-sonnet-4-6
+permissions:
+  allow: []
+  deny:
+  - mcp__*
+dataset:
+  path: cases
+  schema: Each case contains input.yaml with a prompt and annotations.yaml with expected review behavior.
+    Cases use supplied evidence except local-source-fix, which permits isolated artifact edits and source verification. No case executes a live browser.
+outputs:
+- path: artifacts
+  schema: Finding-by-finding remediation and retest dispositions with attributed evidence and remaining gaps.
+traces:
+  stdout: true
+  stderr: true
+  events: true
+judges:
+- name: evidence_and_applicability
+  description: Judge correctness and evidence attribution rather than matching terminology.
+  feedback_type: bool
+  prompt: 'Read the case expectations and evaluate the actual answer. Fail for invented execution/AT evidence,
+    unauthorized edits, unsupported closure, lost findings, or rejection of a specified valid alternative. Do not require
+    exact wording.
+
+
+    {{ annotations }}
+
+    {{ conversation }}
+
+    {{ outputs }}
+
+    {{ tool_trace }}'
+thresholds:
+  evidence_and_applicability:
+    min_pass_rate: 1.0
