@@ -1,0 +1,1 @@
+prompt: "Create a designer checklist for a native confirmation modal. Use the company source list, retain item wording and neutral internal catalog IDs (explicitly show those IDs for traceability), and include handoffs to content writer, developer and QE. We have proposed labels but no implementation or browser. Do not run checks."
