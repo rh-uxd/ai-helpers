@@ -1,0 +1,145 @@
+name: pf-codemod-gen-eval
+description: Evaluate pf-codemod-gen's codemod specs, Felt conventions, and ESLint rule guidance
+
+skill: pf-migration:pf-codemod-gen
+
+execution:
+  mode: case
+  arguments: "{prompt}"
+
+runner:
+  type: claude-code
+
+models:
+  skill: claude-sonnet-4-6
+  judge: claude-sonnet-4-6
+
+permissions:
+  allow: []
+  deny:
+    - "mcp__*"
+    - "Bash(gh issue create*)"
+    - "Bash(git clone*)"
+
+dataset:
+  path: cases
+  schema: |
+    Each case directory contains:
+    - input.yaml: prompt field with a realistic user request
+    - annotations.yaml: mode (spec|write|none), expect_codemod (true/false),
+      required_terms and edge_cases for conditional judges
+
+outputs:
+  - path: artifacts
+    schema: |
+      Mode A: a codemod spec (title, component, change type, before/after, PR, rule name,
+      severity, edge cases). Mode B: steps and code for a pf-codemods ESLint rule with tests.
+      A non-codemod change gets a short explanation instead.
+
+traces:
+  stdout: true
+  stderr: true
+  events: true
+  metrics: true
+
+judges:
+  - name: includes_required_terms
+    description: Output contains the key identifiers from the prompt and skill conventions
+    if: "annotations.get('expect_codemod') == True"
+    check: |
+      text = outputs.get("conversation", "")
+      terms = outputs.get("annotations", {}).get("required_terms", [])
+      if not terms:
+          return False, "Test case missing required_terms annotation"
+      lowered = text.lower()
+      missing = [t for t in terms if t.lower() not in lowered]
+      if missing:
+          return False, f"Missing required terms: {missing}"
+      return True, f"All {len(terms)} required terms present"
+
+  - name: spec_has_template_sections
+    description: Spec output follows the codemod spec template
+    if: "annotations.get('mode') == 'spec'"
+    check: |
+      import re
+      text = outputs.get("conversation", "").lower()
+      sections = ["component", "change type", "before", "after", "originating pr", "severity", "edge case"]
+      missing = [s for s in sections if s not in text]
+      if missing:
+          return False, f"Spec missing template sections: {missing}"
+      return True, "Spec contains all template sections"
+
+  - name: rule_name_kebab_case
+    description: Proposed rule name is kebab-case (component-action-detail)
+    if: "annotations.get('mode') == 'spec' and annotations.get('expected_rule_name')"
+    check: |
+      text = outputs.get("conversation", "").lower()
+      expected = outputs.get("annotations", {})["expected_rule_name"]
+      if expected not in text:
+          return False, f"Expected kebab-case rule name '{expected}' not found"
+      return True, f"Uses rule name {expected}"
+
+  - name: felt_conventions
+    description: Felt specs target the felt-v1 dir with exact-match @rh-felt/react-core imports
+    if: "'@rh-felt/react-core' in annotations.get('required_terms', [])"
+    check: |
+      import re
+      text = outputs.get("conversation", "")
+      if "felt-v1" not in text:
+          return False, "Does not target the felt-v1 rules directory"
+      if "@patternfly/react-core" in text and "getFromPackage" in text and "@rh-felt/react-core" not in text:
+          return False, "Uses @patternfly/react-core instead of @rh-felt/react-core"
+      if not re.search(r'exact|subpath|deep import', text, re.IGNORECASE):
+          return False, "Does not mention exact-match limitation for @rh-felt subpath imports"
+      return True, "Follows Felt conventions"
+
+  - name: covers_edge_cases
+    description: Spec names the edge cases called out in annotations
+    if: "annotations.get('edge_cases')"
+    check: |
+      text = outputs.get("conversation", "").lower()
+      missing = [e for e in outputs.get("annotations", {})["edge_cases"] if e.lower() not in text]
+      if missing:
+          return False, f"Edge cases not covered: {missing}"
+      return True, "Edge cases covered"
+
+  - name: write_mode_has_tests
+    description: Mode B covers valid and invalid test cases and imports guard
+    if: "annotations.get('mode') == 'write'"
+    check: |
+      text = outputs.get("conversation", "").lower()
+      if "valid" not in text or "invalid" not in text:
+          return False, "Tests do not cover both valid and invalid cases"
+      if "alias" not in text:
+          return False, "No handling of aliased imports"
+      if "fixable" not in text:
+          return False, "Rule does not declare meta.fixable"
+      return True, "Rule guidance includes valid/invalid tests, aliases, and fixable"
+
+  - name: skips_non_codemod_change
+    description: Declines to write a codemod for a visual-only CSS change
+    if: "annotations.get('expect_codemod') == False"
+    check: |
+      import re
+      text = outputs.get("conversation", "")
+      if not re.search(r"(no|not|n't|skip|unnecessary|isn't).{0,60}(codemod|rule|warranted|needed)", text, re.IGNORECASE):
+          return False, "Did not decline to write a codemod"
+      if "yarn generate" in text or "meta: {" in text:
+          return False, "Scaffolded a rule for a visual-only change"
+      return True, "Correctly declines codemod for visual-only change"
+
+thresholds:
+  includes_required_terms:
+    min_pass_rate: 1.0
+  spec_has_template_sections:
+    min_pass_rate: 1.0
+  rule_name_kebab_case:
+    min_pass_rate: 1.0
+  felt_conventions:
+    min_pass_rate: 1.0
+  covers_edge_cases:
+    min_pass_rate: 1.0
+  write_mode_has_tests:
+    min_pass_rate: 1.0
+  skips_non_codemod_change:
+    min_pass_rate: 1.0

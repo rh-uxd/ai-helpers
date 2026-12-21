@@ -1,0 +1,4 @@
+prompt: |
+  patternfly-react PR #11800 changed the default border color and box-shadow of `Card`
+  to match new visual specs. No props, components, or imports changed. Should I write a
+  pf-codemods rule for this?

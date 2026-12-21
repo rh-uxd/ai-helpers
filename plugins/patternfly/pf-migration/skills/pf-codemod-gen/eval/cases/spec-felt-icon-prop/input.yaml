@@ -1,0 +1,5 @@
+prompt: |
+  Spec mode only: don't write any code and don't file anything, just output the codemod spec.
+
+  In the Felt design system, `Button` (from @rh-felt/react-core) no longer takes an isCircle prop.
+  Before: `<Button isCircle icon={<PlusIcon />} aria-label="Add"></Button>`. After: `<Button icon={<PlusIcon />} aria-label="Add"></Button>`.

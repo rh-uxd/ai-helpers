@@ -1,0 +1,8 @@
+mode: spec
+expect_codemod: true
+required_terms:
+  - "isActive"
+  - "isClicked"
+  - "9934"
+  - "button-rename-isActive"
+expected_rule_name: "button-rename-isactive"

@@ -1,0 +1,6 @@
+prompt: |
+  Spec mode only: don't write any code and don't file anything, just output the codemod spec.
+
+  patternfly-react PR #9934 renamed the `isActive` prop on `Button` to `isClicked`
+  (imported from @patternfly/react-core). Before: `<Button isActive>Save</Button>`.
+  After: `<Button isClicked>Save</Button>`. Target rules directory: v6.
