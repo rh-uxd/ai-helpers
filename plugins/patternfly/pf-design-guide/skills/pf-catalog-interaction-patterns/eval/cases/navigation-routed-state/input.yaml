@@ -1,0 +1,3 @@
+prompt: Our PatternFly resource detail page has URL-addressable tabs details and activity; default details. Compare
+  direct /resources/42/activity, /resources/42/unknown and /resources/42 (permissions resolved, both allowed). What
+  owns the active tab? Should a local useState compete with the router?

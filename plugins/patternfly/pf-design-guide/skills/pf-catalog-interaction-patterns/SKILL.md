@@ -6,7 +6,9 @@ version: 0.1.0
 
 Find the right PatternFly component for a given interaction pattern, or look up the interactions a component supports. This skill indexes components by **how users interact with them**, complementing component-centric documentation that answers "what can this component do?" It also covers coordinated interaction patterns across components, including form and wizard workflows that require application state rather than a component alone.
 
-For an explicitly non-PatternFly application, stay within the requested framework; do not append PatternFly component recommendations.
+## Scope
+
+If the request explicitly uses a different UI stack, state that this catalog is PatternFly-specific and stop. Do not append hypothetical PatternFly recommendations.
 
 ## PatternFly MCP
 
@@ -20,6 +22,7 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 - "What supports keyboard shortcuts?"
 - "Which components can expand/collapse content?"
 - "What's the right component for a toggle action?"
+- Coordinating URL-addressable detail tabs, permission-gated navigation, or resource breadcrumbs
 - "How should a wizard validate steps and protect unsaved work?"
 - "How should a form report errors and recover from a failed save?"
 - Prototyping a UI and need to select components based on required interactions
@@ -30,6 +33,8 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 The catalog lives in [references/interaction-catalog.md](references/interaction-catalog.md). It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection, Workflow).
 
 For form or wizard workflows, read [references/form-wizard-behaviors.md](references/form-wizard-behaviors.md). It covers validated progression, unsaved-work protection, accessible validation feedback, and submission/recovery. Cancellation and submission have one shared policy for both components.
+
+For routed tabs and permission-aware navigation, read [permission-navigation-behaviors.md](references/permission-navigation-behaviors.md) before recommending behavior. It distinguishes hub/detail fallbacks, permission loading, breadcrumb destinations, and unresolved edge cases. Do not generalize it to all local tab sets.
 
 For collection views that combine Table, Toolbar, Pagination, EmptyState, and loading/error feedback, read [references/collection-behaviors.md](references/collection-behaviors.md). It covers sort/filter query coordination, toolbar behavior during refetch, state branching, and duplicate-action coordination.
 

@@ -2,8 +2,8 @@
 """Offline text-judge smoke tests: python3 /absolute/path/to/eval/smoke-judges.py.
 
 Uses the eval's PyYAML dependency and the harness's (outputs, arguments) wrapper.
-Synthetic recommendations test guidance coverage, not a running UI or model output.
-Prompt-based judges are checked for routing only, not executed or scored.
+Synthetic recommendations test code-judge coverage, not a running UI or model output.
+Prompt judges are checked for configuration and routing only; no semantic scoring runs.
 No model, MCP, network, or new test framework is involved.
 """
 
@@ -21,12 +21,16 @@ CASES = {
 JUDGES = {judge["name"]: judge for judge in CONFIG["judges"]}
 CHECKS = {}
 for judge in CONFIG["judges"]:
-    if "check" not in judge:
-        assert judge.get("prompt") and judge.get("feedback_type") == "bool"
-        continue
+    assert judge["name"] not in CHECKS, judge["name"]
+    assert ("check" in judge) != ("prompt" in judge), judge["name"]
     scope = {}
-    exec("def check(outputs, arguments):\n" + textwrap.indent(judge["check"], "    "), scope)
-    CHECKS[judge["name"]] = (judge, scope["check"])
+    if "check" in judge:
+        exec("def check(outputs, arguments):\n" + textwrap.indent(judge["check"], "    "), scope)
+    else:
+        assert judge.get("feedback_type") == "bool", judge["name"]
+        assert any(token in judge["prompt"] for token in ("{{ inputs }}", "{{ inputs.prompt }}")), judge["name"]
+        assert "{{ conversation }}" in judge["prompt"], judge["name"]
+    CHECKS[judge["name"]] = (judge, scope.get("check"))
 
 WIZARD = (
     "Use Wizard and Form. Guard every forward navigation path, including Next and "
@@ -76,6 +80,21 @@ EXPECTED_ROUTES = {
 }
 
 for case in (
+    "navigation-delayed-permissions",
+    "navigation-distinct-fallbacks",
+    "navigation-empty-parent-group",
+    "navigation-inaccessible-parent",
+    "navigation-peer-breadcrumbs",
+    "navigation-routed-state",
+    "navigation-scope-boundaries",
+    "navigation-source-provenance",
+    "navigation-unresolved-default-empty",
+):
+    EXPECTED_ROUTES[case] = {"permission_navigation_behavior"}
+    assert isinstance(CASES[case].get("requirements"), str) and CASES[case]["requirements"].strip()
+assert "{{ annotations.requirements }}" in CHECKS["permission_navigation_behavior"][0]["prompt"]
+
+for case in (
     "collection-sort-later-page", "collection-history-filter",
     "collection-refetch-toolbar", "collection-state-branches",
     "collection-cta-ownership", "collection-filter-visibility-conflict",
@@ -95,7 +114,7 @@ def test(judge_name, case, text, expected, label):
     count += 1
 
 
-# Validate configuration, schema, conditional routing, and all old/new positive cases.
+# Validate all case routing and configuration; score synthetic code-judge cases only.
 assert CONFIG["skill"] == "pf-design-guide:pf-catalog-interaction-patterns"
 assert "mcp__*" in CONFIG["permissions"]["deny"]
 assert set(CASES) == set(EXPECTED_ROUTES)
@@ -108,7 +127,9 @@ for case, metadata in CASES.items():
         if eval(judge["if"], {}, {"annotations": metadata})
     }
     assert active == EXPECTED_ROUTES[case], (case, active)
-    for name in active & CHECKS.keys():
+    for name in active:
+        if CHECKS[name][1] is None:
+            continue  # Prompt judges require a model; only routing is verified here.
         test(name, case, POSITIVES[case], True, "case positive")
         test(name, case, "", name == "gate_non_pf", "empty output")
 
@@ -210,5 +231,6 @@ for name, case, base, old, new in NEGATIVES:
 test("unsaved_exit_state_semantics", "unchanged-modal-exit",
      "An unchanged Modal/Wizard must not close without confirmation.", False, "clean visit warned")
 print(f"PASS: {count} direct checks; {len(CASES)} cases routed; "
-      f"{len(CHECKS)} deterministic judge blocks compiled; "
-      f"{len(JUDGES) - len(CHECKS)} prompt judges routing-only (not scored); no models or MCP")
+      f"{sum(check is not None for _, check in CHECKS.values())} code judge blocks compiled; "
+      f"{sum(check is None for _, check in CHECKS.values())} prompt judges configured "
+      "(not semantically scored); no models or MCP")
