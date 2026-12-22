@@ -18,14 +18,17 @@ CASES = {
     path.parent.name: yaml.safe_load(path.read_text())
     for path in sorted((ROOT / "cases").glob("*/annotations.yaml"))
 }
+JUDGES = {judge["name"]: judge for judge in CONFIG["judges"]}
 CHECKS = {}
 for judge in CONFIG["judges"]:
+    assert judge["name"] not in CHECKS, judge["name"]
     assert ("check" in judge) != ("prompt" in judge), judge["name"]
     scope = {}
     if "check" in judge:
         exec("def check(outputs, arguments):\n" + textwrap.indent(judge["check"], "    "), scope)
     else:
-        assert "{{ inputs.prompt }}" in judge["prompt"], judge["name"]
+        assert judge.get("feedback_type") == "bool", judge["name"]
+        assert any(token in judge["prompt"] for token in ("{{ inputs }}", "{{ inputs.prompt }}")), judge["name"]
         assert "{{ conversation }}" in judge["prompt"], judge["name"]
     CHECKS[judge["name"]] = (judge, scope.get("check"))
 
@@ -91,6 +94,14 @@ for case in (
     assert isinstance(CASES[case].get("requirements"), str) and CASES[case]["requirements"].strip()
 assert "{{ annotations.requirements }}" in CHECKS["permission_navigation_behavior"][0]["prompt"]
 
+for case in (
+    "collection-sort-later-page", "collection-history-filter",
+    "collection-refetch-toolbar", "collection-state-branches",
+    "collection-cta-ownership", "collection-filter-visibility-conflict",
+    "collection-unsourced-negative",
+):
+    EXPECTED_ROUTES[case] = {"collection_behavior", "collection_source_boundaries"}
+
 count = 0
 
 
@@ -103,16 +114,16 @@ def test(judge_name, case, text, expected, label):
     count += 1
 
 
-# Validate configuration, schema, conditional routing, and all old/new positive cases.
+# Validate all case routing and configuration; score synthetic code-judge cases only.
 assert CONFIG["skill"] == "pf-design-guide:pf-catalog-interaction-patterns"
 assert "mcp__*" in CONFIG["permissions"]["deny"]
 assert set(CASES) == set(EXPECTED_ROUTES)
-assert set(CONFIG["thresholds"]) == set(CHECKS)
+assert set(CONFIG["thresholds"]) == set(JUDGES)
 for case, metadata in CASES.items():
     prompt = yaml.safe_load((ROOT / "cases" / case / "input.yaml").read_text())["prompt"]
     assert isinstance(prompt, str) and prompt.strip()
     active = {
-        name for name, (judge, _) in CHECKS.items()
+        name for name, judge in JUDGES.items()
         if eval(judge["if"], {}, {"annotations": metadata})
     }
     assert active == EXPECTED_ROUTES[case], (case, active)

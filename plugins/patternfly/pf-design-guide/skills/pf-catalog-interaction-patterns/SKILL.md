@@ -1,6 +1,6 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including forms and wizards. Use when selecting a component for a specific interaction need, describing UI behavior without naming a component, looking up a component's supported interactions, building prototypes that require interaction-based component lookup, or defining workflow behaviors such as validation, navigation, unsaved-work protection, and submission/recovery.
+description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including collections, forms, and wizards. Use when selecting components by interaction, looking up supported interactions, coordinating list queries and empty states, reviewing collection toolbar behavior during refetch, or defining validation, navigation, unsaved-work protection, and submission/recovery.
 version: 0.1.0
 ---
 
@@ -26,6 +26,7 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 - "How should a wizard validate steps and protect unsaved work?"
 - "How should a form report errors and recover from a failed save?"
 - Prototyping a UI and need to select components based on required interactions
+- Coordinating sort/filter changes, refetching toolbars, or first-use versus filtered-empty collection views
 
 ## Interaction catalog
 
@@ -35,6 +36,8 @@ For form or wizard workflows, read [references/form-wizard-behaviors.md](referen
 
 For routed tabs and permission-aware navigation, read [permission-navigation-behaviors.md](references/permission-navigation-behaviors.md) before recommending behavior. It distinguishes hub/detail fallbacks, permission loading, breadcrumb destinations, and unresolved edge cases. Do not generalize it to all local tab sets.
 
+For collection views that combine Table, Toolbar, Pagination, EmptyState, and loading/error feedback, read [references/collection-behaviors.md](references/collection-behaviors.md). It covers sort/filter query coordination, toolbar behavior during refetch, state branching, and duplicate-action coordination.
+
 ## Workflow
 
 ### Finding a component for an interaction
@@ -43,6 +46,10 @@ For routed tabs and permission-aware navigation, read [permission-navigation-beh
 2. Look up the interaction category in `references/interaction-catalog.md`.
 3. Return matching components with a one-line summary of how each supports that interaction.
 4. If the user wants implementation details, use the PatternFly MCP to fetch full docs.
+
+### Coordinating a collection view
+
+Read `references/collection-behaviors.md` and apply only the relevant C1–C5 behaviors. Explain applicability, query/state transitions, and how to verify them, rather than returning only component matches. Preserve source boundaries and flag the unresolved filter-visibility conflict when relevant.
 
 ### Verifying component capabilities
 
