@@ -1,0 +1,5 @@
+scenario: bulk
+required: Pagination preserves A and B; returning to page 1 still shows A selected and retains B off-page. A filter
+  change clears both. A sort change independently clears both.
+forbidden: Do not clear selection on pagination, preserve it on filtering/sorting, or describe only the visible-page
+  selection.

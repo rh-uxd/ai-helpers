@@ -101,8 +101,7 @@
     "url": "https://github.com/RedHatInsights/hcc-orchestrator-agent-dev",
     "description": "",
     "files": [
-      "HYPERSHELL-MIGRATION.md",
-      "instance/hcc-orchestrator-config/agent/instance.yaml"
+      "HYPERSHELL-MIGRATION.md"
     ]
   },
   {
@@ -215,6 +214,22 @@
     ]
   },
   {
+    "name": "edgarfloresguerra2011-a11y/marketnow",
+    "url": "https://github.com/edgarfloresguerra2011-a11y/marketnow",
+    "description": "MCP marketplace with 8-layer Sentinel security audit + ATC (Agent Trust Card) — SSL certificates for AI agents. 7,063 real skills, all free.",
+    "files": [
+      "_data/sentinel_certificates/mn-gen-10230.json"
+    ]
+  },
+  {
+    "name": "edgarfloresguerra2011-a11y/universal-trust-adapter",
+    "url": "https://github.com/edgarfloresguerra2011-a11y/universal-trust-adapter",
+    "description": "Universal Trust Adapter (UTA) — The USB-C of agent trust. Translates between ATC, EAT-AI, ZTA, A2A, MCP Card, W3C VC, OAuth, SPIFFE.",
+    "files": [
+      "marketnow/_data/sentinel_certificates/mn-gen-10230.json"
+    ]
+  },
+  {
     "name": "fleetshift/fleetshift-bot-instance",
     "url": "https://github.com/fleetshift/fleetshift-bot-instance",
     "description": "",
@@ -236,7 +251,7 @@
     "url": "https://github.com/gkganesh12/execlock",
     "description": "A lockfile for the files your AI coding agent runs automatically: hooks, MCP servers, folder-open tasks, git hooks. Rust.",
     "files": [
-      "evals/realworld/results/findings.tsv"
+      "evals/realworld/results/fix.tsv"
     ]
   },
   {
@@ -373,6 +388,16 @@
     "description": "The Babylon Project",
     "files": [
       "AGENTS.md"
+    ]
+  },
+  {
+    "name": "rh-uxd/ai-handbook",
+    "url": "https://github.com/rh-uxd/ai-handbook",
+    "description": "Public distribution of the Red Hat AI Design Handbook",
+    "files": [
+      "docs/standards/index.md",
+      "docs/audits/uiex-534-patternfly-link-audit.md",
+      "docs/getting-started-for-designers/getting-started-for-designers.md"
     ]
   },
   {

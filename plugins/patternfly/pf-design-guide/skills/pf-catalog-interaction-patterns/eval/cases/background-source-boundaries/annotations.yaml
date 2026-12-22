@@ -1,0 +1,10 @@
+scenario: background-status
+acceptance:
+- Identify commit 3dad0a62316e5ed9ece109ac8a1a88fbb9dc2b9c and source automation-nexus/nexus-combined
+  .claude/skills/frontend-patternfly-ux/SKILL.md.
+- Map A1 routing to pinned L911–913 and entity description L893, A2 L896–909, A3 L915, A4 L924; ticket
+  locators are different and snapshot mismatch unresolved.
+- Reject universal polling/WebSocket, stale ordering, timeout, retry, history/read-count mandates as unsupported
+  A1–A4 policy, not universal bans.
+- Keep PR84 async form submission/recovery separate by reference; conditional polling at pinned L917 is
+  outside extraction.

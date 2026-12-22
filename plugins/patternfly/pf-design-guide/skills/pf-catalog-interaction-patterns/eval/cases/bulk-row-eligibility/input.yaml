@@ -1,0 +1,3 @@
+prompt: For our PatternFly high-frequency approval queue, page 1 has A pending with permission, B completed with
+  permission, C pending without permission in its project, and D already rejected. Which rows show selection checkboxes
+  and which can be selected?
