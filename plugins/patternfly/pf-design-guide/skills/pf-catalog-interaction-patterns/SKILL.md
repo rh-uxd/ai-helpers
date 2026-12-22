@@ -1,6 +1,6 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including collections, forms, and wizards. Use when selecting components by interaction, looking up supported interactions, coordinating list queries and empty states, reviewing collection toolbar behavior during refetch, or defining validation, navigation, unsaved-work protection, and submission/recovery. Also use when coordinating actionable bulk selection in high-frequency decision tables. Also use when coordinating background resource-status feedback. Also use when coordinating deleted-resource references and workflow structured-data panels. Also use when composing enumerable filters and populated-selector filtering.
+description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including collections, forms, and wizards. Use when selecting components by interaction, looking up supported interactions, coordinating list queries and empty states, reviewing collection toolbar behavior during refetch, or defining validation, navigation, unsaved-work protection, and submission/recovery. Also use when coordinating actionable bulk selection in high-frequency decision tables. Also use when coordinating background resource-status feedback. Also use when coordinating deleted-resource references and workflow structured-data panels. Also use when composing enumerable filters and populated-selector filtering. Also use when coordinating completed attachments and downloads.
 version: 0.1.0
 ---
 
@@ -53,6 +53,10 @@ For deleted related-resource links in lists/details or workflow input/output dat
 ## Filter and selector behavior lookup
 
 For bounded enumerable multi-value filters, static versus async dropdown search, or populated project-style selector filtering, read `references/filter-selector-behaviors.md`. Return applicable F1–F4 transitions, component roles, verification steps, provenance, and unresolved scope—not only component names. Do not turn the product threshold or project-selector continuity rule into a universal PatternFly requirement.
+
+## Attachment behavior lookup
+
+For attached-file completion or post-upload downloads, read `references/attachment-download-behaviors.md`. Return the applicable U1–U4 state transitions, component mapping, verification steps, and source boundaries—not just component names. When tracing provenance, report both ticket M locators and distinct pinned commit/line locators; preserve unresolved gaps. Distinguish download Cancel from upload cancellation and do not invent upload recovery policy.
 
 ## Workflow
 

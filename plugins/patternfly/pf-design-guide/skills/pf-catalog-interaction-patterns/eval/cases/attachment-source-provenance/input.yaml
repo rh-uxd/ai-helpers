@@ -1,0 +1,4 @@
+prompt: "Trace U1\u2013U4 for attachment completion/downloads to exact immutable MegaSkill source passages.\
+  \ The FELT-6324 ticket cites File Upload UX M1817, M1818, M1820. Are those the same lines in the pinned\
+  \ revision? Does the passage define download-error recovery or transport/cancellation APIs? Keep ticket\
+  \ locators separate, preserve gaps, and do not invent source conflicts."

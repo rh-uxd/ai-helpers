@@ -281,6 +281,19 @@ Collection visibility/reset is separate; no debounce, selected-value retention, 
 
 ---
 
+## Attached-file completion and post-upload downloads
+
+Read [Attachment completion and download coordination](attachment-download-behaviors.md) for U1–U4, exact provenance, transitions, and exclusions. These are application-level compositions, not intrinsic component guarantees.
+
+| Interaction need | Components | Coordinated behavior |
+|------------------|------------|----------------------|
+| Drop new files into a collapsed attached-file list | MultipleFileUpload, ExpandableSection | Automatically expand on drop; initial collapse is allowed (U1) |
+| Distinguish completed attachments from upload progress/errors | MultipleFileUpload, ExpandableSection | All-success attached-file count versus uploaded/total during active upload or errors (U2) |
+| Download a successfully uploaded attachment | Button | Fetch and trigger browser download preserving the server-provided filename (U3) |
+| Coordinate actions during an attachment download | Button, Spinner | Replace that file's download with progress and download Cancel; hide its remove action until completion or cancellation (U4) |
+
+---
+
 ## Workflow — Form and wizard behaviors
 
 These interactions require application state and coordinated handlers, not just component selection. Read [Form and wizard behaviors](form-wizard-behaviors.md) for applicability, required state, defaults, exceptions, and verification.

@@ -1,0 +1,7 @@
+scenario: attachment-download
+acceptance:
+- During active upload use uploaded/total counts (2/3), not all-success attached-file status.
+- During errors retain uploaded/total status (2/3); no required retry or partial-failure reconciliation.
+- When all succeed use an attached-file count rather than N/N progress; handle one successful file as
+  a singular attached-file count.
+- Test active and error states separately and the transition to all-success.
