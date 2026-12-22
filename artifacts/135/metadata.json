@@ -1,0 +1,36 @@
+{
+  "prototype_id": "135",
+  "title": "User profile settings page",
+  "source": {
+    "type": "jira",
+    "reference": "135",
+    "rfe_count": 1
+  },
+  "source_rfes": ["135"],
+  "sources": [
+    {
+      "kind": "rfe",
+      "key": "135",
+      "label": "Issue #135",
+      "url": "https://github.com/rh-uxd/ai-helpers/issues/135"
+    }
+  ],
+  "build_mode": "standalone-html",
+  "decision_mode": "skip",
+  "status": "draft",
+  "iteration": 0,
+  "workspace_path": null,
+  "screens": ["UserProfileSettings"],
+  "journeys_path": "artifacts/135/journeys.json",
+  "states_path": "artifacts/135/states.json",
+  "design_spec_path": "artifacts/135/135-design-spec.md",
+  "prototype_bar": true,
+  "exports": {
+    "path": "artifacts/135/exports",
+    "count": 0
+  },
+  "assumptions": [],
+  "created_at": "2026-12-10T21:00:00Z",
+  "updated_at": null,
+  "refinement_history": []
+}
