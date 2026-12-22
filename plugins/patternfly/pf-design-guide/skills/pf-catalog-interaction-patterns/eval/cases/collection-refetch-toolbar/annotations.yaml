@@ -1,0 +1,7 @@
+scenario: collection
+acceptance:
+- Disable the wrapped collection-toolbar filter/action controls as one group during refetch, not unrelated
+  Help/navigation or every page control.
+- Expose a screen-reader legend explaining the disabled group.
+- Verify re-enabling when refetch settles, including error.
+- Do not claim retained rows or live-region announcement policy is supported by C3 or the mapped source.

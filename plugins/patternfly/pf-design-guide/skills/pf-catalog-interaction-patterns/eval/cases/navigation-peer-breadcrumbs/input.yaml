@@ -1,0 +1,3 @@
+prompt: For a PatternFly resource Cedar, compare breadcrumbs on /resources/42/details, /resources/42/activity and
+  /resources/42/edit. The parent list and edit route are allowed. Should each detail tab add hierarchy? Please distinguish
+  ticket requirements from what the pinned Breadcrumbs passage explicitly verifies.
