@@ -26,6 +26,7 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 - "How should a wizard validate steps and protect unsaved work?"
 - "How should a form report errors and recover from a failed save?"
 - Prototyping a UI and need to select components based on required interactions
+- Coordinating permission-denied toolbar/row actions, empty-state CTAs, and quota explanations
 - Coordinating sort/filter changes, refetching toolbars, or first-use versus filtered-empty collection views
 
 ## Interaction catalog
@@ -33,6 +34,8 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 The catalog lives in [references/interaction-catalog.md](references/interaction-catalog.md). It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection, Workflow).
 
 For form or wizard workflows, read [references/form-wizard-behaviors.md](references/form-wizard-behaviors.md). It covers validated progression, unsaved-work protection, accessible validation feedback, and submission/recovery. Cancellation and submission have one shared policy for both components.
+
+For source-derived permission-aware actions, read [permission-action-behaviors.md](references/permission-action-behaviors.md): P1–P4 cover readable content, focusable non-executing explanations, consistent alternate entry points, and quota-specific reasons. Apply only to this conditional composition, not as a universal disabled-action policy.
 
 For routed tabs and permission-aware navigation, read [permission-navigation-behaviors.md](references/permission-navigation-behaviors.md) before recommending behavior. It distinguishes hub/detail fallbacks, permission loading, breadcrumb destinations, and unresolved edge cases. Do not generalize it to all local tab sets.
 
@@ -46,6 +49,10 @@ For collection views that combine Table, Toolbar, Pagination, EmptyState, and lo
 2. Look up the interaction category in `references/interaction-catalog.md`.
 3. Return matching components with a one-line summary of how each supports that interaction.
 4. If the user wants implementation details, use the PatternFly MCP to fetch full docs.
+
+### Reviewing permission-aware actions
+
+Read `references/permission-action-behaviors.md` and apply only relevant P1–P4 rules. When reviewing authorization scope or alternate entry points, explicitly state that UI gating does not replace independent server authorization. Require one underlying permission decision across entry points; repeating its use is fine, but do not endorse a second independent decision. Keep blocked-action, required-policy, and access-request copy explicit; use placeholders for product policy names. Leave unknown snapshot history and combined-blocker precedence unresolved.
 
 ### Coordinating a collection view
 
