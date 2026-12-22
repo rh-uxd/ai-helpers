@@ -1,6 +1,6 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including collections, forms, and wizards. Use when selecting components by interaction, looking up supported interactions, coordinating list queries and empty states, reviewing collection toolbar behavior during refetch, or defining validation, navigation, unsaved-work protection, and submission/recovery. Also use when coordinating actionable bulk selection in high-frequency decision tables.
+description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including collections, forms, and wizards. Use when selecting components by interaction, looking up supported interactions, coordinating list queries and empty states, reviewing collection toolbar behavior during refetch, or defining validation, navigation, unsaved-work protection, and submission/recovery. Also use when coordinating actionable bulk selection in high-frequency decision tables. Also use when coordinating background resource-status feedback.
 version: 0.1.0
 ---
 
@@ -26,6 +26,7 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 - "How should a wizard validate steps and protect unsaved work?"
 - "How should a form report errors and recover from a failed save?"
 - Prototyping a UI and need to select components based on required interactions
+- Background resource health changes, redundant-success feedback, partial-success warnings, or page-error containment
 - Coordinating permission-denied toolbar/row actions, empty-state CTAs, and quota explanations
 - Coordinating sort/filter changes, refetching toolbars, or first-use versus filtered-empty collection views
 
@@ -34,6 +35,8 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 The catalog lives in [references/interaction-catalog.md](references/interaction-catalog.md). It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection, Workflow).
 
 For form or wizard workflows, read [references/form-wizard-behaviors.md](references/form-wizard-behaviors.md). It covers validated progression, unsaved-work protection, accessible validation feedback, and submission/recovery. Cancellation and submission have one shared policy for both components.
+
+For background list/detail/canvas status changes, read [background resource-status feedback](references/background-status-behaviors.md) for shared Alert/AlertGroup routing, entity context, A1–A4 exceptions, semantic status Labels with defined icons (not nonstatus colored labels), and shell-preserving errors. Use it for coordinated behavior, not only component lookup.
 
 For high-frequency bulk decisions (such as Approvals), read [Actionable bulk selection behaviors](references/actionable-bulk-selection-behaviors.md). It coordinates row eligibility, selection across pages/filter/sort changes, header actions, and decision-dialog cancellation. This is an explicit composition exception, not the default for every table.
 
@@ -49,8 +52,9 @@ For collection views that combine Table, Toolbar, Pagination, EmptyState, and lo
 
 1. User describes the interaction they need (e.g., "reveal help text on hover").
 2. Look up the interaction category in `references/interaction-catalog.md`.
-3. Return matching components with a one-line summary of how each supports that interaction.
-4. If the user wants implementation details, use the PatternFly MCP to fetch full docs.
+3. For background resource-status feedback, apply the scoped reference's conditions, exceptions, and verification checks; do not return a component-only list.
+4. Return matching components with a one-line summary of how each supports that interaction.
+5. If the user wants implementation details, use the PatternFly MCP to fetch full docs.
 
 ### Reviewing permission-aware actions
 

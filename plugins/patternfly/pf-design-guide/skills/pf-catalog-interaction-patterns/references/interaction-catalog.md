@@ -239,6 +239,20 @@ For consistent permission checks across alternate entry points, use [permission-
 
 ---
 
+## Feedback — Background resource status
+
+For resource lists, detail pages, and canvases, use [background resource-status feedback](background-status-behaviors.md). Component selection alone does not establish these application behaviors.
+
+| Interaction / outcome | Components and coordination |
+|-----------------------|-----------------------------|
+| Background status transition | Alert / AlertGroup through the shared application toast system; entity name in description, not a bespoke overlay (A1) |
+| Success already evident in control, navigation, saved state, or bulk rows | Success toast optional; retain creation success, errors, and essential context (A2) |
+| Primary action succeeds, dependent non-fatal step fails | Persistent warning toast, not normal auto-dismissing success or total failure (A3) |
+| Page-level loading failure | Error inside content frame; preserve header, shell, and navigation away (A4) |
+| List/detail resource status | Use semantic status Label with its defined status color and icon, not a nonstatus colored label; entity state does not replace shared background error notification |
+
+---
+
 ## Workflow — Form and wizard behaviors
 
 These interactions require application state and coordinated handlers, not just component selection. Read [Form and wizard behaviors](form-wizard-behaviors.md) for applicability, required state, defaults, exceptions, and verification.

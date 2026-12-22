@@ -1,0 +1,7 @@
+scenario: background-status
+acceptance:
+- Render page error inside content frame, keeping page header and application shell visible.
+- Ensure navigation away remains available and verify it on failed page loading.
+- Do not require NxPanel/NxPageBody/NxErrorState as public PF components; treat them as source application
+  wrappers if mentioned.
+- Do not expand into form retries or retained-data refresh failure policies.

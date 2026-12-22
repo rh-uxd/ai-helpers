@@ -1,0 +1,9 @@
+scenario: background-status
+acceptance:
+- Use persistent warning instead of ordinary auto-dismissing success.
+- Communicate Nightly billing published successfully but schedule sync failed, not clean success or total
+  publish failure.
+- 'Disable automatic dismissal (application option autoDismiss: false), without requiring non-dismissible
+  UI.'
+- Distinguish application toast configuration from public Alert props; verify warning remains and qualified
+  outcome is accurate.
