@@ -1,6 +1,6 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including collections, forms, and wizards. Use when selecting components by interaction, looking up supported interactions, coordinating list queries and empty states, reviewing collection toolbar behavior during refetch, or defining validation, navigation, unsaved-work protection, and submission/recovery. Also use when coordinating actionable bulk selection in high-frequency decision tables. Also use when coordinating background resource-status feedback.
+description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including collections, forms, and wizards. Use when selecting components by interaction, looking up supported interactions, coordinating list queries and empty states, reviewing collection toolbar behavior during refetch, or defining validation, navigation, unsaved-work protection, and submission/recovery. Also use when coordinating actionable bulk selection in high-frequency decision tables. Also use when coordinating background resource-status feedback. Also use when coordinating deleted-resource references and workflow structured-data panels.
 version: 0.1.0
 ---
 
@@ -45,6 +45,10 @@ For source-derived permission-aware actions, read [permission-action-behaviors.m
 For routed tabs and permission-aware navigation, read [permission-navigation-behaviors.md](references/permission-navigation-behaviors.md) before recommending behavior. It distinguishes hub/detail fallbacks, permission loading, breadcrumb destinations, and unresolved edge cases. Do not generalize it to all local tab sets.
 
 For collection views that combine Table, Toolbar, Pagination, EmptyState, and loading/error feedback, read [references/collection-behaviors.md](references/collection-behaviors.md). It covers sort/filter query coordination, toolbar behavior during refetch, state branching, and duplicate-action coordination.
+
+## Resource-detail behavior lookup
+
+For deleted related-resource links in lists/details or workflow input/output data panels, read `references/resource-detail-behaviors.md`. Keep its two applicability sections separate. Return the scoped behavior, component mapping, source boundary, and verification steps—not just component names. Preserve unresolved view applicability; do not invent an algorithm or require all three views for every dataset. When explaining provenance, report both the ticket’s M locator and the verified pinned passage/commit; they are different snapshots, not interchangeable line numbers.
 
 ## Workflow
 

@@ -1,0 +1,6 @@
+scenario: resource-detail
+acceptance:
+- 'Reject mandatory input dragging: may support means optional, so its absence is not a defect under R4.'
+- Distinguish read-only schema inspection from optionally dragging schema fields; do not prohibit optional
+  input dragging.
+- Do not require Table or all three modes for every dataset without product evidence.
