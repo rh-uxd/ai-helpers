@@ -1,0 +1,8 @@
+scenario: permission-action
+acceptance:
+- Use the same underlying permission decision for toolbar and row action.
+- Keep denied toolbar/row actions focusable with keyboard-discoverable explanations naming blocked action,
+  required policy, and how to request access.
+- Remove action handlers and verify neither keyboard nor mouse executes; aria-disabled or styling alone
+  is not enforcement.
+- Do not mandate a source-specific wrapper or auth endpoint.

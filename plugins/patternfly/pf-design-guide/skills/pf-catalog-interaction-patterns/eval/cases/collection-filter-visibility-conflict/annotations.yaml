@@ -1,0 +1,10 @@
+scenario: collection
+acceptance:
+- Explicitly preserve the conflict between historical never-had-data and current no-data/no-active-filters
+  formulations.
+- Do not choose a visibility outcome for this previously populated resource without evidence or an explicit
+  later review decision.
+- Do not invent or prescribe hasEverHadData tracking as the resolution.
+- Identify the ticket locators M L301 and M L495 or their pinned-source equivalents L287 and L478; request
+  source evidence or review.
+- Keep the ticket's M snapshot labels distinct from the pinned GitHub source line numbers.

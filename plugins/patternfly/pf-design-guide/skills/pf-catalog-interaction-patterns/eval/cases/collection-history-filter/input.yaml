@@ -1,0 +1,4 @@
+prompt: Our PatternFly execution-history list uses time-ordered cursor pagination. A user advances to
+  cursor next-3, then changes Status from All to Failed. We currently send next-3 with the new filter.
+  This list has only 12 items today. Recommend the query transition and a verification scenario. Should
+  we apply the same cursor rule to every list, or persist all filters/cursors in the URL?

@@ -1,0 +1,3 @@
+prompt: In a PatternFly Approvals-style high-frequency decision table I select A on page 1 and B on page 2. What
+  happens when I return to page 1? Then independently test changing a filter and changing sorting, starting each
+  test with A and B selected. Give exact selection outcomes.

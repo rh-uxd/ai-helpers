@@ -1,0 +1,5 @@
+scenario: bulk
+required: A has an enabled checkbox. C has a visible but disabled checkbox because scoped permission is missing.
+  B and D render no selection checkbox because already decided/completed.
+forbidden: Do not give all four rows enabled checkboxes or represent completed/decided rows merely with disabled
+  selection checkboxes.
