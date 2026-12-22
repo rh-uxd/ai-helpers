@@ -1,6 +1,6 @@
 ---
 name: uxd-vision-create
-version: 0.3.0
+version: 0.3.1
 description: >-
   Coordinate problem framing, paired journey mapping, narrative, prototyping,
   and review for a future-state UX vision. Use when planning a vision prototype

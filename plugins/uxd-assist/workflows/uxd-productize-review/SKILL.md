@@ -1,6 +1,6 @@
 ---
 name: uxd-productize-review
-version: 0.3.1
+version: 0.3.2
 description: >-
   Evaluate changed areas of an existing prototype using checks the user
   selects. Use when a user asks for Productize or wants a scoped review
