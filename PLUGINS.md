@@ -199,7 +199,7 @@ Design guide — component selection, interaction patterns, AI experience patter
 
 <table>
 <tr><th>Skill</th><th>Description</th><th>Eval</th></tr>
-<tr><td nowrap><code>pf-catalog-interaction-patterns</code></td><td>Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including forms and wizards.</td><td>stable</td></tr>
+<tr><td nowrap><code>pf-catalog-interaction-patterns</code></td><td>Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including collections, forms, and wizards.</td><td>stable</td></tr>
 <tr><td nowrap><code>pf-figma-design-mode</code></td><td>Create and edit Figma design files using PatternFly-approved component libraries.</td><td>stable</td></tr>
 <tr><td nowrap><code>pf-screenshot-mapping</code></td><td>Maps screenshots and UI mockups (any fidelity) to PatternFly 6 layout and building-block components.</td><td>stable</td></tr>
 </table>
@@ -355,7 +355,7 @@ Generated from skill frontmatter and section headings. Token cost is a relative 
 | `pf-figma-token-check` | PatternFly designers and developers | Theme: Infer default vs Red Hat from brand accent when present: #ee0000 → Red Hat; #0066cc → ... | Structured result | L |
 | `pf-glass-check` | PatternFly designers and developers | Task context | Structured result | L |
 | `pf-icon-finder` | PatternFly designers and developers | Task context | Structured result | M |
-| `pf-catalog-interaction-patterns` | PatternFly designers and developers | Task context | When returning matches: | L |
+| `pf-catalog-interaction-patterns` | PatternFly designers and developers | Task context | When returning matches: | XL |
 | `pf-figma-design-mode` | PatternFly designers and developers | Task context | Structured result | S |
 | `pf-screenshot-mapping` | PatternFly designers and developers | Task context | Structured result | M |
 | `pf-css-migration-scan` | PatternFly designers and developers | Task context | For each finding include: file path current class/token recommended PF6 replacement confidenc... | S |

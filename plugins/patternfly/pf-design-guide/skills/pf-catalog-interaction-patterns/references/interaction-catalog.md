@@ -58,6 +58,19 @@ Components indexed by the user interactions they support. Use this catalog to fi
 
 ---
 
+## Permission-aware routed navigation
+
+For URL-owned detail tabs and permission coordination, use [permission-navigation-behaviors.md](permission-navigation-behaviors.md) (N1–N5). These are composition rules, not built-in authorization or routing guarantees of the components.
+
+| Component | Composition responsibility |
+|-----------|----------------------------|
+| Tabs | Render permitted peer views; application router owns the active routed tab and context-specific fallback |
+| Nav | Filter inaccessible destinations and omit groups with no permitted children; explicitly warn that hiding navigation does not block direct-URL access, which needs application authorization |
+| Breadcrumb | Keep the resource current across peer detail tabs; never link an inaccessible parent |
+| EmptyState | Present access-denied content when access is denied; no invented forbidden-default or zero-tab fallback |
+
+---
+
 ## Hover — Hover-triggered behaviors
 
 **PatternFly hover behaviors are limited by design.** Interactive content should be click-accessible.
@@ -208,9 +221,48 @@ Components indexed by the user interactions they support. Use this catalog to fi
 
 | Component | Behavior |
 |-----------|----------|
-| Table (bulk select) | Select all / deselect all via header checkbox |
+| Table (bulk select) | Select all / deselect all via header checkbox; [actionable decision-row eligibility and page scope](actionable-bulk-selection-behaviors.md) |
 | DataList (bulk select) | Bulk selection toolbar pattern |
-| Toolbar (bulk select) | Bulk selection dropdown with count |
+| Toolbar (bulk select) | Bulk selection dropdown with count; [scoped high-frequency header-action exception](actionable-bulk-selection-behaviors.md) |
+
+For high-frequency bulk decisions, coordinate [actionable bulk selection](actionable-bulk-selection-behaviors.md): Table/Checkbox eligibility, pagination persistence versus filter/sort reset, Toolbar/Button/Tooltip zero-selection state, and Modal Cancel/reopen state. This exception does not replace ordinary toolbar kebab actions or settle responsive overflow policy.
+
+## Permission-aware action composition
+
+For consistent permission checks across alternate entry points, use [permission-action-behaviors.md](permission-action-behaviors.md). This source-derived composition is conditional, not a universal unavailable-action policy or built-in component behavior.
+
+| Components | Coordinated behavior |
+|------------|----------------------|
+| Button, Menu/Dropdown, Tooltip | Preserve readable content when mutation is denied; toolbar and row actions remain focusable with keyboard-discoverable explanations but cannot execute (P1/P2). |
+| EmptyState, Button | Same underlying permission decision as the toolbar; hide unauthorized empty-state CTAs (P3). |
+| Button, Tooltip | Explain API-sourced quota limits separately from permission denial (P4). |
+
+---
+
+## Feedback — Background resource status
+
+For resource lists, detail pages, and canvases, use [background resource-status feedback](background-status-behaviors.md). Component selection alone does not establish these application behaviors.
+
+| Interaction / outcome | Components and coordination |
+|-----------------------|-----------------------------|
+| Background status transition | Alert / AlertGroup through the shared application toast system; entity name in description, not a bespoke overlay (A1) |
+| Success already evident in control, navigation, saved state, or bulk rows | Success toast optional; retain creation success, errors, and essential context (A2) |
+| Primary action succeeds, dependent non-fatal step fails | Persistent warning toast, not normal auto-dismissing success or total failure (A3) |
+| Page-level loading failure | Error inside content frame; preserve header, shell, and navigation away (A4) |
+| List/detail resource status | Use semantic status Label with its defined status color and icon, not a nonstatus colored label; entity state does not replace shared background error notification |
+
+---
+
+## Resource-detail coordination — separate applicability
+
+These mappings supplement basic component interactions. Read [Resource-detail behaviors](resource-detail-behaviors.md) for R1–R4, exact provenance, and boundaries.
+
+| Interaction need | Components | Scoped behavior |
+|------------------|------------|-----------------|
+| A related resource was soft-deleted | Table / DescriptionList, Label, Tooltip | Replace its dead link with plain text plus Deleted and an explanation, consistently in list/detail (R1) |
+| Switch workflow structured-data representations | ToggleGroup, TreeView, Table, CodeEditor | Typed read-only Schema, data-key Table columns, formatted searchable read-only JSON; no invented view-applicability tests or all-three-everywhere requirement (R2) |
+| Workflow panel changes between data and no data | ToggleGroup, EmptyState | Show the switcher only with data; hide it and show the empty state without data (R3) |
+| Inspect workflow output versus input | TreeView, Table, CodeEditor | Preserve contextual defaults; output read-only/no dragging, input schema-field dragging optional (R4) |
 
 ---
 
@@ -242,3 +294,15 @@ These interactions require application state and coordinated handlers, not just 
 | Save once, show pending status, and recover from failure | Form, ActionGroup, Wizard, Button, Spinner, Alert | [Shared submission and recovery](form-wizard-behaviors.md#shared-submission-and-recovery) |
 
 The default PoC is **Details → Configuration → Review**, with a small Form and a mock asynchronous save. The four behavior sections are reusable across products; validation rules, dirty-state criteria, and recovery semantics remain explicit application policies.
+
+## Workflow — Collection surface behaviors
+
+These interactions coordinate Table, Toolbar, Pagination, EmptyState, and loading/error feedback. Read [Collection surface behaviors](collection-behaviors.md) for applicability, state, exceptions, and verification.
+
+| Interaction need | Components | Behavior reference |
+|------------------|------------|--------------------|
+| Keep server-sorted lists restorable and reset paging on sort | Table, Pagination | [Server-sorted list state](collection-behaviors.md#server-sorted-list-state) |
+| Reset the cursor when history-list filters change | Toolbar, Pagination | [Filters and cursor pagination in history lists](collection-behaviors.md#filters-and-cursor-pagination-in-history-lists) |
+| Disable toolbar filter/action controls during refetch | Toolbar | [Toolbar state during refetch](collection-behaviors.md#toolbar-state-during-refetch) |
+| Branch loading, error, empty, and filtered-empty states | Toolbar, Table, EmptyState | [Collection state branching](collection-behaviors.md#collection-state-branching) |
+| Avoid duplicating the create action | EmptyState, PageSection | [Empty-state primary action](collection-behaviors.md#empty-state-primary-action) |

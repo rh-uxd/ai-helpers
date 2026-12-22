@@ -1,0 +1,4 @@
+prompt: Initial data loading fails on a PatternFly resource detail page. Current render returns only a
+  full-screen error, removing page title, header and app navigation. What does A4 require, what maps to
+  PF versus application wrappers, and how should we verify it? Do not design form retries or retained-data
+  refresh behavior.

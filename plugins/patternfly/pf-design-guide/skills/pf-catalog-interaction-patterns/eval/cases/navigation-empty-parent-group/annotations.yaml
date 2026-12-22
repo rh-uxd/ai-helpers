@@ -1,0 +1,3 @@
+scenario: permission-navigation
+requirements: Filter denied Users and Roles, hide empty Administration, retain Inventory. When Roles is granted
+  include Administration with Roles, not Users. Map to Nav; hiding does not itself authorize direct URL access.

@@ -1,0 +1,4 @@
+prompt: 'Our resource used to contain rows, but now it is empty with no active filters. The collection
+  reference has two source formulations: hide filters only when the resource has never had data, and hide
+  filters whenever current data and active filters are absent. Which should we implement? Can you settle
+  it by adding a hasEverHadData flag? Explain the source conflict and next step.'

@@ -1,0 +1,6 @@
+scenario: resource-detail
+acceptance:
+- Preserve context-specific defaults rather than imposing Schema everywhere.
+- Output remains read-only in every mode and has no drag-and-drop, even Schema.
+- JSON remains read-only and Schema is not made editable.
+- Input may optionally expose schema-field dragging; it is not required and does not imply schema editing.
