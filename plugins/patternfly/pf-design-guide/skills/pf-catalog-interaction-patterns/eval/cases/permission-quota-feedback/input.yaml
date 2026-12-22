@@ -1,0 +1,3 @@
+prompt: A PatternFly Create credential action has permission, but quota API says limit=7 and used=7. Our
+  disabled tooltip says Ask an admin for the Create policy, and code hardcodes max=5. Review P4; include
+  a test where API limit changes to 11 without a role change. Do not invent our endpoint/schema contract.

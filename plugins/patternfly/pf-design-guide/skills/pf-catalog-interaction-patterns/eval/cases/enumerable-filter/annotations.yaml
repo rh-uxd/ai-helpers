@@ -1,0 +1,6 @@
+scenario: filter-selector
+acceptance_criteria:
+- Checkbox Select multi-select for bounded enumerable status.
+- One IN filter with a string-array containing both values, not separate equality filters.
+- Badge count on toggle; Select All and Clear All above options.
+- Reserve single-value filter for a field where only one value can reasonably apply.

@@ -1,0 +1,4 @@
+prompt: Publish of workflow Nightly billing succeeds, but its dependent schedule sync fails non-fatally.
+  The proposal shows an auto-dismissing success toast or alternatively Publish failed. Which feedback
+  should our PatternFly resource page show, with entity context, persistence and a test? Is autoDismiss
+  a public Alert prop?

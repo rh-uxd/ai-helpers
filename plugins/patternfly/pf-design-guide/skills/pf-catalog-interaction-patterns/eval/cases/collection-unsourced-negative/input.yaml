@@ -1,0 +1,5 @@
+prompt: "Please review this proposed extraction from the PatternFly collection C1\u2013C5 reference: \"\
+  Sorting resets page size; deleting the last row recovers to the preceding page; stale responses must\
+  \ be ordered; top and bottom pagination must stay synchronized.\" Can we label all four as sourced acceptance\
+  \ requirements? Give a corrected example and distinguish separately chosen product policies from what\
+  \ the reference establishes."

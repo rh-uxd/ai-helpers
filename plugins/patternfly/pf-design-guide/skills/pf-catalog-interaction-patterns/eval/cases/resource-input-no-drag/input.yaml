@@ -1,0 +1,4 @@
+prompt: Our populated workflow input inspection panel uses a typed read-only Schema tree by default and
+  searchable formatted read-only JSON as another view. There are no schema-field drag handles. A reviewer
+  cites R4 as requiring drag-and-drop and all three views, and says read-only means input fields cannot
+  ever be dragged. Are those review findings source-backed?

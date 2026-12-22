@@ -1,0 +1,3 @@
+prompt: In a PatternFly high-frequency bulk decision queue, A and B are selected, I open the decision dialog, type
+  a note, cancel, and reopen. Explain the selection and note state after each transition. Does cancel mean completed
+  work should be cleared?

@@ -1,0 +1,9 @@
+scenario: collection
+acceptance:
+- Handle loading/error before interpreting empty results, rather than presenting them as first-use empty.
+- For genuine first use with no data and no filters, hide the filter bar and show the no-data empty state.
+- Retain the filter bar for active-filter zero results and render filtered-empty content inside the result
+  area, allowing filter adjustment/clearing.
+- Keep the filter bar for normal data.
+- Hide the equivalent page-header Create action while the empty state owns it; do not render duplicate
+  primary create actions.
