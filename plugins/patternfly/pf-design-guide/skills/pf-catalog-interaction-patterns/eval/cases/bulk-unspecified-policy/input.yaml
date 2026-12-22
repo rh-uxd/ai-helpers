@@ -1,0 +1,3 @@
+prompt: For our PatternFly high-frequency decision queue, specify the mandated mobile breakpoint for moving header
+  decisions into overflow, automatic pruning if a selected row changes permission in the background, partial-failure
+  reconciliation, and post-success selection clearing. Can we derive these from the source Cancel behavior?

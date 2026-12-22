@@ -221,9 +221,11 @@ For URL-owned detail tabs and permission coordination, use [permission-navigatio
 
 | Component | Behavior |
 |-----------|----------|
-| Table (bulk select) | Select all / deselect all via header checkbox |
+| Table (bulk select) | Select all / deselect all via header checkbox; [actionable decision-row eligibility and page scope](actionable-bulk-selection-behaviors.md) |
 | DataList (bulk select) | Bulk selection toolbar pattern |
-| Toolbar (bulk select) | Bulk selection dropdown with count |
+| Toolbar (bulk select) | Bulk selection dropdown with count; [scoped high-frequency header-action exception](actionable-bulk-selection-behaviors.md) |
+
+For high-frequency bulk decisions, coordinate [actionable bulk selection](actionable-bulk-selection-behaviors.md): Table/Checkbox eligibility, pagination persistence versus filter/sort reset, Toolbar/Button/Tooltip zero-selection state, and Modal Cancel/reopen state. This exception does not replace ordinary toolbar kebab actions or settle responsive overflow policy.
 
 ## Permission-aware action composition
 

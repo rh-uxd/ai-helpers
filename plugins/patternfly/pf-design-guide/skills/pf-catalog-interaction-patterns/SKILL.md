@@ -1,6 +1,6 @@
 ---
 name: pf-catalog-interaction-patterns
-description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including collections, forms, and wizards. Use when selecting components by interaction, looking up supported interactions, coordinating list queries and empty states, reviewing collection toolbar behavior during refetch, or defining validation, navigation, unsaved-work protection, and submission/recovery.
+description: Catalog interaction patterns (click, hover, keyboard, drag) and coordinated behaviors across PatternFly components, including collections, forms, and wizards. Use when selecting components by interaction, looking up supported interactions, coordinating list queries and empty states, reviewing collection toolbar behavior during refetch, or defining validation, navigation, unsaved-work protection, and submission/recovery. Also use when coordinating actionable bulk selection in high-frequency decision tables.
 version: 0.1.0
 ---
 
@@ -34,6 +34,8 @@ For form and wizard implementation, retrieve their design guidelines and relevan
 The catalog lives in [references/interaction-catalog.md](references/interaction-catalog.md). It maps interaction patterns to components, organized by category (Click, Hover, Keyboard, Drag, Focus, Selection, Workflow).
 
 For form or wizard workflows, read [references/form-wizard-behaviors.md](references/form-wizard-behaviors.md). It covers validated progression, unsaved-work protection, accessible validation feedback, and submission/recovery. Cancellation and submission have one shared policy for both components.
+
+For high-frequency bulk decisions (such as Approvals), read [Actionable bulk selection behaviors](references/actionable-bulk-selection-behaviors.md). It coordinates row eligibility, selection across pages/filter/sort changes, header actions, and decision-dialog cancellation. This is an explicit composition exception, not the default for every table.
 
 For source-derived permission-aware actions, read [permission-action-behaviors.md](references/permission-action-behaviors.md): P1–P4 cover readable content, focusable non-executing explanations, consistent alternate entry points, and quota-specific reasons. Apply only to this conditional composition, not as a universal disabled-action policy.
 

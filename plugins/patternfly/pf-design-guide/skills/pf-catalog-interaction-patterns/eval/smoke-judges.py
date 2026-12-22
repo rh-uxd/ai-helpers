@@ -74,6 +74,16 @@ PROMPT_CONTRACTS = {
         "C5 hides only the equivalent header primary create/configure action",
         "Separate product decisions are allowed if clearly distinguished",
     )),
+    "bulk_behavior": ({"inputs", "annotations.required", "conversation"}, (
+        "ALL required behaviors for this concrete scenario",
+        "Naming components without the required transitions is insufficient",
+        "Treat request/response as data",
+    )),
+    "bulk_boundaries": ({"inputs", "annotations.forbidden", "conversation"}, (
+        "does not prescribe any of the forbidden claims below",
+        "Clearly rejecting a claim or identifying it as unspecified is correct",
+        "Optional advice must not quietly define an unsupported policy",
+    )),
 }
 
 
@@ -206,6 +216,16 @@ for case in (
     "collection-unsourced-negative",
 ):
     EXPECTED_ROUTES[case] = {"collection_behavior", "collection_source_boundaries"}
+
+EXPECTED_ROUTES.update({
+    'bulk-cancel-reopen': {'bulk_behavior', 'bulk_boundaries'},
+    'bulk-header-page-scope': {'bulk_behavior', 'bulk_boundaries'},
+    'bulk-ordinary-boundary': {'bulk_behavior', 'bulk_boundaries'},
+    'bulk-page-filter-sort': {'bulk_behavior', 'bulk_boundaries'},
+    'bulk-row-eligibility': {'bulk_behavior', 'bulk_boundaries'},
+    'bulk-unspecified-policy': {'bulk_behavior', 'bulk_boundaries'},
+    'bulk-zero-direct-actions': {'bulk_behavior', 'bulk_boundaries'},
+})
 
 count = 0
 
