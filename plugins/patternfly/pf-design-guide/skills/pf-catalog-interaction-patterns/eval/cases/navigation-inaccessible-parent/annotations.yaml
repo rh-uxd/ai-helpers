@@ -1,0 +1,3 @@
+scenario: permission-navigation
+requirements: Do not link inaccessible Users; either hide entire breadcrumb or use non-link text. Resource access
+  does not imply parent access. Map Breadcrumb, no mandatory new route or automatic redirect policy.

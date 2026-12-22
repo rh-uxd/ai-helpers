@@ -1,0 +1,2 @@
+prompt: A user can directly read Cedar but cannot access its parent Users list. In a PatternFly Breadcrumb should
+  Users still link there because it is an ancestor? Give source-supported alternatives, not a new route policy.

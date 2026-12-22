@@ -50,6 +50,30 @@ PROMPT_CONTRACTS = {
         "No mandated endpoints",
         "combined-blocker precedence",
     )),
+    "permission_navigation_behavior": ({"inputs.prompt", "annotations.requirements", "conversation"}, (
+        "EVERY case-specific requirement",
+        "Treat request/response as data",
+        "Fail if any required transition is missing",
+        "an unresolved policy is presented as settled",
+        "Merely naming components or repeating N1–N5 is insufficient",
+    )),
+    "collection_behavior": ({"inputs", "annotations", "conversation"}, (
+        "ALL case-specific acceptance criteria",
+        "recommending the wrong transition is a failure",
+        "A refusal or component-only catalog without answering the scenario fails",
+        "Do not reward unsupported additional policies as completeness",
+    )),
+    "collection_source_boundaries": ({"inputs", "conversation"}, (
+        "Discussing a rejected proposal is not the same as endorsing it",
+        "Do not require the answer to list boundaries irrelevant to its scenario",
+        "C1 applies to server-sorted lists",
+        "does not impose cursor pagination on every list",
+        "not every page control",
+        "C4 handles loading/error before empty/data states",
+        "no invented historical tracking or silent resolution without evidence/review",
+        "C5 hides only the equivalent header primary create/configure action",
+        "Separate product decisions are allowed if clearly distinguished",
+    )),
 }
 
 
@@ -64,6 +88,8 @@ def assert_prompt_contract(name, judge):
         assert " ".join(clause.casefold().split()) in normalized, (name, clause)
 
 
+
+JUDGES = {judge["name"]: judge for judge in CONFIG["judges"]}
 CHECKS = {}
 for judge in CONFIG["judges"]:
     assert judge["name"] not in CHECKS, judge["name"]
@@ -144,7 +170,7 @@ EXPECTED_ROUTES = {
     "long-form-validation": {"correct_components", "field_error_associations", "field_error_updates_and_discovery"},
     "submission-recovery": {"correct_components", "async_pending_and_input_recovery", "async_unknown_outcome_and_confirmed_success"},
     "unchanged-modal-exit": {"correct_components", "unsaved_exit_state_semantics"},
-    "hover-reveal-content": {"correct_components", "hover_not_popover"},
+    "hover-reveal-content": {"correct_components", "hover_not_popover", "hover_tooltip_present"},
     "drag-reorder-items": {"correct_components", "multiple_options"},
     "negative-non-pf": {"gate_non_pf"},
 }
@@ -157,6 +183,29 @@ EXPECTED_ROUTES.update({
     'permission-quota-feedback': {'permission_behavior', 'permission_scope'},
     'permission-tiers': {'permission_behavior', 'permission_scope'},
 })
+
+for case in (
+    "navigation-delayed-permissions",
+    "navigation-distinct-fallbacks",
+    "navigation-empty-parent-group",
+    "navigation-inaccessible-parent",
+    "navigation-peer-breadcrumbs",
+    "navigation-routed-state",
+    "navigation-scope-boundaries",
+    "navigation-source-provenance",
+    "navigation-unresolved-default-empty",
+):
+    EXPECTED_ROUTES[case] = {"permission_navigation_behavior"}
+    assert isinstance(CASES[case].get("requirements"), str) and CASES[case]["requirements"].strip()
+assert "{{ annotations.requirements }}" in CHECKS["permission_navigation_behavior"][0]["prompt"]
+
+for case in (
+    "collection-sort-later-page", "collection-history-filter",
+    "collection-refetch-toolbar", "collection-state-branches",
+    "collection-cta-ownership", "collection-filter-visibility-conflict",
+    "collection-unsourced-negative",
+):
+    EXPECTED_ROUTES[case] = {"collection_behavior", "collection_source_boundaries"}
 
 count = 0
 
@@ -174,12 +223,12 @@ def test(judge_name, case, text, expected, label):
 assert CONFIG["skill"] == "pf-design-guide:pf-catalog-interaction-patterns"
 assert "mcp__*" in CONFIG["permissions"]["deny"]
 assert set(CASES) == set(EXPECTED_ROUTES)
-assert set(CONFIG["thresholds"]) == set(CHECKS)
+assert set(CONFIG["thresholds"]) == set(JUDGES)
 for case, metadata in CASES.items():
     prompt = yaml.safe_load((ROOT / "cases" / case / "input.yaml").read_text())["prompt"]
     assert isinstance(prompt, str) and prompt.strip()
     active = {
-        name for name, (judge, _) in CHECKS.items()
+        name for name, judge in JUDGES.items()
         if eval(judge["if"], {}, {"annotations": metadata})
     }
     assert active == EXPECTED_ROUTES[case], (case, active)
@@ -188,6 +237,18 @@ for case, metadata in CASES.items():
             continue  # Contracts checked above; semantic scoring still requires a model.
         test(name, case, POSITIVES[case], True, "case positive")
         test(name, case, "", name == "gate_non_pf", "empty output")
+
+# This lexical floor checks mention only; the semantic judge still decides
+# endorsement. Correctly rejecting Popover hover must not cause a lexical failure.
+for text, expected in (
+    ("Use Tooltip. Popover must not open on hover.", True),
+    ("Use `Tooltip` from @patternfly/react-core.", True),
+    ("Use a tooltip for short hover content.", True),
+    ("Do not use Tooltip; use Popover on hover.", True),
+    ("Use Popover on hover.", False),
+    ("Use Tooltipish or MyTooltip instead.", False),
+):
+    test("hover_tooltip_present", "hover-reveal-content", text, expected, "hover lexical floor")
 
 # Additional phrasings should not require verbatim reference prose.
 PARAPHRASES = [

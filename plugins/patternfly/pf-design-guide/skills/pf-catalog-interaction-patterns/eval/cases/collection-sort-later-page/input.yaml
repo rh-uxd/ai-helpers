@@ -1,0 +1,4 @@
+prompt: Review this PatternFly server-sorted inventory table. The user is on page 6, with 50 rows per
+  page, sorted by Name ascending. Choosing Last modified descending updates local React sort state but
+  requests page 6 again. Filters are local and pagination is not URL-backed. What should change, and how
+  should we verify it? Give a behavior review, not a component catalog or code implementation.
