@@ -1,0 +1,5 @@
+scenario: filter-selector
+acceptance_criteria:
+- Initial fetch may show loading; persistence applies to filtering once populated.
+- Reject blanket application to every resource picker.
+- No indefinite retention or failure-recovery policy specified by F4.

@@ -1,0 +1,6 @@
+scenario: filter-selector
+acceptance_criteria:
+- Identify immutable source commit 3dad0a62316e5ed9ece109ac8a1a88fbb9dc2b9c and file frontend-patternfly-ux/SKILL.md.
+- Map enumerable IN to L290, search threshold to L289, continuity to L389 under project selector.
+- Separate ticket snapshot locators from pinned lines; mismatch unresolved not fabricated.
+- Reject invented debounce, Enter-to-apply, selected-value retention; exclude conflicting chip styling.
