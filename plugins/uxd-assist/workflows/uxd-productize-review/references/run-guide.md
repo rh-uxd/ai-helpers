@@ -8,11 +8,8 @@
    provide the existing `run.md` for a recap of outcomes and the next decision.
 2. **Select checks and confirm scope:** Once the prototype and changed user
    action are understood, choose from the three checks plus **No checks**.
-   Use a synchronous waiting picker; never use an async picker that can
-   disappear before the user answers. A dismissed picker means no selection:
-   offer the same choices in plain text and wait for an explicit response.
-   **No checks** is exclusive; if chosen with any check in a picker or in
-   text, clarify the conflict and wait without writing or running. No journey
+   Use chat for check selection. If **No checks** is chosen with any check,
+   clarify the conflict and wait without writing or running. No journey
    map is required. For “what still needs verification?”, requirements
    triage needs reviewed criteria and does not verify the UI or acceptance
    criteria. Give the target revision, selected checks and inputs, known
@@ -71,32 +68,6 @@
 For a dry run, fill the [traceability record](traceability-record.md) by hand
 if needed. When comparing entry routes, check whether users
 can choose, review, and reopen the same results.
-
-## Planning-mode handoff
-
-If Default mode has only an async picker, ask the decision in chat. Keep the
-plan and evidence in the thread. If the user asks for clickable choices, you
-can explain that a waiting picker may be available in Plan mode. Switching
-modes is optional for answering decisions and does not start checks.
-
-In **Plan**, show the concrete plan before asking for scope confirmation.
-Keep the confirmed plan and explicit approvals in the same thread; if a picker
-is dismissed, fall back to the same choices in text. Plan mode cannot write
-artifacts or run checks, so ask the user to return to **Default** before those
-actions. If the user explicitly confirmed scope **and** approved execution
-for the shown plan in Plan, carry both approvals into Default if the plan is
-unchanged. On return, first write `run.md` with the confirmed scope and
-recorded approvals. If **No checks** is the sole selection, stop without
-evaluating or asking for Evaluate approval. Otherwise, if execution was
-approved in Plan, run only the explicitly approved ready checks once and
-leave any other selected checks pending. If they confirmed scope only, first
-write `run.md`, then ask for or wait for explicit Evaluate approval in Default.
-Returning to Default or switching modes never grants execution approval. If
-the prototype revision, journey, selected checks, or output location changes,
-show the updated concrete plan and obtain fresh scope confirmation before
-writing or acting; obtain fresh execution approval before running any selected
-ready checks. Saved approvals do not carry to changed scope. A saved-evidence
-question does not invoke this handoff or advance the run.
 
 ## Local evidence handoff
 

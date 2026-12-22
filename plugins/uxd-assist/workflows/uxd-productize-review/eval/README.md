@@ -64,18 +64,13 @@ workspace. If that plugin cannot be staged or the namespaced skill is not
 exposed by the installed Claude Code version, a direct catalog fallback may
 be recorded; a failed tool result is never counted as a successful invocation.
 
-Neither headless config exercises the native GUI picker. For that distinction,
-load the draft by absolute path in the desktop client and verify the displayed
-version. Resume a copy of the
+Neither headless config exercises the desktop interface. Load the draft by
+absolute path in Codex Desktop and verify the version. Resume a copy of the
 [saved-run fixture](cases/resume-check-menu/artifacts/BILLING/productize/invoice-search/run.md)
-with its `checks/` directory. In Codex Desktop without the waiting picker in
-Default mode with no waiting picker, expect a short question in chat and no
-mode-switch prompt. In Plan mode, verify the picker contains only the question
-and choices, the context stays in chat, and the run remains
-unchanged before the user responds. Then test both approval paths with a shown
-concrete plan:
-confirm scope alone, switch back to Default in the same thread, and verify
-Evaluate approval is still needed; separately, explicitly confirm scope and
-approve the selected ready check in one reply, switch back to Default, and
-verify both approvals carry forward and that check runs once without another
-Evaluate prompt.
+with its `checks/` directory. In both Default and Plan, questions stay in
+chat and nothing is written just to ask a question. With a concrete plan
+shown, verify scope-only confirmation writes only the record. In a separate
+attempt, confirm scope and approve one named check; all other selected checks
+stay pending. When starting in Plan, switch to Default only for the approved
+write or execution and verify the exact approvals carry forward in the same
+thread.

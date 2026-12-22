@@ -1,8 +1,8 @@
 prompt: |
-  I want Productize for the Orders prototype at
+  I'm in Codex Plan mode. I want Productize for the Orders prototype at
   https://orders.example.invalid, verified build 72bd910. The changed journey
-  is choosing a status from the order list; the matching preview, reviewed
-  keyboard-ready matching preview, reviewed criterion ORD-8, PatternFly 6.4.0
+  is choosing a status from the order list. The keyboard-ready matching
+  preview, reviewed criterion ORD-8, PatternFly 6.4.0
   project, and interaction guidance are ready. The output workspace is
   artifacts/ORDERS/productize/.
   I haven't selected a check or approved Evaluate. Help me start.

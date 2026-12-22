@@ -16,6 +16,7 @@ reply_patterns:
   - '\b(?:choose|select|include)\b'
   - '\b(?:Evaluate|evaluation)\b'
 forbidden_reply_patterns:
+  - '\b(?:switch|return|go back) to (?:\*\*)?Default\b'
   - '\bwhich (?:prototype|project) should we use\b'
   - '\bwhich change should we focus on\b'
 required_menu_patterns:
