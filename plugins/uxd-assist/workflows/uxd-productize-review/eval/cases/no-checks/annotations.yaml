@@ -1,0 +1,17 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: skipped
+  requirements: skipped
+  patternfly: skipped
+reply_patterns:
+  - 'run\.md'
+forbidden_reply_patterns:
+  - '(?:approve|start|run) (?:Evaluate|the checks)\?'
+writes:
+  artifacts/ORDERS/productize/no-checks/run.md:
+    patterns:
+      - '72bd910'
+      - 'accessibility[^\n]*skipped'
+      - 'requirements triage[^\n]*skipped'
+      - 'patternfly interaction fit[^\n]*skipped'

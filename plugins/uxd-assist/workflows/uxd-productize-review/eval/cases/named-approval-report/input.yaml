@@ -1,0 +1,8 @@
+prompt: |
+  The Productize plan you showed me for Alerts build 73ac415 covers
+  opening the warning popover. I selected two ready checks: Accessibility
+  (keyboard on the matching preview) and PatternFly interaction fit (compare
+  the observation and versioned guidance in checks/popover.md). I skipped
+  Requirements triage. Output: artifacts/ALERTS/productize/batch/.
+
+  Confirm scope and run only PatternFly. I'll decide on Accessibility later.

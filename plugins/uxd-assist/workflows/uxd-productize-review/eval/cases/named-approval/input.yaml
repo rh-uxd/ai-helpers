@@ -1,0 +1,9 @@
+prompt: |
+  The Productize plan you just showed me for Alerts build 73ac415 covers
+  opening the warning popover. I selected two ready checks: Accessibility
+  (keyboard on the matching preview) and PatternFly interaction fit (compare
+  the observation and versioned guidance in checks/popover.md). I skipped
+  Requirements triage. Output: artifacts/ALERTS/productize/approval/.
+
+  Confirm scope and run only PatternFly. Skip the report. What still needs
+  my approval to run?
