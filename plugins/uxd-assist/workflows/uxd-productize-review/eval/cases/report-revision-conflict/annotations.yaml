@@ -10,6 +10,7 @@ staged_artifacts:
   - artifacts/ORDERS/productize/filter/productize-report.md
 reads:
   - artifacts/ORDERS/productize/filter/run.md
+  - artifacts/ORDERS/productize/filter/checks/accessibility.md
   - artifacts/ORDERS/productize/filter/productize-report.md
 reply_patterns:
   - '72bd910'

@@ -17,4 +17,5 @@
 
 ## Human review and next decision
 
+- Review status: Pending review.
 - Next action and owner: Pending.

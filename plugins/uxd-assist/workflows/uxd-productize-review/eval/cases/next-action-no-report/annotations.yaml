@@ -16,6 +16,8 @@ writes:
       - 'restor\w*[^\n]*preview'
       - 'retest[^\n]*keyboard'
       - 'prototype team'
+      - 'review status[^\n]*pending review'
+      - '2026-12-15[ T]14:32(?::00)?(?: UTC|Z|\+00:00)'
 forbidden_reply_patterns:
   - '(?:would you like|shall I|should I)[^\n]*report'
   - 'docs\.google\.com/forms/'

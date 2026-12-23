@@ -27,8 +27,9 @@ When reopening a run, read `run.md` and the relevant saved results instead
 of rerunning. On resume or a report request, check for `productize-report.md`
 beside `run.md` even if the record has no report link. If present, verify
 its link resolves to this record and its prototype revision matches.
-Link the matching report and record in chat. If the record contains newer
-results, say what the report omits. A recap or evidence question never
+Link the matching report and record in chat. **Pending review** on a report
+means pending human sign-off, not permission to generate it. If the record
+contains newer results, say what the report omits. A recap or evidence question never
 generates a report or repairs links. Supplying an old result alone is not
 a resume request.
 A prior-build result is context, not coverage of the current build.
@@ -259,7 +260,7 @@ from other producers, and say what the evidence did not establish.
 
 As results become available, post them in chat with `run.md`, evidence,
 coverage limits, and useful next observations. Once the approved batch is
-accounted for in `run.md`, write the combined report below in the same turn,
+accounted for in `run.md`, follow the [report checks](#3-review-findings-and-save-the-combined-report) below in the same turn,
 even if approved work was partial or blocked. Mark unapproved checks as
 unrun or awaiting approval; do not wait for them to finish the report.
 Lead the final reply with what ran, any important gaps, and the first useful
@@ -267,7 +268,8 @@ next step. Link the report first, then `run.md` for detailed evidence. If a
 report write fails, still share findings and the record, and say what could
 not be saved. Answer follow-up questions directly.
 
-Record a stated next action in `run.md` even without a report. Include
+Recording a next action alone does not advance the saved phase or trigger
+a report. Record the decision in `run.md` even without a report. Include
 the UTC time and any stated owner or review status. Preserve the evidence
 and link a matching saved report if the user referenced it and the record
 does not already link to it.
@@ -282,23 +284,27 @@ End there; do not append a menu of other checks, phases or reports.
 
 Enter Review once the approved batch is recorded and the report is due, or
 when asked to write a report for an earlier run. Review is a results phase.
-Use the [report template](references/report-template.md) to save
-`productize-report.md` beside `run.md` when Evaluate finishes. Skip automatic
-generation for scope-only confirmation, **No checks**, or an explicit opt-out.
-An explicit request can generate or refresh a report from saved results
-without running checks. Read the record and linked evidence first. Reuse a
-current report unless the user asks to regenerate it. Before any report
-write, check the destination. Never overwrite a report whose run or revision
-is different or cannot be verified. Explain the conflict, link the record,
-and ask for the correct run location.
-Preserve saved check statuses, evidence, and human decisions.
+Skip automatic generation for scope-only confirmation, **No checks**, or
+an explicit opt-out. A later request can use saved results without rerunning checks.
+
+Before generating or refreshing `productize-report.md` beside `run.md`,
+read the record and linked evidence, then check the destination:
+
+- **Missing:** Create the report using the [report template](references/report-template.md).
+- **Existing:** Open it. Verify both its link to this exact record and its
+  prototype revision. Reuse a current match unless regeneration was requested.
+- **Mismatch or unverifiable:** Stop without writing either file. Link the
+  supplied `run.md` in chat, name both revisions or the conflicting links,
+  and ask the user to locate the matching run or move the unrelated report.
+  A request to generate a report never authorizes replacing another run's file.
 
 Link the report and record to each other using relative links, adding the
 backlink only after verifying the report was saved and matches the run and
 revision. For a new batch on the same run and revision, refresh that run's
 report using the accumulated evidence. If the user opts out of refreshing an
 existing report, say which results are newer. Keep other runs and their reports
-intact. Keep human decisions and review status in `run.md`; a generated report
+intact. Preserve check statuses, evidence, human decisions and review status
+in `run.md`; a generated report
 is not sign-off. Writing it does not authorize prototype changes or sharing.
 
 ## Share feedback

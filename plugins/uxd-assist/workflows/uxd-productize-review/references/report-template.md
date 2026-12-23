@@ -1,5 +1,8 @@
 # Productize report
 
+If the report already exists, verify its record link and revision before
+replacing it. If either cannot be matched, leave both files untouched.
+
 Write for the person deciding what to do next. Use the verified evidence in
 `run.md` and its linked results. Put the biggest coverage gap and the first
 recommended action above the technical details.
