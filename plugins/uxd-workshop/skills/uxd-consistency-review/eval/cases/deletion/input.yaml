@@ -1,0 +1,10 @@
+prompt: |
+  Review only this diff against Elm § Lists: "Keep filters visible when a search returns no results."
+  Elm § Titles: "Use sentence case." Return JSON. This is the entire no-results view.
+  --- a/List.tsx
+  +++ b/List.tsx
+  @@ -8,4 +8,3 @@
+   <section>
+  -  <SearchFilters />
+     <h2>No Results</h2>
+   </section>

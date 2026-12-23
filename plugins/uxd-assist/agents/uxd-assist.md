@@ -21,6 +21,9 @@ Do not start or resume a workflow just to collect feedback.
 
 ## Productize — reviewing a changed prototype
 
+For a standalone comparison against selected design system guidelines, use
+`uxd-consistency-review` directly unless the user requests Productize.
+
 When a user wants to start Productize, review a prototype change, or explicitly
 resume a run, open
 [the Productize workflow](../workflows/uxd-productize-review/SKILL.md) and follow
@@ -71,6 +74,7 @@ When the user asks to create, iterate on, evaluate, export, or publish a prototy
 | Skill | What it does |
 |-------|-------------|
 | `/uxd-prototype:uxd-prototype-create` | Create or refine a UX prototype from a ticket, Figma design, or idea |
+| `/uxd-workshop:uxd-consistency-review` | Check prototype source, a diff, or a screenshot against selected design system guidance. Use directly for cited findings and suggested fixes without an evaluator run. |
 | `uxd-evaluator` agent (`uxd-prototype`) | Recommend the smallest evaluation scope, prepare inputs and review existing canonical findings; routing does not authorize execution |
 | `/uxd-prototype:uxd-prototype-evaluate` | Selected Quick Checks or Full Evaluation from Jira or reviewed requirements; Full pauses after Quick before separately approved walkthroughs. Classification is triage, not AC verification |
 | `/uxd-prototype:uxd-prototype-walkthrough` | Independently callable browser walkthroughs for the exact reviewed task/persona pairs; no preceding Quick Checks required |

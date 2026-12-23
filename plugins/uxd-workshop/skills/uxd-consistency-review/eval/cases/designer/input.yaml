@@ -1,0 +1,7 @@
+prompt: |
+  I'm handing off this create dialog. What should I change first?
+  Dialog.tsx:8 <Button variant="primary">Cancel</Button>
+  Dialog.tsx:9 <Button variant="primary">Create</Button>
+  Birch.pdf page 4 § Dialogs says "Cancel must use the secondary variant."
+  Page 5 says "Focus must move into the dialog when it opens."
+  This excerpt and the two lines above are all I have.

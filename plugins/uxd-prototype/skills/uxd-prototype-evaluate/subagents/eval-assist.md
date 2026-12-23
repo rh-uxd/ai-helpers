@@ -72,6 +72,7 @@ destination's own intake and approval gates. Suggest only relevant destinations.
 | Skill / agent | Plugin | Direct handoff and boundary |
 |---|---|---|
 | `uxd-prototype-create` | `uxd-prototype` | Build/refine a prototype from an idea, ticket, design or requested edits. No evaluation prerequisite. Evaluator findings, if present, provide selected action/target context rather than permission to edit. |
+| `uxd-consistency-review` | `uxd-workshop` | Compare prototype source, a diff, or a screenshot with selected design system guidance. This advisory review cannot supply the `consistency-source` companion. |
 | `uxd-research-heuristic-eval` | `uxd-research` | Standalone framework-grounded usability inspection with researcher review. Never invoke it as a Quick/Full companion or compose it into an evaluator run. |
 | `uxd-evaluate-design-heuristics` | `uxd-research` | Standalone rubric-based critique or comparison of screenshots/Figma design context, without AC verification or persona execution. Required visual input stays required. |
 | `uxd-evaluate-code-heuristics` | `uxd-research` | Standalone code/diff review of state coverage, microcopy, destructive-action safety and code-level accessibility. Source signals do not establish rendered visual/interaction behavior. |

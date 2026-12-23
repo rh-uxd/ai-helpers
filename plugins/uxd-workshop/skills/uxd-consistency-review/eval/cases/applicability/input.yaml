@@ -1,0 +1,4 @@
+prompt: |
+  Check the OpenShift AI page title "Model Registry" against only this UXD Hub
+  excerpt: "OpenShift Console only: Page titles must use sentence case."
+  No other rules selected. Return JSON.
