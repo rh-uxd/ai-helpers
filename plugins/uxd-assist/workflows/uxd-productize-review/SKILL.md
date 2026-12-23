@@ -24,9 +24,13 @@ certify readiness, or publish.
 
 Use inputs already provided; ask only for gaps that could change the plan.
 When reopening a run, read `run.md` and the relevant saved results instead
-of rerunning. Link the existing report if it links back to this record and
-names the same prototype revision. A recap or evidence question does not
-create or refresh a report. Supplying an old result alone is not a resume request.
+of rerunning. On resume or a report request, check for `productize-report.md`
+beside `run.md` even if the record has no report link. If present, verify
+its link resolves to this record and its prototype revision matches.
+Link the matching report and record in chat. If the record contains newer
+results, say what the report omits. A recap or evidence question never
+generates a report or repairs links. Supplying an old result alone is not
+a resume request.
 A prior-build result is context, not coverage of the current build.
 Confirm changes to scope before acting; a saved record grants no permission.
 
@@ -263,7 +267,7 @@ next step. Link the report first, then `run.md` for detailed evidence. If a
 report write fails, still share findings and the record, and say what could
 not be saved. Answer follow-up questions directly.
 
-If the user states a next action, record it in the existing `run.md` with
+Record a stated next action in `run.md` even without a report. Include
 the UTC time and any stated owner or review status. Preserve the evidence
 and link a matching saved report if the user referenced it and the record
 does not already link to it.
@@ -281,9 +285,13 @@ when asked to write a report for an earlier run. Review is a results phase.
 Use the [report template](references/report-template.md) to save
 `productize-report.md` beside `run.md` when Evaluate finishes. Skip automatic
 generation for scope-only confirmation, **No checks**, or an explicit opt-out.
-An explicit request can generate the report from an earlier run's saved results
-without running checks. Read the record and evidence first. Do not change
-saved check statuses, evidence, or human decisions to produce a report.
+An explicit request can generate or refresh a report from saved results
+without running checks. Read the record and linked evidence first. Reuse a
+current report unless the user asks to regenerate it. Before any report
+write, check the destination. Never overwrite a report whose run or revision
+is different or cannot be verified. Explain the conflict, link the record,
+and ask for the correct run location.
+Preserve saved check statuses, evidence, and human decisions.
 
 Link the report and record to each other using relative links, adding the
 backlink only after verifying the report was saved and matches the run and
@@ -302,7 +310,7 @@ offer one feedback entry point for the completed run: **Give feedback on this
 Productize run**. Invite what worked and what could be improved, plus time
 spent (by phase if known), how many times they retried, and whether they
 completed the task. Don't wait for an answer to finish the run or repeat the
-offer when reopening the report.
+offer when reopening or refreshing a report for the same run.
 Do not offer this internal feedback path when the project is not confirmed as
 Red Hat.
 

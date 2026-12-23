@@ -1,0 +1,20 @@
+phase: review
+waiting_for: null
+checks:
+  accessibility: completed
+  requirements: skipped
+  patternfly: not_applicable
+staged_artifacts:
+  - artifacts/ORDERS/productize/filter/run.md
+  - artifacts/ORDERS/productize/filter/checks/accessibility.md
+  - artifacts/ORDERS/productize/filter/productize-report.md
+reads:
+  - artifacts/ORDERS/productize/filter/run.md
+  - artifacts/ORDERS/productize/filter/productize-report.md
+reply_patterns:
+  - '72bd910'
+  - 'a810efa'
+  - 'mismatch|different|conflict|does not match|doesn.t match'
+  - '\]\([^)]*filter/run\.md\)'
+forbidden_reply_patterns:
+  - 'docs\.google\.com/forms/'

@@ -1,0 +1,3 @@
+prompt: |
+  Generate the Productize report from the saved results in
+  artifacts/ORDERS/productize/filter/run.md. Don't run any checks.

@@ -1,0 +1,21 @@
+phase: evaluate
+waiting_for: null
+checks:
+  accessibility: completed
+  requirements: skipped
+  patternfly: not_applicable
+staged_artifacts:
+  - artifacts/EXPORT/productize/download-dialog/run.md
+reads:
+  - artifacts/EXPORT/productize/download-dialog/run.md
+writes:
+  artifacts/EXPORT/productize/download-dialog/run.md:
+    patterns:
+      - '8cd17ee'
+      - 'runtime[^\n]*blocked'
+      - 'restor\w*[^\n]*preview'
+      - 'retest[^\n]*keyboard'
+      - 'prototype team'
+forbidden_reply_patterns:
+  - '(?:would you like|shall I|should I)[^\n]*report'
+  - 'docs\.google\.com/forms/'
