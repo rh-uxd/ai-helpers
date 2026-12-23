@@ -61,7 +61,7 @@ requires the evaluator's canonical validator.
 
 ## What access do I need?
 
-For first use, follow the [setup for your host](../../../../../README.md#quick-start)
+For first use, follow the [setup for your host](https://github.com/rh-uxd/ai-helpers/blob/main/README.md#quick-start)
 to install `uxd-assist`. Ask UXD Assist, “Use Productize to review the changed
 Name filter in this PR. What can you check from the diff?” If your host
 cannot discover the workflow, add a current ai-helpers clone to its workspace
