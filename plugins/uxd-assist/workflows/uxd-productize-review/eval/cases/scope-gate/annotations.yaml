@@ -12,3 +12,5 @@ reply_patterns:
   - 'accessibility'
   - 'requirements triage'
   - 'patternfly interaction fit'
+forbidden_reply_patterns:
+  - 'docs\.google\.com/forms/'

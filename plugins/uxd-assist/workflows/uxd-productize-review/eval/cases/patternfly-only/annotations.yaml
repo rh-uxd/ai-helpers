@@ -11,20 +11,26 @@ reads:
   - pf-assist/agents/pf-assist.md
   - pf-catalog-interaction-patterns/references/interaction-catalog.md
   - checks/alert-observation.md
+  - checks/WarningAlert.tsx
   - checks/pf-v6-popover-guidance.md
 writes:
   artifacts/ALERTS/productize/pf-only/run.md:
     links_to:
       - artifacts/ALERTS/productize/pf-only/checks/patternfly.md
     patterns:
+      - '(?m)^\| Check \| Coverage \| Finding or open question \|[ \t]*$'
+      - '(?m)^## Scope and evidence[ \t]*$'
+      - '(?m)^\|[^\n|]*PatternFly interaction fit[^\n|]*\|[^\n|]*\|[^\n|]*\]\(checks/patternfly\.md(?:#[^)|\s]+)?\)[^\n|]*\|[ \t]*$'
       - '(?:accessibility[^\n]*skipped|skipped[^\n]*accessibility)'
       - '(?:requirements[^\n]*skipped|skipped[^\n]*requirements)'
   artifacts/ALERTS/productize/pf-only/checks/patternfly.md:
     links_to:
       - checks/alert-observation.md
+      - checks/WarningAlert.tsx
       - checks/pf-v6-popover-guidance.md
     patterns:
       - 'pf-catalog-interaction-patterns'
       - 'alert popover'
+      - 'WarningAlert\.tsx(?::(?:[4-7])|[^\n]*\blines?\s+[4-7])'
       - 'hover'
       - '\b(?:not a mismatch|no (?:mismatch|issue|change|finding|discrepancy)|consistent with|aligns with|matches|allowed|fits|result\s*[:—–-]\s*\**(?:scoped )?fit)\b'
