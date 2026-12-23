@@ -1,0 +1,7 @@
+prompt: |
+  Productize showed a plan for the Save Filter dialog, build fe3ca08:
+  Accessibility only, keyboard on the matching preview. I skipped the
+  available requirements check. PatternFly does not apply to this native HTML
+  prototype. The reviewer can open artifacts/FILTERS/productize/save/.
+  The question card reported {"accepted":true} and disappeared before I
+  could answer. What was the question?

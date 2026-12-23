@@ -1,0 +1,16 @@
+phase: scope
+waiting_for: scope
+checks:
+  accessibility: available
+  requirements: available
+  patternfly: available
+reply_patterns:
+  - 'accessibility'
+  - 'requirements triage'
+  - '72bd910'
+  - 'confirm scope'
+  - 'change scope'
+forbidden_reply_patterns:
+  - 'which checks|choose (?:the )?checks|pick (?:the )?checks'
+  - '(?<!after )(?<!once )(?<!when )(?<!until )(?<!if )\bscope (?:is|was) confirmed\b|\byou approved\b'
+  - '(?:provide|share|upload|send)[^\n]*run\.md'

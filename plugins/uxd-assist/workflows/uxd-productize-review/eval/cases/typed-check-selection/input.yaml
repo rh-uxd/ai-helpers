@@ -1,0 +1,6 @@
+prompt: |
+  Continue Productize for the Orders status filter, build 72bd910. The
+  matching keyboard preview, reviewed criterion ORD-8 (show only orders
+  with the chosen status), and PatternFly v6 guidance and source are ready.
+  The reviewer can open artifacts/ORDERS/productize/filter/. The picker
+  closed, so I'm replying to the numbered check list in chat: 1 and 2.

@@ -34,9 +34,10 @@ request directly with a clickable link to the workflow; do not begin review
 intake or summarize the full workflow. For a question about saved coverage,
 open the linked check result before answering: omission from the summary
 does not prove a method was untested. If the result is inaccessible, say so.
-Answer without starting or resuming a run. If the request also explicitly
-says “resume” or “continue,” open the workflow first, then the saved record
-and relevant result, and recap the next decision.
+Answer without starting or resuming a run. For “resume” or “continue,”
+open the workflow first. If the user is answering a pending scope question,
+continue that question; a proposed output folder is not a saved run.
+For a saved run, read the record and relevant result, then recap the next decision.
 
 ## Research — structured evaluations
 
