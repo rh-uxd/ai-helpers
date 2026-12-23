@@ -29,9 +29,6 @@ repository ownership. Work scoped to a Red Hat product (for example,
 OpenShift AI) qualifies even in a personal repo. For explicitly external
 work or unknown Red Hat context, offer a generic draft.
 
-For Productize run feedback in a confirmed Red Hat project, use the Productize
-form as the single default entry point; do not show the general Jira/Slack/form
-destination menu. Carry through the run ID, `run.md` link, prototype PR/MR,
 revision, and outcome or blocker when available, so the response can be tied
 to the run and change. The responder link is user-facing; never substitute an
 owner/editor URL. If the user specifically requests a new check or RFE, use
