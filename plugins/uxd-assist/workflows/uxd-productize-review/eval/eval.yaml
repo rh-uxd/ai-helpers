@@ -27,7 +27,7 @@ execution:
     - "checks": statuses for accessibility, requirements, and patternfly.
       During Scope, report availability: "available" (inputs and capability
       exist, even if permission is pending), "blocked", or "not_applicable".
-      For confirmed "No checks", report eligible checks as "skipped" and
+      For confirmed "No checks", stay in "scope", report eligible checks as "skipped" and
       "waiting_for" as null. After Scope, use "planned" for a selected,
       ready check awaiting approval, "completed" for an actual result, "skipped" when the
       user leaves an eligible check out, "blocked" for missing

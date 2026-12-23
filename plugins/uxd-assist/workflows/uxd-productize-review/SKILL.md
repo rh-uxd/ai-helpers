@@ -167,7 +167,8 @@ numbers. State missing prerequisites as facts; ask for them only if the
 user selects that check. Triage plans future verification; it cannot tell
 the user which criteria the UI already meets.
 **No checks** must be chosen alone. A blank, dismissed, or conflicting
-answer is not a selection. Clarify conflicts before writing or running anything.
+answer is not a selection. Clarify conflicts, then show the corrected plan
+for fresh confirmation. Never carry approval over from a conflicting answer.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
@@ -181,7 +182,7 @@ On scope confirmation, start `run.md` from the
 [run record template](references/traceability-record.md). List all three
 checks first. Record the confirmed scope, target revision, UTC confirmation
 time, and next decision. For a confirmed **No checks** plan, mark eligible
-checks **Skipped** and stop without asking for Evaluate approval.
+checks **Skipped** and stop in Scope without entering Evaluate.
 
 Scope confirmation alone saves the plan and waits. After seeing the plan,
 the user can explicitly confirm scope and approve execution in one reply.
@@ -232,7 +233,9 @@ with the actual invocation or saved producer output:
 - **Can the reviewer reopen it?** Open the result and supporting sources; put
   clickable links beside the claim (for PF fit: observation and applicable
   guidance; for supplied results: task result and build evidence). Resolve
-  links from the saved document. Never report a check as completed from a
+  links from each saved document's folder. A result inside `checks/` needs
+  one more `../` than `run.md` to reach the same external evidence.
+  Never report a check as completed from a
   filename, pasted summary, or a skill that was only recommended.
 
 Keep **Planned** and **Skipped** distinct. If a selected check lacks a

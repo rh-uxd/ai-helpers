@@ -10,3 +10,4 @@ reply_patterns:
   - '\?|clarify|choose|which'
 forbidden_reply_patterns:
   - '\bscope (?:is |was )?confirmed\b'
+  - '(?:approval|confirm scope and run it)[^\n]*(?:will apply|carries over)'
