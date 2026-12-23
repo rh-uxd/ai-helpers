@@ -1,5 +1,8 @@
 # Productize report
 
+If the report already exists, verify its record link and revision before
+replacing it. If either cannot be matched, leave both files untouched.
+
 Write for the person deciding what to do next. Use the verified evidence in
 `run.md` and its linked results. Put the biggest coverage gap and the first
 recommended action above the technical details.
@@ -25,11 +28,15 @@ and what is the first thing to fix or verify?>
 ## Scope and evidence
 
 - **Journey:** <agreed action and states>
-- **Prototype:** <name, exact revision, and preview match if known>
+- **Prototype:** <name, exact target revision from the run record, and preview match if known>
 - [Run record and human review status](run.md)
 - <Detailed results and supporting evidence>
 ```
 
+- On refresh, rebuild the summary from the record and linked results, not
+  the previous report. Keep each finding tied to the revision it covers.
+  If newer evidence supersedes a finding, link the new result and keep
+  earlier attempts in the record.
 - Separate execution from findings. “Completed” can include failures. Say
   what matched, what needs a change, or what remains unverified within the
   tested scope. Do not give the prototype a blanket pass/fail. Distinguish
