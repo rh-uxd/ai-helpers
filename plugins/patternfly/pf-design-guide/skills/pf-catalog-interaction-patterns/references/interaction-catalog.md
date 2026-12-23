@@ -41,10 +41,10 @@ Components indexed by the user interactions they support. Use this catalog to fi
 
 | Component | Behavior |
 |-----------|----------|
-| Modal | Click trigger to open; click backdrop or X to close |
+| Modal | Click trigger to open; supported dismiss actions request closure (apply unsaved-work protection for editing workflows) |
 | Drawer | Click trigger to slide panel in from edge |
 | Popover | Click trigger to show contextual content (NOT hover) |
-| Wizard | Click actions to progress through steps |
+| Wizard | Click actions to progress through steps; validation-gated flows need application-owned eligibility checks |
 
 ### Navigate
 
@@ -55,6 +55,19 @@ Components indexed by the user interactions they support. Use this catalog to fi
 | Tabs | Click tab to switch visible panel |
 | Pagination | Click page number or prev/next to paginate |
 | JumpLinks | Click link to scroll to section |
+
+---
+
+## Permission-aware routed navigation
+
+For URL-owned detail tabs and permission coordination, use [permission-navigation-behaviors.md](permission-navigation-behaviors.md) (N1–N5). These are composition rules, not built-in authorization or routing guarantees of the components.
+
+| Component | Composition responsibility |
+|-----------|----------------------------|
+| Tabs | Render permitted peer views; application router owns the active routed tab and context-specific fallback |
+| Nav | Filter inaccessible destinations and omit groups with no permitted children; explicitly warn that hiding navigation does not block direct-URL access, which needs application authorization |
+| Breadcrumb | Keep the resource current across peer detail tabs; never link an inaccessible parent |
+| EmptyState | Present access-denied content when access is denied; no invented forbidden-default or zero-tab fallback |
 
 ---
 
@@ -117,13 +130,13 @@ Components indexed by the user interactions they support. Use this catalog to fi
 
 | Component | Behavior |
 |-----------|----------|
-| Modal | Closes and restores focus |
+| Modal | Requests closure; editing workflows apply the shared abandonment policy before closing and restoring focus |
 | Drawer | Closes panel |
 | Popover | Closes popover |
 | Menu | Closes and returns focus to toggle |
 | Select | Closes dropdown |
 | DatePicker | Closes calendar |
-| Wizard | Closes wizard (if modal) |
+| Wizard | Modal-host Escape dismissal must use the same abandonment policy as Cancel and Close |
 
 ### Tab navigation
 
@@ -156,7 +169,7 @@ Components indexed by the user interactions they support. Use this catalog to fi
 | Component | Behavior |
 |-----------|----------|
 | Modal | Traps focus within modal while open |
-| Wizard | Traps focus within wizard dialog |
+| Wizard (within Modal) | Modal host traps focus; in-page wizards do not need a dialog focus trap |
 | Drawer (modal) | Traps focus when `isInline={false}` |
 | Popover | Traps focus when interactive content present |
 
@@ -208,6 +221,101 @@ Components indexed by the user interactions they support. Use this catalog to fi
 
 | Component | Behavior |
 |-----------|----------|
-| Table (bulk select) | Select all / deselect all via header checkbox |
+| Table (bulk select) | Select all / deselect all via header checkbox; [actionable decision-row eligibility and page scope](actionable-bulk-selection-behaviors.md) |
 | DataList (bulk select) | Bulk selection toolbar pattern |
-| Toolbar (bulk select) | Bulk selection dropdown with count |
+| Toolbar (bulk select) | Bulk selection dropdown with count; [scoped high-frequency header-action exception](actionable-bulk-selection-behaviors.md) |
+
+For high-frequency bulk decisions, coordinate [actionable bulk selection](actionable-bulk-selection-behaviors.md): Table/Checkbox eligibility, pagination persistence versus filter/sort reset, Toolbar/Button/Tooltip zero-selection state, and Modal Cancel/reopen state. This exception does not replace ordinary toolbar kebab actions or settle responsive overflow policy.
+
+## Permission-aware action composition
+
+For consistent permission checks across alternate entry points, use [permission-action-behaviors.md](permission-action-behaviors.md). This source-derived composition is conditional, not a universal unavailable-action policy or built-in component behavior.
+
+| Components | Coordinated behavior |
+|------------|----------------------|
+| Button, Menu/Dropdown, Tooltip | Preserve readable content when mutation is denied; toolbar and row actions remain focusable with keyboard-discoverable explanations but cannot execute (P1/P2). |
+| EmptyState, Button | Same underlying permission decision as the toolbar; hide unauthorized empty-state CTAs (P3). |
+| Button, Tooltip | Explain API-sourced quota limits separately from permission denial (P4). |
+
+---
+
+## Feedback — Background resource status
+
+For resource lists, detail pages, and canvases, use [background resource-status feedback](background-status-behaviors.md). Component selection alone does not establish these application behaviors.
+
+| Interaction / outcome | Components and coordination |
+|-----------------------|-----------------------------|
+| Background status transition | Alert / AlertGroup through the shared application toast system; entity name in description, not a bespoke overlay (A1) |
+| Success already evident in control, navigation, saved state, or bulk rows | Success toast optional; retain creation success, errors, and essential context (A2) |
+| Primary action succeeds, dependent non-fatal step fails | Persistent warning toast, not normal auto-dismissing success or total failure (A3) |
+| Page-level loading failure | Error inside content frame; preserve header, shell, and navigation away (A4) |
+| List/detail resource status | Use semantic status Label with its defined status color and icon, not a nonstatus colored label; entity state does not replace shared background error notification |
+
+---
+
+## Resource-detail coordination — separate applicability
+
+These mappings supplement basic component interactions. Read [Resource-detail behaviors](resource-detail-behaviors.md) for R1–R4, exact provenance, and boundaries.
+
+| Interaction need | Components | Scoped behavior |
+|------------------|------------|-----------------|
+| A related resource was soft-deleted | Table / DescriptionList, Label, Tooltip | Replace its dead link with plain text plus Deleted and an explanation, consistently in list/detail (R1) |
+| Switch workflow structured-data representations | ToggleGroup, TreeView, Table, CodeEditor | Typed read-only Schema, data-key Table columns, formatted searchable read-only JSON; no invented view-applicability tests or all-three-everywhere requirement (R2) |
+| Workflow panel changes between data and no data | ToggleGroup, EmptyState | Show the switcher only with data; hide it and show the empty state without data (R3) |
+| Inspect workflow output versus input | TreeView, Table, CodeEditor | Preserve contextual defaults; output read-only/no dragging, input schema-field dragging optional (R4) |
+
+---
+
+## Filter composition and populated-selector filtering
+
+Read [Filter and selector behaviors](filter-selector-behaviors.md) for F1–F4, exact source mappings, verification, and limits. These are application-level compositions, not intrinsic component guarantees.
+
+| Interaction need | Components | Coordinated behavior |
+|------------------|------------|----------------------|
+| Choose several bounded status/type/role values | Toolbar, Select, Checkbox | One IN filter with a string-array value; single-value only when appropriate (F1) |
+| Count selections and act on the option group | Select, Badge, option-group actions | Count on toggle; Select All / Clear All above options; remote/searched scope unresolved (F2) |
+| Search static versus server-side filter values | SearchInput, Select | Source product hides search below 10 static options; async always shows search (F3) |
+| Filter an already-populated project-style selector | Select, SearchInput | Retain existing data during filtering; reserve loading for initial fetch in this composition (F4) |
+
+Collection visibility/reset is separate; no debounce, selected-value retention, or all-results policy is established here.
+
+---
+
+## Attached-file completion and post-upload downloads
+
+Read [Attachment completion and download coordination](attachment-download-behaviors.md) for U1–U4, exact provenance, transitions, and exclusions. These are application-level compositions, not intrinsic component guarantees.
+
+| Interaction need | Components | Coordinated behavior |
+|------------------|------------|----------------------|
+| Drop new files into a collapsed attached-file list | MultipleFileUpload, ExpandableSection | Automatically expand on drop; initial collapse is allowed (U1) |
+| Distinguish completed attachments from upload progress/errors | MultipleFileUpload, ExpandableSection | All-success attached-file count versus uploaded/total during active upload or errors (U2) |
+| Download a successfully uploaded attachment | Button | Fetch and trigger browser download preserving the server-provided filename (U3) |
+| Coordinate actions during an attachment download | Button, Spinner | Replace that file's download with progress and download Cancel; hide its remove action until completion or cancellation (U4) |
+
+---
+
+## Workflow — Form and wizard behaviors
+
+These interactions require application state and coordinated handlers, not just component selection. Read [Form and wizard behaviors](form-wizard-behaviors.md) for applicability, required state, defaults, exceptions, and verification.
+
+| Interaction need | Components | Behavior reference |
+|------------------|------------|--------------------|
+| Collect related input in a suitable editing surface | Form, FormGroup, Modal, Wizard | [Surface and baseline guidance](form-wizard-behaviors.md#surface-and-baseline-guidance) |
+| Validate ordered steps without sidebar bypasses | Wizard, WizardStep, Form | [Validated wizard progression](form-wizard-behaviors.md#validated-wizard-progression) |
+| Cancel or dismiss without losing meaningful edits | Form, Wizard, Modal | [Shared unsaved-work protection](form-wizard-behaviors.md#shared-unsaved-work-protection) |
+| Explain errors and make updates perceivable | FormGroup, FormHelperText, HelperText, HelperTextItem, Alert | [Accessible validation feedback](form-wizard-behaviors.md#accessible-validation-feedback) |
+| Save once, show pending status, and recover from failure | Form, ActionGroup, Wizard, Button, Spinner, Alert | [Shared submission and recovery](form-wizard-behaviors.md#shared-submission-and-recovery) |
+
+The default PoC is **Details → Configuration → Review**, with a small Form and a mock asynchronous save. The four behavior sections are reusable across products; validation rules, dirty-state criteria, and recovery semantics remain explicit application policies.
+
+## Workflow — Collection surface behaviors
+
+These interactions coordinate Table, Toolbar, Pagination, EmptyState, and loading/error feedback. Read [Collection surface behaviors](collection-behaviors.md) for applicability, state, exceptions, and verification.
+
+| Interaction need | Components | Behavior reference |
+|------------------|------------|--------------------|
+| Keep server-sorted lists restorable and reset paging on sort | Table, Pagination | [Server-sorted list state](collection-behaviors.md#server-sorted-list-state) |
+| Reset the cursor when history-list filters change | Toolbar, Pagination | [Filters and cursor pagination in history lists](collection-behaviors.md#filters-and-cursor-pagination-in-history-lists) |
+| Disable toolbar filter/action controls during refetch | Toolbar | [Toolbar state during refetch](collection-behaviors.md#toolbar-state-during-refetch) |
+| Branch loading, error, empty, and filtered-empty states | Toolbar, Table, EmptyState | [Collection state branching](collection-behaviors.md#collection-state-branching) |
+| Avoid duplicating the create action | EmptyState, PageSection | [Empty-state primary action](collection-behaviors.md#empty-state-primary-action) |

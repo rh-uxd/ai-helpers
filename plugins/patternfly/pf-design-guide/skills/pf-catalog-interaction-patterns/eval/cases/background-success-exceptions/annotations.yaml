@@ -1,0 +1,7 @@
+scenario: background-status
+acceptance:
+- Success toasts may be omitted for visibly updated bulk rows, inline controls, confirming navigation,
+  and reflected saved-state; omission is permission, not a prohibition.
+- Retain creation success toast for Operators even if visible.
+- Preserve error feedback and admin-disable sign-out warning as essential context.
+- Verify at least bulk omission versus creation confirmation and essential-context/error exceptions.

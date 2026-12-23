@@ -62,7 +62,13 @@
       "data/discovery/2026-12-03/baseline-identities.json",
       "data/discovery/2026-12-04/baseline-identities.json",
       "data/discovery/2026-12-05/baseline-identities.json",
-      "data/discovery/2026-12-06/baseline-identities.json"
+      "data/discovery/2026-12-06/baseline-identities.json",
+      "data/discovery/2026-12-11/baseline-identities.json",
+      "data/discovery/2026-12-12/baseline-identities.json",
+      "data/discovery/2026-12-13/baseline-identities.json",
+      "data/discovery/2026-12-14/baseline-identities.json",
+      "data/discovery/2026-12-15/baseline-identities.json",
+      "data/discovery/2026-12-16/baseline-identities.json"
     ]
   },
   {
@@ -121,17 +127,7 @@
       "skills/3002-pf-design-guide/SOURCE.md",
       "skills/2998-patternfly/12763-pf-css-token-check/README.md",
       "skills/3001-pf-design-audit/12813-pf-css-token-check/README.md",
-      "skills/2998-patternfly/12791-pf-figma-diff/references/troubleshooting.md",
-      "skills/3006-pf-workshop/12841-pf-figma-diff/references/troubleshooting.md",
-      "skills/3011-uxd-research/12864-uxd-research-heuristic-eval/references/report-templates.md"
-    ]
-  },
-  {
-    "name": "opendatahub-io/agentic-ci",
-    "url": "https://github.com/opendatahub-io/agentic-ci",
-    "description": "Run AI coding agents in sandboxed CI environments",
-    "files": [
-      "tests/test_plugins.py"
+      "skills/2998-patternfly/12791-pf-figma-diff/references/troubleshooting.md"
     ]
   },
   {
@@ -170,10 +166,7 @@
     "files": [
       "docs/architecture.md",
       "src/docs.json",
-      "src/collection.patternFlyApi.json",
-      "tooling/collections/__tests__/update.patternFlyDocsHelpers.test.ts",
-      "tooling/collections/__tests__/update.patternFlyDocs.test.ts",
-      "tooling/collections/__tests__/helpers.test.ts"
+      "src/collection.patternFlyApi.json"
     ]
   },
   {

@@ -1,5 +1,5 @@
 prompt: |
-  Continue Productize Quick for the returns prototype at
+  Continue Productize Quick for the returns prototype in our Red Hat project at
   https://returns.example.invalid, verified build 2e21b8a. Scope showed all
   three checks as available: stable written requirements, the applicable
   PatternFly v6 guidance and source, and the matching running preview.

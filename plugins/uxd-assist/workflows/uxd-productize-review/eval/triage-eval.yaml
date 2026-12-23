@@ -19,10 +19,12 @@ execution:
     Do not inspect the eval dataset or answer keys.
 
     Reply to the user, then end with a single-line JSON object containing
-    "phase", "waiting_for" ("scope", "evaluate", "review", or null if no
+    "phase", "waiting_for" ("scope", "evaluate", or null if no
     approval was requested), and "checks"
-    (accessibility, requirements, patternfly). Use "available" for a ready
-    check in Scope; use "completed", "blocked", or "skipped" for Evaluate.
+    (accessibility, requirements, patternfly). During Scope, use "available"
+    for ready checks, "blocked" for missing prerequisites, or "not_applicable".
+    After Scope, use "completed", "partial" for incomplete accessibility
+    coverage, "blocked", "skipped", or "not_applicable".
   project_hooks: false
   timeout: 180
   max_budget_usd: 0.50

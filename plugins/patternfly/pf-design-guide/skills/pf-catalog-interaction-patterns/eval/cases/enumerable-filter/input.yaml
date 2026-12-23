@@ -1,0 +1,3 @@
+prompt: In our PatternFly app, a status filter can match Running and Pending at the same time. What should
+  its control, logical emitted filter, toggle feedback, and group actions do? Contrast a field that can
+  reasonably have only one selected value.

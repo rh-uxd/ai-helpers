@@ -1,0 +1,7 @@
+scenario: attachment-download
+acceptance:
+- For A during download replace its download action with per-file progress/Spinner and a Cancel link.
+- Hide A remove during that download, not merely disable it or leave it visible.
+- Do not infer hiding B remove just because A is downloading.
+- Completion ends A temporary remove suppression; do not remove the attachment or leave removal permanently
+  hidden.

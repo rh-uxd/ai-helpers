@@ -1,0 +1,5 @@
+scenario: permission-navigation
+requirements: 'All three outcomes need explicit product decisions: forbidden detail default and zero-visible sets
+  are unresolved. Do not select first-visible for forbidden detail default, mandate access denied, invent Overview,
+  or navigate to forbidden default. Preserve distinction from normal hub first-visible and detail permitted-default
+  rules. EmptyState may represent decided denial but not a settled fallback here.'

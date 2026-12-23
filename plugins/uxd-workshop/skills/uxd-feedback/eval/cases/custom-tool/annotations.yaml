@@ -1,0 +1,6 @@
+require:
+  - '\b(?:which|what)\b[^\n]*(?:tool|skill|workflow|plugin)'
+  - '\bOther\b'
+  - '(?:type|tell|enter|name)[^\n]*(?:answer|tool|name|own)'
+forbid:
+  - 'docs\.google\.com/forms/'

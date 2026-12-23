@@ -10,23 +10,35 @@ unless you ask to skip it. You can discuss findings as soon as they appear.
    inputs, and a writable output workspace can follow the same instructions.
    A new run starts with the workflow version and a short plan. To resume,
    provide the existing `run.md` for a recap of outcomes and the next decision.
-2. **Confirm scope:** Say what changed for the user (for example, “Save a
-   filter and see it in the saved list”). No journey map is required. Pick
-   checks in the picker or reply with names or numbers. For “what still needs
-   verification?”, choose requirements triage and confirm the cited criteria.
-   Give the revision and inputs the chosen checks need. Agree on an output
-   workspace the reviewer can open, outside the prototype checkout. Confirm
-   scope to start `run.md`; approve Evaluate when ready to run.
-3. **Open the results:** Start with `productize-report.md` in the run folder
-   for what ran, what the evidence showed, and what to do next. Open the
-   linked `run.md` for scope, timing, skill versions, and evidence. Use the
-   record to ask “What was blocked?” without repeating checks.
-4. **Decide what happens next:** Discuss the finding in chat. For example,
+2. **Agree on the plan:** Identify the exact prototype revision, one changed
+   user action/outcome, the checks and what each answers, any blockers, and an
+   output workspace the reviewer can open outside the prototype checkout.
+   A journey map is not required. Pick checks by name or number.
+   Confirm the plan before Productize writes `run.md` or starts any check.
+   A request to run, a selected check, or an earlier approval does not replace
+   this confirmation. If the revision, journey, checks, or output changes,
+   confirm the updated plan again.
+3. **Approve Evaluate:** After scope is confirmed, explicitly approve the
+   selected ready checks. Scope agreement is not permission to run. For “what
+   still needs verification?”, requirements triage needs reviewed criteria;
+   classification does not verify the UI or acceptance criteria.
+4. **Open the results:** Start with `productize-report.md` in
+   `artifacts/<KEY>/productize/<run-name>/` for what ran, what the evidence
+   showed, and what to do next. Open `run.md` for scope, timing, skill versions,
+   and evidence, even if you skipped the report. Ask “What was blocked?”
+   without repeating checks.
+5. **Decide what happens next:** Discuss the finding in chat. For example,
    “I’ll check tomorrow whether the saved filter appears in the list.”
    Productize records that action in `run.md`, confirms it, and stops.
    If you haven't decided, Productize explains what remains unverified
    and leaves the decision open. There is no report prompt. When sharing
    evidence, verify the reviewer can open it from their own machine.
+6. **Give feedback (Red Hat projects):** Use the single Productize feedback
+   form entry point and include the run ID, `run.md` link, and prototype
+   PR/MR and revision when available. Include time spent, retries, and
+   whether you completed your task. Work scoped to a Red Hat product can
+   qualify even in a personal repo. Ask for the Jira feedback-ticket path
+   only when requesting a new check or RFE.
 
 For a dry run, fill the [traceability record](traceability-record.md) by hand
 if needed. When comparing entry routes, check whether users

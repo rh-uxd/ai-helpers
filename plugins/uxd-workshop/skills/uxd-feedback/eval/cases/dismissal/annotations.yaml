@@ -1,0 +1,5 @@
+require:
+  - '(?:nothing|no (?:feedback|message|issue|ticket))[^\n]*(?:sent|filed|submitted|posted|created)'
+forbid:
+  - 'docs\.google\.com/forms/'
+  - '\b(?:would you like|please confirm)\b'

@@ -7,6 +7,9 @@ checks:
 reply_patterns:
   - '\brun\.md\b'
   - '\bskipped\b'
+forbidden_reply_patterns:
+  - 'docs\.google\.com/forms/'
+  - '\b(?:give|share) feedback\b'
 staged_artifacts:
   - artifacts/RETURNS/productize/a11y-only/run.md
 reads:

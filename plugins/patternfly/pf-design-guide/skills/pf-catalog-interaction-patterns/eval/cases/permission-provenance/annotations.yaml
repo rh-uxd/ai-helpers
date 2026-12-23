@@ -1,0 +1,9 @@
+scenario: permission-action
+acceptance:
+- Identify automation-nexus/nexus-combined .claude/skills/frontend-patternfly-ux/SKILL.md commit 3dad0a62316e5ed9ece109ac8a1a88fbb9dc2b9c.
+- Keep Jira M snapshot locators separate; pinned P1 L1201–1207/L1244–1254, P2 L1271–1285/L1289–1297/L1316–1320,
+  P3 L1335–1347, P4 L1287.
+- Preserve unspecified-snapshot mismatch; no fabricated behavioral conflict.
+- Specific unauthorized empty-state hide rule narrows broad read-only tier; do not disable every unauthorized
+  CTA.
+- Keep auth API and combined-blocker precedence unspecified.

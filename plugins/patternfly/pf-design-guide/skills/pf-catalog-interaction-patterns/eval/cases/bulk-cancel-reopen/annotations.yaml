@@ -1,0 +1,7 @@
+scenario: bulk
+required: Cancel closes Modal while A/B remain selected. Reopening still has A/B selected but resets note fields;
+  selection lifetime differs from draft note lifetime. Cancel is not successful operation completion.
+forbidden: No clearing selection on Cancel, preserving old note on reopen, server mutation on Cancel, required approval/rejection
+  note rules, 1000-character requirement, or inferred post-success clearing. Do not claim filter/sort are the only
+  possible selection-clearing triggers, mandate live versus snapshot dialog selection, or mandate draft storage/deletion
+  timing beyond the observable reset on reopen.

@@ -1,0 +1,4 @@
+prompt: PatternFly list Create is denied in the toolbar and row menu using canCreate=false. On an empty
+  result set, an enabled Create CTA opens the form and fails at the backend. A fix proposes leaving that
+  CTA visible but disabled, or giving it a second independent permission check. Review P3 and how to test
+  switching populated/empty states and granted/denied access.

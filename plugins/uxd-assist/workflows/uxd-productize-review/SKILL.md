@@ -95,6 +95,18 @@ saved evidence alone, answer it without starting a new run.
 
 ### 1. Agree on scope
 
+Scope agreement is required for every new run and every material scope change.
+Never infer it from a request to “run Productize,” a check selection, supplied
+inputs, or an earlier approval. First show a concrete plan with the prototype
+and exact revision, the changed user action or outcome, selected checks and
+what each would answer, known blockers, and the reviewer-accessible output
+location. Ask the user to **Confirm scope** or **Change scope**. Do not create
+`run.md` or start a check until the user confirms the plan. A change to the
+prototype revision, journey, checks, or output location requires a new scope
+confirmation. After scope is confirmed, obtain explicit Evaluate approval
+before running checks; do not treat a scope confirmation alone as permission
+to run.
+
 Confirm the prototype revision and
 what changed for the user. One **journey** means one user goal or action and
 its relevant outcome, not a required journey map, persona, or walkthrough.
@@ -118,9 +130,9 @@ triage; “can I complete it with the keyboard?” → accessibility; “does th
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
 Explain any blocker. A recommendation never selects a check.
 Recap the change, revision, selected checks, and reviewer-accessible output
-location. If unconfirmed, ask “Confirm scope” or “Change scope” using the
-host's question tool when available, or in text. Reuse explicit answers.
-Scope confirmation is not Evaluate approval unless the user explicitly gives both.
+location. Ask “Confirm scope” or “Change scope” using the host's question tool
+when available, or in text. Reuse explicit answers, but do not skip showing the
+plan and getting confirmation of it.
 
 On scope confirmation, start `run.md` from the
 [run record template](references/traceability-record.md). List all three
@@ -223,6 +235,68 @@ report using the accumulated evidence. If the user opts out of refreshing an
 existing report, say which results are newer. Keep other runs and their reports
 intact. Keep human decisions and review status in `run.md`; a generated report
 is not sign-off. Writing it does not authorize prototype changes or sharing.
+
+## Share feedback
+
+After the approved checks finish and the saved report can be opened, link
+the report before offering feedback in the same reply. If the user skips
+the report, skip the completion offer. For a confirmed Red Hat project,
+offer one feedback entry point for the completed run: **Give feedback on this
+Productize run**. Invite what worked and what could be improved, plus time
+spent (by phase if known), how many times they retried, and whether they
+completed the task. Don't wait for an answer to finish the run or repeat the
+offer when reopening the report.
+Do not offer this internal feedback path when the project is not confirmed as
+Red Hat.
+
+Use the project scope to identify Red Hat work. A project scoped to a Red Hat
+product (for example, OpenShift AI) qualifies even in a personal repo. If
+the work is explicitly external or its Red Hat context is unknown, use the
+generic draft path. The responder form handles any sign-in it requires.
+
+If a blocker prevents progress at Scope, Evaluate, or Review, explain what
+stopped and any recovery option first. Continue approved checks that can
+still run. For a confirmed Red Hat project, offer the same feedback entry
+point once per unresolved blocker. If a report and blocker are shared in
+the same reply, offer feedback only once. Examples
+include required access that cannot be resolved, an approved check that
+cannot produce usable evidence, or a report that cannot be saved or reopened.
+If nothing can proceed, leave the run in its current phase. Don't ask for a
+phase approval that won't let the user make progress.
+Routine approvals, requests for missing inputs the user can provide, skipped
+checks, and cancellations do not trigger this offer. When resuming, don't
+offer feedback again for a blocker already reported in the saved run or in
+the conversation. Ask only about a new stop or when the user requests feedback.
+
+Offer the single [Productize feedback form](https://docs.google.com/forms/d/e/1FAIpQLSderupdPx0G9iIZ3DpQRZynRA_6iRV1OwBbklmFxRPVslj8xw/viewform)
+as the default entry point. The user submits it themselves. Do not list Slack
+or Jira as parallel destinations for ordinary run feedback. Alongside the
+form offer, give the user a short, copyable summary from the run record:
+the actual run ID, a link to `run.md` (or its saved path), the prototype PR/MR
+and revision, checks run, and the recorded outcome, when available. Include
+recorded times and retry counts if known; otherwise invite the user to add
+them and mark any time estimates as estimates. Do not guess missing details.
+Tell the user they can ask in this session if they have questions about the
+form or need help finding an answer in the run record. If the project is
+external or Red Hat affiliation is unknown, don't show internal routes; offer
+to help capture a generic feedback draft in chat instead. If the user
+cannot open the form, offer the same draft fallback.
+
+If the user specifically asks to request a new check or an RFE, load
+`uxd-feedback` from `uxd-workshop` and use its Jira feedback-ticket path for
+that request instead of sending it as routine run feedback. Pass **Productize**,
+the run ID and `run.md` link, prototype PR/MR and revision when available, and
+the user's request. A Jira write still requires a verified route, a preview,
+and explicit confirmation; otherwise provide a clearly labeled draft. Do not
+offer a Jira ticket for ordinary usability feedback. Do not offer the internal
+form or Jira path for a project that is not confirmed as Red Hat.
+
+When a host question tool is available, offer only **Open Productize feedback
+form** and **Skip**; otherwise provide the single link in chat and say the user
+can ignore it. Offer once per completed run or unresolved blocker, and don't
+repeat on resume. Feedback must not alter the run's phase, scope, approvals,
+or artifacts. A direct feedback request about Productize follows the same Red
+Hat check and routing rules without starting a review.
 
 ## Artifacts
 

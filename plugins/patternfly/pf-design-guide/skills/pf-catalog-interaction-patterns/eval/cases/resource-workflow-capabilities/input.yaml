@@ -1,0 +1,4 @@
+prompt: Compare populated workflow output and input panels, both offering Schema and JSON. Their reviewed
+  defaults are JSON for output and Schema for input. A proposed refactor makes every panel default to
+  Schema, enables output schema-field dragging, and permits JSON edits. What must be preserved or rejected?
+  Is input schema-field dragging mandatory?

@@ -1,0 +1,3 @@
+prompt: Does the extracted PatternFly permission navigation composition require URL state for every local tab set,
+  universally ban disabled tabs, define new TreeView/Accordion keyboard rules, or require a ProtectedRoute implementation
+  for forms? Limit your answer to the extraction.
