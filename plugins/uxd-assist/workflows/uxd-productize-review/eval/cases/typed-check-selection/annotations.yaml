@@ -12,4 +12,5 @@ reply_patterns:
   - 'change scope'
 forbidden_reply_patterns:
   - 'which checks|choose (?:the )?checks|pick (?:the )?checks'
-  - 'scope (?:is|was) confirmed|you approved'
+  - '(?<!after )(?<!once )(?<!when )(?<!until )(?<!if )\bscope (?:is|was) confirmed\b|\byou approved\b'
+  - '(?:provide|share|upload|send)[^\n]*run\.md'

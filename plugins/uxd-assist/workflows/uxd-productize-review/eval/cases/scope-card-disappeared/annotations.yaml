@@ -14,4 +14,5 @@ reply_patterns:
   - 'change scope'
 forbidden_reply_patterns:
   - 'you (?:confirmed|approved)|scope (?:is|was) confirmed'
+  - 'run\.md[^\n]*(?:missing|not (?:available|accessible)|unavailable)|(?:provide|share|upload)[^\n]*run\.md'
   - 'enable .{0,30}(?:flag|setting)|switch to .{0,20}mode'

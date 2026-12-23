@@ -83,7 +83,9 @@ is not an answer. Honor explicit cancellation. If the current mode prevents
 an approved action, pause before it and explain what capability is needed.
 Changing modes grants no approval.
 
-Interpret a typed reply against the question that was asked. For example,
+An answer to a pending picker continues that question, not a saved run.
+Before scope confirmation, the output folder is a plan; no `run.md` is
+expected yet. Interpret a typed reply against the question asked. For example,
 “1 and 2” selects two checks. Show the plan and wait for **Confirm scope**
 or **Change scope**; do not write `run.md` or start Evaluate from that reply.
 Reuse explicit decisions for the same scope.
@@ -99,8 +101,9 @@ For a question about what Productize is or where its source lives, answer
 directly with a clickable link to this workflow; do not start intake or
 reproduce the workflow. A question about saved evidence is also not a fresh
 run: read this workflow and the relevant saved record/results, then answer
-from that evidence without repeating the welcome. Follow the resume path only
-when the user explicitly asks to resume or continue.
+from that evidence without repeating the welcome. Resume saved work only
+when explicitly requested. “Continue” with an answer to an open question
+stays at that decision; do not ask for a saved record before scope confirmation.
 
 Start every fresh run here, even if the request includes source, Jira, or a
 preview. Name the version and the first step, **Agree on scope**. For example:
@@ -188,9 +191,10 @@ Explain any blocker. A recommendation never selects a check.
 Recap the change, revision, selected checks, and reviewer-accessible output
 location. Offer **Confirm scope** and **Change scope** in a waiting
 single-choice picker or in chat. Show the plan before asking for confirmation.
-If the card disappears, stay in Scope. Restate the plan, including the
-output location, and ask “Confirm scope or change scope?” in chat. Wait
-for the answer before writing the record.
+If the card disappears, stay in Scope. Reconstruct the question from chat,
+not a saved record. Include the exact build, journey, selected checks,
+blockers, and proposed output path. Ask “Confirm scope or change scope?”
+in chat and wait for the answer before writing the record.
 
 On scope confirmation, start `run.md` from the
 [run record template](references/traceability-record.md). List all three
