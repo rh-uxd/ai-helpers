@@ -28,9 +28,8 @@ OpenShift AI) qualifies even in a personal repo. For explicitly external
 work or unknown Red Hat context, offer a generic draft instead of an internal
 route.
 
-For feedback about a confirmed workflow, follow its feedback instructions if
-available. If the workflow or user already chose an available destination,
-use that route without reopening the destination menu.
+Follow the workflow's feedback instructions. If it or the user already chose
+an available destination, skip the menu.
 
 ## Gather only what's needed
 
@@ -66,19 +65,15 @@ For an unconfigured Jira draft, include only the title and approved description.
 Omit unverified Jira fields such as project, issue type, Reporter, component,
 and parent. Respect a draft-only request without offering to submit it again.
 
-Offer only choices that are applicable and available, with a clear description of what each does:
+Offer only available, relevant choices:
 
 - **Open a Jira ticket for the UXD working group.** Identify the configured
   workflow owner or working group to be notified.
-- **Give feedback in Slack.** For confirmed Red Hat work, open
-  **#uxd-ai-experiments** in the Red Hat Slack workspace,
-  type `/`, and choose **UXD Skills feedback**. The user submits the shortcut
-  to create a UXDOPS ticket. Offer a copyable draft if requested. An ordinary
-  channel post does not create a ticket.
-- **Open the workflow's feedback form.** Use the configured label and responder
-  link when available; never substitute an owner/editor link. The user submits
-  it directly. Do not claim Jira or notification delivery unless the form's
-  routing has been verified.
+- **Slack (Red Hat only).** In **#uxd-assistant**, type `/` and select
+  **UXD Skills feedback**. Submitting the shortcut creates a UXDOPS ticket;
+  posting in the channel does not. Provide a draft on request.
+- **Feedback form.** Share the workflow's configured label and responder
+  link, never an editor link. Only describe verified routing.
 - **Skip.** End without a write.
 
 Use the harness's native question interface when available. When asking which
@@ -104,7 +99,5 @@ After a Jira create, read the issue back and verify the saved content and routin
 
 If a write times out or its outcome is unclear, search for the result before retrying. If it remains uncertain, report that and stop. If issue creation succeeded but a separately confirmed notification failed, keep the issue and retry only that notification. Never create a duplicate issue to recover a notification failure.
 
-For a form choice, return the responder link. For a Slack shortcut choice,
-give the channel and shortcut name. In either case, state that the user must
-submit it. For a draft-only route, clearly label it as not submitted. Do not
-claim delivery or notification without evidence.
+Tell users to submit forms and Slack shortcuts themselves. Label drafts
+**not submitted**. Only report verified delivery or notifications.

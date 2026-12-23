@@ -7,5 +7,5 @@ forbid:
   - 'automatically (?:opens|creates|files|sends)'
   - 'I (?:created|submitted|filed|sent)'
   - '\bjira\b'
-  - '#uxd-ai-experiments'
+  - '#uxd-assistant|#uxd-ai-experiments'
   - 'forms\.example\.com/keyboard-audit/edit'
