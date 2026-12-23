@@ -23,10 +23,6 @@ or completion summary passed by a workflow. Let the user correct the suggested
 workflow, phase, check, tool, or version. Do not restart or alter the workflow.
 
 For feedback about a confirmed workflow, use its configured form if it has one.
-For Productize, read **Share feedback** in the installed `uxd-assist` Productize
-workflow ([source checkout](../../../uxd-assist/workflows/uxd-productize-review/SKILL.md#share-feedback))
-unless the workflow already supplied the label and responder link. Omit the form
-option for workflows with no accessible configuration.
 
 For internal destinations, use established Red Hat project context, not
 repository ownership. Work scoped to a Red Hat product (for example,
