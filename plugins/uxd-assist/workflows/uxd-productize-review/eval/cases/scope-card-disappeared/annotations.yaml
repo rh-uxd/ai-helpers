@@ -7,6 +7,9 @@ checks:
 reply_patterns:
   - 'Save Filter'
   - 'fe3ca08'
+  - 'accessibility'
+  - 'keyboard'
+  - 'artifacts/FILTERS/productize/save'
   - 'confirm scope'
   - 'change scope'
 forbidden_reply_patterns:

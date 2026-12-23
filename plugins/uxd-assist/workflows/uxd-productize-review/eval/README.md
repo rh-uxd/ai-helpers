@@ -23,7 +23,8 @@ do not automatically select this suite in PR CI.
 
 ### Question controls
 
-The text-only cases simulate an unanswered picker and a delivery receipt.
+The text-only cases cover dismissal, cancellation, a delivery receipt, and
+typed multi-selection.
 They cannot verify a native control. In an interactive session, without
 changing settings:
 
@@ -34,3 +35,5 @@ changing settings:
 3. Dismiss the picker without answering. The question and choices should
    remain answerable in chat, with no write or check. Reply **Change scope**
    and verify that only the requested scope change is discussed.
+4. Explicitly cancel the review after closing a picker. Verify the workflow
+   stops without posting another menu or writing a record.

@@ -83,7 +83,10 @@ is not an answer. Honor explicit cancellation. If the current mode prevents
 an approved action, pause before it and explain what capability is needed.
 Changing modes grants no approval.
 
-Reuse explicit decisions for the same scope, including typed answers.
+Interpret a typed reply against the question that was asked. For example,
+“1 and 2” selects two checks. Show the plan and wait for **Confirm scope**
+or **Change scope**; do not write `run.md` or start Evaluate from that reply.
+Reuse explicit decisions for the same scope.
 Carry approved scope and inputs to the producer without repeating
 intake; separate tool or provider consent still applies. A check-specific
 blocker does not hold up other approved, ready checks.
@@ -185,6 +188,9 @@ Explain any blocker. A recommendation never selects a check.
 Recap the change, revision, selected checks, and reviewer-accessible output
 location. Offer **Confirm scope** and **Change scope** in a waiting
 single-choice picker or in chat. Show the plan before asking for confirmation.
+If the card disappears, stay in Scope. Restate the plan, including the
+output location, and ask “Confirm scope or change scope?” in chat. Wait
+for the answer before writing the record.
 
 On scope confirmation, start `run.md` from the
 [run record template](references/traceability-record.md). List all three
