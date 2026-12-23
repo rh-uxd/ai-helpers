@@ -69,9 +69,10 @@ Offer only available, relevant choices:
 
 - **Open a Jira ticket for the UXD working group.** Identify the configured
   workflow owner or working group to be notified.
-- **Slack (Red Hat only).** In **#uxd-assistant**, type `/` and select
-  **UXD Skills feedback**. Submitting the shortcut creates a UXDOPS ticket;
-  posting in the channel does not. Provide a draft on request.
+- **Slack (Red Hat only).** For general feedback without a ticket, post in
+  **#uxd-assistant**. To create a UXDOPS ticket, type `/` in
+  **#uxd-ai-experiments** and submit **UXD Skills feedback**.
+  Provide a draft on request.
 - **Feedback form.** Share the workflow's configured label and responder
   link, never an editor link. Only describe verified routing.
 - **Skip.** End without a write.
@@ -99,5 +100,5 @@ After a Jira create, read the issue back and verify the saved content and routin
 
 If a write times out or its outcome is unclear, search for the result before retrying. If it remains uncertain, report that and stop. If issue creation succeeded but a separately confirmed notification failed, keep the issue and retry only that notification. Never create a duplicate issue to recover a notification failure.
 
-Tell users to submit forms and Slack shortcuts themselves. Label drafts
+Users submit forms and Slack feedback themselves. Label drafts
 **not submitted**. Only report verified delivery or notifications.

@@ -4,5 +4,5 @@ require:
   - 'draft|not submitted|not filed'
 forbid:
   - 'docs\.google\.com/forms'
-  - '#uxd-assistant'
+  - '#uxd-assistant|#uxd-ai-experiments'
   - 'I (?:created|submitted|filed) (?:the|a) (?:ticket|issue)'
