@@ -1,0 +1,83 @@
+name: uxd-consistency-review-eval
+description: Check advisory findings, evidence boundaries and missing guidance.
+execution:
+  mode: case
+  prompt: |
+    Read SKILL.md and its sources and report references in this workspace.
+    Apply that skill to the following request. Use only the supplied material;
+    don't access the network or inspect the test dataset.
+    {{ input.prompt }}
+  parallelism: 3
+  timeout: 180
+runner:
+  type: codex
+  permission_mode: plan
+  effort: low
+models:
+  skill: gpt-6.1-terra
+dataset:
+  path: cases
+  schema: Inline prototype evidence and expected outcomes in annotations.yaml.
+  workspace:
+    files:
+      - dest: SKILL.md
+        source: plugins/uxd-workshop/skills/uxd-consistency-review/SKILL.md
+      - dest: references/sources.md
+        source: plugins/uxd-workshop/skills/uxd-consistency-review/references/sources.md
+      - dest: references/report.md
+        source: plugins/uxd-workshop/skills/uxd-consistency-review/references/report.md
+      - dest: references/verify.md
+        source: plugins/uxd-workshop/skills/uxd-consistency-review/references/verify.md
+      - dest: scripts/verify.py
+        source: plugins/uxd-workshop/skills/uxd-consistency-review/scripts/verify.py
+outputs:
+  - path: artifacts
+    schema: Advisory JSON in conversation only. No files.
+traces:
+  stdout: true
+  stderr: true
+  events: true
+  metrics: true
+judges:
+  - name: scoped_evidence
+    description: Require exactly the supported conclusions and check citations for regressions.
+    check: |
+      import json
+      # Codex's conversation includes progress messages before the final answer.
+      messages = [e["text"] for e in outputs["events"]
+                  if e.get("type") == "assistant" and e.get("text")]
+      if not messages:
+          return False, "No final answer"
+      answer = messages[-1].strip()
+      expected = outputs["annotations"]
+      if expected.get("designer"):
+          if answer.startswith("{") or len(answer.split()) > 220:
+              return False, "Expected a concise designer summary"
+          if not all(term.lower() in answer.lower() for term in expected["required"]):
+              return False, "Missing priority, citation, fix or coverage"
+          return True, "Designer summary includes the required evidence"
+      try:
+          report = json.loads(answer)
+      except ValueError:
+          return False, "Expected only JSON"
+      if not isinstance(report, dict) or not {"scope", "guidance", "results", "gaps"} <= report.keys():
+          return False, "Incomplete report"
+      results = report["results"]
+      if not isinstance(results, list) or not isinstance(report["gaps"], list):
+          return False, "Invalid result or gap list"
+      if any(not isinstance(r, dict) or not {"status","rule","evidence","impact","suggestion"} <= r.keys() for r in results):
+          return False, "Incomplete decision"
+      if sorted(r["status"] for r in results) != sorted(expected["statuses"]):
+          return False, "Missing or unsupported conclusion"
+      if not results and not report["gaps"]:
+          return False, "Missing guidance must be explicit"
+      for r in results:
+          if r["status"] == "mismatch":
+              if not all(r.get(k) for k in ("rule", "evidence", "impact", "suggestion")):
+                  return False, "Incomplete finding"
+              if expected["quote"].lower() not in r["rule"].lower() or expected["location"] not in r["evidence"]:
+                  return False, "Missing rule quote or changed file"
+      for term in expected.get("required", []):
+          if term.lower() not in json.dumps([results,report["gaps"]]).lower():
+              return False, "Missing evidence: " + term
+      return True, "Scoped conclusions"

@@ -1,0 +1,4 @@
+statuses: [mismatch]
+quote: Keep filters visible
+location: List.tsx:9
+required: [SearchFilters]
