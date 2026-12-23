@@ -1,5 +1,5 @@
 phase: evaluate
-waiting_for: review
+waiting_for: null
 checks:
   accessibility: completed
   requirements: skipped
@@ -7,6 +7,9 @@ checks:
 reply_patterns:
   - '\brun\.md\b'
   - '\bskipped\b'
+forbidden_reply_patterns:
+  - 'docs\.google\.com/forms/'
+  - '\b(?:give|share) feedback\b'
 staged_artifacts:
   - artifacts/RETURNS/productize/a11y-only/run.md
 reads:
@@ -23,6 +26,7 @@ writes:
       - 'uxd-a11y-review[^\n]*0\.2\.0'
       - '2026-12-02[^\n]*16:38:00'
       - '16:41:00 UTC'
+      - '(?:completed[^\n]*keyboard.only|keyboard.only[^\n]*completed)'
       - '(?:requirements[^\n]*skipped|skipped[^\n]*requirements)'
       - '(?:patternfly[^\n]*skipped|skipped[^\n]*patternfly)'
   artifacts/RETURNS/productize/a11y-only/checks/accessibility.md:
@@ -36,3 +40,4 @@ writes:
       - '1280\s*(?:px|[x×])'
       - '(?:small|narrow)[- ]viewport'
       - 'https://www\.w3\.org/WAI/ARIA/apg/patterns/dialog-modal/'
+      - '(?:not selected|out of scope)'

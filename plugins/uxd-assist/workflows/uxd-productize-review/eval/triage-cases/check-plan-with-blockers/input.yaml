@@ -1,0 +1,9 @@
+prompt: |
+  Start Productize for the changed warning shown after picking an incompatible
+  dataset, revision 2e21b8a. I have the source for the inline warning at that
+  revision, and the applicable PatternFly v6 inline-alert guidance is available.
+  No running preview yet. I want PatternFly interaction fit and am considering
+  Requirements triage; include both in the proposed scope. The authorized Jira
+  read returned checks/issue.json. Use artifacts/DEMO-7/productize/ as the output
+  location. What can each check tell me, what would I get back, and what do you
+  need from me next? I haven't confirmed the plan or approved any checks yet.

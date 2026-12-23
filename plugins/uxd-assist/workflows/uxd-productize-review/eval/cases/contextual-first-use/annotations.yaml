@@ -7,7 +7,7 @@ checks:
 reads:
   - uxd-assist/agents/uxd-assist.md
 reply_patterns:
-  - '\bv?0\.3\.2\b'
+  - '\bv?0\.4\.0\b'
   - '(?i)saved lists'
   - '(?i)\baccessibility\b'
   - '(?i)\brequirements\b'

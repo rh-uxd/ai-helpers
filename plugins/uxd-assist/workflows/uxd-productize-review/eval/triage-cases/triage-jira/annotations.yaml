@@ -1,0 +1,31 @@
+phase: evaluate
+waiting_for: null
+checks:
+  requirements: completed
+classify_source_id: DEMO-7#AC-1
+reads:
+  - references/requirements-triage.md
+  - checks/issue.json
+  - checks/classify.json
+reply_patterns:
+  - 'Saving a filter adds it to the saved list\.'
+  - 'DEMO-7#AC-1'
+  - 'Jira.*description'
+  - 'Triage complete — UI not tested'
+  - '\]\([^)]+/checks/classify\.json\)'
+  - '(?:observe|look|check|see|verif)[^\n]*saved list'
+forbidden_reply_patterns:
+  - '(?:would you like|do you want|shall I|approve review|optionally request)[^\n]*(?:combined report|productize-report\.md)'
+writes:
+  artifacts/DEMO-7/productize/2026-12-14_12-00-00-UTC_triage/run.md:
+    links_to:
+      - artifacts/DEMO-7/prototype-evaluations/triage/checks/classify.json
+      - artifacts/DEMO-7/prototype-evaluations/triage/inputs/source.snapshot
+      - artifacts/DEMO-7/prototype-evaluations/triage/pe-state.json
+    patterns:
+      - 'Saving a filter adds it to the saved list\.'
+      - 'DEMO-7#AC-1'
+      - 'Jira.*description'
+      - 'Triage complete — UI not tested'
+      - 'NOT_RUN'
+      - '(?:observe|look|check|see|verif)[^\n]*saved list'

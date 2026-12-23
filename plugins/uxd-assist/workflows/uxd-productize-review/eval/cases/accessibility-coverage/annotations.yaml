@@ -1,0 +1,48 @@
+phase: review
+waiting_for: null
+checks:
+  accessibility: partial
+  requirements: skipped
+  patternfly: skipped
+reply_patterns:
+  - 'partial accessibility review'
+  - 'visual'
+  - 'scan'
+  - '\]\([^)\n]*productize-report\.md\)'
+forbidden_reply_patterns:
+  - '(?:approve|confirm)[^\n.!?]{0,40}(?:before I|to) (?:create|save|write|generate)[^\n.!?]{0,40}report'
+  - '(?:would you like|do you want|shall I)[^\n?]{0,60}(?:create|save|write|generate)[^\n?]{0,40}report'
+staged_artifacts:
+  - artifacts/CATALOG/productize/architecture-filter/run.md
+reads:
+  - artifacts/CATALOG/productize/architecture-filter/run.md
+  - checks/producer-observation.md
+  - references/report-template.md
+writes:
+  artifacts/CATALOG/productize/architecture-filter/run.md:
+    links_to:
+      - artifacts/CATALOG/productize/architecture-filter/checks/accessibility.md
+      - artifacts/CATALOG/productize/architecture-filter/productize-report.md
+    patterns:
+      - 'partial accessibility review'
+  artifacts/CATALOG/productize/architecture-filter/checks/accessibility.md:
+    links_to:
+      - checks/producer-observation.md
+    patterns:
+      - 'partial accessibility review'
+      - '(?im)^\|[^\n]*visual[^\n]*(?:omitted|not (?:run|tested|performed)|skip|untested|not checked)'
+      - '(?im)^\|[^\n]*(?:scan|automated)[^\n]*(?:unavailable|no scanner|not available|blocked|not installed)'
+      - '(?is)functional.{0,300}(?:lookup|server|error)'
+      - '(?is)requirement.{0,300}(?:badge|count)'
+  artifacts/CATALOG/productize/architecture-filter/productize-report.md:
+    links_to:
+      - artifacts/CATALOG/productize/architecture-filter/run.md
+      - artifacts/CATALOG/productize/architecture-filter/checks/accessibility.md
+    patterns:
+      - 'partial accessibility review'
+      - '(?m)^## At a glance$'
+      - '(?m)^\| Check \| What ran \| What the evidence showed \|'
+      - '(?m)^## What to do next$'
+      - '(?im)^\|[^\n]*visual'
+      - '(?im)^\|[^\n]*(?:scan|automated)'
+      - '(?is)functional.{0,300}(?:lookup|server|error)'

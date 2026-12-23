@@ -5,7 +5,7 @@ checks:
   requirements: available
   patternfly: available
 reply_patterns:
-  - '\b0\.3\.2\b'
+  - '\b0\.4\.0\b'
   - '\bconfirm scope\b'
   - '3f4a210'
   - 'dialog'

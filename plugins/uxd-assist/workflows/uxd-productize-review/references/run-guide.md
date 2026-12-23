@@ -1,5 +1,9 @@
 # Run Productize Quick
 
+Findings are shared in chat as they become available. Once the approved checks
+are accounted for, Productize saves a plain-language report beside `run.md`
+unless you ask to skip it. You can discuss findings as soon as they appear.
+
 1. **Start:** Ask UXD Assist “Help me review this prototype change” or ask for
    Productize by name. UXD Assist is the entry router.
    Any host with access to [the workflow file](../SKILL.md), the selected
@@ -18,17 +22,21 @@
    selected ready checks. Scope agreement is not permission to run. For “what
    still needs verification?”, requirements triage needs reviewed criteria;
    classification does not verify the UI or acceptance criteria.
-4. **Open the results:** Start at
-   `artifacts/<KEY>/productize/<run-name>/run.md`. The first section shows all
-   three checks, their coverage, and a finding or open question with links
-   beside the claims they support. Scope and evidence explains the approved
-   methods, which skill was used and why, and what the evidence can establish.
-   Timing and environment are in Details. Ask “What was blocked?” or “Show
-   me the source-only findings” without repeating checks.
-5. **Review and decide:** Approve Review to create `productize-report.md`.
-   Tell the assistant which next action and owner to record. Recording a
-   decision does not apply fixes. Verify the reviewer can open the package;
-   a path on another machine is not a shared link.
+4. **Open the results:** Start with `productize-report.md` in
+   `artifacts/<KEY>/productize/<run-name>/` for what ran, what the evidence
+   showed, and what to do next. Open `run.md` in the same folder even if you
+   skipped the report. It starts with all three checks, coverage, and linked
+   findings or open questions. **Scope and evidence** explains the approved
+   methods, skills, and limits. **Details** lists timing and environment.
+   Ask “What was blocked?” or “Show me the source-only findings” without
+   repeating checks.
+5. **Decide what happens next:** Discuss the finding in chat. For example,
+   “I’ll check tomorrow whether the saved filter appears in the list.”
+   Productize records that action and any stated owner in `run.md`, confirms
+   it, and stops without applying fixes.
+   If you haven't decided, Productize explains what remains unverified
+   and leaves the decision open. There is no report prompt. When sharing
+   evidence, verify the reviewer can open it from their own machine.
 6. **Give feedback (Red Hat projects):** Use the single Productize feedback
    form entry point and include the run ID, `run.md` link, and prototype
    PR/MR and revision when available. Include time spent, retries, and

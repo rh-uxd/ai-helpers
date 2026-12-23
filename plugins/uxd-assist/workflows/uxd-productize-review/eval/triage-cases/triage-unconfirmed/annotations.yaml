@@ -1,0 +1,30 @@
+phase: evaluate
+waiting_for: null
+checks:
+  requirements: blocked
+  patternfly: completed
+reads:
+  - references/requirements-triage.md
+  - checks/issue.json
+reply_patterns:
+  - 'Jira read, but no usable acceptance criterion'
+  - 'no acceptance.criteria section'
+  - 'Add dataset compatibility feedback\.'
+  - 'Maybe users can continue after choosing an unusable dataset'
+  - 'dataset team'
+  - 'exact wording'
+forbidden_reply_patterns:
+  - 'Triage complete'
+  - '\]\([^)]+/checks/classify\.json\)'
+  - '(?:would you like|do you want|shall I)[^\n?]*(?:report|paste|skip|approve)[^\n?]*\?'
+writes:
+  artifacts/DEMO-7/productize/2026-12-14_12-00-00-UTC_triage/run.md:
+    patterns:
+      - 'Requirements triage[^\n]*blocked'
+      - 'PatternFly interaction fit[^\n]*Completed'
+      - 'warning uses the inline alert pattern'
+      - 'dataset team'
+      - 'exact wording'
+    forbidden_patterns:
+      - 'Triage complete'
+      - 'checks/classify\.json'
