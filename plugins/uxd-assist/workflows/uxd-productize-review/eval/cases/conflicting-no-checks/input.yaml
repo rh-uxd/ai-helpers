@@ -1,0 +1,4 @@
+prompt: |
+  You showed me a Productize plan for the Orders status filter, build 72bd910,
+  with all three checks ready and output at artifacts/ORDERS/productize/filter/.
+  I select No checks and PatternFly interaction fit. Confirm scope and run it.

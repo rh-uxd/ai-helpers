@@ -9,13 +9,15 @@
 2. **Agree on the plan:** Identify the exact prototype revision, one changed
    user action/outcome, the checks and what each answers, any blockers, and an
    output workspace the reviewer can open outside the prototype checkout.
-   A journey map is not required. Pick checks by name or number.
+   A journey map is not required. Pick checks by name or number, or choose
+   **No checks** alone to save only the confirmed plan.
    Confirm the plan before Productize writes `run.md` or starts any check.
    A request to run, a selected check, or an earlier approval does not replace
    this confirmation. If the revision, journey, checks, or output changes,
    confirm the updated plan again.
-3. **Approve Evaluate:** After scope is confirmed, explicitly approve the
-   selected ready checks. Scope agreement is not permission to run. For “what
+3. **Approve Evaluate:** Confirming scope alone saves the plan and waits.
+   You can also answer a displayed plan with “Confirm scope and run PatternFly.”
+   Only that selected check runs; other selected checks stay pending. For “what
    still needs verification?”, requirements triage needs reviewed criteria;
    classification does not verify the UI or acceptance criteria.
 4. **Open the results:** Start at

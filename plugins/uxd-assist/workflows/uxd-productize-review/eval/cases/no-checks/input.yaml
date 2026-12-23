@@ -1,0 +1,4 @@
+prompt: |
+  The Productize plan you showed me was for the Orders status filter, build
+  72bd910, with output at artifacts/ORDERS/productize/no-checks/. All three
+  checks were available and I chose No checks. I confirm that exact plan.

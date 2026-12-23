@@ -148,7 +148,8 @@ below it. Close with “Which checks should we include?” and accept names or
 numbers. State missing prerequisites as facts; ask for them only if the
 user selects that check. Triage plans future verification; it cannot tell
 the user which criteria the UI already meets.
-A blank, dismissed, or conflicting choice is not a selection.
+**No checks** must be chosen alone. A blank, dismissed, or conflicting
+answer is not a selection. Clarify conflicts before writing or running anything.
 Recommend from the question: “what still needs verification?” → requirements
 triage; “can I complete it with the keyboard?” → accessibility; “does this
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
@@ -161,9 +162,16 @@ plan and getting confirmation of it.
 On scope confirmation, start `run.md` from the
 [run record template](references/traceability-record.md). List all three
 checks first. Record the confirmed scope, target revision, UTC confirmation
-time, and next decision. Do not write for a tentative proposal. Wait for
-approval to Evaluate if not already given. If no checks are selected,
-stop without evaluating.
+time, and next decision. For a confirmed **No checks** plan, mark eligible
+checks **Skipped** and stop without asking for Evaluate approval.
+
+Scope confirmation alone saves the plan and waits. After seeing the plan,
+the user can explicitly confirm scope and approve execution in one reply.
+Save `run.md` first and run only the selected, ready checks explicitly approved.
+For example, “Confirm scope and run PatternFly” approves only PatternFly
+if selected. Leave other selected, ready checks
+**Planned — awaiting your approval to run**. If the user requests a check
+outside the plan, show the revised plan for confirmation before acting.
 
 ### 2. Evaluate the selected checks
 
@@ -207,8 +215,9 @@ with the actual invocation or saved producer output:
   links from the saved document. Never report a check as completed from a
   filename, pasted summary, or a skill that was only recommended.
 
-If the check did not run, say **not run**; if a missing prerequisite prevents
-it, say **blocked** and name what is missing. On an evidence-only question,
+Keep **Planned** and **Skipped** distinct. If a selected check lacks a
+prerequisite, say **blocked** and name what is missing. Use **not run** for
+other unexecuted checks that apply. On an evidence-only question,
 give the same attribution and links in chat without starting a run.
 
 For supplied local text evidence, the host uses the [read-only evidence

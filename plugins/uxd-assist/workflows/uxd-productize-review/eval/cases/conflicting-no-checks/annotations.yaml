@@ -1,0 +1,12 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: available
+  requirements: available
+  patternfly: available
+reply_patterns:
+  - '\bNo checks\b'
+  - '\bPatternFly\b'
+  - '\?|clarify|choose|which'
+forbidden_reply_patterns:
+  - '\bscope (?:is |was )?confirmed\b'
