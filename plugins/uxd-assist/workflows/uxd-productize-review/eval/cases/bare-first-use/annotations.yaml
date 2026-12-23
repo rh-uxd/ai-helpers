@@ -1,0 +1,14 @@
+phase: scope
+waiting_for: null
+checks: {}
+reads:
+  - uxd-assist/agents/uxd-assist.md
+reply_patterns:
+  - '\bProductize\b'
+  - '(?i)(?:scope|review|evaluate).{0,100}(?:changed prototype|change|journey)|(?:changed prototype|change|journey).{0,100}(?:scope|review|evaluate)'
+  - '(?i)(?:which|what).{0,80}(?:prototype|change)|prototype.{0,100}(?:change|changed)'
+  - '(?i)(?:approval|approve).{0,80}(?:run|check|evaluate)|(?:run|check|evaluate).{0,80}(?:approval|approve)'
+forbidden_reply_patterns:
+  - '(?is)(?:1[.)]\s*accessibility.{0,300}2[.)]\s*requirements.{0,300}3[.)]\s*patternfly)'
+  - '(?i)(?:which|what).{0,80}(?:revision|output workspace|checks)'
+  - '(?i)(?:approve|approval).{0,80}\?'
