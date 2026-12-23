@@ -1,0 +1,6 @@
+prompt: |
+  I want to give feedback about a UXD tool I've been using, but I'm not
+  sure it matches the usual choices. This is an interactive chat whose
+  native question tool is unavailable. Ask me which tool it was before
+  drafting anything. We are reviewing a prototype in this session, but
+  this is not necessarily about the review workflow.

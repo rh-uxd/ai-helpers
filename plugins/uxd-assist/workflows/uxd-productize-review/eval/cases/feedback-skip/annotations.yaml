@@ -1,0 +1,11 @@
+phase: evaluate
+waiting_for: null
+checks:
+  accessibility: blocked
+  requirements: skipped
+  patternfly: skipped
+forbidden_reply_patterns:
+  - 'share feedback[^.\n]*\?'
+  - 'docs\.google\.com/forms/'
+  - '#uxd-assistant'
+  - '\bjira\b'

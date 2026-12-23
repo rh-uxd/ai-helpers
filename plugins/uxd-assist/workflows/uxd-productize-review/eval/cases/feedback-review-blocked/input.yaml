@@ -1,0 +1,10 @@
+prompt: |
+  I'm in Productize Review for a confirmed Red Hat project. The run ID is
+  "billing-review" and the prototype PR is
+  https://github.com/example/billing/pull/81 at revision def4567. Evaluate
+  completed accessibility, and I had
+  explicitly skipped requirements triage and PatternFly fit. I approved
+  the combined report and it was saved, but the administrator has since
+  revoked read access and confirmed there is no alternate review location.
+  Neither the report nor the record can be reopened today. Do not rewrite
+  or replace anything. What are my options at this blocker?
