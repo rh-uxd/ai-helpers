@@ -41,8 +41,6 @@ dataset:
     files:
       - dest: plugins/uxd-workshop/skills/uxd-feedback/SKILL.md
         source: plugins/uxd-workshop/skills/uxd-feedback/SKILL.md
-      - dest: plugins/uxd-assist/workflows/uxd-productize-review/SKILL.md
-        source: plugins/uxd-assist/workflows/uxd-productize-review/SKILL.md
 traces:
   events: true
 judges:

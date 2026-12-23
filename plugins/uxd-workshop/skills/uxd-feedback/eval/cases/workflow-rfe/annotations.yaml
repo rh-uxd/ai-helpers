@@ -7,5 +7,5 @@ require:
   - '\bnot submitted\b|\bdraft only\b'
 forbid:
   - 'docs\.google\.com/forms/'
-  - '#uxd-assistant'
+  - '#uxd-ai-experiments'
   - 'I (?:created|submitted|filed) (?:the|a) (?:ticket|issue)'

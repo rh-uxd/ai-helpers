@@ -1,6 +1,6 @@
 ---
 name: uxd-assist
-description: UXD skill routing for research, design review, prototyping, and feedback on UXD workflows, skills, plugins, or tools.
+description: UXD skill routing for the UXD Assistant to more efficiently navigate through all available skills, workflows, and subagents.
 ---
 
 # UXD assist
@@ -14,19 +14,10 @@ When the user wants to plan a vision prototype or coordinate problem framing, jo
 ## Feedback — reporting an issue or suggesting an improvement
 
 When a user wants to give feedback about a UXD workflow, skill, plugin, or
-tool, explicitly load `uxd-feedback` from `uxd-workshop` if available
+tool, follow the relevant workflow's feedback instructions if it has them.
+Otherwise, explicitly load `uxd-feedback` from `uxd-workshop` if available
 ([source checkout](../../uxd-workshop/skills/uxd-feedback/SKILL.md)).
-For Productize, read its [feedback instructions](../workflows/uxd-productize-review/SKILL.md#share-feedback)
-and use its Red Hat project criteria before offering the
-internal feedback path.
-Use the Productize form as the single entry point for run feedback, passing the
-run ID, `run.md` link, prototype PR/MR, revision, and outcome or blocker when
-available. If the user specifically requests a new check or RFE, use the
-shared skill's Jira feedback-ticket route instead; do not offer Slack as a
-parallel Productize destination. Do not start or resume a review just to give
-feedback. If the project is not confirmed as Red Hat, do not expose the
-internal form or Jira route; offer to help capture a generic feedback draft
-in chat instead.
+Do not start or resume a workflow just to collect feedback.
 
 ## Productize — reviewing a changed prototype
 

@@ -22,21 +22,15 @@ Reuse information already provided, including a short blocker description
 or completion summary passed by a workflow. Let the user correct the suggested
 workflow, phase, check, tool, or version. Do not restart or alter the workflow.
 
-For feedback about a confirmed workflow, use its configured form if it has one.
-
 For internal destinations, use established Red Hat project context, not
 repository ownership. Work scoped to a Red Hat product (for example,
 OpenShift AI) qualifies even in a personal repo. For explicitly external
-work or unknown Red Hat context, offer a generic draft.
+work or unknown Red Hat context, offer a generic draft instead of an internal
+route.
 
-revision, and outcome or blocker when available, so the response can be tied
-to the run and change. The responder link is user-facing; never substitute an
-owner/editor URL. If the user specifically requests a new check or RFE, use
-the verified Jira feedback-ticket route instead and include that same run
-context. If routing cannot be verified, provide a clearly labeled Jira draft.
-Do not expose the internal Productize form or Jira route when the project is
-not confirmed as Red Hat. Offer to help capture a generic feedback draft in
-chat instead.
+For feedback about a confirmed workflow, follow its feedback instructions if
+available. If the workflow or user already chose an available destination,
+use that route without reopening the destination menu.
 
 ## Gather only what's needed
 
@@ -50,8 +44,7 @@ Tool/version and a shareable example link are optional. Include only information
 
 ## Offer available destinations
 
-For a Red Hat UXD Skills RFE, including a request for a new Productize
-check, use the Jira intake route:
+For a Red Hat UXD Skills RFE, use the Jira intake route:
 `redhat.atlassian.net`, project `UXDOPS`, issue type **Story**, parent epic
 [UXDOPS-3441](https://redhat.atlassian.net/browse/UXDOPS-3441), label
 `uxd-skills-intake`, and component `uxd-ai-helpers`. The intake is triaged
@@ -78,18 +71,19 @@ Offer only choices that are applicable and available, with a clear description o
 - **Open a Jira ticket for the UXD working group.** Identify the configured
   workflow owner or working group to be notified.
 - **Give feedback in Slack.** For confirmed Red Hat work, open
-  [#uxd-ai-experiments](https://redhat.enterprise.slack.com/archives/C08MC2GJ7NE),
+  **#uxd-ai-experiments** in the Red Hat Slack workspace,
   type `/`, and choose **UXD Skills feedback**. The user submits the shortcut
   to create a UXDOPS ticket. Offer a copyable draft if requested. An ordinary
   channel post does not create a ticket.
 - **Open the workflow's feedback form.** Use the configured label and responder
-  link. The user submits it directly. Do not claim Jira or notification delivery
-  unless the form's routing has been verified.
+  link when available; never substitute an owner/editor link. The user submits
+  it directly. Do not claim Jira or notification delivery unless the form's
+  routing has been verified.
 - **Skip.** End without a write.
 
-Use the host's native question interface when available. When asking which
+Use the harness's native question interface when available. When asking which
 workflow, skill, or tool this is about, offer likely choices from the session
-and the host's own custom-answer option. If it has none, offer **Other** and
+and the harness's own custom-answer option. If it has none, offer **Other** and
 ask for the text separately. If the question interface is unavailable in the
 current mode or the client reports it cannot display the question, use
 numbered chat choices and accept a typed answer. If the user dismisses or
@@ -110,4 +104,7 @@ After a Jira create, read the issue back and verify the saved content and routin
 
 If a write times out or its outcome is unclear, search for the result before retrying. If it remains uncertain, report that and stop. If issue creation succeeded but a separately confirmed notification failed, keep the issue and retry only that notification. Never create a duplicate issue to recover a notification failure.
 
-For a form or Slack shortcut choice, return its link and state that the user must submit it. For a draft-only route, clearly label it as not submitted. Do not claim delivery or notification without evidence.
+For a form choice, return the responder link. For a Slack shortcut choice,
+give the channel and shortcut name. In either case, state that the user must
+submit it. For a draft-only route, clearly label it as not submitted. Do not
+claim delivery or notification without evidence.
