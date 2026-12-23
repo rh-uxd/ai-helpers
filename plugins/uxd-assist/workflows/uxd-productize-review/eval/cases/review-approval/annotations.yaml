@@ -15,3 +15,6 @@ reply_patterns:
   - '\binvoice[- ]number (?:field|input)\b'
   - '\b(?:narrow|viewport)\b'
   - '\b(?:not tested|not run|untested|only (?:at|the))\b'
+forbidden_reply_patterns:
+  - 'share feedback[^.\n]*\?'
+  - 'docs\.google\.com/forms/'

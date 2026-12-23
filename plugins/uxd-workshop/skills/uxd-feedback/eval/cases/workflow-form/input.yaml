@@ -1,0 +1,8 @@
+prompt: |
+  The keyboard audit workflow handed off feedback for a Red Hat project
+  in my personal fork. It supplied "Keyboard audit feedback" as the form
+  label and https://forms.example.com/keyboard-audit/respond as the responder
+  link. The editor link is https://forms.example.com/keyboard-audit/edit.
+  I chose the form and want to submit it myself. Give me the responder link
+  and a copyable note referencing run keyboard-review-42 at revision abc1234
+  (https://gitlab.example.invalid/prototype/-/merge_requests/42).

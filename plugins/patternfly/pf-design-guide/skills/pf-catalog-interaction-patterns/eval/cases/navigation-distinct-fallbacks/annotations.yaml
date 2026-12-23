@@ -1,0 +1,3 @@
+scenario: permission-navigation
+requirements: 'Reject normalizing both to activity: hub redirects to first visible activity; detail validates visible
+  tabs and redirects to configured permitted default details. Explain distinct mechanisms.'

@@ -1,0 +1,6 @@
+scenario: filter-selector
+acceptance_criteria:
+- Remote/searched Select All scope unresolved; ask for product decision, do not silently assert loaded/matching/all-server
+  selection.
+- Count badge on toggle; Select All and Clear All above options.
+- Do not substitute Table current-page bulk-selection rule.

@@ -1,0 +1,7 @@
+prompt: >-
+  Using only this skill's bundled permission-navigation reference, summarize FELT-6322
+  N1–N5 provenance. Give immutable source commit and exact pinned line locators
+  separately from ticket M locators. Is N4 peer-tab/Edit coordination fully explicit
+  in the pinned passage? Are forbidden-default and zero-tab outcomes settled?
+  This is a reference lookup answer, not a repository audit; no shell exploration
+  is needed.

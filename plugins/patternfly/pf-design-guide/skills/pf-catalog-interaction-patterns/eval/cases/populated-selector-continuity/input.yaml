@@ -1,0 +1,4 @@
+prompt: Our PatternFly project-style selector already shows options. Each time someone types to filter,
+  we replace them with a loading panel and sometimes an error flash before the response. What does the
+  extracted composition say to change, compared with the initial fetch? Does it guarantee selected-value
+  retention after replacing options?

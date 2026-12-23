@@ -1,0 +1,5 @@
+scenario: bulk
+required: Decision actions are directly exposed in header toolbar, present but disabled at zero with tooltip explaining
+  at least one item must be selected. At positive selection display 2 selected; zero selection cannot trigger decision.
+forbidden: Do not hide zero-state actions, put this explicit exception in a kebab, or present this header rule as
+  universal for all tables.

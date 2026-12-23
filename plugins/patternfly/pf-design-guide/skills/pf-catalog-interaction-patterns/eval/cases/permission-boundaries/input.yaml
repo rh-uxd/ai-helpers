@@ -1,0 +1,4 @@
+prompt: Does FELT-6321 replace PR84 with a law to disable all unavailable actions, including empty-state
+  CTAs, no-read pages, validation errors, and loading? Must we copy requiredPermissions OR logic, builder
+  lockdown, profile overrides, policy names, wrappers, auth endpoints, and a precedence rule when quota
+  and permission both deny? We use PatternFly; extract only P1–P4.

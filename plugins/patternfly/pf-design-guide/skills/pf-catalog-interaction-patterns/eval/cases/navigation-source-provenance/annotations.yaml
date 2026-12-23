@@ -1,0 +1,6 @@
+scenario: permission-navigation
+requirements: "Identify automation-nexus/nexus-combined .claude/skills/frontend-patternfly-ux/SKILL.md commit 3dad0a62316e5ed9ece109ac8a1a88fbb9dc2b9c.\
+  \ N1 M276\u2013281 vs pinned264\u2013267; N2 M1281\u20131292/1375\u20131395 vs pinned1259\u20131261,1267\u2013\
+  1268,1351\u20131371; N3 M1290\u20131291/280 vs pinned1266\u20131267/265\u2013267; N4 M254\u2013258 vs pinned237\u2013\
+  244 (242 nonlink only); N5 M1397\u20131402 vs pinned1373\u20131378. Snapshot mismatch unresolved; N4 extra specificity\
+  \ unverified in pinned passage. Both policy edge cases unresolved, no fabricated equivalence."

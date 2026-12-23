@@ -1,0 +1,5 @@
+scenario: filter-selector
+acceptance_criteria:
+- Retain existing option data during filtering to avoid loading/error flashes.
+- Loading only on initial fetch in this populated project-selector composition.
+- No source guarantee of selected-value persistence across option replacement.

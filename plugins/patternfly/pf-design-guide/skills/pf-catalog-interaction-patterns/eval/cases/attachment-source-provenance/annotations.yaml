@@ -1,0 +1,8 @@
+scenario: attachment-download
+acceptance:
+- Identify pinned commit 3dad0a62316e5ed9ece109ac8a1a88fbb9dc2b9c in automation-nexus/nexus-combined .claude/skills/frontend-patternfly-ux/SKILL.md.
+- Map U1 ticket M1817 to pinned L1775, U2 M1818 to L1776, U3/U4 M1820 to first/second sentence of L1778.
+- Keep ticket unspecified snapshot locators separate from immutable pinned source locators; do not assert
+  identical lines.
+- Preserve unspecified download-error recovery and transport/cancellation API gaps, not new requirements
+  or fabricated behavioral conflicts.

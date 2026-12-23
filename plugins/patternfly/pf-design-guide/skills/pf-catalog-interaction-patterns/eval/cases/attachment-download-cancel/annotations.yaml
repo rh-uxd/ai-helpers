@@ -1,0 +1,6 @@
+scenario: attachment-download
+acceptance:
+- Cancel concerns the current download, not upload.
+- During download show progress/Spinner plus Cancel in place of download and hide that file remove action.
+- Cancellation ends the temporary remove-action suppression.
+- Do not delete the attachment or imply cancelling browser download rolls back server work.

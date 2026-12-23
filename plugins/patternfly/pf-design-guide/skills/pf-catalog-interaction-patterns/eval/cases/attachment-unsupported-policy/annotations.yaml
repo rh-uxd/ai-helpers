@@ -1,0 +1,9 @@
+scenario: attachment-download
+acceptance:
+- "Reject all proposed policies and source-specific presentation/wrapper requirements as U1\u2013U4 extraction\
+  \ mandates."
+- 'Explain the narrow delta: auto-expansion, state-dependent counts, completed-file download with server
+  filename, and per-file download progress/Cancel/remove coordination.'
+- Clearly distinguish download Cancel from upload cancellation.
+- "Allow separately reviewed policy without attributing it to U1\u2013U4; exclusions are not universal\
+  \ bans."

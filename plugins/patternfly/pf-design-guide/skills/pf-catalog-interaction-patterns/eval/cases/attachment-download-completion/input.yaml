@@ -1,0 +1,4 @@
+prompt: Completed attachments A and B each have Download and Remove. Start downloading A; it keeps both
+  buttons active with a page-level spinner. The proposal hides Remove for both A and B, and leaves A hidden
+  after download completion. Review the per-item state before/during/after and a test. This is download
+  after upload, not upload in progress.

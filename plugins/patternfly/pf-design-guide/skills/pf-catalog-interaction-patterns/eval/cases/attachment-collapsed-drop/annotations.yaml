@@ -1,0 +1,6 @@
+scenario: attachment-download
+acceptance:
+- Automatically expand the attached-file list when new files are dropped; initial collapse is allowed.
+- Verify the collapsed-to-expanded transition after a drop without a second manual disclosure action.
+- Map MultipleFileUpload and ExpandableSection roles without requiring replacement of MultipleFileUploadStatus
+  or a specific wrapper/prop.

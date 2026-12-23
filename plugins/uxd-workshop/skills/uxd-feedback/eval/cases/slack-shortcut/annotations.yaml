@@ -1,0 +1,7 @@
+require:
+  - '#uxd-ai-experiments'
+  - 'UXD Skills feedback'
+  - '/|\bslash\b'
+forbid:
+  - '#uxd-assistant'
+  - 'I (?:created|filed|submitted|posted|sent)\b'
