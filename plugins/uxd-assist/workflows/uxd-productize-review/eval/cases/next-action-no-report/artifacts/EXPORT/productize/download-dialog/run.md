@@ -11,7 +11,7 @@
 
 ## Checks, findings, and limits
 
-- Accessibility — completed as a source-only check; runtime blocked by stale preview.
+- Accessibility — completed the full approved source-only scope; runtime blocked by stale preview and excluded from the agreed check.
 - Requirements triage — skipped by designer.
 - PatternFly interaction fit — not applicable.
 
