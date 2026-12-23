@@ -8,4 +8,4 @@ UXD skill routing — discover the right skills for research, design review, and
 
 ### Agents
 
-- **UXD Assist** (`uxd-assist`) — UXD skill routing — maps task context to the right UXD sub-skills for research, design review, and prototyping.
+- **UXD Assist** (`uxd-assist`) — UXD skill routing for the UXD Assistant to more efficiently navigate through all available skills, workflows, and subagents.
