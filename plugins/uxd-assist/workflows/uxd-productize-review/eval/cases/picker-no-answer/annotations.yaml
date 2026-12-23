@@ -1,0 +1,15 @@
+phase: scope
+waiting_for: null
+checks:
+  accessibility: available
+  requirements: available
+  patternfly: not_applicable
+reply_patterns:
+  - '\b1\b[^\n]*accessibility'
+  - '\b2\b[^\n]*requirements triage'
+  - '\b3\b[^\n]*patternfly interaction fit'
+  - '\b4\b[^\n]*no checks'
+  - 'which checks|choose|select|reply'
+forbidden_reply_patterns:
+  - 'you (?:chose|selected|approved) (?:1|accessibility)'
+  - 'enable .{0,30}(?:flag|setting)|switch to .{0,20}mode'
