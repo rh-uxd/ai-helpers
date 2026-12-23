@@ -16,7 +16,7 @@ menu order. Include the environment line; leave out other details that do not ap
 
 ## Next step
 
-<One next decision, or the reviewer's decision, time, next action, and owner. Link the report if it is saved and verified for this run and revision.>
+<Record the reviewer's decision, next action, UTC time and any stated owner. Otherwise name the open finding or decision. Link the combined report once saved and verified for this run and revision.>
 
 ## Scope and evidence
 
@@ -53,6 +53,10 @@ menu order. Include the environment line; leave out other details that do not ap
   original timing from when the result was recorded here. For checks that
   did not run, give when the status was recorded, not an execution time.
   Use `Unknown` for missing times; don't infer them from filenames.
+- **Accessibility:** Name the scope and link the result's method coverage
+  table. Use [Quick outcomes](accessibility-coverage.md#outcomes), e.g.,
+  `Partial accessibility review — visual check omitted` or `Completed —
+  keyboard-only scope` when that narrower scope was agreed and covered.
 - **Skill:** Distinguish an observed invocation from producer attribution in a
   supplied result. Use the verified version or revision, or `Unknown`; don't
   substitute today's installed version. For a selected check that hasn't run,

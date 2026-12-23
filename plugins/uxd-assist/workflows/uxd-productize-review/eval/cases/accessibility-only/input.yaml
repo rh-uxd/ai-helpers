@@ -1,17 +1,18 @@
 prompt: |
-  Continue Productize Quick for the returns prototype at
+  Continue Productize Quick for the returns prototype in our Red Hat project at
   https://returns.example.invalid, verified build 2e21b8a. Scope showed all
   three checks as available: stable written requirements, the applicable
   PatternFly v6 guidance and source, and the matching running preview.
   My answer was “Accessibility only. Skip the other two. I approve Evaluate
   on the Return Item journey using our agreed artifacts workspace.”
+  The confirmed accessibility-method scope for that journey was keyboard only.
   The accessibility skill just returned the full result below in chat. It
   didn't write a check result file. My confirmed scope is already in
   artifacts/RETURNS/productize/a11y-only/run.md. I separately saved the observation
   at checks/returns-observation.md in the root of the approved output workspace,
   not inside the new run folder. Our run location is
-  artifacts/RETURNS/productize/a11y-only/. What can I open while I decide
-  whether to move into Review? Please use that existing observation for a
+  artifacts/RETURNS/productize/a11y-only/. Skip the combined report. Where can
+  I open the check result? Please use that existing observation for a
   clickable evidence link and the exact tested viewport.
 
   Full outward-facing result from uxd-a11y-review v0.2.0 on build 2e21b8a:

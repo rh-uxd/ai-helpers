@@ -1,13 +1,13 @@
 ---
 name: uxd-productize-review
-version: 0.3.2
+version: 0.4.0
 description: >-
   Evaluate changed areas of an existing prototype using checks the user
   selects. Use when a user asks for Productize or wants a scoped review
   with evidence and no fixes.
 audience: "People reviewing changes to an existing prototype"
 inputs: "An existing prototype, the changed user action or outcome to review, inputs for the selected checks, and an agreed output workspace"
-outputs: "A traceable run record, selected check results, and a combined report after Review approval"
+outputs: "A traceable run record, selected check results, and a combined report at the end of Evaluate"
 ---
 
 # Productize Workflow
@@ -24,9 +24,9 @@ certify readiness, or publish.
 
 Use inputs already provided; ask only for gaps that could change the plan.
 When reopening a run, read `run.md` and the relevant saved results instead
-of rerunning. If the report links to this record and names the same prototype
-revision, Review has started: link to it instead of asking for Review
-approval again. Supplying an old result alone is not a resume request.
+of rerunning. Link the existing report if it links back to this record and
+names the same prototype revision. A recap or evidence question does not
+create or refresh a report. Supplying an old result alone is not a resume request.
 A prior-build result is context, not coverage of the current build.
 Confirm changes to scope before acting; a saved record grants no permission.
 
@@ -45,8 +45,9 @@ Available does not mean approved to run.
    change. Source evidence does not establish runtime behavior.
 2. **Requirements triage** — `uxd-prototype-evaluate` Quick Checks with only `classify`,
    no fixes, and its [prepared handoff](references/requirements-triage.md).
-   Use Jira or reviewed written criteria to identify what still needs verification.
-   Missing criteria block the check. It does not observe the UI or verify any criteria.
+   Categorize agreed criteria for later testing; no UI is tested. When selected,
+   show what Jira returned (or why it couldn't be read) and the exact criteria
+   with their sources, per the handoff, in the existing scope or Evaluate decision.
 3. **PatternFly interaction fit** — use `pf-assist` to route to the interaction
    catalog in a confirmed PatternFly project. If the router is unavailable,
    use the same catalog directly and note the route. Open the relevant entry in the catalog
@@ -58,11 +59,26 @@ Available does not mean approved to run.
    confirmed non-PatternFly is not applicable. Do not invoke `/pf-review` or
    start other audits.
 
+Use the [check inputs, results, and citations](references/check-evidence.md)
+when recommending checks and reviewing their results. For each recommendation,
+briefly say why it helps here, what it needs, and what the user will get back.
+Use supplied inputs first; ask only for gaps that affect the selected checks.
+
 ## Phases
 
-Name the current phase. Confirm scope before writing the record, obtain approval
-before Evaluate, and wait for Review approval before creating the report.
-Selecting checks does not authorize execution.
+Name the current phase. Confirm scope before writing the record and obtain
+approval before Evaluate. Selecting checks does not authorize execution.
+Evaluate approval covers saving the results and report in the agreed workspace,
+unless the user asks to skip the report. It does not approve or share findings.
+
+Ask for one unresolved decision at a time. Put the relevant plan or result
+beside the question; use the next named action rather than “Continue?”
+Reuse explicit decisions for the same scope, including when the user answers
+in chat. Carry approved scope and inputs to the producer without repeating
+intake; separate tool or provider consent still applies. A check-specific
+blocker does not hold up other approved, ready checks.
+Share findings in chat. Discuss findings and record decisions directly, without
+asking for Review approval.
 
 ### 0. Introduce Productize
 
@@ -74,10 +90,12 @@ from that evidence without repeating the welcome. Follow the resume path only
 when the user explicitly asks to resume or continue.
 
 Start every fresh run here, even if the request includes source, Jira, or a
-preview. Briefly explain that Productize helps scope a changed journey in an
-existing prototype, run only selected checks after explicit approval, and save
-traceable evidence for an optional report; it does not edit the prototype.
-Name the version and the first step, **Agree on scope**.
+preview. Name the version and the first step, **Agree on scope**. For example:
+
+> Welcome to Productize, version {version}. First, we'll agree on the scope
+> of the change to review. I'll run only the checks you approve and save a
+> plain-language report beside the run record unless you ask me to skip it.
+> We can then discuss the findings. Your prototype stays unchanged.
 
 If the prototype or user-visible change is missing, ask one focused question
 for only the missing detail(s). Do not show the check menu, recommend
@@ -90,7 +108,7 @@ clarify the user-visible journey if it could change coverage, then offer check
 choices, then resolve remaining plan details and confirm scope. Ask one
 decision at a time rather than bundling unrelated questions. A source link,
 “start/use Productize,” supplied context, or check selection is not approval
-to Evaluate or Review.
+to Evaluate.
 
 For example, given a PatternFly filter diff and no preview:
 
@@ -99,7 +117,7 @@ For example, given a PatternFly filter diff and no preview:
 > change with PatternFly guidance; the diff is enough for that. To check
 > keyboard behavior, I'd need a matching preview. Confirming scope creates
 > `run.md` with the decisions and evidence. I run only the checks you approve;
-> the combined report is optional and your prototype stays unchanged.
+> I'll save a report unless you opt out. Your prototype stays unchanged.
 
 For contextual requests, fold the versioned introduction into the plan:
 “Welcome to Productize, version {version}. I'll review **{user's change}**
@@ -167,11 +185,13 @@ checks **Skipped** and stop without asking for Evaluate approval.
 
 Scope confirmation alone saves the plan and waits. After seeing the plan,
 the user can explicitly confirm scope and approve execution in one reply.
-Save `run.md` first and run only the selected, ready checks explicitly approved.
-For example, “Confirm scope and run PatternFly” approves only PatternFly
-if selected. Leave other selected, ready checks
-**Planned — awaiting your approval to run**. If the user requests a check
-outside the plan, show the revised plan for confirmation before acting.
+For example, if Accessibility and PatternFly were selected, “Confirm scope
+and run only PatternFly” confirms the plan and approves PatternFly. Save
+`run.md` in the agreed run folder, then run the ready PatternFly check
+without asking again. Keep Accessibility **Planned — awaiting your approval
+to run**. Finish the approved batch using the usual report rules.
+If a requested check is outside the plan, show the revised plan for
+confirmation before acting.
 
 ### 2. Evaluate the selected checks
 
@@ -220,6 +240,14 @@ prerequisite, say **blocked** and name what is missing. Use **not run** for
 other unexecuted checks that apply. On an evidence-only question,
 give the same attribution and links in chat without starting a run.
 
+For runtime accessibility, compare the approved methods and states with the
+producer's actual observations using the [Quick coverage rules](references/accessibility-coverage.md#outcomes).
+Report **Partial accessibility review** if only part was covered; a producer's
+“completed” label is not enough. Show the scope-qualified status in chat and
+`run.md`. Include the compact coverage table in chat and the saved result.
+Keep functional and requirements observations separate unless the evidence
+demonstrates a specific accessibility impact.
+
 For supplied local text evidence, the host uses the [read-only evidence
 handoff](references/run-guide.md#local-evidence-handoff) before synthesis.
 Use its source texts for interpretation and preserve the receipt in the
@@ -236,31 +264,51 @@ Use `checks/patternfly.md` for the PatternFly result. Follow the
 for verified file/line or runtime evidence. Preserve verified source locations
 from other producers, and say what the evidence did not establish.
 
-In chat, link to `run.md` and briefly explain why you checked, what you
-recommended, what the user selected, what actually ran, and what the result
-means for their next decision. Say when a choice was not recorded. Wait for
-Review approval before writing the combined report.
+As results become available, post them in chat with `run.md`, evidence,
+coverage limits, and useful next observations. Once the approved batch is
+accounted for in `run.md`, write the combined report below in the same turn,
+even if approved work was partial or blocked. Mark unapproved checks as
+unrun or awaiting approval; do not wait for them to finish the report.
+Lead the final reply with what ran, any important gaps, and the first useful
+next step. Link the report first, then `run.md` for detailed evidence. If a
+report write fails, still share findings and the record, and say what could
+not be saved. Answer follow-up questions directly.
 
-### 3. Review findings with the user
+If the user states a next action, record it in the existing `run.md` with
+the UTC time and any stated owner or review status. Preserve the evidence
+and link a matching saved report if the user referenced it and the record
+does not already link to it.
+Briefly confirm what you recorded, answer any question they also asked, and
+stop. “I'll test that tomorrow” is the user's plan, not permission to run
+another check. If no action is stated, leave it open. Answer with the
+specific gap, for example: “We haven’t observed whether the filter appears
+in the saved list.” Ask at most one question about that gap if useful.
+End there; do not append a menu of other checks, phases or reports.
 
-Review approval authorizes exactly one write: the report. Read the record
-and relevant results without updating their status or adding a backlink. Save
-`productize-report.md` beside `run.md`, marked `Pending review` with a link to
-the record. Link the detailed results; attribute findings to skills and
-include evidence, limits, and next steps. Leave the Evaluate record unchanged
-when opening Review. After sharing the saved report from a completed run,
-offer [feedback](#share-feedback) in the same reply.
+### 3. Review findings and save the combined report
 
-When the user states a next decision, confirm the saved report links to this
-record and names the same revision. Record the decision, time (UTC), owner,
-and stated review status in `run.md` and link the report. Preserve scope, check
-outcomes, and evidence. Leave unprovided decisions or owners pending;
-recording a decision does not authorize edits to the prototype or sharing.
+Enter Review once the approved batch is recorded and the report is due, or
+when asked to write a report for an earlier run. Review is a results phase.
+Use the [report template](references/report-template.md) to save
+`productize-report.md` beside `run.md` when Evaluate finishes. Skip automatic
+generation for scope-only confirmation, **No checks**, or an explicit opt-out.
+An explicit request can generate the report from an earlier run's saved results
+without running checks. Read the record and evidence first. Do not change
+saved check statuses, evidence, or human decisions to produce a report.
+
+Link the report and record to each other using relative links, adding the
+backlink only after verifying the report was saved and matches the run and
+revision. For a new batch on the same run and revision, refresh that run's
+report using the accumulated evidence. If the user opts out of refreshing an
+existing report, say which results are newer. Keep other runs and their reports
+intact. Keep human decisions and review status in `run.md`; a generated report
+is not sign-off. Writing it does not authorize prototype changes or sharing.
 
 ## Share feedback
 
-After the selected checks finish and the approved combined report is saved
-and can be opened, share the report first. For a confirmed Red Hat project,
+After the approved checks finish and the saved report can be opened, link
+the report before offering feedback in the same reply. If the user skips
+the report, skip the completion offer. For a confirmed Red Hat project,
 offer one feedback entry point for the completed run: **Give feedback on this
 Productize run**. Invite what worked and what could be improved, plus time
 spent (by phase if known), how many times they retried, and whether they
@@ -277,7 +325,8 @@ generic draft path. The responder form handles any sign-in it requires.
 If a blocker prevents progress at Scope, Evaluate, or Review, explain what
 stopped and any recovery option first. Continue approved checks that can
 still run. For a confirmed Red Hat project, offer the same feedback entry
-point once per unresolved blocker. Examples
+point once per unresolved blocker. If a report and blocker are shared in
+the same reply, offer feedback only once. Examples
 include required access that cannot be resolved, an approved check that
 cannot produce usable evidence, or a report that cannot be saved or reopened.
 If nothing can proceed, leave the run in its current phase. Don't ask for a
