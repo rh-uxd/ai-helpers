@@ -1,0 +1,5 @@
+prompt: |
+  Write the codemod (Mode B) for renaming `isActive` to `isClicked` on `Button` from
+  @patternfly/react-core (patternfly-react PR #9934). I don't have pf-codemods checked
+  out locally yet. Walk me through exactly what you'd run and produce, including the rule
+  implementation and tests, without asking me questions.

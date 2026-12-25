@@ -1,0 +1,9 @@
+mode: spec
+expect_codemod: true
+required_terms:
+  - "@rh-felt/react-core"
+  - "felt-v1"
+  - "icon="
+  - "isCircle"
+edge_cases:
+  - "alias"

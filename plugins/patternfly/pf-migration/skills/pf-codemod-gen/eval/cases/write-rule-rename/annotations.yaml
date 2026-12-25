@@ -1,0 +1,8 @@
+mode: write
+expect_codemod: true
+required_terms:
+  - "yarn generate"
+  - "renameProps"
+  - "getFromPackage"
+  - "isClicked"
+  - "yarn test"
