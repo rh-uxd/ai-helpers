@@ -8,6 +8,15 @@
     ]
   },
   {
+    "name": "Kuchengnom/uxd-skill-audit",
+    "url": "https://github.com/Kuchengnom/uxd-skill-audit",
+    "description": "Test and review design skills in the days of AI Design",
+    "files": [
+      "_drafts/2026-12-16-briefing.md",
+      "_drafts/2026-11-15-briefing.md"
+    ]
+  },
+  {
     "name": "andre-motta/model-routing-eval",
     "url": "https://github.com/andre-motta/model-routing-eval",
     "description": "Cheapest model and effort that still passes, per coding-task tier. agent-eval-harness dataset behind the Red Hat AI Enablement session on token and model cost optimization.",
@@ -64,11 +73,7 @@
       "data/discovery/2026-12-05/baseline-identities.json",
       "data/discovery/2026-12-06/baseline-identities.json",
       "data/discovery/2026-12-11/baseline-identities.json",
-      "data/discovery/2026-12-12/baseline-identities.json",
-      "data/discovery/2026-12-13/baseline-identities.json",
-      "data/discovery/2026-12-14/baseline-identities.json",
-      "data/discovery/2026-12-15/baseline-identities.json",
-      "data/discovery/2026-12-16/baseline-identities.json"
+      "data/discovery/2026-12-12/baseline-identities.json"
     ]
   },
   {
@@ -128,6 +133,15 @@
       "skills/2998-patternfly/12763-pf-css-token-check/README.md",
       "skills/3001-pf-design-audit/12813-pf-css-token-check/README.md",
       "skills/2998-patternfly/12791-pf-figma-diff/references/troubleshooting.md"
+    ]
+  },
+  {
+    "name": "meyrevived/ralphs-loop",
+    "url": "https://github.com/meyrevived/ralphs-loop",
+    "description": "Ralph's Loop: spec-to-reviewed-code loop driven by omp",
+    "files": [
+      "fullreview/personas/user-experience.md",
+      "fullreview/README.md"
     ]
   },
   {

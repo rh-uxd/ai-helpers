@@ -214,6 +214,14 @@
     ]
   },
   {
+    "name": "comet-ml/opik",
+    "url": "https://github.com/comet-ml/opik",
+    "description": "Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards.",
+    "files": [
+      ".agents/skills/oort/principles.md"
+    ]
+  },
+  {
     "name": "edgarfloresguerra2011-a11y/marketnow",
     "url": "https://github.com/edgarfloresguerra2011-a11y/marketnow",
     "description": "MCP marketplace with 8-layer Sentinel security audit + ATC (Agent Trust Card) — SSL certificates for AI agents. 7,063 real skills, all free.",
@@ -368,8 +376,7 @@
     "url": "https://github.com/project-koku/cost-management-agent-dev",
     "description": "Rehor bot instance for Cost Management",
     "files": [
-      "instance/cost-management-config/agent/AGENTS.md",
-      "instance/cost-management-config/agent/instance.yaml"
+      "instance/cost-management-config/agent/AGENTS.md"
     ]
   },
   {
