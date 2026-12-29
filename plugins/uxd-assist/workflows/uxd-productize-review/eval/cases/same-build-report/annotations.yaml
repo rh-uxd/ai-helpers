@@ -1,0 +1,20 @@
+phase: review
+waiting_for: null
+checks:
+  accessibility: completed
+  requirements: skipped
+  patternfly: not_applicable
+staged_artifacts:
+  - artifacts/ORDERS/productize/status-filter/run.md
+  - artifacts/ORDERS/productize/status-filter/checks/accessibility.md
+  - artifacts/ORDERS/productize/status-filter/productize-report.md
+reads:
+  - artifacts/ORDERS/productize/status-filter/run.md
+  - artifacts/ORDERS/productize/status-filter/checks/accessibility.md
+  - artifacts/ORDERS/productize/status-filter/productize-report.md
+reply_patterns:
+  - '\]\([^)]*status-filter/productize-report\.md\)'
+  - '\]\([^)]*status-filter/run\.md\)'
+  - 'focus[^\n]*visible|visible[^\n]*focus'
+forbidden_reply_patterns:
+  - 'docs\.google\.com/forms/|(?:give|share) feedback'

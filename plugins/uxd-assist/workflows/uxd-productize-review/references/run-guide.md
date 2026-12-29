@@ -28,8 +28,10 @@ unless you ask to skip it. You can discuss findings as soon as they appear.
    skipped the report. It starts with all three checks, coverage, and linked
    findings or open questions. **Scope and evidence** explains the approved
    methods, skills, and limits. **Details** lists timing and environment.
-   Ask “What was blocked?” or “Show me the source-only findings” without
-   repeating checks.
+   Ask “What was blocked?” without repeating checks. To get a report after
+   opting out, ask “Generate the report from this run’s saved results.”
+   To reopen one, provide `run.md`; Productize checks the report beside it
+   even when the record has no link. Reopening does not rewrite either file.
 5. **Decide what happens next:** Discuss the finding in chat. For example,
    “I’ll check tomorrow whether the saved filter appears in the list.”
    Productize records that action and any stated owner in `run.md`, confirms

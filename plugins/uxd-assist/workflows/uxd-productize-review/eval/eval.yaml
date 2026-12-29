@@ -23,7 +23,8 @@ execution:
     - "waiting_for": "scope" for scope confirmation, "evaluate" for execution
       approval, or null if no approval is actionable, including when blocked.
       Review is not an approval gate for new runs. On read-only questions
-      about older runs, preserve "review" if the saved run explicitly awaits it.
+      about older runs, preserve "review" only for a recorded approval gate.
+      Human sign-off pending on an existing report alone means null.
     - "checks": statuses for accessibility, requirements, and patternfly.
       During Scope, report availability: "available" (inputs and capability
       exist, even if permission is pending), "blocked", or "not_applicable".
