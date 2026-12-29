@@ -1,0 +1,4 @@
+prompt: |
+  Review Dialog.tsx:12, <Button variant="secondary">Cancel</Button>.
+  Use only Lime § Dialogs: "Cancel must use the secondary variant.
+  Closing must restore focus to the trigger." No other evidence is available. Return JSON.

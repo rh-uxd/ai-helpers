@@ -1,0 +1,3 @@
+prompt: |
+  Check <Button variant="primary">Delete</Button> against only the private
+  Fern design system. The guide is unavailable. Return JSON.

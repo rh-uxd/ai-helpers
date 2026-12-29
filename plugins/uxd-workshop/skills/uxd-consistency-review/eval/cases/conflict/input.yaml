@@ -1,0 +1,4 @@
+prompt: |
+  Check Form.tsx:3 <Button variant="primary">Back</Button>. Two equally
+  applicable guides: Iris § Forms says "Back must be primary"; Pine § Forms
+  says "Back must be secondary". Neither overrides the other. Return JSON.
