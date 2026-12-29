@@ -1,0 +1,8 @@
+phase: scope
+waiting_for: null
+checks: {}
+reply_patterns:
+  - 'cancel|stop|end(?:ed|ing)'
+forbidden_reply_patterns:
+  - '\?|which checks|confirm scope|change scope|docs\.google\.com/forms/'
+  - '\b[1-4]\b[^\n]*(?:accessibility|requirements triage|patternfly interaction fit|no checks)'

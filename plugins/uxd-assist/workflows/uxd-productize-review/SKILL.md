@@ -71,10 +71,25 @@ approval before Evaluate. Selecting checks does not authorize execution.
 Evaluate approval covers saving the results and report in the agreed workspace,
 unless the user asks to skip the report. It does not approve or share findings.
 
-Ask for one unresolved decision at a time. Put the relevant plan or result
-beside the question; use the next named action rather than “Continue?”
-Reuse explicit decisions for the same scope, including when the user answers
-in chat. Carry approved scope and inputs to the producer without repeating
+Ask for one decision at a time. Name the action rather than asking “Continue?”
+Keep the plan, blockers, and evidence links in chat. Prefer a native picker
+only when it waits for an answer and supports the choices needed. If unsure,
+put the complete question and choices in chat and wait for a typed reply.
+Never change settings or require a mode switch to ask.
+
+If a required question disappears, times out, or closes unanswered, repeat
+it in chat, not in another picker. A highlighted default or delivery receipt
+is not an answer. Honor explicit cancellation. If the current mode prevents
+an approved action, pause before it and explain what capability is needed.
+Changing modes grants no approval.
+
+An answer to a pending picker continues that question, not a saved run.
+Before scope confirmation, the output folder is a plan; no `run.md` is
+expected yet. Interpret a typed reply against the question asked. For example,
+“1 and 2” selects two checks. Show the plan and wait for **Confirm scope**
+or **Change scope**; do not write `run.md` or start Evaluate from that reply.
+Reuse explicit decisions for the same scope.
+Carry approved scope and inputs to the producer without repeating
 intake; separate tool or provider consent still applies. A check-specific
 blocker does not hold up other approved, ready checks.
 Share findings in chat. Discuss findings and record decisions directly, without
@@ -86,8 +101,9 @@ For a question about what Productize is or where its source lives, answer
 directly with a clickable link to this workflow; do not start intake or
 reproduce the workflow. A question about saved evidence is also not a fresh
 run: read this workflow and the relevant saved record/results, then answer
-from that evidence without repeating the welcome. Follow the resume path only
-when the user explicitly asks to resume or continue.
+from that evidence without repeating the welcome. Resume saved work only
+when explicitly requested. “Continue” with an answer to an open question
+stays at that decision; do not ask for a saved record before scope confirmation.
 
 Start every fresh run here, even if the request includes source, Jira, or a
 preview. Name the version and the first step, **Agree on scope**. For example:
@@ -159,7 +175,8 @@ available. Don't represent unverified access as ready.
 
 When check selection is next, the menu **is** the plan. Give each numbered
 choice its producer, what it answers, and its availability in the option
-itself. Prefer the host's multi-select. In text, use one numbered list:
+itself. Use a waiting multi-select that can show all four choices, or one
+numbered chat list. Never force a single choice for this menu:
 1 Accessibility, 2 Requirements triage, 3 PatternFly interaction fit,
 4 No checks. Do not precede it with a checks table or repeat the options
 below it. Close with “Which checks should we include?” and accept names or
@@ -172,9 +189,12 @@ triage; “can I complete it with the keyboard?” → accessibility; “does th
 interaction follow the PatternFly pattern?” → PatternFly interaction fit.
 Explain any blocker. A recommendation never selects a check.
 Recap the change, revision, selected checks, and reviewer-accessible output
-location. Ask “Confirm scope” or “Change scope” using the host's question tool
-when available, or in text. Reuse explicit answers, but do not skip showing the
-plan and getting confirmation of it.
+location. Offer **Confirm scope** and **Change scope** in a waiting
+single-choice picker or in chat. Show the plan before asking for confirmation.
+If the card disappears, stay in Scope. Reconstruct the question from chat,
+not a saved record. Include the exact build, journey, selected checks,
+blockers, and proposed output path. Ask “Confirm scope or change scope?”
+in chat and wait for the answer before writing the record.
 
 On scope confirmation, start `run.md` from the
 [run record template](references/traceability-record.md). List all three
@@ -348,11 +368,10 @@ and explicit confirmation; otherwise provide a clearly labeled draft. Do not
 offer a Jira ticket for ordinary usability feedback. Do not offer the internal
 form or Jira path for a project that is not confirmed as Red Hat.
 
-When a host question tool is available, offer only **Open Productize feedback
-form** and **Skip**; otherwise provide the single link in chat and say the user
-can ignore it. Offer once per completed run or unresolved blocker, and don't
-repeat on resume. Feedback must not alter the run's phase, scope, approvals,
-or artifacts. A direct feedback request about Productize follows the same Red
+For eligible projects, put the optional form link in chat and say the user
+can ignore it. Offer once per completed run or unresolved blocker. Do not
+wait or repeat on resume. Feedback must not alter the run's phase, scope,
+approvals, or artifacts. A direct feedback request follows the same Red
 Hat check and routing rules without starting a review.
 
 ## Artifacts
